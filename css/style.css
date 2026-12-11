@@ -103,4 +103,29 @@ button{-webkit-user-select:none;user-select:none}
 .srcTag{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:none;color:#111;line-height:1}
 .card-ico{position:absolute;left:15px;top:6px;width:26px;height:38px;animation:cardTurn 1.8s ease-in-out infinite alternate}
 
-.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9d917a}
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9d917a}
+
+/* ---------- Варианты нижних клавиш (выбор: ?keys=1 … ?keys=4) ---------- */
+.key.g svg [fill="#111"]{fill:var(--ink,#111)}
+.key.g svg [stroke="#111"]{stroke:var(--ink,#111)}
+.key.g svg [stroke="#9c9993"]{stroke:var(--hatch,#9c9993)}
+.key.g .srcTag{color:var(--ink,#111)}
+
+/* 1 — графит: тёмные клавиши с кремовыми значками */
+html[data-keys="1"] .key.g{--ink:#e9dcc0;--hatch:#3a3835;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#55524d 0%,#3e3c38 50%,#2b2926 100%);box-shadow:0 9px 0 #141311,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.3)}
+html[data-keys="1"] .key.g:active,html[data-keys="1"] .key.g.down,html[data-keys="1"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #141311,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* 2 — алюминий: шлифованный металл, как у Hi‑Fi деки */
+html[data-keys="2"] .key.g{--ink:#1d1f22;--hatch:#b9bcc0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.04) 1px 2px,rgba(0,0,0,0) 2px 3px),linear-gradient(180deg,#dfe1e3 0%,#b9bcbf 50%,#95989c 100%);box-shadow:0 9px 0 #4e5155,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.18)}
+html[data-keys="2"] .key.g:active,html[data-keys="2"] .key.g.down,html[data-keys="2"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #4e5155,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+
+/* 3 — как верхние, кремовые; кнопка ответа оранжевая */
+html[data-keys="3"] .key.g{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
+html[data-keys="3"] #reveal{--hatch:#d98a3a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#f2b065 0%,#df8a35 50%,#b9661c 100%);box-shadow:0 9px 0 #6b3a10,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2)}
+html[data-keys="3"] .key.g:active,html[data-keys="3"] .key.g.down,html[data-keys="3"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #4f4c47,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-keys="3"] #reveal:active,html[data-keys="3"] #reveal.down,html[data-keys="3"] #reveal.press{box-shadow:0 2px 0 #6b3a10,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* 4 — низкие кремовые клавиши: меньше и спокойнее верхних */
+html[data-keys="4"] .key.g{height:66px;gap:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#d6d2ca 0%,#b8b4ac 50%,#9a968e 100%);box-shadow:0 5px 0 #4f4c47,0 7px 8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.18)}
+html[data-keys="4"] .key.g svg{transform:scale(.8)}
+html[data-keys="4"] .key.g:active,html[data-keys="4"] .key.g.down,html[data-keys="4"] .key.g.press{transform:translateY(4px);box-shadow:0 1px 0 #4f4c47,0 2px 3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}

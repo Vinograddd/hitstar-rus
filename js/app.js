@@ -51,6 +51,13 @@
   }
   var camSfxTimer = null;
 
+  /* Вариант нижних клавиш для сравнения: ?keys=1 … 4 (запоминается в браузере) */
+  (function () {
+    var m = location.search.match(/[?&]keys=(\d)/), v = null;
+    try { if (m) { v = m[1]; localStorage.setItem('hitstarKeys', v); } else v = localStorage.getItem('hitstarKeys'); } catch (e) { v = m ? m[1] : null; }
+    if (v && v !== '0') document.documentElement.setAttribute('data-keys', v);
+  })();
+
   /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
   /* Ширина аппарата всегда равна ширине экрана; лишнюю высоту забирает
      решётка динамика. Полосы по бокам остаются, только если экран
