@@ -513,14 +513,14 @@
       var code = codeFromText(location.search);
       var s = code && findSong(code);
       if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
+      else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
+      else { say('Нажмите кнопку камеры и отсканируйте карту'); }
       if (!s || cur !== YTA) {
         /* Заранее готовим плеер YouTube, чтобы после сканирования песня стартовала сразу */
         var first = null;
         songs.some(function (x) { return (x.sources || []).some(function (y) { if (y.type === 'youtube') { first = y.id; return true; } return false; }); });
         if (first) YTA.load(first, 0, false);
       }
-      else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
-      else { say('Нажмите кнопку камеры и отсканируйте карту'); }
     })
     .catch(function () { say('Не удалось загрузить список песен'); });
 })();
