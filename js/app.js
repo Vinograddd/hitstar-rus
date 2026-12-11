@@ -122,7 +122,7 @@
      У каждой карты в songs.json есть список sources: первый — основной,
      остальные включаются кнопкой ⇄. Чтобы добавить новый сайт, достаточно
      написать для него такой же «адаптер», как RT и YTA ниже. */
-  var SRC_NAMES = { rutube: 'Рутуб', youtube: 'Ютуб' };
+  var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube' };
   var srcTag = $('srcTag');
 
   function source() { return song && song.sources ? song.sources[srcIdx] : null; }
