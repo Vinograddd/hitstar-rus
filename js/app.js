@@ -20,6 +20,18 @@
   var state = { playing: false, rewinding: false, scanning: false };
   var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
 
+  /* ---------- звуки деки (assets/sounds) ---------- */
+  var snd = {};
+  try {
+    ['play', 'stop', 'rewind', 'tape', 'eject', 'insert', 'camera'].forEach(function (k) {
+      var a = new Audio('assets/sounds/' + k + '.m4a'); a.preload = 'auto'; snd[k] = a;
+    });
+    snd.tape.loop = true; snd.tape.volume = 0.3;
+  } catch (e) {}
+  function sfx(k) { var a = snd[k]; if (!a) return; try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+  function tape(on) { var a = snd.tape; if (!a) return; try { if (on) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else { a.pause(); } } catch (e) {} }
+  var camSfxTimer = null;
+
   /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
   function fit() {
     var s = Math.min(window.innerWidth / 390, window.innerHeight / 844);
@@ -116,9 +128,9 @@
 
   function onYtState(e) {
     var S = YT.PlayerState;
-    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); say(''); }
+    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); tape(true); say(''); }
     else if (e.data === S.BUFFERING) { /* ждём */ }
-    else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { state.playing = false; stopTick(); keepAwake(false); }
+    else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { state.playing = false; stopTick(); keepAwake(false); tape(false); }
     render();
   }
 
@@ -154,13 +166,16 @@
   function doPlay() {
     if (state.scanning) closeScan();
     if (!ready()) return;
+    sfx('play');
     clearTimeout(rewindTimer); state.rewinding = false;
     if (elapsed() >= MAX_SECONDS) player.seekTo(startAt(), true);
     player.playVideo();
     state.playing = true; render();
   }
 
-  function doStop() {
+  function doStop(quiet) {
+    if (quiet !== true) sfx('stop');
+    tape(false);
     clearTimeout(rewindTimer);
     state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
     if (player && playerReady) { try { player.pauseVideo(); player.seekTo(startAt(), true); player.pauseVideo(); } catch (e) {} }
@@ -171,6 +186,7 @@
     if (state.scanning) closeScan();
     if (!ready()) return;
     clearTimeout(rewindTimer);
+    tape(false); sfx('rewind');
     try { player.pauseVideo(); player.seekTo(startAt(), true); } catch (e) {}
     state.playing = false; state.rewinding = true; render(); stopTick();
     els.time.textContent = '0:00';
@@ -211,7 +227,8 @@
   try { if ('BarcodeDetector' in window) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
 
   function openScan() {
-    doStop(); revealOff();
+    doStop(true); revealOff();
+    sfx('eject'); clearTimeout(camSfxTimer); camSfxTimer = setTimeout(function () { if (state.scanning) sfx('camera'); }, 1150);
     state.scanning = true; render();
     els.camHint.textContent = 'Наведите камеру на QR-код';
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -229,6 +246,7 @@
 
   function closeScan(found) {
     clearTimeout(scanLoop); scanLoop = null;
+    clearTimeout(camSfxTimer); sfx('insert');
     if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
     els.camVideo.srcObject = null;
     state.scanning = false; render();
