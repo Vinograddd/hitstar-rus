@@ -84,6 +84,20 @@
     if (text && ms) msgTimer = setTimeout(function () { els.msg.textContent = ''; }, ms);
   }
 
+  /* Журнал для проверки: открыть сайт с ?debug=1 в адресе */
+  var DEBUG = /[?&]debug=1/.test(location.search), logEl = null, logLines = [];
+  if (DEBUG) {
+    logEl = document.createElement('div');
+    logEl.style.cssText = 'position:fixed;left:0;right:0;top:0;max-height:40vh;overflow:auto;background:rgba(0,0,0,.85);color:#9f9;font:11px/1.3 monospace;padding:4px 6px;z-index:99;white-space:pre-wrap';
+    document.body.appendChild(logEl);
+  }
+  function log(t) {
+    if (!DEBUG) return;
+    var d = new Date(); logLines.push(('0' + d.getSeconds()).slice(-2) + '.' + ('00' + d.getMilliseconds()).slice(-3).slice(0, 1) + ' ' + t);
+    if (logLines.length > 25) logLines.shift();
+    logEl.textContent = logLines.join('\n');
+  }
+
   function fmt(sec) {
     sec = Math.max(0, Math.floor(sec));
     return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
@@ -157,7 +171,8 @@
     send: function (type, data) {
       try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
     },
-    play: function () { this.send('player:play'); },
+    play: function () { this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); this.send('player:play'); log('RT → play'); },
+    loud: function () { this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); },
     pause: function () { this.send('player:pause'); },
     seek: function (t) { this.t = t; if (this.base) this.base = { wall: Date.now(), t: t }; this.send('player:setCurrentTime', { time: t }); },
     base: null, lastT: 0,
@@ -172,12 +187,13 @@
     var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!m || !m.type) return;
     var d = m.data || {};
+    if (m.type !== 'player:currentTime') log('RT ← ' + m.type.replace('player:', '') + (d.state ? ':' + d.state : '') + (d.volume != null ? ' vol=' + d.volume : '') + (d.message ? ' ' + d.message : ''));
     if (m.type === 'player:ready') {
       RT.ready = true;
       if (RT.auto) { RT.auto = false; RT.play(); }
     } else if (m.type === 'player:changeState') {
       if (cur !== RT) return;
-      if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; onPlaying(); }
+      if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; RT.loud(); onPlaying(); }
       else if (d.state !== 'buffering' && d.state !== 'seeking' && d.state !== 'seeked') RT.base = null;
       if (d.state === 'playing') return;
       if (d.state === 'pause' || d.state === 'paused' || d.state === 'completed' || d.state === 'stopped') onStopped();
@@ -216,10 +232,10 @@
           videoId: w.id,
           playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: w.start },
           events: {
-            onReady: function () { self.ready = true; if (w.auto) self.play(); },
+            onReady: function () { self.ready = true; log('YT ← ready'); if (w.auto) self.play(); },
             onStateChange: function (e) {
               if (cur !== YTA) return;
-              var S = YT.PlayerState;
+              var S = YT.PlayerState; log('YT ← state ' + e.data);
               if (e.data === S.PLAYING) onPlaying();
               else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) onStopped();
             },
@@ -233,7 +249,7 @@
         else this.player.cueVideoById({ videoId: w.id, startSeconds: w.start });
       } catch (e) {}
     },
-    play: function () { try { this.player.playVideo(); } catch (e) {} },
+    play: function () { try { this.player.unMute(); this.player.setVolume(100); this.player.playVideo(); log('YT → play'); } catch (e) {} },
     pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
     seek: function (t) { try { this.player.seekTo(t, true); } catch (e) {} },
     time: function () { try { return this.player.getCurrentTime(); } catch (e) { return 0; } },
@@ -278,6 +294,7 @@
     sfx('play'); tape(true);
     state.playing = true; render();
     clearTimeout(autoTimer);
+    setTimeout(function () { if (!tickTimer && cur && cur.ready) { log('auto: retry play'); cur.play(); } }, 3000);
     autoTimer = setTimeout(function () {
       if (!tickTimer) { tape(false); state.playing = false; render(); say('Нажмите «Пуск»', 4000); }
     }, 8000);
@@ -405,8 +422,8 @@
     var s = code && findSong(code);
     if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
     closeScan(true);
-    try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code)); } catch (e) {}
-    showSong(s, true);
+    try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code) + (DEBUG ? '&debug=1' : '')); } catch (e) {}
+    log('scan: ' + s.code); showSong(s, true);
     return true;
   }
 
