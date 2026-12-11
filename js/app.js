@@ -171,7 +171,7 @@
     send: function (type, data) {
       try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
     },
-    play: function () { this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); this.send('player:play'); log('RT → play'); },
+    play: function () { this.send('player:play'); log('RT → play'); },
     loud: function () { this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); },
     pause: function () { this.send('player:pause'); },
     seek: function (t) { this.t = t; if (this.base) this.base = { wall: Date.now(), t: t }; this.send('player:setCurrentTime', { time: t }); },
