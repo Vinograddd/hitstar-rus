@@ -144,13 +144,13 @@
   function onStopped() {
     state.playing = false; render(); stopTick(); keepAwake(false); tape(false);
   }
-  function onFail() {
-    onStopped();
+  function onFail(auto) {
+    onStopped(); clearTimeout(watchTimer);
     var total = song && song.sources ? song.sources.length : 0;
     if (srcIdx < total - 1) {
       var was = srcName(source());
-      srcIdx++; activate(false);
-      say(was + ' не играет — включаю ' + srcName(source()) + '. Нажмите «Пуск»', 5000);
+      srcIdx++; activate(!!auto);
+      say(was + ' не играет — включаю ' + srcName(source()) + (auto ? '' : '. Нажмите «Пуск»'), 5000);
     } else {
       say('Песня не играет. Нажмите ⇄', 5000);
     }
@@ -193,6 +193,7 @@
       if (RT.auto) { RT.auto = false; RT.play(); }
     } else if (m.type === 'player:changeState') {
       if (cur !== RT) return;
+      RT.adActive = d.state === 'advert';
       if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; RT.loud(); onPlaying(); }
       else if (d.state !== 'buffering' && d.state !== 'seeking' && d.state !== 'seeked') RT.base = null;
       if (d.state === 'playing') return;
@@ -202,6 +203,8 @@
       if (typeof t === 'number') { RT.t = t; RT.lastT = Date.now(); if (RT.base) RT.base = { wall: Date.now(), t: t }; }
     } else if (m.type === 'player:playComplete') {
       if (cur === RT) onStopped();
+    } else if (m.type === 'player:adError') {
+      RT.adActive = false;
     } else if (m.type === 'player:error') {
       if (cur === RT) onFail();
     }
@@ -300,6 +303,19 @@
     }, 8000);
   }
 
+  /* Сторож: если после «Пуск» песня так и не зазвучала (а реклама не идёт),
+     считаем источник неработающим и переходим к следующему. */
+  var watchTimer = null;
+  function watchStart() {
+    clearTimeout(watchTimer);
+    watchTimer = setTimeout(function check() {
+      if (tickTimer || !song) return;
+      if (cur === RT && RT.adActive) { watchTimer = setTimeout(check, 3000); return; }
+      log('watchdog: не стартовало');
+      onFail(true);
+    }, 7000);
+  }
+
   function elapsed() { return cur ? cur.time() - startAt() : 0; }
 
   function startTick() {
@@ -334,13 +350,13 @@
     if (!state.playing) tape(true);
     clearTimeout(rewindTimer); state.rewinding = false;
     if (elapsed() >= MAX_SECONDS) cur.seek(startAt());
-    cur.play();
+    cur.play(); watchStart();
     state.playing = true; render();
   }
 
   function doStop(quiet) {
     if (quiet !== true) sfx('stop');
-    tape(false); clearTimeout(autoTimer);
+    tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
     clearTimeout(rewindTimer);
     state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
     if (cur && cur.ready) { cur.pause(); cur.seek(startAt()); }
