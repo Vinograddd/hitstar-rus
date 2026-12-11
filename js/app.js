@@ -411,6 +411,18 @@
   function revealOn(e) { if (e) e.preventDefault(); if (!song || state.scanning) return; deck.classList.add('revealed'); els.reveal.classList.add('down'); }
   function revealOff() { deck.classList.remove('revealed'); els.reveal.classList.remove('down'); }
 
+  /* Нажатие клавиш видно и на телефоне: класс press держится, пока палец на клавише,
+     и не меньше 140 мс, чтобы короткое касание тоже было заметно. */
+  Array.prototype.forEach.call(document.querySelectorAll('.key'), function (k) {
+    var t0 = 0, tm = null;
+    k.addEventListener('pointerdown', function () { clearTimeout(tm); t0 = Date.now(); k.classList.add('press'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+      k.addEventListener(ev, function () {
+        clearTimeout(tm); tm = setTimeout(function () { k.classList.remove('press'); }, Math.max(0, 140 - (Date.now() - t0)));
+      });
+    });
+  });
+
   els.play.addEventListener('click', doPlay);
   els.stop.addEventListener('click', doStop);
   els.rewind.addEventListener('click', doRewind);

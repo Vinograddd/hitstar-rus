@@ -94,9 +94,9 @@ button{-webkit-user-select:none;user-select:none}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 8px 14px;border-radius:8px;background:#0d0c0b;box-shadow:inset 0 6px 10px rgba(0,0,0,.95),inset 0 -1px 0 #3a3835,0 1px 0 #3a3835}
 .key{height:92px;border:none;border-radius:4px 4px 7px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;touch-action:manipulation;transition:transform .07s,box-shadow .07s}
 .key.w{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);color:#3a3733;box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
-.key.g{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#b9b7b2 0%,#9c9993 50%,#7f7c76 100%);color:#262421;box-shadow:0 9px 0 #3d3b37,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.2)}
-.key.w:active,.key.w.down{transform:translateY(7px);box-shadow:0 2px 0 #4f4c47,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
-.key.g:active,.key.g.down{transform:translateY(7px);box-shadow:0 2px 0 #3d3b37,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.key.g{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#a5a39e 0%,#8a8781 50%,#6f6c66 100%);color:#262421;box-shadow:0 9px 0 #33312d,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.2)}
+.key.w:active,.key.w.down,.key.w.press{transform:translateY(7px);box-shadow:0 2px 0 #4f4c47,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.key.g:active,.key.g.down,.key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #33312d,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
 .key[disabled]{opacity:.55;cursor:default}
 #reveal{touch-action:none}
 #altsrc{gap:4px}
