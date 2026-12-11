@@ -2,14 +2,14 @@
   "deck": "Колода 1 (тест)",
   "songs": [
     { "code": "31257007", "card": 1, "year": 1988, "artist": "Кино", "title": "Группа крови",
-      "sources": [ { "type": "rutube", "id": "e4ef99e2942dc89d3fdfedba54ab99ef" }, { "type": "youtube", "id": "xtxjm7ciwmc" } ] },
+      "sources": [ {"type": "youtube", "id": "xtxjm7ciwmc"}, {"type": "rutube", "id": "e4ef99e2942dc89d3fdfedba54ab99ef"} ] },
     { "code": "80079586", "card": 2, "year": 1992, "artist": "ДДТ", "title": "Что такое осень",
-      "sources": [ { "type": "rutube", "id": "894e915fe3974067c08ee9583c6dd233" }, { "type": "youtube", "id": "LvaYk-phy14" } ] },
+      "sources": [ {"type": "youtube", "id": "LvaYk-phy14"}, {"type": "rutube", "id": "894e915fe3974067c08ee9583c6dd233"} ] },
     { "code": "98436692", "card": 3, "year": 1989, "artist": "Наутилус Помпилиус", "title": "Я хочу быть с тобой",
-      "sources": [ { "type": "rutube", "id": "f9222aa1f00a3f0e04ec1a5040ee4375" }, { "type": "youtube", "id": "VcGJl9iF5Gs" }, { "type": "youtube", "id": "Kcmb-K_I5To" } ] },
+      "sources": [ {"type": "youtube", "id": "VcGJl9iF5Gs"}, {"type": "rutube", "id": "f9222aa1f00a3f0e04ec1a5040ee4375"}, {"type": "youtube", "id": "Kcmb-K_I5To"} ] },
     { "code": "31586057", "card": 4, "year": 1989, "artist": "Кино", "title": "Хочу перемен",
-      "sources": [ { "type": "rutube", "id": "e221983c8ec1e05622dda7795ad5445c" }, { "type": "youtube", "id": "-vdfEZwPd3M" } ] },
+      "sources": [ {"type": "youtube", "id": "-vdfEZwPd3M"}, {"type": "rutube", "id": "e221983c8ec1e05622dda7795ad5445c"} ] },
     { "code": "65099575", "card": 5, "year": 1986, "artist": "Наутилус Помпилиус", "title": "Гудбай, Америка",
-      "sources": [ { "type": "rutube", "id": "56aaa7d07884150e2b43b004d6ed3483" }, { "type": "youtube", "id": "20MeiEazZvQ" }, { "type": "youtube", "id": "lNTTm9Bc6Eo" } ] }
+      "sources": [ {"type": "youtube", "id": "20MeiEazZvQ"}, {"type": "rutube", "id": "56aaa7d07884150e2b43b004d6ed3483"}, {"type": "youtube", "id": "lNTTm9Bc6Eo"} ] }
   ]
 }

@@ -226,7 +226,9 @@
       this.apply();
     },
     apply: function () {
-      var w = this.want; if (!w) return; this.want = null;
+      var w = this.want; if (!w) return;
+      if (this.player && !this.ready) return;   // дождёмся onReady
+      this.want = null;
       var self = this;
       if (!this.player) {
         this.ready = false;
@@ -235,8 +237,9 @@
           videoId: w.id,
           playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: w.start },
           events: {
-            onReady: function () { self.ready = true; log('YT ← ready'); if (w.auto) self.play(); },
+            onReady: function () { self.ready = true; log('YT ← ready'); if (self.want) self.apply(); else if (w.auto) self.play(); },
             onStateChange: function (e) {
+              if (YTA.unlocking) { if (e.data === YT.PlayerState.PLAYING) YTA.endUnlock(); return; }
               if (cur !== YTA) return;
               var S = YT.PlayerState; log('YT ← state ' + e.data);
               if (e.data === S.PLAYING) onPlaying();
@@ -256,7 +259,25 @@
     pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
     seek: function (t) { try { this.player.seekTo(t, true); } catch (e) {} },
     time: function () { try { return this.player.getCurrentTime(); } catch (e) { return 0; } },
-    unload: function () { this.pause(); }
+    unload: function () { this.pause(); },
+    /* iPhone разрешает плееру сам запускать песню со звуком только после того,
+       как он хоть раз заиграл от касания. Поэтому при нажатии на кнопку камеры
+       плеер на мгновение запускается и сразу останавливается (звук заглушает щелчок кассеты). */
+    unlocked: false, unlocking: false, unlockTimer: null,
+    unlock: function () {
+      if (!this.player || !this.ready || this.unlocked || this.unlocking) return;
+      this.unlocking = true; log('YT unlock');
+      try { this.player.unMute(); this.player.setVolume(5); this.player.playVideo(); } catch (e) {}
+      var self = this; this.unlockTimer = setTimeout(function () { self.endUnlock(); }, 1500);
+    },
+    endUnlock: function () {
+      clearTimeout(this.unlockTimer);
+      var self = this;
+      setTimeout(function () {
+        try { self.player.pauseVideo(); self.player.seekTo(0, true); self.player.setVolume(100); } catch (e) {}
+        self.unlocking = false; self.unlocked = true; log('YT unlocked');
+      }, 150);
+    }
   };
   window.onYouTubeIframeAPIReady = function () { YTA.api = true; YTA.apply(); };
 
@@ -408,6 +429,7 @@
 
   function openScan() {
     doStop(true); revealOff();
+    YTA.unlock();
     sfx('eject'); clearTimeout(camSfxTimer); camSfxTimer = setTimeout(function () { if (state.scanning) sfx('camera'); }, 1150);
     state.scanning = true; render();
     els.camHint.textContent = 'Наведите камеру на QR-код';
@@ -472,6 +494,12 @@
       var code = codeFromText(location.search);
       var s = code && findSong(code);
       if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
+      if (!s || cur !== YTA) {
+        /* Заранее готовим плеер YouTube, чтобы после сканирования песня стартовала сразу */
+        var first = null;
+        songs.some(function (x) { return (x.sources || []).some(function (y) { if (y.type === 'youtube') { first = y.id; return true; } return false; }); });
+        if (first) YTA.load(first, 0, false);
+      }
       else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
       else { say('Нажмите кнопку камеры и отсканируйте карту'); }
     })
