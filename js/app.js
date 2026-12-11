@@ -1,0 +1,282 @@
+/* Hitstar RUS — плеер-кассетная дека.
+   Песни лежат в data/songs.json. Карта открывается по адресу ?c=КОД (это и есть QR-код на карте). */
+(function () {
+  'use strict';
+
+  var MAX_SECONDS = 120;          // песня играет не дольше 2 минут
+  var REWIND_MS = 1200;           // длительность «перемотки»
+
+  var $ = function (id) { return document.getElementById(id); };
+  var deck = $('deck'), stage = $('stage');
+  var els = {
+    cardInfo: $('cardInfo'), status: $('status'), time: $('time'), msg: $('msg'), src: $('src'),
+    cassette: $('cassette'), cam: $('cam'), camVideo: $('camVideo'), camHint: $('camHint'),
+    year: $('ansYear'), who: $('ansWho'), artist: $('ansArtist'), title: $('ansTitle'),
+    play: $('play'), stop: $('stop'), rewind: $('rewind'), scan: $('scan'), reveal: $('reveal'), alt: $('altsrc')
+  };
+
+  var songs = [], deckName = '', song = null, useAlt = false;
+  var player = null, playerReady = false, ytApiReady = false;
+  var state = { playing: false, rewinding: false, scanning: false };
+  var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
+
+  /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
+  function fit() {
+    var s = Math.min(window.innerWidth / 390, window.innerHeight / 844);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
+  fit();
+
+  /* ---------- вывод состояния ---------- */
+  function render() {
+    deck.classList.toggle('playing', state.playing);
+    deck.classList.toggle('rewinding', state.rewinding);
+    deck.classList.toggle('moving', state.playing || state.rewinding);
+    deck.classList.toggle('scanning', state.scanning);
+    els.play.classList.toggle('down', state.playing);
+    els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : state.playing ? 'Пуск' : 'Стоп';
+  }
+
+  function say(text, ms) {
+    els.msg.textContent = text || '';
+    clearTimeout(msgTimer);
+    if (text && ms) msgTimer = setTimeout(function () { els.msg.textContent = ''; }, ms);
+  }
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+  }
+
+  /* ---------- данные ---------- */
+  function codeFromText(text) {
+    if (!text) return null;
+    text = String(text).trim();
+    var m = text.match(/[?&]c=([0-9A-Za-z_-]+)/);
+    if (m) return m[1];
+    if (/^[0-9A-Za-z_-]{4,16}$/.test(text)) return text;
+    return null;
+  }
+
+  function findSong(code) {
+    for (var i = 0; i < songs.length; i++) if (String(songs[i].code) === String(code)) return songs[i];
+    return null;
+  }
+
+  function videoId() { return song ? (useAlt && song.alt ? song.alt : song.youtube) : null; }
+  function startAt() { return (song && !useAlt && song.start) ? song.start : 0; }
+
+  function showSong(s) {
+    song = s; useAlt = false;
+    els.cardInfo.textContent = (deckName || 'Колода') + ' · Карта ' + s.card;
+    els.year.textContent = s.year;
+    els.artist.textContent = s.artist;
+    els.title.textContent = '«' + s.title + '»';
+    els.who.classList.toggle('long', (s.artist + s.title).length > 34);
+    els.src.textContent = 'Источник: YouTube';
+    els.time.textContent = '0:00';
+    say('');
+    loadVideo();
+  }
+
+  /* ---------- YouTube ---------- */
+  window.onYouTubeIframeAPIReady = function () { ytApiReady = true; if (song) loadVideo(); };
+  (function () {
+    var t = document.createElement('script');
+    t.src = 'https://www.youtube.com/iframe_api';
+    t.onerror = function () { say('YouTube не загрузился. Проверьте интернет.'); };
+    document.head.appendChild(t);
+  })();
+
+  function loadVideo() {
+    if (!ytApiReady || !song) return;
+    stopTick(); state.playing = false; render();
+    if (player) {
+      try { player.cueVideoById({ videoId: videoId(), startSeconds: startAt() }); } catch (e) {}
+      return;
+    }
+    playerReady = false;
+    player = new YT.Player('yt', {
+      videoId: videoId(),
+      playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: startAt() },
+      events: {
+        onReady: function () { playerReady = true; },
+        onStateChange: onYtState,
+        onError: function (e) {
+          state.playing = false; render(); stopTick();
+          var blocked = e && (e.data === 101 || e.data === 150 || e.data === 100);
+          say(blocked ? (song && song.alt ? 'Видео не играет. Нажмите ⇄' : 'Видео недоступно') : 'Ошибка видео');
+        }
+      }
+    });
+  }
+
+  function onYtState(e) {
+    var S = YT.PlayerState;
+    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); say(''); }
+    else if (e.data === S.BUFFERING) { /* ждём */ }
+    else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { state.playing = false; stopTick(); keepAwake(false); }
+    render();
+  }
+
+  function elapsed() {
+    try { return player.getCurrentTime() - startAt(); } catch (e) { return 0; }
+  }
+
+  function startTick() {
+    stopTick();
+    tickTimer = setInterval(function () {
+      var t = elapsed();
+      els.time.textContent = fmt(t);
+      if (t >= MAX_SECONDS) doStop();
+    }, 250);
+  }
+  function stopTick() { clearInterval(tickTimer); tickTimer = null; }
+
+  function keepAwake(on) {
+    try {
+      if (on && 'wakeLock' in navigator && !wakeLock) {
+        navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; l.addEventListener('release', function () { wakeLock = null; }); }).catch(function () {});
+      } else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
+    } catch (e) {}
+  }
+
+  function ready() {
+    if (!song) { say('Сначала отсканируйте карту', 2500); return false; }
+    if (!player || !playerReady) { say('Кассета загружается…', 2000); return false; }
+    return true;
+  }
+
+  /* ---------- клавиши ---------- */
+  function doPlay() {
+    if (state.scanning) closeScan();
+    if (!ready()) return;
+    clearTimeout(rewindTimer); state.rewinding = false;
+    if (elapsed() >= MAX_SECONDS) player.seekTo(startAt(), true);
+    player.playVideo();
+    state.playing = true; render();
+  }
+
+  function doStop() {
+    clearTimeout(rewindTimer);
+    state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
+    if (player && playerReady) { try { player.pauseVideo(); player.seekTo(startAt(), true); player.pauseVideo(); } catch (e) {} }
+    els.time.textContent = '0:00';
+  }
+
+  function doRewind() {
+    if (state.scanning) closeScan();
+    if (!ready()) return;
+    clearTimeout(rewindTimer);
+    try { player.pauseVideo(); player.seekTo(startAt(), true); } catch (e) {}
+    state.playing = false; state.rewinding = true; render(); stopTick();
+    els.time.textContent = '0:00';
+    rewindTimer = setTimeout(function () {
+      state.rewinding = false;
+      try { player.playVideo(); } catch (e) {}
+      render();
+    }, REWIND_MS);
+  }
+
+  function doAlt() {
+    if (!song) { say('Сначала отсканируйте карту', 2500); return; }
+    if (!song.alt) { say('Другой записи для этой карты нет', 2500); return; }
+    useAlt = !useAlt;
+    els.src.textContent = useAlt ? 'Источник: YouTube (другая запись)' : 'Источник: YouTube';
+    els.time.textContent = '0:00';
+    loadVideo();
+    say(useAlt ? 'Другая запись. Нажмите «Пуск»' : 'Основная запись. Нажмите «Пуск»', 2500);
+  }
+
+  function revealOn(e) { if (e) e.preventDefault(); if (!song || state.scanning) return; deck.classList.add('revealed'); els.reveal.classList.add('down'); }
+  function revealOff() { deck.classList.remove('revealed'); els.reveal.classList.remove('down'); }
+
+  els.play.addEventListener('click', doPlay);
+  els.stop.addEventListener('click', doStop);
+  els.rewind.addEventListener('click', doRewind);
+  els.alt.addEventListener('click', doAlt);
+  els.scan.addEventListener('click', function () { state.scanning ? closeScan() : openScan(); });
+  els.reveal.addEventListener('pointerdown', revealOn);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { els.reveal.addEventListener(ev, revealOff); });
+  els.reveal.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) { if (e.code === 'KeyA' && !e.repeat) revealOn(); });
+  document.addEventListener('keyup', function (e) { if (e.code === 'KeyA') revealOff(); });
+
+  /* ---------- сканер QR ---------- */
+  var stream = null, scanLoop = null, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var detector = null;
+  try { if ('BarcodeDetector' in window) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
+
+  function openScan() {
+    doStop(); revealOff();
+    state.scanning = true; render();
+    els.camHint.textContent = 'Наведите камеру на QR-код';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      els.camHint.textContent = 'Камера недоступна в этом браузере'; return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false })
+      .then(function (s) {
+        if (!state.scanning) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        stream = s; els.camVideo.srcObject = s;
+        var p = els.camVideo.play(); if (p && p.catch) p.catch(function () {});
+        scanLoop = setTimeout(scanFrame, 300);
+      })
+      .catch(function () { els.camHint.textContent = 'Нет доступа к камере. Разрешите его в браузере'; });
+  }
+
+  function closeScan(found) {
+    clearTimeout(scanLoop); scanLoop = null;
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    els.camVideo.srcObject = null;
+    state.scanning = false; render();
+    els.cassette.classList.remove('insert'); void els.cassette.offsetWidth; els.cassette.classList.add('insert');
+  }
+
+  function handleText(text) {
+    var code = codeFromText(text);
+    var s = code && findSong(code);
+    if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
+    closeScan(true);
+    try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code)); } catch (e) {}
+    showSong(s);
+    say('Кассета вставлена. Нажмите «Пуск»', 3000);
+    return true;
+  }
+
+  function scanFrame() {
+    if (!state.scanning || !stream) return;
+    var v = els.camVideo;
+    if (v.readyState < 2 || !v.videoWidth) { scanLoop = setTimeout(scanFrame, 200); return; }
+    if (detector) {
+      detector.detect(v).then(function (codes) {
+        if (codes && codes.length && handleText(codes[0].rawValue)) return;
+        scanLoop = setTimeout(scanFrame, 150);
+      }).catch(function () { detector = null; scanLoop = setTimeout(scanFrame, 150); });
+      return;
+    }
+    var w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
+    canvas.width = w; canvas.height = h;
+    ctx.drawImage(v, 0, 0, w, h);
+    var r = null;
+    try { r = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); } catch (e) {}
+    if (r && r.data && handleText(r.data)) return;
+    scanLoop = setTimeout(scanFrame, 150);
+  }
+
+  /* ---------- старт ---------- */
+  render();
+  fetch('data/songs.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      songs = d.songs || []; deckName = d.deck || '';
+      var code = codeFromText(location.search);
+      var s = code && findSong(code);
+      if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
+      else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
+      else { say('Нажмите кнопку камеры и отсканируйте карту'); }
+    })
+    .catch(function () { say('Не удалось загрузить список песен'); });
+})();

@@ -1,0 +1,10 @@
+{
+  "deck": "Колода 1 (тест)",
+  "songs": [
+    { "code": "31257007", "card": 1, "year": 1988, "artist": "Кино", "title": "Группа крови", "youtube": "xtxjm7ciwmc", "start": 0 },
+    { "code": "80079586", "card": 2, "year": 1992, "artist": "ДДТ", "title": "Что такое осень", "youtube": "LvaYk-phy14", "start": 0 },
+    { "code": "98436692", "card": 3, "year": 1989, "artist": "Наутилус Помпилиус", "title": "Я хочу быть с тобой", "youtube": "VcGJl9iF5Gs", "alt": "Kcmb-K_I5To", "start": 0 },
+    { "code": "31586057", "card": 4, "year": 1989, "artist": "Кино", "title": "Хочу перемен", "youtube": "-vdfEZwPd3M", "start": 0 },
+    { "code": "65099575", "card": 5, "year": 1986, "artist": "Наутилус Помпилиус", "title": "Гудбай, Америка", "youtube": "20MeiEazZvQ", "alt": "lNTTm9Bc6Eo", "start": 0 }
+  ]
+}
