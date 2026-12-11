@@ -51,13 +51,6 @@
   }
   var camSfxTimer = null;
 
-  /* Вариант нижних клавиш для сравнения: ?keys=1 … 4 (запоминается в браузере) */
-  (function () {
-    var m = location.search.match(/[?&]keys=(\d)/), v = null;
-    try { if (m) { v = m[1]; localStorage.setItem('hitstarKeys', v); } else v = localStorage.getItem('hitstarKeys'); } catch (e) { v = m ? m[1] : null; }
-    if (v && v !== '0') document.documentElement.setAttribute('data-keys', v);
-  })();
-
   /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
   /* Ширина аппарата всегда равна ширине экрана; лишнюю высоту забирает
      решётка динамика. Полосы по бокам остаются, только если экран
@@ -309,7 +302,9 @@
 
   function showSong(s, auto) {
     song = s; srcIdx = 0;
-    els.cardInfo.textContent = (deckName || 'Колода') + ' · Карта ' + s.card;
+    els.cardInfo.innerHTML = '<div></div><div></div>';
+    els.cardInfo.children[0].textContent = (deckName || 'Колода 1').replace(/\s*\(.*\)/, '');
+    els.cardInfo.children[1].textContent = 'Карта ' + s.card;
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
     els.title.textContent = '«' + s.title + '»';

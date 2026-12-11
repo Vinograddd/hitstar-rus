@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612112152">
+<link rel="stylesheet" href="css/style.css?v=202612112210">
 </head>
 <body>
 <div id="stage">
@@ -17,11 +17,12 @@
   <div class="panel">
 
     <div class="head">
-      <div>
-        <div class="t1">Кассета</div>
-        <div class="t2" id="cardInfo">Вставьте кассету</div>
+      <div class="deckinfo" id="cardInfo"><div>Вставьте</div><div>кассету</div></div>
+      <div class="badge"><div class="n">Hitstar RUS</div><div class="by">by Igor Ales</div></div>
+      <div class="lcd" aria-live="off">
+        <div class="lcd-top"><span id="status">Стоп</span><span>макс 2:00</span></div>
+        <div class="lcd-digits"><span class="ghost">8:88</span><span id="time">0:00</span></div>
       </div>
-      <div class="status"><span id="status">Стоп</span><span class="led" aria-hidden="true"></span></div>
     </div>
 
     <div class="bay">
@@ -72,14 +73,14 @@
       <div class="bay-glass" aria-hidden="true"></div>
     </div>
 
-    <div class="timeRow"><span id="time">0:00</span><span>макс. 2:00</span></div>
-
     <div class="speaker">
       <div id="rt" class="src"></div>
       <div id="yt" class="src"></div>
       <div class="grille">
-        <div class="badge"><div class="n">Hitstar RUS</div><div class="by">by Igor Ales</div></div>
-        <div class="ring" aria-hidden="true"></div>
+        <div class="cone woofer" aria-hidden="true"><i class="surround"></i><i class="paper"></i><i class="cap"></i></div>
+        <div class="cone tweeter" aria-hidden="true"><i class="surround"></i><i class="paper"></i><i class="cap"></i></div>
+        <div class="mesh" aria-hidden="true"></div>
+        <div class="trim" aria-hidden="true"></div>
       </div>
       <div class="msg" id="msg"></div>
     </div>
@@ -118,6 +119,6 @@
 </div>
 </div>
 <script src="js/jsQR.js?v=1"></script>
-<script src="js/app.js?v=202612112154"></script>
+<script src="js/app.js?v=202612112210"></script>
 </body>
 </html>

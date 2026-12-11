@@ -21,13 +21,6 @@ button{-webkit-user-select:none;user-select:none}
 .panel{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 16px 18px;background:linear-gradient(#2b2a28,#1f1e1c);min-width:0}
 
 .head{display:flex;align-items:center;justify-content:space-between}
-.head .t1{font-size:22px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-.head .t2{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b9ab8f}
-.status{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;color:#b9ab8f;text-transform:uppercase}
-.led{width:12px;height:12px;border-radius:50%;background:#5a1f1a}
-.deck.moving .led{background:#e0392b;box-shadow:0 0 10px rgba(224,57,43,.8)}
-.deck.rewinding .led{animation:blink .3s linear infinite}
-
 /* Отсек кассеты */
 .bay{position:relative;height:262px;flex-shrink:0;border-radius:10px;background:#0f0e0d;box-shadow:inset 0 4px 14px rgba(0,0,0,.9),0 1px 0 #3a3835;overflow:hidden;perspective:900px}
 .bay-glass{position:absolute;inset:0;border-radius:10px;background:linear-gradient(115deg,rgba(255,255,255,.10) 0 18%,rgba(255,255,255,0) 30%,rgba(255,255,255,.05) 62%,rgba(255,255,255,0) 70%);border:2px solid rgba(233,220,192,.18);pointer-events:none;z-index:5}
@@ -74,7 +67,6 @@ button{-webkit-user-select:none;user-select:none}
 .who .ti{font-size:17px;line-height:1.1}
 .who.long .ar{font-size:15px}.who.long .ti{font-size:15px}
 
-.timeRow{display:flex;justify-content:space-between;font-family:'PT Mono',monospace;font-size:14px;color:#b9ab8f}
 
 /* Решётка динамика и спрятанное под ней видео */
 .speaker{flex:1;min-height:0;border-radius:8px;position:relative;overflow:hidden;background:#050505;box-shadow:inset 0 4px 10px rgba(0,0,0,.95),inset 0 -1px 0 #3a3835,0 1px 0 #3a3835}
@@ -86,9 +78,7 @@ button{-webkit-user-select:none;user-select:none}
 .badge{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 18px;border-radius:4px;background:linear-gradient(135deg,#e7c77e,#b38a3c 45%,#e2c27a 60%,#9c7430);color:#2a1d14;box-shadow:0 2px 6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
 .badge .n{font-size:20px;font-weight:700;letter-spacing:4px;text-transform:uppercase}
 .badge .by{font-size:11px;letter-spacing:1px;font-style:italic}
-.grille .ring{position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 3px #3a3835,inset 0 0 18px rgba(0,0,0,.8);animation:bass .45s ease-in-out infinite alternate;animation-play-state:paused}
-.deck.playing .grille .ring{animation-play-state:running}
-.msg{position:absolute;left:10px;right:10px;bottom:8px;text-align:center;font-size:12px;letter-spacing:1px;color:#e9dcc0;text-shadow:0 1px 2px #000;z-index:3;pointer-events:none}
+.deck.playing .msg{position:absolute;left:10px;right:10px;bottom:8px;text-align:center;font-size:12px;letter-spacing:1px;color:#e9dcc0;text-shadow:0 1px 2px #000;z-index:3;pointer-events:none}
 
 /* Клавиши */
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 8px 14px;border-radius:8px;background:#0d0c0b;box-shadow:inset 0 6px 10px rgba(0,0,0,.95),inset 0 -1px 0 #3a3835,0 1px 0 #3a3835}
@@ -105,31 +95,6 @@ button{-webkit-user-select:none;user-select:none}
 
 .foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9d917a}
 
-/* ---------- Варианты нижних клавиш (выбор: ?keys=1 … ?keys=4) ---------- */
-.key.g svg [fill="#111"]{fill:var(--ink,#111)}
-.key.g svg [stroke="#111"]{stroke:var(--ink,#111)}
-.key.g svg [stroke="#9c9993"]{stroke:var(--hatch,#9c9993)}
-.key.g .srcTag{color:var(--ink,#111)}
-
-/* 1 — графит: тёмные клавиши с кремовыми значками */
-html[data-keys="1"] .key.g{--ink:#e9dcc0;--hatch:#3a3835;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#55524d 0%,#3e3c38 50%,#2b2926 100%);box-shadow:0 9px 0 #141311,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.3)}
-html[data-keys="1"] .key.g:active,html[data-keys="1"] .key.g.down,html[data-keys="1"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #141311,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
-
-/* 2 — алюминий: шлифованный металл, как у Hi‑Fi деки */
-html[data-keys="2"] .key.g{--ink:#1d1f22;--hatch:#b9bcc0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.04) 1px 2px,rgba(0,0,0,0) 2px 3px),linear-gradient(180deg,#dfe1e3 0%,#b9bcbf 50%,#95989c 100%);box-shadow:0 9px 0 #4e5155,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.18)}
-html[data-keys="2"] .key.g:active,html[data-keys="2"] .key.g.down,html[data-keys="2"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #4e5155,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6)}
-
-/* 3 — как верхние, кремовые; кнопка ответа оранжевая */
-html[data-keys="3"] .key.g{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
-html[data-keys="3"] #reveal{--hatch:#d98a3a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#f2b065 0%,#df8a35 50%,#b9661c 100%);box-shadow:0 9px 0 #6b3a10,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.2)}
-html[data-keys="3"] .key.g:active,html[data-keys="3"] .key.g.down,html[data-keys="3"] .key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #4f4c47,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
-html[data-keys="3"] #reveal:active,html[data-keys="3"] #reveal.down,html[data-keys="3"] #reveal.press{box-shadow:0 2px 0 #6b3a10,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.4)}
-
-/* 4 — низкие кремовые клавиши: меньше и спокойнее верхних */
-html[data-keys="4"] .key.g{height:66px;gap:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#d6d2ca 0%,#b8b4ac 50%,#9a968e 100%);box-shadow:0 5px 0 #4f4c47,0 7px 8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.18)}
-html[data-keys="4"] .key.g svg{transform:scale(.8)}
-html[data-keys="4"] .key.g:active,html[data-keys="4"] .key.g.down,html[data-keys="4"] .key.g.press{transform:translateY(4px);box-shadow:0 1px 0 #4f4c47,0 2px 3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
-
 /* ---------- Лёгкая анимация значков нижнего ряда ---------- */
 /* камера: раз в несколько секунд «щёлкает» — подпрыгивает и покачивается */
 @keyframes camSnap{0%,78%,100%{transform:none}82%{transform:translateY(-2px) rotate(-6deg) scale(1.05)}86%{transform:translateY(0) rotate(5deg)}90%{transform:rotate(-3deg)}94%{transform:rotate(1.5deg)}}
@@ -140,3 +105,52 @@ html[data-keys="4"] .key.g:active,html[data-keys="4"] .key.g.down,html[data-keys
 .arT{animation:arFwd 3.6s ease-in-out infinite}
 .arB{animation:arBack 3.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.camIco,.arT,.arB,.card-ico{animation:none}}
+
+/* ===================== Макет v2: шапка, дисплей, динамик ===================== */
+@font-face{font-family:'DSEG7';src:url(../assets/fonts/DSEG7Classic-Bold.woff2) format('woff2');font-display:block}
+
+/* нижние клавиши того же цвета, что верхние */
+.key.g{background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);color:#3a3733;box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.18)}
+.key.g:active,.key.g.down,.key.g.press{transform:translateY(7px);box-shadow:0 2px 0 #4f4c47,0 3px 4px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* шапка: колода/карта · табличка · дисплей */
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.deckinfo{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b9ab8f;line-height:1.3}
+.deckinfo div:first-child{color:#e9dcc0;font-weight:700}
+.head .badge{padding:5px 11px}
+.head .badge .n{font-size:15px;letter-spacing:3px}
+.head .badge .by{font-size:10px}
+
+/* дисплей в стиле Casio */
+.lcd{justify-self:end;width:100px;box-sizing:border-box;padding:3px 7px 4px;border-radius:4px;background:linear-gradient(170deg,#bcc6a8,#a3b08e 60%,#98a684);box-shadow:inset 0 2px 5px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.25),0 0 0 2px #121110,0 0 0 4px #3a3835;color:#1b2117}
+.lcd-top{display:flex;justify-content:space-between;font-family:'PT Mono',monospace;font-size:8px;line-height:1.2;letter-spacing:.5px;text-transform:uppercase;opacity:.8}
+.lcd-digits{position:relative;font-family:'DSEG7',monospace;font-size:25px;line-height:1.15;text-align:right}
+.lcd-digits .ghost{position:absolute;right:0;top:0;opacity:.09}
+.lcd-digits #time{position:relative}
+
+/* динамик */
+.grille{background:radial-gradient(ellipse at 50% 45%,#1d1b19,#0b0a09 75%)}
+.cone{position:absolute;top:50%;left:50%;height:88%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%}
+.cone i{position:absolute;border-radius:50%;display:block}
+.cone .surround{inset:0;background:radial-gradient(circle at 46% 42%,rgba(0,0,0,0) 60%,#2a2724 61%,#6b655d 68%,#2f2b27 75%,#57514a 82%,#25221f 89%,#4a4540 94%,#141210 100%);box-shadow:0 0 0 3px #2a2724,0 0 0 6px #6a6560,0 0 0 8px #1a1816}
+.cone .paper{inset:11%;background:radial-gradient(circle at 42% 36%,rgba(255,255,255,.22),rgba(0,0,0,0) 55%),repeating-radial-gradient(circle,#5c574f 0 4px,#45413b 4px 8px);box-shadow:inset 0 0 22px rgba(0,0,0,.85)}
+.cone .cap{inset:36%;background:radial-gradient(circle at 36% 30%,#c9c3b8,#6d675f 45%,#2a2724 100%);box-shadow:0 3px 8px rgba(0,0,0,.85)}
+.cone.tweeter{display:none}
+.mesh{position:absolute;inset:0;background:linear-gradient(180deg,#77736c,#4d4a45 55%,#3a3834);-webkit-mask:radial-gradient(circle,rgba(0,0,0,0) 2.2px,#000 2.7px) 0 0/7px 7px;mask:radial-gradient(circle,rgba(0,0,0,0) 2.2px,#000 2.7px) 0 0/7px 7px}
+.trim{position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 3px #3a3835,inset 0 0 0 4px #171614,inset 0 0 22px rgba(0,0,0,.85);pointer-events:none}
+
+/* динамик «играет»: диффузор и колпачок пульсируют в разном ритме */
+@keyframes thumpA{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(.995)}}
+@keyframes thumpB{0%{transform:scale(1)}50%{transform:scale(1.09)}100%{transform:scale(.98)}}
+.deck.playing .cone .paper{animation:thumpA .46s cubic-bezier(.3,0,.4,1) infinite}
+.deck.playing .cone .cap{animation:thumpB .23s ease-in-out infinite alternate}
+.deck.playing .cone .surround{animation:thumpA .46s cubic-bezier(.3,0,.4,1) infinite;animation-delay:.03s}
+
+/* два динамика: большой и пищалка */
+.cone.woofer{left:36%;height:90%}
+.cone.tweeter{display:block;left:80%;height:46%}
+/* правки по макету: табличка меньше, ряды клавиш дальше друг от друга */
+.head .badge{padding:4px 9px;gap:1px}
+.head .badge .n{font-size:12px;letter-spacing:2.5px}
+.head .badge .by{font-size:9px}
+.keys + .keys{margin-top:10px}
