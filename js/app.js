@@ -130,11 +130,31 @@
     document.head.appendChild(t);
   })();
 
+  /* Автозапуск после сканирования. Если браузер не разрешил запуск со звуком,
+     через несколько секунд просим нажать «Пуск». */
+  var autoPlay = false, autoTimer = null;
+  function autoStarted() {
+    autoPlay = false;
+    sfx('play'); tape(true);
+    state.playing = true; render();
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(function () {
+      var st = -1; try { st = player.getPlayerState(); } catch (e) {}
+      if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+        tape(false); state.playing = false; render();
+        say('Нажмите «Пуск»', 4000);
+      }
+    }, 6000);
+  }
+
   function loadVideo() {
     if (!ytApiReady || !song) return;
     stopTick(); state.playing = false; render();
     if (player) {
-      try { player.cueVideoById({ videoId: videoId(), startSeconds: startAt() }); } catch (e) {}
+      try {
+        if (autoPlay && playerReady) { player.loadVideoById({ videoId: videoId(), startSeconds: startAt() }); autoStarted(); }
+        else player.cueVideoById({ videoId: videoId(), startSeconds: startAt() });
+      } catch (e) {}
       return;
     }
     playerReady = false;
@@ -142,7 +162,7 @@
       videoId: videoId(),
       playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: startAt() },
       events: {
-        onReady: function () { playerReady = true; },
+        onReady: function () { playerReady = true; if (autoPlay) { try { player.playVideo(); } catch (e) {} autoStarted(); } },
         onStateChange: onYtState,
         onError: function (e) {
           state.playing = false; render(); stopTick();
@@ -203,7 +223,7 @@
 
   function doStop(quiet) {
     if (quiet !== true) sfx('stop');
-    tape(false);
+    tape(false); clearTimeout(autoTimer); autoPlay = false;
     clearTimeout(rewindTimer);
     state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
     if (player && playerReady) { try { player.pauseVideo(); player.seekTo(startAt(), true); player.pauseVideo(); } catch (e) {} }
@@ -287,8 +307,8 @@
     if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
     closeScan(true);
     try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code)); } catch (e) {}
+    autoPlay = true;
     showSong(s);
-    say('Кассета вставлена. Нажмите «Пуск»', 3000);
     return true;
   }
 
