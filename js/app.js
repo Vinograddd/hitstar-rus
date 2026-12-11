@@ -53,8 +53,15 @@
   var camSfxTimer = null;
 
   /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
+  /* Ширина аппарата всегда равна ширине экрана; лишнюю высоту забирает
+     решётка динамика. Полосы по бокам остаются, только если экран
+     шире, чем нужно (горизонтально или на компьютере). */
+  var MIN_H = 740;
   function fit() {
-    var s = Math.min(window.innerWidth / 390, window.innerHeight / 844);
+    var w = window.innerWidth, h = window.innerHeight;
+    var s = Math.min(w / 390, h / MIN_H);
+    var deckH = Math.max(MIN_H, h / s);
+    stage.style.height = deckH + 'px';
     stage.style.transform = 'scale(' + s + ')';
   }
   window.addEventListener('resize', fit);
