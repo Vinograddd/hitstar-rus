@@ -26,10 +26,30 @@
     ['play', 'stop', 'rewind', 'tape', 'eject', 'insert', 'camera'].forEach(function (k) {
       var a = new Audio('assets/sounds/' + k + '.m4a'); a.preload = 'auto'; snd[k] = a;
     });
-    snd.tape.loop = true; snd.tape.volume = 0.3;
+    snd.tape.loop = true;
   } catch (e) {}
   function sfx(k) { var a = snd[k]; if (!a) return; try { a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
-  function tape(on) { var a = snd.tape; if (!a) return; try { if (on) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else { a.pause(); } } catch (e) {} }
+
+  /* Шум плёнки: звучит от нажатия «Пуск», пока YouTube загружает песню,
+     и плавно затихает за TAPE_FADE_MS после того, как песня зазвучала. */
+  var TAPE_VOL = 0.35, TAPE_FADE_MS = 3000, tapeFade = null;
+  function tape(on) {
+    var a = snd.tape; if (!a) return;
+    clearInterval(tapeFade); tapeFade = null;
+    try {
+      if (on) { a.volume = TAPE_VOL; var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+      else { a.pause(); a.volume = TAPE_VOL; }
+    } catch (e) {}
+  }
+  function tapeFadeOut() {
+    var a = snd.tape; if (!a || a.paused || tapeFade) return;
+    var t0 = Date.now(), v0 = a.volume;
+    tapeFade = setInterval(function () {
+      var k = (Date.now() - t0) / TAPE_FADE_MS;
+      if (k >= 1) { tape(false); return; }
+      try { a.volume = Math.max(0, v0 * (1 - k)); } catch (e) {}
+    }, 50);
+  }
   var camSfxTimer = null;
 
   /* ---------- масштаб: аппарат 390×844 вписывается в экран ---------- */
@@ -128,7 +148,7 @@
 
   function onYtState(e) {
     var S = YT.PlayerState;
-    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); tape(true); say(''); }
+    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); tapeFadeOut(); say(''); }
     else if (e.data === S.BUFFERING) { /* ждём */ }
     else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { state.playing = false; stopTick(); keepAwake(false); tape(false); }
     render();
@@ -167,6 +187,7 @@
     if (state.scanning) closeScan();
     if (!ready()) return;
     sfx('play');
+    if (!state.playing) tape(true);
     clearTimeout(rewindTimer); state.rewinding = false;
     if (elapsed() >= MAX_SECONDS) player.seekTo(startAt(), true);
     player.playVideo();
