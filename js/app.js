@@ -15,8 +15,7 @@
     play: $('play'), stop: $('stop'), rewind: $('rewind'), scan: $('scan'), reveal: $('reveal'), alt: $('altsrc')
   };
 
-  var songs = [], deckName = '', song = null, useAlt = false;
-  var player = null, playerReady = false, ytApiReady = false;
+  var songs = [], deckName = '', song = null, srcIdx = 0;
   var state = { playing: false, rewinding: false, scanning: false };
   var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
 
@@ -105,85 +104,186 @@
     return null;
   }
 
-  function videoId() { return song ? (useAlt && song.alt ? song.alt : song.youtube) : null; }
-  function startAt() { return (song && !useAlt && song.start) ? song.start : 0; }
+  /* ---------- источники музыки ----------
+     У каждой карты в songs.json есть список sources: первый — основной,
+     остальные включаются кнопкой ⇄. Чтобы добавить новый сайт, достаточно
+     написать для него такой же «адаптер», как RT и YTA ниже. */
+  var SRC_NAMES = { rutube: 'Рутуб', youtube: 'Ютуб' };
+  var srcTag = $('srcTag');
 
-  function showSong(s) {
-    song = s; useAlt = false;
+  function source() { return song && song.sources ? song.sources[srcIdx] : null; }
+  function startAt() { var s = source(); return s && s.start ? s.start : 0; }
+  function srcName(s) { return s ? (SRC_NAMES[s.type] || s.type) : '—'; }
+  function showSrcName() {
+    var s = source(), n = srcName(s);
+    srcTag.textContent = n;
+    var total = song && song.sources ? song.sources.length : 0;
+    els.src.textContent = 'Источник: ' + n + (total > 1 ? ' (' + (srcIdx + 1) + ' из ' + total + ')' : '');
+  }
+
+  /* --- общие события от любого источника --- */
+  var cur = null;                 // адаптер текущего источника
+  function onPlaying() {
+    state.playing = true; state.rewinding = false; render();
+    startTick(); keepAwake(true); tapeFadeOut(); say('');
+  }
+  function onStopped() {
+    state.playing = false; render(); stopTick(); keepAwake(false); tape(false);
+  }
+  function onFail() {
+    onStopped();
+    var total = song && song.sources ? song.sources.length : 0;
+    if (srcIdx < total - 1) {
+      var was = srcName(source());
+      srcIdx++; activate(false);
+      say(was + ' не играет — включаю ' + srcName(source()) + '. Нажмите «Пуск»', 5000);
+    } else {
+      say('Песня не играет. Нажмите ⇄', 5000);
+    }
+  }
+
+  /* --- Rutube: встроенный плеер, управление через postMessage --- */
+  var RT = {
+    box: $('rt'), iframe: null, ready: false, t: 0, auto: false,
+    load: function (id, start, auto) {
+      this.ready = false; this.t = start; this.auto = auto;
+      this.box.innerHTML = '';
+      var f = document.createElement('iframe');
+      f.src = 'https://rutube.ru/play/embed/' + id + '/?t=' + start + '&skinColor=b14c57';
+      f.allow = 'autoplay; encrypted-media; clipboard-write';
+      f.setAttribute('allowfullscreen', '');
+      this.box.appendChild(f); this.iframe = f;
+    },
+    send: function (type, data) {
+      try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
+    },
+    play: function () { this.send('player:play'); },
+    pause: function () { this.send('player:pause'); },
+    seek: function (t) { this.t = t; if (this.base) this.base = { wall: Date.now(), t: t }; this.send('player:setCurrentTime', { time: t }); },
+    base: null, lastT: 0,
+    time: function () {
+      if (this.base && Date.now() - this.lastT > 1500) return this.base.t + (Date.now() - this.base.wall) / 1000;
+      return this.t;
+    },
+    unload: function () { this.box.innerHTML = ''; this.iframe = null; this.ready = false; }
+  };
+  window.addEventListener('message', function (e) {
+    if (!RT.iframe || e.source !== RT.iframe.contentWindow) return;
+    var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!m || !m.type) return;
+    var d = m.data || {};
+    if (m.type === 'player:ready') {
+      RT.ready = true;
+      if (RT.auto) { RT.auto = false; RT.play(); }
+    } else if (m.type === 'player:changeState') {
+      if (cur !== RT) return;
+      if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; onPlaying(); }
+      else if (d.state !== 'buffering' && d.state !== 'seeking' && d.state !== 'seeked') RT.base = null;
+      if (d.state === 'playing') return;
+      if (d.state === 'pause' || d.state === 'paused' || d.state === 'completed' || d.state === 'stopped') onStopped();
+    } else if (m.type === 'player:currentTime') {
+      var t = d.currentTime != null ? d.currentTime : d.time;
+      if (typeof t === 'number') { RT.t = t; RT.lastT = Date.now(); if (RT.base) RT.base = { wall: Date.now(), t: t }; }
+    } else if (m.type === 'player:playComplete') {
+      if (cur === RT) onStopped();
+    } else if (m.type === 'player:error') {
+      if (cur === RT) onFail();
+    }
+  });
+
+  /* --- YouTube: IFrame Player API, грузится только когда нужен --- */
+  var YTA = {
+    box: $('yt'), player: null, ready: false, api: false, apiAsked: false, want: null,
+    ensureApi: function () {
+      if (this.apiAsked) return; this.apiAsked = true;
+      var t = document.createElement('script');
+      t.src = 'https://www.youtube.com/iframe_api';
+      t.onerror = function () { if (cur === YTA) say('YouTube не загрузился. Проверьте интернет.'); };
+      document.head.appendChild(t);
+    },
+    load: function (id, start, auto) {
+      this.want = { id: id, start: start, auto: auto };
+      if (!this.api) { this.ensureApi(); return; }
+      this.apply();
+    },
+    apply: function () {
+      var w = this.want; if (!w) return; this.want = null;
+      var self = this;
+      if (!this.player) {
+        this.ready = false;
+        var holder = document.createElement('div'); this.box.innerHTML = ''; this.box.appendChild(holder);
+        this.player = new YT.Player(holder, {
+          videoId: w.id,
+          playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: w.start },
+          events: {
+            onReady: function () { self.ready = true; if (w.auto) self.play(); },
+            onStateChange: function (e) {
+              if (cur !== YTA) return;
+              var S = YT.PlayerState;
+              if (e.data === S.PLAYING) onPlaying();
+              else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) onStopped();
+            },
+            onError: function () { if (cur === YTA) onFail(); }
+          }
+        });
+        return;
+      }
+      try {
+        if (w.auto) this.player.loadVideoById({ videoId: w.id, startSeconds: w.start });
+        else this.player.cueVideoById({ videoId: w.id, startSeconds: w.start });
+      } catch (e) {}
+    },
+    play: function () { try { this.player.playVideo(); } catch (e) {} },
+    pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
+    seek: function (t) { try { this.player.seekTo(t, true); } catch (e) {} },
+    time: function () { try { return this.player.getCurrentTime(); } catch (e) { return 0; } },
+    unload: function () { this.pause(); }
+  };
+  window.onYouTubeIframeAPIReady = function () { YTA.api = true; YTA.apply(); };
+
+  var ADAPTERS = { rutube: RT, youtube: YTA };
+
+  /* Загрузить текущий источник карты. auto = сразу играть (после сканирования). */
+  function activate(auto) {
+    var s = source(); if (!s) return;
+    var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
+    stopTick(); state.playing = false; render();
+    Object.keys(ADAPTERS).forEach(function (k) {
+      var a = ADAPTERS[k];
+      a.box.classList.toggle('on', a === next);
+      if (a !== next) a.unload();
+    });
+    cur = next;
+    showSrcName();
+    els.time.textContent = '0:00';
+    cur.load(s.id, startAt(), !!auto);
+    if (auto) autoStarted();
+  }
+
+  function showSong(s, auto) {
+    song = s; srcIdx = 0;
     els.cardInfo.textContent = (deckName || 'Колода') + ' · Карта ' + s.card;
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
     els.title.textContent = '«' + s.title + '»';
     els.who.classList.toggle('long', (s.artist + s.title).length > 34);
-    els.src.textContent = 'Источник: YouTube';
-    els.time.textContent = '0:00';
     say('');
-    loadVideo();
+    activate(auto);
   }
-
-  /* ---------- YouTube ---------- */
-  window.onYouTubeIframeAPIReady = function () { ytApiReady = true; if (song) loadVideo(); };
-  (function () {
-    var t = document.createElement('script');
-    t.src = 'https://www.youtube.com/iframe_api';
-    t.onerror = function () { say('YouTube не загрузился. Проверьте интернет.'); };
-    document.head.appendChild(t);
-  })();
 
   /* Автозапуск после сканирования. Если браузер не разрешил запуск со звуком,
      через несколько секунд просим нажать «Пуск». */
-  var autoPlay = false, autoTimer = null;
+  var autoTimer = null;
   function autoStarted() {
-    autoPlay = false;
     sfx('play'); tape(true);
     state.playing = true; render();
     clearTimeout(autoTimer);
     autoTimer = setTimeout(function () {
-      var st = -1; try { st = player.getPlayerState(); } catch (e) {}
-      if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
-        tape(false); state.playing = false; render();
-        say('Нажмите «Пуск»', 4000);
-      }
-    }, 6000);
+      if (!tickTimer) { tape(false); state.playing = false; render(); say('Нажмите «Пуск»', 4000); }
+    }, 8000);
   }
 
-  function loadVideo() {
-    if (!ytApiReady || !song) return;
-    stopTick(); state.playing = false; render();
-    if (player) {
-      try {
-        if (autoPlay && playerReady) { player.loadVideoById({ videoId: videoId(), startSeconds: startAt() }); autoStarted(); }
-        else player.cueVideoById({ videoId: videoId(), startSeconds: startAt() });
-      } catch (e) {}
-      return;
-    }
-    playerReady = false;
-    player = new YT.Player('yt', {
-      videoId: videoId(),
-      playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, modestbranding: 1, start: startAt() },
-      events: {
-        onReady: function () { playerReady = true; if (autoPlay) { try { player.playVideo(); } catch (e) {} autoStarted(); } },
-        onStateChange: onYtState,
-        onError: function (e) {
-          state.playing = false; render(); stopTick();
-          var blocked = e && (e.data === 101 || e.data === 150 || e.data === 100);
-          say(blocked ? (song && song.alt ? 'Видео не играет. Нажмите ⇄' : 'Видео недоступно') : 'Ошибка видео');
-        }
-      }
-    });
-  }
-
-  function onYtState(e) {
-    var S = YT.PlayerState;
-    if (e.data === S.PLAYING) { state.playing = true; state.rewinding = false; startTick(); keepAwake(true); tapeFadeOut(); say(''); }
-    else if (e.data === S.BUFFERING) { /* ждём */ }
-    else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { state.playing = false; stopTick(); keepAwake(false); tape(false); }
-    render();
-  }
-
-  function elapsed() {
-    try { return player.getCurrentTime() - startAt(); } catch (e) { return 0; }
-  }
+  function elapsed() { return cur ? cur.time() - startAt() : 0; }
 
   function startTick() {
     stopTick();
@@ -205,7 +305,7 @@
 
   function ready() {
     if (!song) { say('Сначала отсканируйте карту', 2500); return false; }
-    if (!player || !playerReady) { say('Кассета загружается…', 2000); return false; }
+    if (!cur || !cur.ready) { say('Кассета загружается…', 2000); return false; }
     return true;
   }
 
@@ -216,17 +316,17 @@
     sfx('play');
     if (!state.playing) tape(true);
     clearTimeout(rewindTimer); state.rewinding = false;
-    if (elapsed() >= MAX_SECONDS) player.seekTo(startAt(), true);
-    player.playVideo();
+    if (elapsed() >= MAX_SECONDS) cur.seek(startAt());
+    cur.play();
     state.playing = true; render();
   }
 
   function doStop(quiet) {
     if (quiet !== true) sfx('stop');
-    tape(false); clearTimeout(autoTimer); autoPlay = false;
+    tape(false); clearTimeout(autoTimer);
     clearTimeout(rewindTimer);
     state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
-    if (player && playerReady) { try { player.pauseVideo(); player.seekTo(startAt(), true); player.pauseVideo(); } catch (e) {} }
+    if (cur && cur.ready) { cur.pause(); cur.seek(startAt()); }
     els.time.textContent = '0:00';
   }
 
@@ -235,26 +335,25 @@
     if (!ready()) return;
     clearTimeout(rewindTimer);
     tape(false); sfx('rewind');
-    try { player.pauseVideo(); player.seekTo(startAt(), true); } catch (e) {}
+    cur.pause(); cur.seek(startAt());
     state.playing = false; state.rewinding = true; render(); stopTick();
     els.time.textContent = '0:00';
     rewindTimer = setTimeout(function () {
       state.rewinding = false;
-      try { player.playVideo(); } catch (e) {}
+      cur.play();
       render();
     }, REWIND_MS);
   }
 
   function doAlt() {
     if (!song) { say('Сначала отсканируйте карту', 2500); return; }
-    if (!song.alt) { say('Другой записи для этой карты нет', 2500); return; }
-    useAlt = !useAlt;
-    els.src.textContent = useAlt ? 'Источник: YouTube (другая запись)' : 'Источник: YouTube';
-    els.time.textContent = '0:00';
-    loadVideo();
-    say(useAlt ? 'Другая запись. Нажмите «Пуск»' : 'Основная запись. Нажмите «Пуск»', 2500);
+    var total = song.sources ? song.sources.length : 0;
+    if (total < 2) { say('Другого источника для этой карты нет', 2500); return; }
+    doStop(true);
+    srcIdx = (srcIdx + 1) % total;
+    activate(false);
+    say('Источник: ' + srcName(source()) + '. Нажмите «Пуск»', 2500);
   }
-
   function revealOn(e) { if (e) e.preventDefault(); if (!song || state.scanning) return; deck.classList.add('revealed'); els.reveal.classList.add('down'); }
   function revealOff() { deck.classList.remove('revealed'); els.reveal.classList.remove('down'); }
 
@@ -307,8 +406,7 @@
     if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
     closeScan(true);
     try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code)); } catch (e) {}
-    autoPlay = true;
-    showSong(s);
+    showSong(s, true);
     return true;
   }
 
