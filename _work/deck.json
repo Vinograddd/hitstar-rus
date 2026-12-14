@@ -1,0 +1,1302 @@
+[
+ {
+  "n": 1,
+  "artist": "Фёдор Шаляпин",
+  "title": "Эй, ухнем!",
+  "year": 1922,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "dqBwH75M4SA",
+  "rutube": "bdcc064b4a78a284b1007fbb656086bc"
+ },
+ {
+  "n": 2,
+  "artist": "Леонид Утёсов",
+  "title": "Бублики",
+  "year": 1926,
+  "year_note": "песня Я. Ядова, Одесса 1926; год записи Утёсова не найден",
+  "year_sure": true,
+  "youtube": "rIPZ137w2_E",
+  "rutube": "5700a3c60342a6cba97a132e00d381c3"
+ },
+ {
+  "n": 3,
+  "artist": "Юрий Морфесси",
+  "title": "Кирпичики",
+  "year": 1924,
+  "year_note": "песня появилась в конце 1924, в феврале 1925 уже пели в Москве",
+  "year_sure": true,
+  "youtube": "o9WjtGUtXlc",
+  "rutube": null
+ },
+ {
+  "n": 4,
+  "artist": "Тамара Церетели",
+  "title": "Дорогой длинною",
+  "year": 1925,
+  "year_note": "Церетели первой записала романс в 1925",
+  "year_sure": true,
+  "youtube": "RjodrgH-gZA",
+  "rutube": "18faa72258de80687a472a371f8ded40"
+ },
+ {
+  "n": 5,
+  "artist": "Леонид Утёсов",
+  "title": "Марш весёлых ребят",
+  "year": 1934,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "187rPuVOadA",
+  "rutube": "0af3511aae2ed88c3e1aad490224d8b8"
+ },
+ {
+  "n": 6,
+  "artist": "Любовь Орлова",
+  "title": "Песня о Родине (Широка страна моя родная)",
+  "year": 1936,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "8OIGCkfmK8w",
+  "rutube": "4bd6fc13e26b20166e626690ff820c25"
+ },
+ {
+  "n": 7,
+  "artist": "Николай Черкасов",
+  "title": "Весёлый ветер",
+  "year": 1936,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "-Jd7njE-8jo",
+  "rutube": "2c43692e168e28206e829e38379bcfd8"
+ },
+ {
+  "n": 8,
+  "artist": "Лидия Русланова",
+  "title": "Катюша",
+  "year": 1938,
+  "year_note": "песня 1938, пластинки с 1939; год записи Руслановой не найден",
+  "year_sure": false,
+  "youtube": "fsyMCyCcOxk",
+  "rutube": "9fd33cef238f7fd75e3bd2e54419b2b9"
+ },
+ {
+  "n": 9,
+  "artist": "Марк Бернес",
+  "title": "Любимый город",
+  "year": 1939,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "xYOLYcc9ibg",
+  "rutube": "0bc9dd2e181b171e56e48249859053db"
+ },
+ {
+  "n": 10,
+  "artist": "Павел Михайлов",
+  "title": "Утомлённое солнце",
+  "year": 1937,
+  "year_note": "первая запись 1937",
+  "year_sure": true,
+  "youtube": "8cTLRYTVvl8",
+  "rutube": "3dfa684b6872fb414a86c0aec992a173"
+ },
+ {
+  "n": 11,
+  "artist": "Пётр Лещенко",
+  "title": "Чубчик",
+  "year": 1933,
+  "year_note": "запись Columbia, Вена, 1933",
+  "year_sure": true,
+  "youtube": "QlQ4Mw57z1Q",
+  "rutube": "d06b46080e79d66a6030ec0ad4a94272"
+ },
+ {
+  "n": 12,
+  "artist": "Вадим Козин",
+  "title": "Осень",
+  "year": 1939,
+  "year_note": "романс-танго написан и записан в 1939 (Апрелевка)",
+  "year_sure": true,
+  "youtube": "OcgyL3WTry4",
+  "rutube": "15a5aa83e37136027183e10c3d35fc65"
+ },
+ {
+  "n": 13,
+  "artist": "Клавдия Шульженко",
+  "title": "Руки",
+  "year": 1940,
+  "year_note": "песня И. Жака для Шульженко, точный год не найден",
+  "year_sure": false,
+  "youtube": "zoInRUa5kYw",
+  "rutube": "6cd27cac6191c623597545c3b3d6bb85"
+ },
+ {
+  "n": 14,
+  "artist": "Клавдия Шульженко",
+  "title": "Синий платочек",
+  "year": 1942,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "pefW8euBLuM",
+  "rutube": "c2d68da1f3afb63d851f15adfd24527b"
+ },
+ {
+  "n": 15,
+  "artist": "Леонид Утёсов",
+  "title": "В землянке",
+  "year": 1942,
+  "year_note": "песня 1942",
+  "year_sure": true,
+  "youtube": "FQ8e44XElHw",
+  "rutube": "e4a179e143360067bfc702bd1dca08a0"
+ },
+ {
+  "n": 16,
+  "artist": "Марк Бернес",
+  "title": "Тёмная ночь",
+  "year": 1943,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "zfVXgWRK4I8",
+  "rutube": "931e686a4e10f709e540eed092e90528"
+ },
+ {
+  "n": 17,
+  "artist": "Марк Бернес",
+  "title": "Шаланды, полные кефали",
+  "year": 1943,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "hDSxfoHWCS8",
+  "rutube": "ada119529326f5b5218e3b3b8fc528a2"
+ },
+ {
+  "n": 18,
+  "artist": "Глеб Романов",
+  "title": "Мишка",
+  "year": 1947,
+  "year_note": "песня середины 1940-х; год записи не найден",
+  "year_sure": false,
+  "youtube": "BTSFSHWceHk",
+  "rutube": null
+ },
+ {
+  "n": 19,
+  "artist": "Леонид Утёсов",
+  "title": "Случайный вальс",
+  "year": 1943,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "lYGM6hGUcp8",
+  "rutube": "0f2cbd1c7412cbd2b3db3c78c179e55c"
+ },
+ {
+  "n": 20,
+  "artist": "Леонид Утёсов",
+  "title": "Эх, дороги",
+  "year": 1945,
+  "year_note": "стихи Ошанина 1945",
+  "year_sure": true,
+  "youtube": "tMRGWNY3Dvo",
+  "rutube": "e86d6fbff253e495b62e274d4056bad4"
+ },
+ {
+  "n": 21,
+  "artist": "Лидия Русланова",
+  "title": "Валенки",
+  "year": 1943,
+  "year_note": "Русланова записала «Валенки» в 1943",
+  "year_sure": true,
+  "youtube": "Pock5vwy-ko",
+  "rutube": "9afcefa3e6917a42c51f39950fe3b4e8"
+ },
+ {
+  "n": 22,
+  "artist": "Владимир Нечаев и Владимир Бунчиков",
+  "title": "Одинокая гармонь",
+  "year": 1947,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "DSQzTr44yMA",
+  "rutube": "42ecb495a469f12b2378020f3653dc0a"
+ },
+ {
+  "n": 23,
+  "artist": "Владимир Трошин",
+  "title": "Подмосковные вечера",
+  "year": 1957,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "1sAYl6sWrlg",
+  "rutube": "ec564f585e1e3d27cfd74aa79285c13b"
+ },
+ {
+  "n": 24,
+  "artist": "Марк Бернес",
+  "title": "Я люблю тебя, жизнь",
+  "year": 1956,
+  "year_note": "музыка написана в 1956 (за 7 лет до записи Кобзона 1963)",
+  "year_sure": true,
+  "youtube": "4TVQPpraTyY",
+  "rutube": "3477c40e054d652f6fe409c21c8af469"
+ },
+ {
+  "n": 25,
+  "artist": "Людмила Гурченко",
+  "title": "Пять минут",
+  "year": 1956,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "u3oS_lJHslk",
+  "rutube": "3e15925a799cf67d23f7226538aa3b16"
+ },
+ {
+  "n": 26,
+  "artist": "Гелена Великанова",
+  "title": "Ландыши",
+  "year": 1958,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "t3dL2UHfufs",
+  "rutube": "53461ef8dd691ad8e7a123753f8817c3"
+ },
+ {
+  "n": 27,
+  "artist": "Булат Окуджава",
+  "title": "Полночный троллейбус",
+  "year": 1957,
+  "year_note": "впервые исполнена в 1957",
+  "year_sure": true,
+  "youtube": "ZMREaIAsNNA",
+  "rutube": "b9f1deac2567764bd6b7f159fef73eda"
+ },
+ {
+  "n": 28,
+  "artist": "Кубанские казаки",
+  "title": "Ой, цветёт калина",
+  "year": 1950,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "xo5PiG_DpCw",
+  "rutube": "74aaa9bec58ee37106c8754d14c1e1d6"
+ },
+ {
+  "n": 29,
+  "artist": "Леонид Утёсов",
+  "title": "У Чёрного моря",
+  "year": 1951,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "7DIz1EzBaR4",
+  "rutube": "87b561dfb2ce336bf698f63cdf3682ee"
+ },
+ {
+  "n": 30,
+  "artist": "Майя Кристалинская",
+  "title": "Нежность",
+  "year": 1966,
+  "year_note": "написана 1965, первое исполнение Кристалинской 1966",
+  "year_sure": true,
+  "youtube": "gGP3hz3R3k4",
+  "rutube": "ef188a83513bf89d43c559fd37a34cac"
+ },
+ {
+  "n": 31,
+  "artist": "Владимир Высоцкий",
+  "title": "Песня о друге",
+  "year": 1967,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "kosQgK18rmI",
+  "rutube": "d33c97e01223bc42b667149f21e2f758"
+ },
+ {
+  "n": 32,
+  "artist": "Марк Бернес",
+  "title": "Журавли",
+  "year": 1969,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "oLtLa0Q9eEI",
+  "rutube": "e33461de63204fe3785a273dd99a3eaf"
+ },
+ {
+  "n": 33,
+  "artist": "Муслим Магомаев",
+  "title": "Луч солнца золотого",
+  "year": 1973,
+  "year_note": "мультфильм «По следам бременских музыкантов», премьера 1973",
+  "year_sure": true,
+  "youtube": "z4FS-23pzGQ",
+  "rutube": "a5363ec7128c21095eb5ac2891df4cc2"
+ },
+ {
+  "n": 34,
+  "artist": "Олег Анофриев",
+  "title": "Песенка друзей",
+  "year": 1969,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "Nc2G6-_pM4Y",
+  "rutube": "0fa5503af2000490990a81c020953347"
+ },
+ {
+  "n": 35,
+  "artist": "Юрий Никулин",
+  "title": "Песня про зайцев",
+  "year": 1968,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "Y3N8PX-EpfM",
+  "rutube": "0423fff41a98abcfdd1b9e5c3807ca7d"
+ },
+ {
+  "n": 36,
+  "artist": "Людмила Зыкина",
+  "title": "Течёт река Волга",
+  "year": 1962,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "dYz5c8KphJQ",
+  "rutube": "dc69978bec7ba91f3225a4cee41988d6"
+ },
+ {
+  "n": 37,
+  "artist": "Муслим Магомаев",
+  "title": "Королева красоты",
+  "year": 1964,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "QfDtzencpgg",
+  "rutube": "62b7257570ac0c3b1a0104350184af72"
+ },
+ {
+  "n": 38,
+  "artist": "Булат Окуджава",
+  "title": "Союз друзей (Возьмёмся за руки, друзья)",
+  "year": 1967,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "aYHM7-11dr0",
+  "rutube": "d93853ef07bc302ad4094c36df1dd162"
+ },
+ {
+  "n": 39,
+  "artist": "Юрий Антонов",
+  "title": "Для меня нет тебя прекрасней",
+  "year": 1971,
+  "year_note": "первый хит Антонова, вышел в 1971",
+  "year_sure": true,
+  "youtube": "Od-a8mlOIZk",
+  "rutube": "d78e8d2681af18ae9e93b04e804bd6a9"
+ },
+ {
+  "n": 40,
+  "artist": "Василий Ливанов",
+  "title": "Песенка крокодила Гены",
+  "year": 1969,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "K0Xoy6hZkq4",
+  "rutube": "77ab7288d9989d52c0f63661bb469782"
+ },
+ {
+  "n": 41,
+  "artist": "Александр Градский",
+  "title": "Как молоды мы были",
+  "year": 1976,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "Y2PLYG1tVXs",
+  "rutube": "f820797503883913ff13aa992dd9155a"
+ },
+ {
+  "n": 42,
+  "artist": "Нина Бродская",
+  "title": "Звенит январская вьюга",
+  "year": 1973,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "2QdBGUHV0uA",
+  "rutube": "92542be344d0a26f2c35cf79a2afc614"
+ },
+ {
+  "n": 43,
+  "artist": "Олег Митяев",
+  "title": "Как здорово, что все мы здесь сегодня собрались",
+  "year": 1979,
+  "year_note": "датировка 1979 (fantlab); встречается 1978",
+  "year_sure": true,
+  "youtube": "kDCKRKMhNxU",
+  "rutube": "ae13afdee15716d52ff69a40110b4c9a"
+ },
+ {
+  "n": 44,
+  "artist": "Анна Герман",
+  "title": "Надежда",
+  "year": 1973,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "SBiEK7hqX7Y",
+  "rutube": "37d495c2a0fb4e99130e3fc5b0dcfc81"
+ },
+ {
+  "n": 45,
+  "artist": "Олег Анофриев",
+  "title": "Есть только миг",
+  "year": 1973,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "BoFyLNR-XDs",
+  "rutube": "63903a4232089f9f9f1f817b78eed2bd"
+ },
+ {
+  "n": 46,
+  "artist": "Юрий Визбор",
+  "title": "Милая моя",
+  "year": 1973,
+  "year_note": "авторская дата 12.07.1973",
+  "year_sure": true,
+  "youtube": "uaQx4o8kmLM",
+  "rutube": "fc6566c57e1f5ef2687f94008d999793"
+ },
+ {
+  "n": 47,
+  "artist": "Юрий Антонов",
+  "title": "Анастасия",
+  "year": 1979,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "sA-y8YnH2JQ",
+  "rutube": "5dc873929b090743b3bd70a244659a9a"
+ },
+ {
+  "n": 48,
+  "artist": "Большой детский хор",
+  "title": "Крылатые качели",
+  "year": 1980,
+  "year_note": "«Приключения Электроника»: снят 1979, показ по ТВ с 2.05.1980",
+  "year_sure": true,
+  "youtube": "YhCFQYe3DCo",
+  "rutube": "31ff41c7b00f60a602e15574179fc452"
+ },
+ {
+  "n": 49,
+  "artist": "Алла Пугачёва",
+  "title": "Арлекино",
+  "year": 1975,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "HQlCQoDQvVw",
+  "rutube": "01ed443d454f176e04f5cee7219236f8"
+ },
+ {
+  "n": 50,
+  "artist": "Песняры",
+  "title": "Вологда",
+  "year": 1976,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "wfMtyq3XWD0",
+  "rutube": "6da14595f50b0bf5abcada084306406a"
+ },
+ {
+  "n": 51,
+  "artist": "Владимир Высоцкий",
+  "title": "Кони привередливые",
+  "year": 1972,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "vA0aWBGqTR4",
+  "rutube": "14abb511b2c6472a70847c041a495972"
+ },
+ {
+  "n": 52,
+  "artist": "Алла Пугачёва",
+  "title": "Мне нравится, что вы больны не мной",
+  "year": 1976,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "kRGgwQ2x8JE",
+  "rutube": "456d555f5dccc9daa1379e61fd151c1d"
+ },
+ {
+  "n": 53,
+  "artist": "Сергей Никитин",
+  "title": "Если у вас нету тёти",
+  "year": 1976,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "Ai_v_0LT2L0",
+  "rutube": "59284a6d85d207057e5a3ee4e0141a83"
+ },
+ {
+  "n": 54,
+  "artist": "Машина времени",
+  "title": "Поворот",
+  "year": 1979,
+  "year_note": "написана 1979, в концертах с 1979–80; студийный релиз 1987",
+  "year_sure": true,
+  "youtube": "pz97EyhDibU",
+  "rutube": "4313e01a6c6a489f09c058b3d34cb023"
+ },
+ {
+  "n": 55,
+  "artist": "Константин Никольский",
+  "title": "Музыкант",
+  "year": 1971,
+  "year_note": "по разным данным написана в 1969 или 1971",
+  "year_sure": false,
+  "youtube": "XveeOKqOdfI",
+  "rutube": "6535a78062872dfe5da819c862584f65"
+ },
+ {
+  "n": 56,
+  "artist": "Кино",
+  "title": "Группа крови",
+  "year": 1988,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "xtxjm7ciwmc",
+  "rutube": "3e9572f3f4de61cf31a874ef9f62b0a6"
+ },
+ {
+  "n": 57,
+  "artist": "Кино",
+  "title": "Хочу перемен",
+  "year": 1987,
+  "year_note": "прозвучала в фильме «Асса» (1987)",
+  "year_sure": true,
+  "youtube": "-vdfEZwPd3M",
+  "rutube": "e221983c8ec1e05622dda7795ad5445c"
+ },
+ {
+  "n": 58,
+  "artist": "Кино",
+  "title": "Звезда по имени Солнце",
+  "year": 1989,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "6MagMrsw3O4",
+  "rutube": "c304430a3664e5a043e114d671a9aed3"
+ },
+ {
+  "n": 59,
+  "artist": "Наутилус Помпилиус",
+  "title": "Я хочу быть с тобой",
+  "year": 1987,
+  "year_note": "впервые исполнена 3.05.1987; альбом «Князь тишины» записан 1988, вышел 1989",
+  "year_sure": true,
+  "youtube": "VcGJl9iF5Gs",
+  "rutube": "f9222aa1f00a3f0e04ec1a5040ee4375"
+ },
+ {
+  "n": 60,
+  "artist": "Наутилус Помпилиус",
+  "title": "Гудбай, Америка",
+  "year": 1985,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "20MeiEazZvQ",
+  "rutube": "56aaa7d07884150e2b43b004d6ed3483"
+ },
+ {
+  "n": 61,
+  "artist": "Аквариум",
+  "title": "Город золотой",
+  "year": 1987,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "0Oe-n8f2Xv8",
+  "rutube": "727124d0dfa0b95cbd0b63d78ac2d149"
+ },
+ {
+  "n": 62,
+  "artist": "Николай Караченцов и Елена Шанина",
+  "title": "Я тебя никогда не забуду",
+  "year": 1981,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "XMikiIm6VmM",
+  "rutube": "acd75cba1bcd1c9ac9444c25939437c2"
+ },
+ {
+  "n": 63,
+  "artist": "Алиса",
+  "title": "Красное на чёрном",
+  "year": 1987,
+  "year_note": "альбом «Блок ада» 1987",
+  "year_sure": true,
+  "youtube": "skslJ5_Z54U",
+  "rutube": "e48aaabc00b5511ef9bdbc26996cfc1d"
+ },
+ {
+  "n": 64,
+  "artist": "Ласковый май",
+  "title": "Белые розы",
+  "year": 1988,
+  "year_note": "записана 1988 (альбом «Белые розы»)",
+  "year_sure": true,
+  "youtube": "CTpyz63q-6c",
+  "rutube": "1b9b9204532c049e75955a8795edc621"
+ },
+ {
+  "n": 65,
+  "artist": "Алла Пугачёва",
+  "title": "Миллион алых роз",
+  "year": 1982,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "tXfQxidhVEg",
+  "rutube": "7825e91b82413ebf34977ba8ce6ad14b"
+ },
+ {
+  "n": 66,
+  "artist": "Юрий Антонов",
+  "title": "Двадцать лет спустя",
+  "year": 1982,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "XQbC19ugROo",
+  "rutube": "c342c01aef68a3a08c3a4bd4190a24c0"
+ },
+ {
+  "n": 67,
+  "artist": "Земляне",
+  "title": "Трава у дома",
+  "year": 1983,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "iPIiMvyO-SQ",
+  "rutube": "53ccbc3caee80f218d06865446e71d83"
+ },
+ {
+  "n": 68,
+  "artist": "Большой детский хор",
+  "title": "Прекрасное далёко",
+  "year": 1985,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "9FU3C7vh1jI",
+  "rutube": "b2f7429183c8fbc63fede2a9ce0f58df"
+ },
+ {
+  "n": 69,
+  "artist": "Гражданская оборона",
+  "title": "Всё идёт по плану",
+  "year": 1988,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "99LB0hGGxCo",
+  "rutube": "a4b05b634ddd9ad196b8094e74e4e8b3"
+ },
+ {
+  "n": 70,
+  "artist": "Крематорий",
+  "title": "Безобразная Эльза",
+  "year": 1988,
+  "year_note": "альбом «Кома» 1988",
+  "year_sure": true,
+  "youtube": "YJO4-aa6PCI",
+  "rutube": "3b707ca4cf40797114c75eb5c8075016"
+ },
+ {
+  "n": 71,
+  "artist": "Кино",
+  "title": "Кукушка",
+  "year": 1990,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "B1Nx3SU2izA",
+  "rutube": "ade4dab0bee7e6cb325826bc71f8755a"
+ },
+ {
+  "n": 72,
+  "artist": "ДДТ",
+  "title": "Что такое осень",
+  "year": 1992,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "LvaYk-phy14",
+  "rutube": "0146f526c582341737cc702885b88b65"
+ },
+ {
+  "n": 73,
+  "artist": "ДДТ",
+  "title": "Это всё",
+  "year": 1995,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "uZ3hm4GfVrQ",
+  "rutube": "295a6aeee8abbeaf56ef4f948985f0cc"
+ },
+ {
+  "n": 74,
+  "artist": "Кипелов и Маврин",
+  "title": "Я свободен",
+  "year": 1997,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "QXDRPtufEbA",
+  "rutube": "2fbeeb29d70119c30125d74ba0adcfe6"
+ },
+ {
+  "n": 75,
+  "artist": "Любэ",
+  "title": "Конь",
+  "year": 1994,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "LQDayLAfAHs",
+  "rutube": "0d67730210259c746bfc82e78402cbb6"
+ },
+ {
+  "n": 76,
+  "artist": "Михаил Круг",
+  "title": "Владимирский централ",
+  "year": 1998,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "5a4ADLZrEU0",
+  "rutube": "b84b1173618e2f0ce9afeb64d5a6c95f"
+ },
+ {
+  "n": 77,
+  "artist": "Земфира",
+  "title": "Ариведерчи",
+  "year": 1999,
+  "year_note": "сингл 8.03.1999",
+  "year_sure": true,
+  "youtube": "llja-5fmVJk",
+  "rutube": "81d91f1c9cb31ee285ee63cbc1901418"
+ },
+ {
+  "n": 78,
+  "artist": "Мумий Тролль",
+  "title": "Утекай",
+  "year": 1997,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "Ok1-XYV3k60",
+  "rutube": "0347ec5fd19bf360359d93ec3115c42f"
+ },
+ {
+  "n": 79,
+  "artist": "Чайф",
+  "title": "Никто не услышит (Ой-йо)",
+  "year": 1990,
+  "year_note": "альбом «Давай вернёмся» 1990",
+  "year_sure": true,
+  "youtube": "Bukg9rxUq3g",
+  "rutube": "4d5988b471d66b0eb569d9b70c909a14"
+ },
+ {
+  "n": 80,
+  "artist": "Браво",
+  "title": "Дорога в облака",
+  "year": 1994,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "VyS9GKNUsWI",
+  "rutube": "7f160157c2445af760d0184f43a319b3"
+ },
+ {
+  "n": 81,
+  "artist": "Неприкасаемые",
+  "title": "Напои меня водой",
+  "year": 1996,
+  "year_note": "альбом 1996, тогда же клип",
+  "year_sure": false,
+  "youtube": "GmpMZozMLb4",
+  "rutube": "9dd8bc45d8303b33ead4fc2405bde0a4"
+ },
+ {
+  "n": 82,
+  "artist": "Машина времени",
+  "title": "Однажды мир прогнётся под нас",
+  "year": 1997,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "THwPZNo4dy0",
+  "rutube": "80813adb3edfb1cfe61c882a9e53b06d"
+ },
+ {
+  "n": 83,
+  "artist": "Иванушки International",
+  "title": "Тучи",
+  "year": 1996,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "X5Z9-4JV99c",
+  "rutube": "435010bb4f7a0e70f8d848a0acf4aea9"
+ },
+ {
+  "n": 84,
+  "artist": "Алла Пугачёва",
+  "title": "Позови меня с собой",
+  "year": 1997,
+  "year_note": "телепремьера 16.07.1997",
+  "year_sure": true,
+  "youtube": "lzqHF2pUKBA",
+  "rutube": "221c92eb815703da91de5b054715e75e"
+ },
+ {
+  "n": 85,
+  "artist": "Белый орёл",
+  "title": "Как упоительны в России вечера",
+  "year": 1998,
+  "year_note": "клип 1998",
+  "year_sure": true,
+  "youtube": "fkuYyIYbQXs",
+  "rutube": "ce0578088b7e83b188a276c53ccc575c"
+ },
+ {
+  "n": 86,
+  "artist": "Би-2 и Юлия Чичерина",
+  "title": "Мой рок-н-ролл",
+  "year": 2002,
+  "year_note": "Meduza: хит 2002 года (на альбоме «Иномарки» 2004)",
+  "year_sure": true,
+  "youtube": "8Qfb6G05oqo",
+  "rutube": "7aa9ca85730ab7448f975df887a2144b"
+ },
+ {
+  "n": 87,
+  "artist": "Григорий Лепс",
+  "title": "Рюмка водки на столе",
+  "year": 2002,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "ggq_Zw-IRDQ",
+  "rutube": "ab2e38afd7d82ecf2b8fd6e6719e197e"
+ },
+ {
+  "n": 88,
+  "artist": "Дельфин",
+  "title": "Весна",
+  "year": 2004,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "P47V4SASwGc",
+  "rutube": "3f9291ce6dea1d5b435c2797c4fe9955"
+ },
+ {
+  "n": 89,
+  "artist": "Каста",
+  "title": "Вокруг шум",
+  "year": 2002,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "8zHjanBzZt8",
+  "rutube": "f97b5eec01cba9c875e50f7dc1b3b1df"
+ },
+ {
+  "n": 90,
+  "artist": "t.A.T.u.",
+  "title": "Нас не догонят",
+  "year": 2001,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "_djms7Knbos",
+  "rutube": "89bfdd0dc447194f80469fbfcfbf2c60"
+ },
+ {
+  "n": 91,
+  "artist": "Звери",
+  "title": "Районы-кварталы",
+  "year": 2004,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "1EozE3URh-8",
+  "rutube": "5cbba111ba5d6c4ca0aad7097a755a14"
+ },
+ {
+  "n": 92,
+  "artist": "Би-2",
+  "title": "Полковнику никто не пишет",
+  "year": 2000,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "1u7WN2zBEDc",
+  "rutube": "1198946a59b4802a5c0cb47d99c121a3"
+ },
+ {
+  "n": 93,
+  "artist": "Земфира",
+  "title": "Итоги",
+  "year": 2005,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "x5SsdA49Uu0",
+  "rutube": "24d7807b774c5e152a5dbc681c9ba9b9"
+ },
+ {
+  "n": 94,
+  "artist": "Пелагея",
+  "title": "Ой, то не вечер",
+  "year": 2003,
+  "year_note": "первый альбом Пелагеи 2003; год записи песни не подтверждён",
+  "year_sure": false,
+  "youtube": "mMx228QVT3E",
+  "rutube": "a0334eb8141bdd095cb2463b4b6495aa"
+ },
+ {
+  "n": 95,
+  "artist": "Земфира",
+  "title": "Жить в твоей голове",
+  "year": 2013,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "lfLBb-Q4hlc",
+  "rutube": "f05cf66ba6120f1a1548f77378469375"
+ },
+ {
+  "n": 96,
+  "artist": "Oxxxymiron",
+  "title": "Где нас нет",
+  "year": 2015,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "ByEDNOcu7bg",
+  "rutube": "35bdb170f0a35c5b379260439795c82a"
+ },
+ {
+  "n": 97,
+  "artist": "Баста",
+  "title": "Сансара",
+  "year": 2017,
+  "year_note": "клип апрель 2017",
+  "year_sure": true,
+  "youtube": "aiCL0-U9WxI",
+  "rutube": "7b042459e6047d264ee0b6d7e9d8ad29"
+ },
+ {
+  "n": 98,
+  "artist": "Грибы",
+  "title": "Тает лёд",
+  "year": 2017,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "_FcvmypiHg4",
+  "rutube": "1a28f3329d47908e6dd0a041c6a5220b"
+ },
+ {
+  "n": 99,
+  "artist": "Zivert",
+  "title": "Life",
+  "year": 2018,
+  "year_note": "сингл 30.11.2018",
+  "year_sure": true,
+  "youtube": "9LtaOKsbhBk",
+  "rutube": "1e2275dc8ff0a4d6188aaffc99373e71"
+ },
+ {
+  "n": 100,
+  "artist": "Татьяна Куртукова",
+  "title": "Матушка",
+  "year": 2022,
+  "year_note": "",
+  "year_sure": true,
+  "youtube": "3gCvRrF5SA4",
+  "rutube": "6f38049967c8a8609040ad3850b46625"
+ },
+ {
+  "n": 101,
+  "artist": "ВИА Гра",
+  "title": "Попытка № 5",
+  "year": 2000,
+  "year_note": "дебютная песня, сентябрь 2000",
+  "year_sure": true,
+  "youtube": "4HvFuzOP8ys",
+  "rutube": "cc5e387db1738d3d7f91d1fea7ea58f3"
+ },
+ {
+  "n": 102,
+  "artist": "Сплин",
+  "title": "Моё сердце",
+  "year": 2001,
+  "year_note": "альбом «25-й кадр» 2001",
+  "year_sure": true,
+  "youtube": "8sz2kxRxfzM",
+  "rutube": "0042c7342b62a38b1564d31348e97011"
+ },
+ {
+  "n": 103,
+  "artist": "МакSим",
+  "title": "Знаешь ли ты",
+  "year": 2006,
+  "year_note": "альбом «Трудный возраст» 2006",
+  "year_sure": true,
+  "youtube": "Q8WJz-DmPVg",
+  "rutube": "043053d931e0d7f7e10838d4a7e6813b"
+ },
+ {
+  "n": 104,
+  "artist": "Ёлка",
+  "title": "Прованс",
+  "year": 2011,
+  "year_note": "альбом «Точки расставлены» 2011",
+  "year_sure": true,
+  "youtube": "mV5xJT7BnzE",
+  "rutube": "5e62d3c1b8b83cf7b1d7588f0bb34746"
+ },
+ {
+  "n": 105,
+  "artist": "IOWA",
+  "title": "Улыбайся",
+  "year": 2012,
+  "year_note": "клип 2012 (Циклопедия), ремикс апрель 2013",
+  "year_sure": false,
+  "youtube": "p6BH7lIoEY0",
+  "rutube": "7291b93afbd0e4356209f78349ef497f"
+ },
+ {
+  "n": 106,
+  "artist": "Макс Корж",
+  "title": "Небо поможет нам",
+  "year": 2012,
+  "year_note": "трек в сети 2011, альбом «Животный мир» 2012",
+  "year_sure": false,
+  "youtube": "ywiWakhl7Yw",
+  "rutube": "fa70ef94ff84e4ccd3d34209b4e9a33d"
+ },
+ {
+  "n": 107,
+  "artist": "Ленинград",
+  "title": "Экспонат",
+  "year": 2016,
+  "year_note": "клип 13.01.2016",
+  "year_sure": true,
+  "youtube": "et281UHNoOU",
+  "rutube": "7b7010fb48f6d2a9cfaf329dc4ce79c3"
+ },
+ {
+  "n": 108,
+  "artist": "Монеточка",
+  "title": "Каждый раз",
+  "year": 2018,
+  "year_note": "альбом «Раскраски для взрослых», май 2018",
+  "year_sure": true,
+  "youtube": "qyrDASgwAI8",
+  "rutube": "770fb98e127ee2db940585630fd02db3"
+ },
+ {
+  "n": 109,
+  "artist": "Dabro",
+  "title": "Юность",
+  "year": 2020,
+  "year_note": "клип 14.05.2020",
+  "year_sure": true,
+  "youtube": "aqsgyOhrRMY",
+  "rutube": "393d453760ea6e716a68dfc287ba3c1e"
+ },
+ {
+  "n": 110,
+  "artist": "ANNA ASTI",
+  "title": "По барам",
+  "year": 2022,
+  "year_note": "трек 3.06.2022",
+  "year_sure": true,
+  "youtube": "Cf2ASJCa_Iw",
+  "rutube": "fb2f2dc10d05ec7802e5ef083dd21eec"
+ },
+ {
+  "n": 111,
+  "artist": "Кар-Мэн",
+  "title": "Лондон, гуд бай",
+  "year": 1991,
+  "year_note": "Афиша: «Лондон, гуд-бай!» (1991)",
+  "year_sure": true,
+  "youtube": "ylpNEb31k4U",
+  "rutube": "e243e2efad395051831c39d060112515"
+ },
+ {
+  "n": 112,
+  "artist": "Технология",
+  "title": "Нажми на кнопку",
+  "year": 1991,
+  "year_note": "дебютный альбом 1991, клип 1991",
+  "year_sure": true,
+  "youtube": "0bshk2Ithlk",
+  "rutube": "4251bf8defb7a03c730ea12b38edab9d"
+ },
+ {
+  "n": 113,
+  "artist": "Лада Дэнс",
+  "title": "Девочка-ночь",
+  "year": 1992,
+  "year_note": "первый хит, 1992",
+  "year_sure": true,
+  "youtube": "f9cNNI65PqM",
+  "rutube": "0db0b97588aa286332de8900441f3efa"
+ },
+ {
+  "n": 114,
+  "artist": "Наталья Ветлицкая",
+  "title": "Посмотри в глаза",
+  "year": 1992,
+  "year_note": "клип 1992, альбом 1992",
+  "year_sure": true,
+  "youtube": "hAPVpywbbW0",
+  "rutube": "4a9bfb97f144e188a2720665bff1f740"
+ },
+ {
+  "n": 115,
+  "artist": "Лицей",
+  "title": "Осень",
+  "year": 1995,
+  "year_note": "КП: год выхода 1995",
+  "year_sure": true,
+  "youtube": "cGgbQFOK_L4",
+  "rutube": "e3bfc211533f041608f5a6e03c13d718"
+ },
+ {
+  "n": 116,
+  "artist": "Шура",
+  "title": "Холодная луна",
+  "year": 1997,
+  "year_note": "точный год не найден",
+  "year_sure": false,
+  "youtube": "vShihyoTzKY",
+  "rutube": "191ef70c1058cc48cc6563c8f2068787"
+ },
+ {
+  "n": 117,
+  "artist": "Руки Вверх",
+  "title": "18 мне уже",
+  "year": 2001,
+  "year_note": "альбом «Не бойся, я с тобой» 2001",
+  "year_sure": true,
+  "youtube": "Hxab_Sr132o",
+  "rutube": "26e70d3b86a50ac125dd4091f02e8720"
+ },
+ {
+  "n": 118,
+  "artist": "Hi-Fi",
+  "title": "Не дано",
+  "year": 1998,
+  "year_note": "сингл 1998, клип август 1998",
+  "year_sure": true,
+  "youtube": "NQYA0zmBS8o",
+  "rutube": "08fc5e0e3423290d96c8e3667da91fb0"
+ },
+ {
+  "n": 119,
+  "artist": "Демо",
+  "title": "Солнышко",
+  "year": 1999,
+  "year_note": "заглавный трек дебютного альбома 1999",
+  "year_sure": true,
+  "youtube": "jYjTijTtlHU",
+  "rutube": "3500cf9062f2d72b58da6308ab47e8a9"
+ },
+ {
+  "n": 120,
+  "artist": "Гости из будущего",
+  "title": "Беги от меня",
+  "year": 1999,
+  "year_note": "песня и одноимённый альбом 1999",
+  "year_sure": true,
+  "youtube": "ujnxQlkGi28",
+  "rutube": "98e8b9d4391b3dd297180755c0274702"
+ },
+ {
+  "n": 121,
+  "artist": "Руки Вверх",
+  "title": "Он тебя целует",
+  "year": 2000,
+  "year_note": "альбом «Конец попсе, танцуют все!» (по данным RUTUBE-ремастера)",
+  "year_sure": false,
+  "youtube": "snta79lX9eo",
+  "rutube": "c473e7a6459ad4f8a4c6c78af0e2083a"
+ },
+ {
+  "n": 122,
+  "artist": "Корни",
+  "title": "Ты узнаешь её",
+  "year": 2003,
+  "year_note": "клип 2003",
+  "year_sure": true,
+  "youtube": "du-zWWpnZSw",
+  "rutube": "e3f7919c41d51e63eedd48cda71ad706"
+ },
+ {
+  "n": 123,
+  "artist": "Глюк'oZa",
+  "title": "Невеста",
+  "year": 2003,
+  "year_note": "Золотой граммофон 6.12.2003",
+  "year_sure": true,
+  "youtube": "9P_wHDW2VJY",
+  "rutube": "767ce992b8a7790facdbd352e2e29f22"
+ },
+ {
+  "n": 124,
+  "artist": "Валерия",
+  "title": "Часики",
+  "year": 2003,
+  "year_note": "вышла в 2003 (StarHit)",
+  "year_sure": true,
+  "youtube": "3rAQLk8zDmY",
+  "rutube": "36cc001030dfd171a480451243caa9fe"
+ },
+ {
+  "n": 125,
+  "artist": "Жанна Фриске",
+  "title": "Ла-ла-ла",
+  "year": 2004,
+  "year_note": "сингл 2004, клип октябрь 2004",
+  "year_sure": true,
+  "youtube": "jGzthyk3S0k",
+  "rutube": "225d788caefc92fe869354d37610f70e"
+ },
+ {
+  "n": 126,
+  "artist": "Банд'Эрос",
+  "title": "Коламбия Пикчерз не представляет",
+  "year": 2006,
+  "year_note": "дебютный альбом с этой песней — ноябрь 2006; группа создана в 2005",
+  "year_sure": false,
+  "youtube": "z2AmjZbEWgE",
+  "rutube": "db2e43fb4b1719449e0390eba3366bf3"
+ },
+ {
+  "n": 127,
+  "artist": "Город 312",
+  "title": "Останусь",
+  "year": 2006,
+  "year_note": "песня для «Дневного дозора» (прокат с января 2006)",
+  "year_sure": true,
+  "youtube": "4tVriTuoll8",
+  "rutube": "ef0021268d27dc0dbb7f05dfc8ed77a0"
+ },
+ {
+  "n": 128,
+  "artist": "Дискотека Авария и Жанна Фриске",
+  "title": "Малинки",
+  "year": 2006,
+  "year_note": "официальный клип 2006",
+  "year_sure": true,
+  "youtube": "dylbA7M3B5Y",
+  "rutube": "d4c793e420aea5f824251585babd6d30"
+ },
+ {
+  "n": 129,
+  "artist": "Винтаж",
+  "title": "Плохая девочка",
+  "year": 2008,
+  "year_note": "выпущена в 2008, клип апрель 2008",
+  "year_sure": true,
+  "youtube": "kCbxQpn4Yzo",
+  "rutube": "bcb949d3f07cc7f17b2b2dafd8170767"
+ },
+ {
+  "n": 130,
+  "artist": "Нюша",
+  "title": "Вою на луну",
+  "year": 2009,
+  "year_note": "дебютный сингл 2009",
+  "year_sure": true,
+  "youtube": "0ozt6NX8uh0",
+  "rutube": "b34eef77da08d84a6df69973f15c87d8"
+ }
+]
