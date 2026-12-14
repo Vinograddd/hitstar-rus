@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1410">
+<title>Hitstar RUS — мастерская карт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#1a1410;color:#e9dcc0;font-family:'PT Sans Narrow',sans-serif;font-size:17px}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top a{color:#c9bb9c;font-size:15px}
+.badge{display:inline-flex;flex-direction:column;align-items:center;padding:5px 12px;border-radius:4px;background:linear-gradient(135deg,#e7c77e,#b38a3c 45%,#e2c27a 60%,#9c7430);color:#2a1d14;box-shadow:0 2px 6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.badge b{font-size:15px;letter-spacing:3px;text-transform:uppercase}.badge i{font-size:11px}
+h1{font-size:22px;letter-spacing:2px;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.sub{color:#b9ab8f;margin:0 0 18px;line-height:1.4}
+.box{background:#262220;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:inset 0 0 0 1px #3a3530}
+.box h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;margin:0 0 12px;color:#e9dcc0}
+label{display:block;font-size:14px;color:#b9ab8f;margin:10px 0 4px;letter-spacing:.5px}
+input[type=text],input[type=url],input[type=number]{width:100%;height:42px;border-radius:6px;border:1px solid #4a433c;background:#14110f;color:#f3ecdc;font:inherit;padding:0 12px}
+input:focus{outline:2px solid #c9a258;outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr 96px;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr 1fr}.row .yr{grid-column:1/-1}}
+.err{color:#f09595;font-size:14px;margin-top:6px;min-height:0}
+.vid{margin-top:12px;aspect-ratio:16/9;background:#0b0a09;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#7a705f;font-size:14px}
+.vid iframe{width:100%;height:100%;border:0}
+details{margin-top:10px}summary{cursor:pointer;color:#c9bb9c;font-size:15px}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:none;border-radius:4px 4px 7px 7px;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:#3a3733;cursor:pointer;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 5px 0 #4f4c47,0 6px 9px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)}
+.key:active{transform:translateY(4px);box-shadow:0 1px 0 #4f4c47,inset 0 1px 0 rgba(255,255,255,.6)}
+.key.dark{background:linear-gradient(180deg,#5a5550,#3d3935);color:#e9dcc0;box-shadow:0 5px 0 #1f1d1b,0 6px 9px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.item{background:#1c1916;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.pair{display:flex;gap:8px}
+.mini{width:50%;aspect-ratio:1;background:#fff;border-radius:6px;overflow:hidden;position:relative}
+.mini .card{transform-origin:0 0}
+.item .ctl{display:flex;gap:8px;justify-content:flex-end}
+.item .ctl button{background:none;border:1px solid #4a433c;color:#c9bb9c;border-radius:4px;font:inherit;font-size:14px;padding:6px 10px;cursor:pointer}
+.empty{color:#7a705f;text-align:center;padding:20px}
+.hint{font-size:14px;color:#9d917a;margin-top:12px;line-height:1.4}
+/* карта 65 мм = 245.67 px; в превью масштабируется */
+.card{width:245.67px;height:245.67px;position:relative;overflow:hidden;background:#fff;color:#000;font-family:Oswald,sans-serif}
+.card .bg{position:absolute;inset:0;width:100%;height:100%}
+.card .fr{position:absolute;inset:0;padding:20px 0 17px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.card .hd{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;letter-spacing:1.5px}
+.card .hd svg{width:28px;height:17.5px}
+.card .qr{width:120px;height:120px}
+.card .ft{font-size:8px;letter-spacing:1.5px}
+.card.b{border:2px solid #000;border-radius:14px;padding:17px 15px 15px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.card .ar{height:41.6px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;line-height:1.15;text-transform:uppercase;letter-spacing:1px;width:100%;overflow:hidden}
+.card .yrr{width:100%;display:flex;align-items:center;gap:9px}.card .yrr i{flex:1;height:1.5px;background:#000}
+.card .yrr span{font-weight:700;font-size:75px;line-height:1}
+.card .ti{height:44px;display:flex;align-items:center;justify-content:center;font-family:'PT Serif',serif;font-style:italic;font-size:18px;line-height:1.2;width:100%;overflow:hidden}
+#print{display:none}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .wrap{display:none}
+  #print{display:block}
+  .pg{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden}
+  .grid{position:absolute;left:15mm;top:28.5mm;display:grid;grid-template-columns:repeat(3,60mm);grid-template-rows:repeat(4,60mm)}
+  .cell{width:60mm;height:60mm;overflow:hidden}
+  .cell .card{zoom:.9231}
+  .mk{position:absolute;background:#999}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="badge"><b>Hitstar RUS</b><i>by Igor Ales</i></span><a href="../">← В плеер</a></div>
+  <h1>Мастерская карт</h1>
+  <p class="sub">Вставьте ссылку на песню в YouTube, впишите ответ и добавьте карту. Всё, что нужно плееру, зашифровано прямо в QR-коде: карта работает сразу, ничего загружать не нужно.</p>
+
+  <div class="box">
+    <h2>Колода</h2>
+    <label for="deckName">Название колоды</label>
+    <input type="text" id="deckName" maxlength="24" placeholder="Моя колода">
+  </div>
+
+  <div class="box" id="formBox">
+    <h2 id="formTitle">Новая карта</h2>
+    <label for="yt">Ссылка на YouTube</label>
+    <input type="url" id="yt" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
+    <div class="err" id="ytErr"></div>
+    <div class="vid" id="vid">Здесь можно будет прослушать песню</div>
+    <div class="row">
+      <div><label for="artist">Исполнитель</label><input type="text" id="artist" maxlength="60" placeholder="Кино"></div>
+      <div><label for="title">Песня</label><input type="text" id="title" maxlength="70" placeholder="Группа крови"></div>
+      <div class="yr"><label for="year">Год</label><input type="number" id="year" min="1900" max="2100" placeholder="1988"></div>
+    </div>
+    <div class="err" id="formErr"></div>
+    <details><summary>Запасной источник: RUTUBE (необязательно)</summary>
+      <label for="rt">Ссылка на RUTUBE</label>
+      <input type="url" id="rt" placeholder="https://rutube.ru/video/…" autocomplete="off">
+      <div class="err" id="rtErr"></div>
+    </details>
+    <div class="actions"><button class="key" id="addBtn" type="button">Добавить карту</button><button class="key dark" id="cancelBtn" type="button" hidden>Отмена</button></div>
+  </div>
+
+  <div class="box">
+    <h2>Карты (<span id="count">0</span>)</h2>
+    <div class="cards" id="cards"></div>
+    <div class="actions">
+      <button class="key" id="printBtn" type="button">Печать / PDF</button>
+      <button class="key dark" id="saveBtn" type="button">Сохранить список</button>
+      <button class="key dark" id="openBtn" type="button">Открыть список</button>
+      <input type="file" id="openFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint">Список сохраняется в этом браузере сам. Кнопка «Сохранить список» скачивает файл, чтобы продолжить на другом устройстве. «Печать / PDF»: лист A4, 12 карт 60×60 мм, двусторонняя печать с переворотом по длинному краю, масштаб 100 %.</p>
+  </div>
+</div>
+<div id="print"></div>
+
+<script src="../js/qrcode.js"></script>
+<script src="../js/card-codec.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var REELS = '<svg viewBox="0 0 64 40" fill="none" stroke="#000" stroke-width="2.5" aria-hidden="true"><rect x="2" y="2" width="60" height="36" rx="5"/><circle cx="20" cy="19" r="7"/><circle cx="44" cy="19" r="7"/><path d="M27 19h10"/><path d="M14 38l4-7h28l4 7"/></svg>';
+  var CORNER = '<g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M22 118 C22 60 60 22 118 22"/><path d="M40 70 C52 66 62 58 66 44"/></g><g fill="#000"><path d="M48 52 C40 40 44 28 56 24 C58 36 56 44 48 52Z"/><path d="M52 48 C64 40 76 44 80 56 C68 58 60 56 52 48Z"/><path d="M34 84 C24 78 22 66 28 58 C36 66 38 74 34 84Z"/><path d="M84 34 C78 24 66 22 58 28 C66 36 74 38 84 34Z"/><circle cx="30" cy="30" r="7"/><circle cx="42" cy="22" r="3.5"/><circle cx="22" cy="42" r="3.5"/><circle cx="118" cy="22" r="3"/><circle cx="22" cy="118" r="3"/></g><circle cx="28" cy="28" r="2" fill="#fff"/>';
+  var BG = '<svg class="bg" viewBox="0 0 492 492" aria-hidden="true">' + ['', 'translate(492 0) scale(-1 1)', 'translate(0 492) scale(1 -1)', 'translate(492 492) scale(-1 -1)'].map(function (t) { return '<g transform="' + t + '">' + CORNER + '</g>'; }).join('') + '<rect x="2" y="2" width="488" height="488" rx="26" fill="none" stroke="#000" stroke-width="4"/></svg>';
+  var STORE = 'hitstar-maker-v1';
+  var data = { deck: '', cards: [] }, editIdx = -1;
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function ytId(u) {
+    u = String(u || '').trim(); if (!u) return '';
+    var m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/|music\.youtube\.com\/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{11}$/.test(u) ? u : '';
+  }
+  function rtId(u) { var m = String(u || '').match(/rutube\.ru\/(?:video|play\/embed)\/([0-9a-f]{32})/i); return m ? m[1] : ''; }
+  function deckName() { return ($('deckName').value || '').trim() || 'Моя колода'; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(data)); } catch (e) {} }
+  function load() { try { var d = JSON.parse(localStorage.getItem(STORE) || 'null'); if (d && d.cards) data = d; } catch (e) {} }
+
+  function qrSvg(text) {
+    var q = qrcode(0, 'L'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + x + ',' + y + 'h1v1h-1z';
+    return '<svg class="qr" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-hidden="true"><path d="' + d + '"/></svg>';
+  }
+  function full(c, i) { return { deck: deckName(), card: i + 1, artist: c.artist, title: c.title, year: c.year, youtube: c.youtube, rutube: c.rutube }; }
+  function front(c, i) {
+    return '<div class="card">' + BG + '<div class="fr"><div class="hd">' + REELS + '<span>HITSTAR RUS</span></div>' + qrSvg(HSCodec.url(full(c, i))) +
+      '<div class="ft">' + esc(deckName().toUpperCase()) + ' · № ' + (i + 1) + '</div></div></div>';
+  }
+  function back(c) {
+    return '<div class="card b"><div class="ar fit">' + esc(c.artist) + '</div><div class="yrr"><i></i><span>' + esc(c.year) + '</span><i></i></div><div class="ti fit">«' + esc(c.title) + '»</div></div>';
+  }
+  function fit(root) {
+    root.querySelectorAll('.fit').forEach(function (el) {
+      var fs = parseFloat(getComputedStyle(el).fontSize), max = el.clientHeight;
+      var t = document.createElement('span'); t.innerHTML = el.innerHTML; el.innerHTML = ''; el.appendChild(t);
+      while ((t.offsetHeight > max + 1 || t.offsetWidth > el.clientWidth + 1) && fs > 9) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    });
+  }
+  function draw() {
+    $('count').textContent = data.cards.length;
+    var box = $('cards');
+    if (!data.cards.length) { box.innerHTML = '<div class="empty">Пока нет карт. Добавьте первую песню выше.</div>'; return; }
+    box.innerHTML = data.cards.map(function (c, i) {
+      return '<div class="item"><div class="pair"><div class="mini">' + front(c, i) + '</div><div class="mini">' + back(c) + '</div></div>' +
+        '<div class="ctl"><button type="button" data-e="' + i + '">Изменить</button><button type="button" data-d="' + i + '">Удалить</button></div></div>';
+    }).join('');
+    box.querySelectorAll('.mini').forEach(function (m) { var s = m.clientWidth / 245.67; m.firstChild.style.transform = 'scale(' + s + ')'; });
+    fit(box);
+  }
+
+  function showVid() {
+    var id = ytId($('yt').value);
+    $('ytErr').textContent = $('yt').value.trim() && !id ? 'Это не похоже на ссылку YouTube. Скопируйте адрес из браузера или кнопкой «Поделиться».' : '';
+    $('vid').innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="Прослушать песню" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>' : 'Здесь можно будет прослушать песню';
+  }
+  function clearForm() {
+    ['yt', 'artist', 'title', 'year', 'rt'].forEach(function (k) { $(k).value = ''; });
+    ['ytErr', 'formErr', 'rtErr'].forEach(function (k) { $(k).textContent = ''; });
+    showVid(); editIdx = -1; $('formTitle').textContent = 'Новая карта'; $('addBtn').textContent = 'Добавить карту'; $('cancelBtn').hidden = true;
+  }
+  $('yt').addEventListener('input', showVid);
+  ['artist', 'title', 'year'].forEach(function (k) { $(k).addEventListener('input', function () { $('formErr').textContent = ''; }); });
+  $('rt').addEventListener('input', function () { $('rtErr').textContent = ''; });
+  $('addBtn').addEventListener('click', function () {
+    var id = ytId($('yt').value), a = $('artist').value.trim(), t = $('title').value.trim(), y = parseInt($('year').value, 10);
+    var rtv = $('rt').value.trim(), r = rtId(rtv);
+    if (!id) { $('ytErr').textContent = 'Вставьте ссылку на песню в YouTube.'; $('yt').focus(); return; }
+    if (!a || !t) { $('formErr').textContent = 'Впишите исполнителя и название песни.'; return; }
+    if (!(y >= 1900 && y <= 2100)) { $('formErr').textContent = 'Впишите год, например 1988.'; $('year').focus(); return; }
+    if (rtv && !r) { $('rtErr').textContent = 'Это не похоже на ссылку RUTUBE вида rutube.ru/video/…'; return; }
+    var c = { youtube: id, rutube: r, artist: a, title: t, year: y };
+    if (editIdx >= 0) data.cards[editIdx] = c; else data.cards.push(c);
+    save(); draw(); clearForm();
+  });
+  $('cancelBtn').addEventListener('click', clearForm);
+  $('cards').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.d != null) {
+      var i = +b.dataset.d;
+      if (!confirm('Удалить карту «' + data.cards[i].title + '»?')) return;
+      data.cards.splice(i, 1); save(); draw(); if (editIdx === i) clearForm();
+    } else if (b.dataset.e != null) {
+      var c = data.cards[editIdx = +b.dataset.e];
+      $('yt').value = 'https://www.youtube.com/watch?v=' + c.youtube; $('artist').value = c.artist; $('title').value = c.title; $('year').value = c.year;
+      $('rt').value = c.rutube ? 'https://rutube.ru/video/' + c.rutube + '/' : ''; showVid();
+      $('formTitle').textContent = 'Карта № ' + (editIdx + 1); $('addBtn').textContent = 'Сохранить'; $('cancelBtn').hidden = false;
+      $('formBox').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  $('deckName').addEventListener('input', function () { data.deck = $('deckName').value; save(); draw(); });
+
+  $('saveBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify({ app: 'hitstar-rus-maker', deck: deckName(), cards: data.cards }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = deckName().replace(/[^0-9A-Za-zА-Яа-яЁё _-]/g, '').trim().replace(/\s+/g, '-') + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('openBtn').addEventListener('click', function () { $('openFile').click(); });
+  $('openFile').addEventListener('change', function () {
+    var f = this.files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var d = JSON.parse(txt);
+      if (!d || !Array.isArray(d.cards)) throw new Error();
+      var ok = d.cards.filter(function (c) { return c && ytId(c.youtube) && c.artist && c.title && c.year; })
+        .map(function (c) { return { youtube: ytId(c.youtube), rutube: rtId('rutube.ru/video/' + (c.rutube || '')), artist: String(c.artist).slice(0, 60), title: String(c.title).slice(0, 70), year: parseInt(c.year, 10) }; });
+      if (data.cards.length && !confirm('Заменить текущий список (' + data.cards.length + ' карт) на файл (' + ok.length + ' карт)?')) return;
+      data = { deck: String(d.deck || '').slice(0, 24), cards: ok }; $('deckName').value = data.deck; save(); draw(); clearForm();
+    }).catch(function () { alert('Не удалось прочитать файл. Нужен файл, сохранённый кнопкой «Сохранить список».'); });
+    this.value = '';
+  });
+
+  $('printBtn').addEventListener('click', function () {
+    if (!data.cards.length) { alert('Сначала добавьте хотя бы одну карту.'); return; }
+    var html = '', cs = data.cards;
+    function marks() {
+      var m = '', X = [15, 75, 135, 195], Y = [28.5, 88.5, 148.5, 208.5, 268.5];
+      X.forEach(function (x) { m += '<div class="mk" style="left:' + (x - .1) + 'mm;top:21.5mm;width:.2mm;height:5mm"></div><div class="mk" style="left:' + (x - .1) + 'mm;top:270.5mm;width:.2mm;height:5mm"></div>'; });
+      Y.forEach(function (y) { m += '<div class="mk" style="top:' + (y - .1) + 'mm;left:8mm;height:.2mm;width:5mm"></div><div class="mk" style="top:' + (y - .1) + 'mm;left:197mm;height:.2mm;width:5mm"></div>'; });
+      return m;
+    }
+    for (var p = 0; p < cs.length; p += 12) {
+      var fr = '', bk = [], i;
+      for (i = 0; i < 12; i++) { var c = cs[p + i]; fr += '<div class="cell">' + (c ? front(c, p + i) : '') + '</div>'; bk.push('<div class="cell">' + (c ? back(c) : '') + '</div>'); }
+      var bm = ''; for (var r = 0; r < 4; r++) for (var k = 2; k >= 0; k--) bm += bk[r * 3 + k];
+      html += '<div class="pg">' + marks() + '<div class="grid">' + fr + '</div></div><div class="pg">' + marks() + '<div class="grid">' + bm + '</div></div>';
+    }
+    var pr = $('print'); pr.innerHTML = html;
+    pr.style.cssText = 'display:block;position:absolute;left:-99999px;top:0'; fit(pr); pr.style.cssText = '';
+    setTimeout(function () { window.print(); }, 150);
+  });
+
+  load(); $('deckName').value = data.deck || ''; draw();
+})();
+</script>
+</body>
+</html>

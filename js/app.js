@@ -308,7 +308,7 @@
   function showSong(s, auto) {
     song = s; srcIdx = 0;
     els.cardInfo.innerHTML = '<div></div><div></div>';
-    els.cardInfo.children[0].textContent = (deckName || 'Колода 1').replace(/\s*\(.*\)/, '');
+    els.cardInfo.children[0].textContent = (s.deck || deckName || 'Колода 1').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = 'Карта ' + s.card;
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
@@ -475,11 +475,13 @@
   }
 
   function handleText(text) {
-    var code = codeFromText(text);
-    var s = code && findSong(code);
+    var own = window.HSCodec && HSCodec.fromText(text);
+    var code = own ? null : codeFromText(text);
+    var s = own || (code && findSong(code));
     if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
     closeScan(true);
-    try { history.replaceState(null, '', '?c=' + encodeURIComponent(s.code) + (DEBUG ? '&debug=1' : '')); } catch (e) {}
+    var q = own ? '?k=' + String(text).match(/[?&]k=([0-9A-Za-z_-]+)/)[1] : '?c=' + encodeURIComponent(s.code);
+    try { history.replaceState(null, '', q + (DEBUG ? '&debug=1' : '')); } catch (e) {}
     log('scan: ' + s.code); showSong(s, true);
     return true;
   }
@@ -557,8 +559,9 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       songs = d.songs || []; deckName = d.deck || '';
-      var code = codeFromText(location.search);
-      var s = code && findSong(code);
+      var own = window.HSCodec && HSCodec.fromText(location.search);
+      var code = own ? null : codeFromText(location.search);
+      var s = own || (code && findSong(code));
       if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
       else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
       else { say('Нажмите кнопку камеры и отсканируйте карту'); }
