@@ -4,8 +4,8 @@
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4766"/><stop offset="1" stop-color="#232c44"/></linearGradient>
     <pattern id="tex" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#ffffff" stroke-opacity=".05" stroke-width="2"/></pattern>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <g transform="translate(256 260) scale(.84)">
+  
+  <g transform="translate(256 256) scale(1.22)">
     <rect x="-200" y="-128" width="400" height="256" rx="22" fill="url(#body)"/>
     <rect x="-200" y="-128" width="400" height="256" rx="22" fill="url(#tex)"/>
     <circle cx="-180" cy="-108" r="7" fill="#9aa3b5"/><circle cx="180" cy="-108" r="7" fill="#9aa3b5"/>
