@@ -189,3 +189,24 @@ button{-webkit-user-select:none;user-select:none}
 @keyframes badgeShine{0%,85%{left:-70%}100%{left:140%}}
 @keyframes badgeFlash{from{left:-70%}to{left:140%}}
 @media (prefers-reduced-motion:reduce){.badge::after,.badge.flash::before{animation:none}}
+/* кнопка выбора колоды + мастерская */
+.deckkey{position:relative;flex:0 1 auto;display:flex;align-items:center;gap:6px;height:34px;padding:0 7px 0 9px;border:none;border-radius:3px 3px 5px 5px;cursor:pointer;touch-action:manipulation;font-family:inherit;color:#3a3733;text-align:left;min-width:0;max-width:100%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 4px 0 #4f4c47,0 5px 7px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .07s,box-shadow .07s}
+.deckkey::before{content:"";position:absolute;inset:-8px}
+.deckkey:active,.deckkey.down{transform:translateY(3px);box-shadow:0 1px 0 #4f4c47,0 2px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.deckkey .tx{display:flex;flex-direction:column;line-height:1.15;min-width:0;overflow:hidden;white-space:nowrap}
+.deckkey .tx div{overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:1px}
+.deckkey .tx div:first-child{font-size:11px;font-weight:700}
+.deckkey .tx div:last-child{font-size:10px;color:#5d574e}
+.deckkey .tx div:empty{display:none}
+.deckkey .ar{flex:none;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #3a3733;transition:transform .15s}
+.deckkey.down .ar{transform:rotate(180deg)}
+.deckkey .ok{display:none;flex:none}
+.deckkey.done .ok{display:inline-flex}.deckkey.done .ar{display:none}
+.pdfmenu{top:62px}
+.pm-sep{height:1px;background:#bfb294;margin:14px -12px 12px}
+.pm-maker{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:4px;background:#b8323a;color:#f3ecdc;text-align:left;box-shadow:0 3px 0 #6e1d22;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.pm-maker:active{transform:translateY(2px);box-shadow:0 1px 0 #6e1d22}
+.pm-maker .mi{flex:none;width:32px;height:32px;border-radius:4px;background:#f3ecdc;display:flex;align-items:center;justify-content:center}
+.pm-maker b{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.pm-maker small{display:block;font-size:11px;color:#f1d6cf}
+.pm-maker .go{margin-left:auto;font-size:20px;line-height:1}
