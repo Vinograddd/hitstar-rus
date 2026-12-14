@@ -1,15 +1,2207 @@
 {
-  "deck": "Колода 1 (тест)",
-  "songs": [
-    { "code": "31257007", "card": 1, "year": 1988, "artist": "Кино", "title": "Группа крови",
-      "sources": [ {"type": "youtube", "id": "xtxjm7ciwmc"}, {"type": "rutube", "id": "e4ef99e2942dc89d3fdfedba54ab99ef"} ] },
-    { "code": "80079586", "card": 2, "year": 1992, "artist": "ДДТ", "title": "Что такое осень",
-      "sources": [ {"type": "youtube", "id": "LvaYk-phy14"}, {"type": "rutube", "id": "894e915fe3974067c08ee9583c6dd233"} ] },
-    { "code": "98436692", "card": 3, "year": 1989, "artist": "Наутилус Помпилиус", "title": "Я хочу быть с тобой",
-      "sources": [ {"type": "youtube", "id": "VcGJl9iF5Gs"}, {"type": "rutube", "id": "f9222aa1f00a3f0e04ec1a5040ee4375"}, {"type": "youtube", "id": "Kcmb-K_I5To"} ] },
-    { "code": "31586057", "card": 4, "year": 1989, "artist": "Кино", "title": "Хочу перемен",
-      "sources": [ {"type": "youtube", "id": "-vdfEZwPd3M"}, {"type": "rutube", "id": "e221983c8ec1e05622dda7795ad5445c"} ] },
-    { "code": "65099575", "card": 5, "year": 1986, "artist": "Наутилус Помпилиус", "title": "Гудбай, Америка",
-      "sources": [ {"type": "youtube", "id": "20MeiEazZvQ"}, {"type": "rutube", "id": "56aaa7d07884150e2b43b004d6ed3483"}, {"type": "youtube", "id": "lNTTm9Bc6Eo"} ] }
-  ]
+ "deck": "Колода 1",
+ "songs": [
+  {
+   "code": "40069524",
+   "card": 1,
+   "year": 1922,
+   "artist": "Фёдор Шаляпин",
+   "title": "Эй, ухнем!",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dqBwH75M4SA"
+    },
+    {
+     "type": "rutube",
+     "id": "bdcc064b4a78a284b1007fbb656086bc"
+    }
+   ]
+  },
+  {
+   "code": "41032093",
+   "card": 2,
+   "year": 1926,
+   "artist": "Леонид Утёсов",
+   "title": "Бублики",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "rIPZ137w2_E"
+    },
+    {
+     "type": "rutube",
+     "id": "5700a3c60342a6cba97a132e00d381c3"
+    }
+   ]
+  },
+  {
+   "code": "57245580",
+   "card": 3,
+   "year": 1924,
+   "artist": "Юрий Морфесси",
+   "title": "Кирпичики",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "o9WjtGUtXlc"
+    }
+   ]
+  },
+  {
+   "code": "50481742",
+   "card": 4,
+   "year": 1925,
+   "artist": "Тамара Церетели",
+   "title": "Дорогой длинною",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "RjodrgH-gZA"
+    },
+    {
+     "type": "rutube",
+     "id": "18faa72258de80687a472a371f8ded40"
+    }
+   ]
+  },
+  {
+   "code": "60096991",
+   "card": 5,
+   "year": 1934,
+   "artist": "Леонид Утёсов",
+   "title": "Марш весёлых ребят",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "187rPuVOadA"
+    },
+    {
+     "type": "rutube",
+     "id": "0af3511aae2ed88c3e1aad490224d8b8"
+    }
+   ]
+  },
+  {
+   "code": "33458839",
+   "card": 6,
+   "year": 1936,
+   "artist": "Любовь Орлова",
+   "title": "Песня о Родине (Широка страна моя родная)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8OIGCkfmK8w"
+    },
+    {
+     "type": "rutube",
+     "id": "4bd6fc13e26b20166e626690ff820c25"
+    }
+   ]
+  },
+  {
+   "code": "35661792",
+   "card": 7,
+   "year": 1936,
+   "artist": "Николай Черкасов",
+   "title": "Весёлый ветер",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "-Jd7njE-8jo"
+    },
+    {
+     "type": "rutube",
+     "id": "2c43692e168e28206e829e38379bcfd8"
+    }
+   ]
+  },
+  {
+   "code": "85149533",
+   "card": 8,
+   "year": 1938,
+   "artist": "Лидия Русланова",
+   "title": "Катюша",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fsyMCyCcOxk"
+    },
+    {
+     "type": "rutube",
+     "id": "9fd33cef238f7fd75e3bd2e54419b2b9"
+    }
+   ]
+  },
+  {
+   "code": "87672459",
+   "card": 9,
+   "year": 1939,
+   "artist": "Марк Бернес",
+   "title": "Любимый город",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xYOLYcc9ibg"
+    },
+    {
+     "type": "rutube",
+     "id": "0bc9dd2e181b171e56e48249859053db"
+    }
+   ]
+  },
+  {
+   "code": "80738699",
+   "card": 10,
+   "year": 1937,
+   "artist": "Павел Михайлов",
+   "title": "Утомлённое солнце",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8cTLRYTVvl8"
+    },
+    {
+     "type": "rutube",
+     "id": "3dfa684b6872fb414a86c0aec992a173"
+    }
+   ]
+  },
+  {
+   "code": "15130637",
+   "card": 11,
+   "year": 1933,
+   "artist": "Пётр Лещенко",
+   "title": "Чубчик",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QlQ4Mw57z1Q"
+    },
+    {
+     "type": "rutube",
+     "id": "d06b46080e79d66a6030ec0ad4a94272"
+    }
+   ]
+  },
+  {
+   "code": "62295435",
+   "card": 12,
+   "year": 1939,
+   "artist": "Вадим Козин",
+   "title": "Осень",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "OcgyL3WTry4"
+    },
+    {
+     "type": "rutube",
+     "id": "15a5aa83e37136027183e10c3d35fc65"
+    }
+   ]
+  },
+  {
+   "code": "57619445",
+   "card": 13,
+   "year": 1940,
+   "artist": "Клавдия Шульженко",
+   "title": "Руки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zoInRUa5kYw"
+    },
+    {
+     "type": "rutube",
+     "id": "6cd27cac6191c623597545c3b3d6bb85"
+    }
+   ]
+  },
+  {
+   "code": "52454604",
+   "card": 14,
+   "year": 1942,
+   "artist": "Клавдия Шульженко",
+   "title": "Синий платочек",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "pefW8euBLuM"
+    },
+    {
+     "type": "rutube",
+     "id": "c2d68da1f3afb63d851f15adfd24527b"
+    }
+   ]
+  },
+  {
+   "code": "55232824",
+   "card": 15,
+   "year": 1942,
+   "artist": "Леонид Утёсов",
+   "title": "В землянке",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FQ8e44XElHw"
+    },
+    {
+     "type": "rutube",
+     "id": "e4a179e143360067bfc702bd1dca08a0"
+    }
+   ]
+  },
+  {
+   "code": "36893710",
+   "card": 16,
+   "year": 1943,
+   "artist": "Марк Бернес",
+   "title": "Тёмная ночь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zfVXgWRK4I8"
+    },
+    {
+     "type": "rutube",
+     "id": "931e686a4e10f709e540eed092e90528"
+    }
+   ]
+  },
+  {
+   "code": "90604774",
+   "card": 17,
+   "year": 1943,
+   "artist": "Марк Бернес",
+   "title": "Шаланды, полные кефали",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "hDSxfoHWCS8"
+    },
+    {
+     "type": "rutube",
+     "id": "ada119529326f5b5218e3b3b8fc528a2"
+    }
+   ]
+  },
+  {
+   "code": "12485793",
+   "card": 18,
+   "year": 1947,
+   "artist": "Глеб Романов",
+   "title": "Мишка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "BTSFSHWceHk"
+    }
+   ]
+  },
+  {
+   "code": "50779718",
+   "card": 19,
+   "year": 1943,
+   "artist": "Леонид Утёсов",
+   "title": "Случайный вальс",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "lYGM6hGUcp8"
+    },
+    {
+     "type": "rutube",
+     "id": "0f2cbd1c7412cbd2b3db3c78c179e55c"
+    }
+   ]
+  },
+  {
+   "code": "11943269",
+   "card": 20,
+   "year": 1945,
+   "artist": "Леонид Утёсов",
+   "title": "Эх, дороги",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "tMRGWNY3Dvo"
+    },
+    {
+     "type": "rutube",
+     "id": "e86d6fbff253e495b62e274d4056bad4"
+    }
+   ]
+  },
+  {
+   "code": "91363412",
+   "card": 21,
+   "year": 1943,
+   "artist": "Лидия Русланова",
+   "title": "Валенки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Pock5vwy-ko"
+    },
+    {
+     "type": "rutube",
+     "id": "9afcefa3e6917a42c51f39950fe3b4e8"
+    }
+   ]
+  },
+  {
+   "code": "32315682",
+   "card": 22,
+   "year": 1947,
+   "artist": "Владимир Нечаев и Владимир Бунчиков",
+   "title": "Одинокая гармонь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DSQzTr44yMA"
+    },
+    {
+     "type": "rutube",
+     "id": "42ecb495a469f12b2378020f3653dc0a"
+    }
+   ]
+  },
+  {
+   "code": "54341410",
+   "card": 23,
+   "year": 1957,
+   "artist": "Владимир Трошин",
+   "title": "Подмосковные вечера",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1sAYl6sWrlg"
+    },
+    {
+     "type": "rutube",
+     "id": "ec564f585e1e3d27cfd74aa79285c13b"
+    }
+   ]
+  },
+  {
+   "code": "54861527",
+   "card": 24,
+   "year": 1956,
+   "artist": "Марк Бернес",
+   "title": "Я люблю тебя, жизнь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4TVQPpraTyY"
+    },
+    {
+     "type": "rutube",
+     "id": "3477c40e054d652f6fe409c21c8af469"
+    }
+   ]
+  },
+  {
+   "code": "42224803",
+   "card": 25,
+   "year": 1956,
+   "artist": "Людмила Гурченко",
+   "title": "Пять минут",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "u3oS_lJHslk"
+    },
+    {
+     "type": "rutube",
+     "id": "3e15925a799cf67d23f7226538aa3b16"
+    }
+   ]
+  },
+  {
+   "code": "88589691",
+   "card": 26,
+   "year": 1958,
+   "artist": "Гелена Великанова",
+   "title": "Ландыши",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "t3dL2UHfufs"
+    },
+    {
+     "type": "rutube",
+     "id": "53461ef8dd691ad8e7a123753f8817c3"
+    }
+   ]
+  },
+  {
+   "code": "95569444",
+   "card": 27,
+   "year": 1957,
+   "artist": "Булат Окуджава",
+   "title": "Полночный троллейбус",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZMREaIAsNNA"
+    },
+    {
+     "type": "rutube",
+     "id": "b9f1deac2567764bd6b7f159fef73eda"
+    }
+   ]
+  },
+  {
+   "code": "30604911",
+   "card": 28,
+   "year": 1950,
+   "artist": "Кубанские казаки",
+   "title": "Ой, цветёт калина",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xo5PiG_DpCw"
+    },
+    {
+     "type": "rutube",
+     "id": "74aaa9bec58ee37106c8754d14c1e1d6"
+    }
+   ]
+  },
+  {
+   "code": "71888790",
+   "card": 29,
+   "year": 1951,
+   "artist": "Леонид Утёсов",
+   "title": "У Чёрного моря",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7DIz1EzBaR4"
+    },
+    {
+     "type": "rutube",
+     "id": "87b561dfb2ce336bf698f63cdf3682ee"
+    }
+   ]
+  },
+  {
+   "code": "73685930",
+   "card": 30,
+   "year": 1966,
+   "artist": "Майя Кристалинская",
+   "title": "Нежность",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gGP3hz3R3k4"
+    },
+    {
+     "type": "rutube",
+     "id": "ef188a83513bf89d43c559fd37a34cac"
+    }
+   ]
+  },
+  {
+   "code": "45689502",
+   "card": 31,
+   "year": 1967,
+   "artist": "Владимир Высоцкий",
+   "title": "Песня о друге",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kosQgK18rmI"
+    },
+    {
+     "type": "rutube",
+     "id": "d33c97e01223bc42b667149f21e2f758"
+    }
+   ]
+  },
+  {
+   "code": "73901434",
+   "card": 32,
+   "year": 1969,
+   "artist": "Марк Бернес",
+   "title": "Журавли",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "oLtLa0Q9eEI"
+    },
+    {
+     "type": "rutube",
+     "id": "e33461de63204fe3785a273dd99a3eaf"
+    }
+   ]
+  },
+  {
+   "code": "14125185",
+   "card": 33,
+   "year": 1973,
+   "artist": "Муслим Магомаев",
+   "title": "Луч солнца золотого",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "z4FS-23pzGQ"
+    },
+    {
+     "type": "rutube",
+     "id": "a5363ec7128c21095eb5ac2891df4cc2"
+    }
+   ]
+  },
+  {
+   "code": "24813516",
+   "card": 34,
+   "year": 1969,
+   "artist": "Олег Анофриев",
+   "title": "Песенка друзей",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Nc2G6-_pM4Y"
+    },
+    {
+     "type": "rutube",
+     "id": "0fa5503af2000490990a81c020953347"
+    }
+   ]
+  },
+  {
+   "code": "19758894",
+   "card": 35,
+   "year": 1968,
+   "artist": "Юрий Никулин",
+   "title": "Песня про зайцев",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Y3N8PX-EpfM"
+    },
+    {
+     "type": "rutube",
+     "id": "0423fff41a98abcfdd1b9e5c3807ca7d"
+    }
+   ]
+  },
+  {
+   "code": "82115861",
+   "card": 36,
+   "year": 1962,
+   "artist": "Людмила Зыкина",
+   "title": "Течёт река Волга",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dYz5c8KphJQ"
+    },
+    {
+     "type": "rutube",
+     "id": "dc69978bec7ba91f3225a4cee41988d6"
+    }
+   ]
+  },
+  {
+   "code": "81156217",
+   "card": 37,
+   "year": 1964,
+   "artist": "Муслим Магомаев",
+   "title": "Королева красоты",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QfDtzencpgg"
+    },
+    {
+     "type": "rutube",
+     "id": "62b7257570ac0c3b1a0104350184af72"
+    }
+   ]
+  },
+  {
+   "code": "78282774",
+   "card": 38,
+   "year": 1967,
+   "artist": "Булат Окуджава",
+   "title": "Союз друзей (Возьмёмся за руки, друзья)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "aYHM7-11dr0"
+    },
+    {
+     "type": "rutube",
+     "id": "d93853ef07bc302ad4094c36df1dd162"
+    }
+   ]
+  },
+  {
+   "code": "61740482",
+   "card": 39,
+   "year": 1971,
+   "artist": "Юрий Антонов",
+   "title": "Для меня нет тебя прекрасней",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Od-a8mlOIZk"
+    },
+    {
+     "type": "rutube",
+     "id": "d78e8d2681af18ae9e93b04e804bd6a9"
+    }
+   ]
+  },
+  {
+   "code": "97285735",
+   "card": 40,
+   "year": 1969,
+   "artist": "Василий Ливанов",
+   "title": "Песенка крокодила Гены",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "K0Xoy6hZkq4"
+    },
+    {
+     "type": "rutube",
+     "id": "77ab7288d9989d52c0f63661bb469782"
+    }
+   ]
+  },
+  {
+   "code": "31007919",
+   "card": 41,
+   "year": 1976,
+   "artist": "Александр Градский",
+   "title": "Как молоды мы были",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Y2PLYG1tVXs"
+    },
+    {
+     "type": "rutube",
+     "id": "f820797503883913ff13aa992dd9155a"
+    }
+   ]
+  },
+  {
+   "code": "81653717",
+   "card": 42,
+   "year": 1973,
+   "artist": "Нина Бродская",
+   "title": "Звенит январская вьюга",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2QdBGUHV0uA"
+    },
+    {
+     "type": "rutube",
+     "id": "92542be344d0a26f2c35cf79a2afc614"
+    }
+   ]
+  },
+  {
+   "code": "76153410",
+   "card": 43,
+   "year": 1979,
+   "artist": "Олег Митяев",
+   "title": "Как здорово, что все мы здесь сегодня собрались",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kDCKRKMhNxU"
+    },
+    {
+     "type": "rutube",
+     "id": "ae13afdee15716d52ff69a40110b4c9a"
+    }
+   ]
+  },
+  {
+   "code": "39230877",
+   "card": 44,
+   "year": 1973,
+   "artist": "Анна Герман",
+   "title": "Надежда",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "SBiEK7hqX7Y"
+    },
+    {
+     "type": "rutube",
+     "id": "37d495c2a0fb4e99130e3fc5b0dcfc81"
+    }
+   ]
+  },
+  {
+   "code": "42147168",
+   "card": 45,
+   "year": 1973,
+   "artist": "Олег Анофриев",
+   "title": "Есть только миг",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "BoFyLNR-XDs"
+    },
+    {
+     "type": "rutube",
+     "id": "63903a4232089f9f9f1f817b78eed2bd"
+    }
+   ]
+  },
+  {
+   "code": "35741229",
+   "card": 46,
+   "year": 1973,
+   "artist": "Юрий Визбор",
+   "title": "Милая моя",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "uaQx4o8kmLM"
+    },
+    {
+     "type": "rutube",
+     "id": "fc6566c57e1f5ef2687f94008d999793"
+    }
+   ]
+  },
+  {
+   "code": "70723015",
+   "card": 47,
+   "year": 1979,
+   "artist": "Юрий Антонов",
+   "title": "Анастасия",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "sA-y8YnH2JQ"
+    },
+    {
+     "type": "rutube",
+     "id": "5dc873929b090743b3bd70a244659a9a"
+    }
+   ]
+  },
+  {
+   "code": "59588308",
+   "card": 48,
+   "year": 1980,
+   "artist": "Большой детский хор",
+   "title": "Крылатые качели",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YhCFQYe3DCo"
+    },
+    {
+     "type": "rutube",
+     "id": "31ff41c7b00f60a602e15574179fc452"
+    }
+   ]
+  },
+  {
+   "code": "35939342",
+   "card": 49,
+   "year": 1975,
+   "artist": "Алла Пугачёва",
+   "title": "Арлекино",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "HQlCQoDQvVw"
+    },
+    {
+     "type": "rutube",
+     "id": "01ed443d454f176e04f5cee7219236f8"
+    }
+   ]
+  },
+  {
+   "code": "32766520",
+   "card": 50,
+   "year": 1976,
+   "artist": "Песняры",
+   "title": "Вологда",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "wfMtyq3XWD0"
+    },
+    {
+     "type": "rutube",
+     "id": "6da14595f50b0bf5abcada084306406a"
+    }
+   ]
+  },
+  {
+   "code": "69679405",
+   "card": 51,
+   "year": 1972,
+   "artist": "Владимир Высоцкий",
+   "title": "Кони привередливые",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "vA0aWBGqTR4"
+    },
+    {
+     "type": "rutube",
+     "id": "14abb511b2c6472a70847c041a495972"
+    }
+   ]
+  },
+  {
+   "code": "81969908",
+   "card": 52,
+   "year": 1976,
+   "artist": "Алла Пугачёва",
+   "title": "Мне нравится, что вы больны не мной",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kRGgwQ2x8JE"
+    },
+    {
+     "type": "rutube",
+     "id": "456d555f5dccc9daa1379e61fd151c1d"
+    }
+   ]
+  },
+  {
+   "code": "78706025",
+   "card": 53,
+   "year": 1976,
+   "artist": "Сергей Никитин",
+   "title": "Если у вас нету тёти",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Ai_v_0LT2L0"
+    },
+    {
+     "type": "rutube",
+     "id": "59284a6d85d207057e5a3ee4e0141a83"
+    }
+   ]
+  },
+  {
+   "code": "23740766",
+   "card": 54,
+   "year": 1979,
+   "artist": "Машина времени",
+   "title": "Поворот",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "pz97EyhDibU"
+    },
+    {
+     "type": "rutube",
+     "id": "4313e01a6c6a489f09c058b3d34cb023"
+    }
+   ]
+  },
+  {
+   "code": "61155509",
+   "card": 55,
+   "year": 1971,
+   "artist": "Константин Никольский",
+   "title": "Музыкант",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "XveeOKqOdfI"
+    },
+    {
+     "type": "rutube",
+     "id": "6535a78062872dfe5da819c862584f65"
+    }
+   ]
+  },
+  {
+   "code": "79252783",
+   "card": 56,
+   "year": 1988,
+   "artist": "Кино",
+   "title": "Группа крови",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xtxjm7ciwmc"
+    },
+    {
+     "type": "rutube",
+     "id": "3e9572f3f4de61cf31a874ef9f62b0a6"
+    }
+   ]
+  },
+  {
+   "code": "29917464",
+   "card": 57,
+   "year": 1987,
+   "artist": "Кино",
+   "title": "Хочу перемен",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "-vdfEZwPd3M"
+    },
+    {
+     "type": "rutube",
+     "id": "e221983c8ec1e05622dda7795ad5445c"
+    }
+   ]
+  },
+  {
+   "code": "28002321",
+   "card": 58,
+   "year": 1989,
+   "artist": "Кино",
+   "title": "Звезда по имени Солнце",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6MagMrsw3O4"
+    },
+    {
+     "type": "rutube",
+     "id": "c304430a3664e5a043e114d671a9aed3"
+    }
+   ]
+  },
+  {
+   "code": "77560667",
+   "card": 59,
+   "year": 1987,
+   "artist": "Наутилус Помпилиус",
+   "title": "Я хочу быть с тобой",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VcGJl9iF5Gs"
+    },
+    {
+     "type": "rutube",
+     "id": "f9222aa1f00a3f0e04ec1a5040ee4375"
+    }
+   ]
+  },
+  {
+   "code": "19422345",
+   "card": 60,
+   "year": 1985,
+   "artist": "Наутилус Помпилиус",
+   "title": "Гудбай, Америка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "20MeiEazZvQ"
+    },
+    {
+     "type": "rutube",
+     "id": "56aaa7d07884150e2b43b004d6ed3483"
+    }
+   ]
+  },
+  {
+   "code": "91895079",
+   "card": 61,
+   "year": 1987,
+   "artist": "Аквариум",
+   "title": "Город золотой",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0Oe-n8f2Xv8"
+    },
+    {
+     "type": "rutube",
+     "id": "727124d0dfa0b95cbd0b63d78ac2d149"
+    }
+   ]
+  },
+  {
+   "code": "27786277",
+   "card": 62,
+   "year": 1981,
+   "artist": "Николай Караченцов и Елена Шанина",
+   "title": "Я тебя никогда не забуду",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "XMikiIm6VmM"
+    },
+    {
+     "type": "rutube",
+     "id": "acd75cba1bcd1c9ac9444c25939437c2"
+    }
+   ]
+  },
+  {
+   "code": "94022287",
+   "card": 63,
+   "year": 1987,
+   "artist": "Алиса",
+   "title": "Красное на чёрном",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "skslJ5_Z54U"
+    },
+    {
+     "type": "rutube",
+     "id": "e48aaabc00b5511ef9bdbc26996cfc1d"
+    }
+   ]
+  },
+  {
+   "code": "59027911",
+   "card": 64,
+   "year": 1988,
+   "artist": "Ласковый май",
+   "title": "Белые розы",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CTpyz63q-6c"
+    },
+    {
+     "type": "rutube",
+     "id": "1b9b9204532c049e75955a8795edc621"
+    }
+   ]
+  },
+  {
+   "code": "41286752",
+   "card": 65,
+   "year": 1982,
+   "artist": "Алла Пугачёва",
+   "title": "Миллион алых роз",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "tXfQxidhVEg"
+    },
+    {
+     "type": "rutube",
+     "id": "7825e91b82413ebf34977ba8ce6ad14b"
+    }
+   ]
+  },
+  {
+   "code": "11447640",
+   "card": 66,
+   "year": 1982,
+   "artist": "Юрий Антонов",
+   "title": "Двадцать лет спустя",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "XQbC19ugROo"
+    },
+    {
+     "type": "rutube",
+     "id": "c342c01aef68a3a08c3a4bd4190a24c0"
+    }
+   ]
+  },
+  {
+   "code": "96930090",
+   "card": 67,
+   "year": 1983,
+   "artist": "Земляне",
+   "title": "Трава у дома",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "iPIiMvyO-SQ"
+    },
+    {
+     "type": "rutube",
+     "id": "53ccbc3caee80f218d06865446e71d83"
+    }
+   ]
+  },
+  {
+   "code": "70236899",
+   "card": 68,
+   "year": 1985,
+   "artist": "Большой детский хор",
+   "title": "Прекрасное далёко",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9FU3C7vh1jI"
+    },
+    {
+     "type": "rutube",
+     "id": "b2f7429183c8fbc63fede2a9ce0f58df"
+    }
+   ]
+  },
+  {
+   "code": "92492226",
+   "card": 69,
+   "year": 1988,
+   "artist": "Гражданская оборона",
+   "title": "Всё идёт по плану",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "99LB0hGGxCo"
+    },
+    {
+     "type": "rutube",
+     "id": "a4b05b634ddd9ad196b8094e74e4e8b3"
+    }
+   ]
+  },
+  {
+   "code": "71338772",
+   "card": 70,
+   "year": 1988,
+   "artist": "Крематорий",
+   "title": "Безобразная Эльза",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YJO4-aa6PCI"
+    },
+    {
+     "type": "rutube",
+     "id": "3b707ca4cf40797114c75eb5c8075016"
+    }
+   ]
+  },
+  {
+   "code": "51041065",
+   "card": 71,
+   "year": 1990,
+   "artist": "Кино",
+   "title": "Кукушка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "B1Nx3SU2izA"
+    },
+    {
+     "type": "rutube",
+     "id": "ade4dab0bee7e6cb325826bc71f8755a"
+    }
+   ]
+  },
+  {
+   "code": "50555612",
+   "card": 72,
+   "year": 1992,
+   "artist": "ДДТ",
+   "title": "Что такое осень",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "LvaYk-phy14"
+    },
+    {
+     "type": "rutube",
+     "id": "0146f526c582341737cc702885b88b65"
+    }
+   ]
+  },
+  {
+   "code": "88857645",
+   "card": 73,
+   "year": 1995,
+   "artist": "ДДТ",
+   "title": "Это всё",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "uZ3hm4GfVrQ"
+    },
+    {
+     "type": "rutube",
+     "id": "295a6aeee8abbeaf56ef4f948985f0cc"
+    }
+   ]
+  },
+  {
+   "code": "50523521",
+   "card": 74,
+   "year": 1997,
+   "artist": "Кипелов и Маврин",
+   "title": "Я свободен",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QXDRPtufEbA"
+    },
+    {
+     "type": "rutube",
+     "id": "2fbeeb29d70119c30125d74ba0adcfe6"
+    }
+   ]
+  },
+  {
+   "code": "84073075",
+   "card": 75,
+   "year": 1994,
+   "artist": "Любэ",
+   "title": "Конь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "LQDayLAfAHs"
+    },
+    {
+     "type": "rutube",
+     "id": "0d67730210259c746bfc82e78402cbb6"
+    }
+   ]
+  },
+  {
+   "code": "37810657",
+   "card": 76,
+   "year": 1998,
+   "artist": "Михаил Круг",
+   "title": "Владимирский централ",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5a4ADLZrEU0"
+    },
+    {
+     "type": "rutube",
+     "id": "b84b1173618e2f0ce9afeb64d5a6c95f"
+    }
+   ]
+  },
+  {
+   "code": "18678718",
+   "card": 77,
+   "year": 1999,
+   "artist": "Земфира",
+   "title": "Ариведерчи",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "llja-5fmVJk"
+    },
+    {
+     "type": "rutube",
+     "id": "81d91f1c9cb31ee285ee63cbc1901418"
+    }
+   ]
+  },
+  {
+   "code": "54784420",
+   "card": 78,
+   "year": 1997,
+   "artist": "Мумий Тролль",
+   "title": "Утекай",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Ok1-XYV3k60"
+    },
+    {
+     "type": "rutube",
+     "id": "0347ec5fd19bf360359d93ec3115c42f"
+    }
+   ]
+  },
+  {
+   "code": "86917556",
+   "card": 79,
+   "year": 1990,
+   "artist": "Чайф",
+   "title": "Никто не услышит (Ой-йо)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Bukg9rxUq3g"
+    },
+    {
+     "type": "rutube",
+     "id": "4d5988b471d66b0eb569d9b70c909a14"
+    }
+   ]
+  },
+  {
+   "code": "46434979",
+   "card": 80,
+   "year": 1994,
+   "artist": "Браво",
+   "title": "Дорога в облака",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VyS9GKNUsWI"
+    },
+    {
+     "type": "rutube",
+     "id": "7f160157c2445af760d0184f43a319b3"
+    }
+   ]
+  },
+  {
+   "code": "47619452",
+   "card": 81,
+   "year": 1996,
+   "artist": "Неприкасаемые",
+   "title": "Напои меня водой",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "GmpMZozMLb4"
+    },
+    {
+     "type": "rutube",
+     "id": "9dd8bc45d8303b33ead4fc2405bde0a4"
+    }
+   ]
+  },
+  {
+   "code": "55279046",
+   "card": 82,
+   "year": 1997,
+   "artist": "Машина времени",
+   "title": "Однажды мир прогнётся под нас",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "THwPZNo4dy0"
+    },
+    {
+     "type": "rutube",
+     "id": "80813adb3edfb1cfe61c882a9e53b06d"
+    }
+   ]
+  },
+  {
+   "code": "23229608",
+   "card": 83,
+   "year": 1996,
+   "artist": "Иванушки International",
+   "title": "Тучи",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "X5Z9-4JV99c"
+    },
+    {
+     "type": "rutube",
+     "id": "435010bb4f7a0e70f8d848a0acf4aea9"
+    }
+   ]
+  },
+  {
+   "code": "33889711",
+   "card": 84,
+   "year": 1997,
+   "artist": "Алла Пугачёва",
+   "title": "Позови меня с собой",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "lzqHF2pUKBA"
+    },
+    {
+     "type": "rutube",
+     "id": "221c92eb815703da91de5b054715e75e"
+    }
+   ]
+  },
+  {
+   "code": "11812446",
+   "card": 85,
+   "year": 1998,
+   "artist": "Белый орёл",
+   "title": "Как упоительны в России вечера",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fkuYyIYbQXs"
+    },
+    {
+     "type": "rutube",
+     "id": "ce0578088b7e83b188a276c53ccc575c"
+    }
+   ]
+  },
+  {
+   "code": "51755106",
+   "card": 86,
+   "year": 2002,
+   "artist": "Би-2 и Юлия Чичерина",
+   "title": "Мой рок-н-ролл",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8Qfb6G05oqo"
+    },
+    {
+     "type": "rutube",
+     "id": "7aa9ca85730ab7448f975df887a2144b"
+    }
+   ]
+  },
+  {
+   "code": "92911822",
+   "card": 87,
+   "year": 2002,
+   "artist": "Григорий Лепс",
+   "title": "Рюмка водки на столе",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ggq_Zw-IRDQ"
+    },
+    {
+     "type": "rutube",
+     "id": "ab2e38afd7d82ecf2b8fd6e6719e197e"
+    }
+   ]
+  },
+  {
+   "code": "54585527",
+   "card": 88,
+   "year": 2004,
+   "artist": "Дельфин",
+   "title": "Весна",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "P47V4SASwGc"
+    },
+    {
+     "type": "rutube",
+     "id": "3f9291ce6dea1d5b435c2797c4fe9955"
+    }
+   ]
+  },
+  {
+   "code": "72137300",
+   "card": 89,
+   "year": 2002,
+   "artist": "Каста",
+   "title": "Вокруг шум",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8zHjanBzZt8"
+    },
+    {
+     "type": "rutube",
+     "id": "f97b5eec01cba9c875e50f7dc1b3b1df"
+    }
+   ]
+  },
+  {
+   "code": "13915494",
+   "card": 90,
+   "year": 2001,
+   "artist": "t.A.T.u.",
+   "title": "Нас не догонят",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_djms7Knbos"
+    },
+    {
+     "type": "rutube",
+     "id": "89bfdd0dc447194f80469fbfcfbf2c60"
+    }
+   ]
+  },
+  {
+   "code": "79427573",
+   "card": 91,
+   "year": 2004,
+   "artist": "Звери",
+   "title": "Районы-кварталы",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1EozE3URh-8"
+    },
+    {
+     "type": "rutube",
+     "id": "5cbba111ba5d6c4ca0aad7097a755a14"
+    }
+   ]
+  },
+  {
+   "code": "71541933",
+   "card": 92,
+   "year": 2000,
+   "artist": "Би-2",
+   "title": "Полковнику никто не пишет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1u7WN2zBEDc"
+    },
+    {
+     "type": "rutube",
+     "id": "1198946a59b4802a5c0cb47d99c121a3"
+    }
+   ]
+  },
+  {
+   "code": "35972791",
+   "card": 93,
+   "year": 2005,
+   "artist": "Земфира",
+   "title": "Итоги",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "x5SsdA49Uu0"
+    },
+    {
+     "type": "rutube",
+     "id": "24d7807b774c5e152a5dbc681c9ba9b9"
+    }
+   ]
+  },
+  {
+   "code": "52635380",
+   "card": 94,
+   "year": 2003,
+   "artist": "Пелагея",
+   "title": "Ой, то не вечер",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "mMx228QVT3E"
+    },
+    {
+     "type": "rutube",
+     "id": "a0334eb8141bdd095cb2463b4b6495aa"
+    }
+   ]
+  },
+  {
+   "code": "71581880",
+   "card": 95,
+   "year": 2013,
+   "artist": "Земфира",
+   "title": "Жить в твоей голове",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "lfLBb-Q4hlc"
+    },
+    {
+     "type": "rutube",
+     "id": "f05cf66ba6120f1a1548f77378469375"
+    }
+   ]
+  },
+  {
+   "code": "37611348",
+   "card": 96,
+   "year": 2015,
+   "artist": "Oxxxymiron",
+   "title": "Где нас нет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ByEDNOcu7bg"
+    },
+    {
+     "type": "rutube",
+     "id": "35bdb170f0a35c5b379260439795c82a"
+    }
+   ]
+  },
+  {
+   "code": "19284646",
+   "card": 97,
+   "year": 2017,
+   "artist": "Баста",
+   "title": "Сансара",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "aiCL0-U9WxI"
+    },
+    {
+     "type": "rutube",
+     "id": "7b042459e6047d264ee0b6d7e9d8ad29"
+    }
+   ]
+  },
+  {
+   "code": "30028536",
+   "card": 98,
+   "year": 2017,
+   "artist": "Грибы",
+   "title": "Тает лёд",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_FcvmypiHg4"
+    },
+    {
+     "type": "rutube",
+     "id": "1a28f3329d47908e6dd0a041c6a5220b"
+    }
+   ]
+  },
+  {
+   "code": "45180590",
+   "card": 99,
+   "year": 2018,
+   "artist": "Zivert",
+   "title": "Life",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9LtaOKsbhBk"
+    },
+    {
+     "type": "rutube",
+     "id": "1e2275dc8ff0a4d6188aaffc99373e71"
+    }
+   ]
+  },
+  {
+   "code": "61050038",
+   "card": 100,
+   "year": 2022,
+   "artist": "Татьяна Куртукова",
+   "title": "Матушка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "3gCvRrF5SA4"
+    },
+    {
+     "type": "rutube",
+     "id": "6f38049967c8a8609040ad3850b46625"
+    }
+   ]
+  },
+  {
+   "code": "50010356",
+   "card": 101,
+   "year": 2000,
+   "artist": "ВИА Гра",
+   "title": "Попытка № 5",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4HvFuzOP8ys"
+    },
+    {
+     "type": "rutube",
+     "id": "cc5e387db1738d3d7f91d1fea7ea58f3"
+    }
+   ]
+  },
+  {
+   "code": "27356425",
+   "card": 102,
+   "year": 2001,
+   "artist": "Сплин",
+   "title": "Моё сердце",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8sz2kxRxfzM"
+    },
+    {
+     "type": "rutube",
+     "id": "0042c7342b62a38b1564d31348e97011"
+    }
+   ]
+  },
+  {
+   "code": "40508281",
+   "card": 103,
+   "year": 2006,
+   "artist": "МакSим",
+   "title": "Знаешь ли ты",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Q8WJz-DmPVg"
+    },
+    {
+     "type": "rutube",
+     "id": "043053d931e0d7f7e10838d4a7e6813b"
+    }
+   ]
+  },
+  {
+   "code": "12261643",
+   "card": 104,
+   "year": 2011,
+   "artist": "Ёлка",
+   "title": "Прованс",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "mV5xJT7BnzE"
+    },
+    {
+     "type": "rutube",
+     "id": "5e62d3c1b8b83cf7b1d7588f0bb34746"
+    }
+   ]
+  },
+  {
+   "code": "34775434",
+   "card": 105,
+   "year": 2012,
+   "artist": "IOWA",
+   "title": "Улыбайся",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "p6BH7lIoEY0"
+    },
+    {
+     "type": "rutube",
+     "id": "7291b93afbd0e4356209f78349ef497f"
+    }
+   ]
+  },
+  {
+   "code": "47104790",
+   "card": 106,
+   "year": 2012,
+   "artist": "Макс Корж",
+   "title": "Небо поможет нам",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ywiWakhl7Yw"
+    },
+    {
+     "type": "rutube",
+     "id": "fa70ef94ff84e4ccd3d34209b4e9a33d"
+    }
+   ]
+  },
+  {
+   "code": "68866302",
+   "card": 107,
+   "year": 2016,
+   "artist": "Ленинград",
+   "title": "Экспонат",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "et281UHNoOU"
+    },
+    {
+     "type": "rutube",
+     "id": "7b7010fb48f6d2a9cfaf329dc4ce79c3"
+    }
+   ]
+  },
+  {
+   "code": "84102076",
+   "card": 108,
+   "year": 2018,
+   "artist": "Монеточка",
+   "title": "Каждый раз",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qyrDASgwAI8"
+    },
+    {
+     "type": "rutube",
+     "id": "770fb98e127ee2db940585630fd02db3"
+    }
+   ]
+  },
+  {
+   "code": "61456745",
+   "card": 109,
+   "year": 2020,
+   "artist": "Dabro",
+   "title": "Юность",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "aqsgyOhrRMY"
+    },
+    {
+     "type": "rutube",
+     "id": "393d453760ea6e716a68dfc287ba3c1e"
+    }
+   ]
+  },
+  {
+   "code": "64433197",
+   "card": 110,
+   "year": 2022,
+   "artist": "ANNA ASTI",
+   "title": "По барам",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Cf2ASJCa_Iw"
+    },
+    {
+     "type": "rutube",
+     "id": "fb2f2dc10d05ec7802e5ef083dd21eec"
+    }
+   ]
+  },
+  {
+   "code": "55512278",
+   "card": 111,
+   "year": 1991,
+   "artist": "Кар-Мэн",
+   "title": "Лондон, гуд бай",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ylpNEb31k4U"
+    },
+    {
+     "type": "rutube",
+     "id": "e243e2efad395051831c39d060112515"
+    }
+   ]
+  },
+  {
+   "code": "80413473",
+   "card": 112,
+   "year": 1991,
+   "artist": "Технология",
+   "title": "Нажми на кнопку",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0bshk2Ithlk"
+    },
+    {
+     "type": "rutube",
+     "id": "4251bf8defb7a03c730ea12b38edab9d"
+    }
+   ]
+  },
+  {
+   "code": "63083324",
+   "card": 113,
+   "year": 1992,
+   "artist": "Лада Дэнс",
+   "title": "Девочка-ночь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "f9cNNI65PqM"
+    },
+    {
+     "type": "rutube",
+     "id": "0db0b97588aa286332de8900441f3efa"
+    }
+   ]
+  },
+  {
+   "code": "65624744",
+   "card": 114,
+   "year": 1992,
+   "artist": "Наталья Ветлицкая",
+   "title": "Посмотри в глаза",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "hAPVpywbbW0"
+    },
+    {
+     "type": "rutube",
+     "id": "4a9bfb97f144e188a2720665bff1f740"
+    }
+   ]
+  },
+  {
+   "code": "35054785",
+   "card": 115,
+   "year": 1995,
+   "artist": "Лицей",
+   "title": "Осень",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "cGgbQFOK_L4"
+    },
+    {
+     "type": "rutube",
+     "id": "e3bfc211533f041608f5a6e03c13d718"
+    }
+   ]
+  },
+  {
+   "code": "47475016",
+   "card": 116,
+   "year": 1997,
+   "artist": "Шура",
+   "title": "Холодная луна",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "vShihyoTzKY"
+    },
+    {
+     "type": "rutube",
+     "id": "191ef70c1058cc48cc6563c8f2068787"
+    }
+   ]
+  },
+  {
+   "code": "78104670",
+   "card": 117,
+   "year": 2001,
+   "artist": "Руки Вверх",
+   "title": "18 мне уже",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Hxab_Sr132o"
+    },
+    {
+     "type": "rutube",
+     "id": "26e70d3b86a50ac125dd4091f02e8720"
+    }
+   ]
+  },
+  {
+   "code": "22322318",
+   "card": 118,
+   "year": 1998,
+   "artist": "Hi-Fi",
+   "title": "Не дано",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "NQYA0zmBS8o"
+    },
+    {
+     "type": "rutube",
+     "id": "08fc5e0e3423290d96c8e3667da91fb0"
+    }
+   ]
+  },
+  {
+   "code": "51210777",
+   "card": 119,
+   "year": 1999,
+   "artist": "Демо",
+   "title": "Солнышко",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "jYjTijTtlHU"
+    },
+    {
+     "type": "rutube",
+     "id": "3500cf9062f2d72b58da6308ab47e8a9"
+    }
+   ]
+  },
+  {
+   "code": "89557603",
+   "card": 120,
+   "year": 1999,
+   "artist": "Гости из будущего",
+   "title": "Беги от меня",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ujnxQlkGi28"
+    },
+    {
+     "type": "rutube",
+     "id": "98e8b9d4391b3dd297180755c0274702"
+    }
+   ]
+  },
+  {
+   "code": "97370219",
+   "card": 121,
+   "year": 2000,
+   "artist": "Руки Вверх",
+   "title": "Он тебя целует",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "snta79lX9eo"
+    },
+    {
+     "type": "rutube",
+     "id": "c473e7a6459ad4f8a4c6c78af0e2083a"
+    }
+   ]
+  },
+  {
+   "code": "10249673",
+   "card": 122,
+   "year": 2003,
+   "artist": "Корни",
+   "title": "Ты узнаешь её",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "du-zWWpnZSw"
+    },
+    {
+     "type": "rutube",
+     "id": "e3f7919c41d51e63eedd48cda71ad706"
+    }
+   ]
+  },
+  {
+   "code": "43261920",
+   "card": 123,
+   "year": 2003,
+   "artist": "Глюк'oZa",
+   "title": "Невеста",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9P_wHDW2VJY"
+    },
+    {
+     "type": "rutube",
+     "id": "767ce992b8a7790facdbd352e2e29f22"
+    }
+   ]
+  },
+  {
+   "code": "94865532",
+   "card": 124,
+   "year": 2003,
+   "artist": "Валерия",
+   "title": "Часики",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "3rAQLk8zDmY"
+    },
+    {
+     "type": "rutube",
+     "id": "36cc001030dfd171a480451243caa9fe"
+    }
+   ]
+  },
+  {
+   "code": "87561454",
+   "card": 125,
+   "year": 2004,
+   "artist": "Жанна Фриске",
+   "title": "Ла-ла-ла",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "jGzthyk3S0k"
+    },
+    {
+     "type": "rutube",
+     "id": "225d788caefc92fe869354d37610f70e"
+    }
+   ]
+  },
+  {
+   "code": "34225794",
+   "card": 126,
+   "year": 2006,
+   "artist": "Банд'Эрос",
+   "title": "Коламбия Пикчерз не представляет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "z2AmjZbEWgE"
+    },
+    {
+     "type": "rutube",
+     "id": "db2e43fb4b1719449e0390eba3366bf3"
+    }
+   ]
+  },
+  {
+   "code": "56043930",
+   "card": 127,
+   "year": 2006,
+   "artist": "Город 312",
+   "title": "Останусь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4tVriTuoll8"
+    },
+    {
+     "type": "rutube",
+     "id": "ef0021268d27dc0dbb7f05dfc8ed77a0"
+    }
+   ]
+  },
+  {
+   "code": "79453136",
+   "card": 128,
+   "year": 2006,
+   "artist": "Дискотека Авария и Жанна Фриске",
+   "title": "Малинки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dylbA7M3B5Y"
+    },
+    {
+     "type": "rutube",
+     "id": "d4c793e420aea5f824251585babd6d30"
+    }
+   ]
+  },
+  {
+   "code": "10226017",
+   "card": 129,
+   "year": 2008,
+   "artist": "Винтаж",
+   "title": "Плохая девочка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kCbxQpn4Yzo"
+    },
+    {
+     "type": "rutube",
+     "id": "bcb949d3f07cc7f17b2b2dafd8170767"
+    }
+   ]
+  },
+  {
+   "code": "35139630",
+   "card": 130,
+   "year": 2009,
+   "artist": "Нюша",
+   "title": "Вою на луну",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0ozt6NX8uh0"
+    },
+    {
+     "type": "rutube",
+     "id": "b34eef77da08d84a6df69973f15c87d8"
+    }
+   ]
+  }
+ ]
 }
