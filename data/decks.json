@@ -1,3 +1,11 @@
-{"decks":[
- {"id":"1","name":"Колода 1","info":"130 карт · 1922–2022","pdf":"print/hitstar-rus-koloda-1.pdf","ready":true}
-]}
+{
+ "decks": [
+  {
+   "id": "1",
+   "name": "100 лет хитов",
+   "info": "129 карт · 1922–2022",
+   "pdf": "print/hitstar-rus-koloda-1.pdf",
+   "ready": true
+  }
+ ]
+}

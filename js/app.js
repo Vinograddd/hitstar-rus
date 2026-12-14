@@ -144,7 +144,7 @@
   var countedSong = null;
   function onPlaying() {
     if (!state.playing) shineBadge();
-    if (song && song !== countedSong) { countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
+    if (song && song !== countedSong) { if (!countedSong) playedMine(); countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
     state.playing = true; state.rewinding = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
@@ -310,7 +310,7 @@
   function showSong(s, auto) {
     song = s; srcIdx = 0;
     els.cardInfo.innerHTML = '<div></div><div></div>';
-    els.cardInfo.children[0].textContent = (s.deck || deckName || 'Колода 1').replace(/\s*\(.*\)/, '');
+    els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = 'Карта ' + s.card;
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
@@ -579,6 +579,20 @@
       draw();
     }).catch(function () {});
   })();
+
+
+  /* ---------- «Пройдено»: сколько игр сыграно (GoatCounter, обновляется раз в ~4 часа) ---------- */
+  var playedBase = null, playedPlus = 0;
+  function playedShow() {
+    var el = $('playedN'); if (!el) return;
+    if (playedBase === null) { el.textContent = playedPlus ? String(playedPlus) : '—'; return; }
+    el.textContent = String(playedBase + playedPlus).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  }
+  function playedMine() { playedPlus = 1; playedShow(); }
+  fetch('https://vinograddd.goatcounter.com/counter/' + encodeURIComponent('igra-pesnya') + '.json', { cache: 'no-cache' })
+    .then(function (r) { if (r.status === 404) return { count: '0' }; if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) { var n = parseInt(String(d.count || '0').replace(/\D/g, ''), 10); playedBase = isNaN(n) ? 0 : n; playedShow(); })
+    .catch(function () { playedShow(); });
 
   /* ---------- старт ---------- */
   render();

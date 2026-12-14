@@ -1,5 +1,6 @@
 {
- "deck": "Колода 1",
+ "deck": "100 лет хитов",
+ "deck_no": 1,
  "songs": [
   {
    "code": "40069524",
@@ -1673,23 +1674,6 @@
     {
      "type": "rutube",
      "id": "1e2275dc8ff0a4d6188aaffc99373e71"
-    }
-   ]
-  },
-  {
-   "code": "61050038",
-   "card": 100,
-   "year": 2022,
-   "artist": "Татьяна Куртукова",
-   "title": "Матушка",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "3gCvRrF5SA4"
-    },
-    {
-     "type": "rutube",
-     "id": "6f38049967c8a8609040ad3850b46625"
     }
    ]
   },

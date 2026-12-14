@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 BASE = 'https://vinograddd.github.io/hitstar-rus/?c='
 deck = json.load(open('data/songs.json', encoding='utf-8'))
 songs = sorted(deck['songs'], key=lambda s: s['card'])
-DECK_NO = ''.join(ch for ch in deck.get('deck', '1') if ch.isdigit()) or '1'
+DECK_NO = str(deck.get('deck_no', '1'))  # номер колоды на картах (название колоды может содержать цифры)
 OUT = sys.argv[1] if len(sys.argv) > 1 else f'print/hitstar-rus-koloda-{DECK_NO}.pdf'
 CARD_MM = 60  # сторона карты в мм (дизайн нарисован на 65 мм и масштабируется)
 Z = CARD_MM / 65
