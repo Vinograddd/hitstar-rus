@@ -141,8 +141,10 @@
     var b = document.querySelector('.badge'); if (!b) return;
     b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
   }
+  var countedSong = null;
   function onPlaying() {
     if (!state.playing) shineBadge();
+    if (song && song !== countedSong) { countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
     state.playing = true; state.rewinding = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
@@ -565,6 +567,7 @@
         a.href = d.pdf; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
       });
+      if (window.hsCount) hsCount('skachan-pdf', 'Скачан PDF: ' + d.name);
       ttl.textContent = d.name + ' — PDF скачивается';
       key.classList.add('down', 'done'); toast.classList.add('on');
       clearTimeout(doneTimer);

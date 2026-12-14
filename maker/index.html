@@ -259,11 +259,14 @@ details{margin-top:10px}summary{cursor:pointer;color:#c9bb9c;font-size:15px}
     }
     var pr = $('print'); pr.innerHTML = html;
     pr.style.cssText = 'display:block;position:absolute;left:-99999px;top:0'; fit(pr); pr.style.cssText = '';
+    if (window.hsCount) hsCount('masterskaya-pechat', 'Мастерская: печать карт');
     setTimeout(function () { window.print(); }, 150);
   });
 
   load(); $('deckName').value = data.deck || ''; draw();
 })();
 </script>
+<script>window.goatcounter={path:function(p){return p.split("?")[0]}};window.hsCount=function(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};</script>
+<script data-goatcounter="https://vinograddd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
