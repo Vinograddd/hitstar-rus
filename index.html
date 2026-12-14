@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612112210">
+<link rel="stylesheet" href="css/style.css?v=202612142030">
 </head>
 <body>
 <div id="stage">
@@ -17,7 +17,10 @@
   <div class="panel">
 
     <div class="head">
-      <div class="deckinfo" id="cardInfo"><div>Вставьте</div><div>кассету</div></div>
+      <div class="lhead">
+        <button class="pdfkey" id="pdfKey" type="button" aria-label="Скачать карты для печати" aria-haspopup="true" aria-expanded="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v11a2 2 0 0 0 2 2h11"/><path d="M13.5 6.5v6M11 10l2.5 2.5L16 10"/></svg></span><span class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <div class="deckinfo" id="cardInfo"><div>Вставьте</div><div>кассету</div></div>
+      </div>
       <div class="badge"><div class="n">Hitstar RUS</div><div class="by">by Igor Ales</div></div>
       <div class="lcd" aria-live="off">
         <div class="lcd-top"><span id="status">Стоп</span><span>макс 2:00</span></div>
@@ -25,7 +28,14 @@
       </div>
     </div>
 
+    <div class="pdfmenu" id="pdfMenu" role="dialog" aria-label="Карты для печати" hidden>
+      <div class="pm-title">Карты для печати</div>
+      <div class="pm-list" id="pdfList" role="radiogroup"></div>
+      <button class="pm-go" id="pdfGo" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="13" rx="2"/><path d="M4 7v11a2 2 0 0 0 2 2h11"/><path d="M13.5 6.5v6M11 10l2.5 2.5L16 10"/></svg><span>Скачать PDF</span></button>
+    </div>
+
     <div class="bay">
+      <div class="dltoast" id="dlToast" role="status" aria-live="polite"><i aria-hidden="true"></i><span><b id="dlTitle"></b><br><small>Файл появится в «Загрузках» телефона</small></span></div>
       <div class="cam" id="cam">
         <video id="camVideo" playsinline muted></video>
         <div class="rec"><i aria-hidden="true"></i>Камера</div>
@@ -119,6 +129,6 @@
 </div>
 </div>
 <script src="js/jsQR.js?v=1"></script>
-<script src="js/app.js?v=202612112210"></script>
+<script src="js/app.js?v=202612142030"></script>
 </body>
 </html>

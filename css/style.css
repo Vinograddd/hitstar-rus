@@ -154,3 +154,38 @@ button{-webkit-user-select:none;user-select:none}
 .head .badge .n{font-size:12px;letter-spacing:2.5px}
 .head .badge .by{font-size:9px}
 .keys + .keys{margin-top:10px}
+
+/* кнопка «карты для печати» слева в шапке */
+.panel{position:relative}
+.lhead{display:flex;align-items:center;gap:7px;min-width:0}
+.lhead .deckinfo{white-space:nowrap;letter-spacing:1px;font-size:11px;min-width:0;overflow:hidden}
+.pdfkey{position:relative;flex:none;width:30px;height:28px;padding:0;border:none;border-radius:3px 3px 5px 5px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;color:#3a3733;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 4px 0 #4f4c47,0 5px 7px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .07s,box-shadow .07s}
+.pdfkey::before{content:"";position:absolute;inset:-9px}
+.pdfkey:active,.pdfkey.down{transform:translateY(3px);box-shadow:0 1px 0 #4f4c47,0 2px 4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.pdfkey .ic,.pdfkey .ok{display:inline-flex}.pdfkey .ok{display:none}.pdfkey.done .ok{display:inline-flex}.pdfkey.done .ic{display:none}
+.pdfmenu{position:absolute;left:10px;top:66px;z-index:40;width:236px;box-sizing:border-box;background:#f3ecdc;color:#2a2622;border-radius:6px;padding:10px 12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.7)}
+.pdfmenu[hidden]{display:none}
+.pdfmenu::before{content:"";position:absolute;left:14px;top:-7px;width:14px;height:14px;background:#f3ecdc;transform:rotate(45deg)}
+.pm-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#6d6455;padding:0 6px 4px}
+.pm-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 6px;border:none;border-bottom:1px solid #d9cdb2;background:none;font-family:inherit;color:inherit;text-align:left;cursor:pointer}
+.pm-item[disabled]{opacity:.45;cursor:default}
+.pm-item .rd{width:16px;height:16px;border-radius:50%;border:2px solid #3a3733;display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+.pm-item[aria-checked="true"] .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:#b8323a}
+.pm-item b{font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.pm-item small{display:block;font-size:11px;color:#6d6455}
+.pm-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:40px;margin-top:12px;border:none;border-radius:3px 3px 5px 5px;font-family:inherit;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#3a3733;cursor:pointer;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 4px 0 #4f4c47,0 5px 7px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+.pm-go:active{transform:translateY(3px);box-shadow:0 1px 0 #4f4c47,inset 0 1px 0 rgba(255,255,255,.6)}
+.dltoast{position:absolute;left:10px;right:10px;top:10px;z-index:20;display:flex;align-items:center;gap:10px;background:#f3ecdc;color:#2a2622;border-radius:4px;padding:9px 12px;box-shadow:0 6px 16px rgba(0,0,0,.7);line-height:1.3;transform:translateY(-130%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}
+.dltoast.on{transform:none;opacity:1}
+.dltoast i{width:6px;align-self:stretch;background:repeating-linear-gradient(180deg,#b8323a 0 4px,#f3ecdc 4px 7px);border-radius:2px}
+.dltoast b{font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.dltoast small{font-size:11px;color:#6d6455}
+
+/* блик на латунной табличке: сам по себе раз в 8 с и при старте песни */
+.badge{position:relative;overflow:hidden}
+.badge::after,.badge::before{content:"";position:absolute;top:-2px;bottom:-2px;width:45%;left:-70%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-20deg);pointer-events:none}
+.badge::after{animation:badgeShine 8s ease-in-out 2s infinite}
+.badge.flash::before{animation:badgeFlash .9s ease-in-out}
+@keyframes badgeShine{0%,85%{left:-70%}100%{left:140%}}
+@keyframes badgeFlash{from{left:-70%}to{left:140%}}
+@media (prefers-reduced-motion:reduce){.badge::after,.badge.flash::before{animation:none}}

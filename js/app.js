@@ -137,7 +137,12 @@
 
   /* --- общие события от любого источника --- */
   var cur = null;                 // адаптер текущего источника
+  function shineBadge() {
+    var b = document.querySelector('.badge'); if (!b) return;
+    b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
+  }
   function onPlaying() {
+    if (!state.playing) shineBadge();
     state.playing = true; state.rewinding = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
@@ -498,6 +503,53 @@
     if (r && r.data && handleText(r.data)) return;
     scanLoop = setTimeout(scanFrame, 150);
   }
+
+  /* ---------- карты для печати (PDF) ---------- */
+  (function () {
+    var key = $('pdfKey'), menu = $('pdfMenu'), list = $('pdfList'), go = $('pdfGo'),
+        toast = $('dlToast'), ttl = $('dlTitle');
+    if (!key) return;
+    var decks = [], pick = null, doneTimer = null;
+    function draw() {
+      list.innerHTML = '';
+      decks.forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pm-item'; b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', d === pick ? 'true' : 'false');
+        if (!d.ready) b.disabled = true;
+        var rd = document.createElement('span'); rd.className = 'rd';
+        var tx = document.createElement('span');
+        var nm = document.createElement('b'); nm.textContent = d.name;
+        var inf = document.createElement('small'); inf.textContent = d.ready ? (d.info || '') : 'в работе';
+        tx.appendChild(nm); tx.appendChild(inf); b.appendChild(rd); b.appendChild(tx);
+        b.addEventListener('click', function () { pick = d; draw(); });
+        list.appendChild(b);
+      });
+    }
+    function open(v) {
+      menu.hidden = !v; key.classList.toggle('down', v);
+      key.setAttribute('aria-expanded', v ? 'true' : 'false');
+    }
+    key.addEventListener('click', function (e) { e.stopPropagation(); if (!key.classList.contains('done')) open(menu.hidden); });
+    menu.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.addEventListener('click', function () { if (!menu.hidden) open(false); });
+    go.addEventListener('click', function () {
+      if (!pick || !pick.ready) return;
+      var a = document.createElement('a');
+      a.href = pick.pdf; a.download = pick.pdf.split('/').pop();
+      document.body.appendChild(a); a.click(); a.remove();
+      open(false);
+      ttl.textContent = pick.name + ' — PDF скачивается';
+      key.classList.add('down', 'done'); toast.classList.add('on');
+      clearTimeout(doneTimer);
+      doneTimer = setTimeout(function () { toast.classList.remove('on'); key.classList.remove('down', 'done'); }, 3500);
+    });
+    fetch('data/decks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      decks = d.decks || [];
+      decks.some(function (x) { if (x.ready) { pick = x; return true; } return false; });
+      draw();
+    }).catch(function () {});
+  })();
 
   /* ---------- старт ---------- */
   render();
