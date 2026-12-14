@@ -528,7 +528,17 @@
         list.appendChild(b);
       });
     }
+    /* PDF заранее загружаем в память: тогда телефон сохраняет его как файл, а не открывает просмотр */
+    var blobs = {};
+    function getBlob(d) {
+      if (!blobs[d.pdf]) blobs[d.pdf] = fetch(d.pdf).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) { return new Blob([b], { type: 'application/octet-stream' }); })
+        .catch(function (e) { delete blobs[d.pdf]; throw e; });
+      return blobs[d.pdf];
+    }
+    var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     function open(v) {
+      if (v && pick && pick.ready) getBlob(pick).catch(function () {});
       menu.hidden = !v; key.classList.toggle('down', v);
       key.setAttribute('aria-expanded', v ? 'true' : 'false');
     }
@@ -537,11 +547,25 @@
     document.addEventListener('click', function () { if (!menu.hidden) open(false); });
     go.addEventListener('click', function () {
       if (!pick || !pick.ready) return;
-      var a = document.createElement('a');
-      a.href = pick.pdf; a.download = pick.pdf.split('/').pop();
-      document.body.appendChild(a); a.click(); a.remove();
+      var d = pick, name = d.pdf.split('/').pop();
       open(false);
-      ttl.textContent = pick.name + ' — PDF скачивается';
+      getBlob(d).then(function (blob) {
+        var file = null;
+        try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
+        /* iPhone: системное меню «Поделиться» → «Сохранить в Файлы» */
+        if (isIOS && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          return navigator.share({ files: [file], title: d.name }).catch(function () {});
+        }
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      }).catch(function () {
+        var a = document.createElement('a');
+        a.href = d.pdf; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+      ttl.textContent = d.name + ' — PDF скачивается';
       key.classList.add('down', 'done'); toast.classList.add('on');
       clearTimeout(doneTimer);
       doneTimer = setTimeout(function () { toast.classList.remove('on'); key.classList.remove('down', 'done'); }, 3500);
