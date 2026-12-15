@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Собирает PDF колоды для домашней ч/б печати (A4, 12 карт 65x65 мм, двусторонний).
 Запуск из корня репозитория:  python3 _tools/make_pdf.py
+Другая колода:  DATA=data/songs-2.json python3 _tools/make_pdf.py
+Если у песен есть поле film, оборот рисуется «киноплёнкой» с названием фильма.
 Нужно: pip install qrcode playwright; шрифты Oswald и PT Serif установлены в системе."""
-import json, html, qrcode, sys
+import json, html, qrcode, sys, os
 from qrcode.image.svg import SvgPathImage
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://vinograddd.github.io/hitstar-rus/?c='
-deck = json.load(open('data/songs.json', encoding='utf-8'))
+deck = json.load(open(os.environ.get('DATA', 'data/songs.json'), encoding='utf-8'))
 songs = sorted(deck['songs'], key=lambda s: s['card'])
 DECK_NO = str(deck.get('deck_no', '1'))  # номер колоды на картах (название колоды может содержать цифры)
 OUT = sys.argv[1] if len(sys.argv) > 1 else f'print/hitstar-rus-koloda-{DECK_NO}.pdf'
@@ -37,8 +39,19 @@ def front(s):
 <svg class="qr" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path d="{d}"/></svg>
 <div class="ft">КОЛОДА {DECK_NO} · № {s['card']}</div></div></div>'''
 
+def vperf(n=8):
+    st = 100 / n
+    return ('<svg class="vp" viewBox="0 0 10 100" preserveAspectRatio="none">' +
+            ''.join(f'<rect x="2.6" y="{i*st+st*.22:.2f}" width="4.8" height="{st*.56:.2f}" rx="1" fill="#fff"/>' for i in range(n)) + '</svg>')
+
 def back(s):
     e = html.escape
+    if s.get('film'):
+        return f'''<div class="c b fm"><div class="side l">{vperf()}</div><div class="side r">{vperf()}</div>
+<div class="ar fit" data-max="2">{e(s['artist'])}</div>
+<div class="yr"><i></i><span>{s['year']}</span><i></i></div>
+<div class="ti fit" data-max="2">«{e(s['title'])}»</div>
+<div class="fl fit" data-max="2"><b>{e(s.get('film_kind','к/ф'))}</b> «{e(s['film'])}»</div></div>'''
     return f'''<div class="c b"><div class="ar fit" data-max="2">{e(s['artist'])}</div>
 <div class="yr"><i></i><span>{s['year']}</span><i></i></div>
 <div class="ti fit" data-max="2">«{e(s['title'])}»</div></div>'''
@@ -71,6 +84,14 @@ CSS = '''@page{size:A4;margin:0}
 .yr{width:100%;display:flex;align-items:center;gap:2.4mm}.yr i{flex:1;height:.4mm;background:#000}
 .yr span{font-weight:700;font-size:19.8mm;line-height:1}
 .ti{height:11.6mm;display:flex;align-items:center;justify-content:center;font-family:"PT Serif",serif;font-style:italic;font-size:4.8mm;line-height:1.2;width:100%}
+.fm{padding:3.8mm 10.5mm 3.2mm}
+.fm .side{position:absolute;top:0;bottom:0;width:8mm;background:#000}.fm .side.l{left:0}.fm .side.r{right:0}
+.vp{display:block;width:100%;height:100%}
+.fm .ar{height:9mm;font-size:4.2mm;line-height:1.12;letter-spacing:.2mm}
+.fm .yr{gap:2mm}.fm .yr span{font-size:15.5mm}
+.fm .ti{height:9.6mm;font-size:4.3mm;line-height:1.15}
+.fl{height:9.4mm;width:100%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:4.2mm;line-height:1.1;text-transform:uppercase;letter-spacing:.15mm;border-top:.35mm solid #000;padding-top:.8mm}
+.fl b{font-weight:400;font-size:.8em;margin-right:.6mm}
 .mk{position:absolute;background:#999}
 .lbl{position:absolute;left:GXmm;top:6mm;font-size:2.6mm;color:#666;letter-spacing:.3mm}'''
 
@@ -94,7 +115,7 @@ document.querySelectorAll('.fit').forEach(el=>{
   const box=el.clientHeight; const t=document.createElement('span'); t.innerHTML=el.innerHTML; el.innerHTML=''; el.appendChild(t);
   while(t.offsetHeight>lh()*lines+1 && fs>7){fs-=0.5;el.style.fontSize=fs+'px';}
   // одно длинное слово шире карты
-  while(el.scrollWidth>el.clientWidth+1 && fs>7){fs-=0.5;el.style.fontSize=fs+'px';}
+  while((el.scrollWidth>el.clientWidth+1 || t.offsetWidth>el.clientWidth+1) && fs>7){fs-=0.5;el.style.fontSize=fs+'px';}
 });
 document.body.dataset.ready='1';
 </script>'''

@@ -596,10 +596,16 @@
 
   /* ---------- старт ---------- */
   render();
-  fetch('data/songs.json', { cache: 'no-cache' })
-    .then(function (r) { return r.json(); })
-    .then(function (d) {
-      songs = d.songs || []; deckName = d.deck || '';
+  /* все колоды: у каждой свой файл; песня помнит, из какой она колоды */
+  var DECK_FILES = ['data/songs.json', 'data/songs-2.json'];
+  Promise.all(DECK_FILES.map(function (f, i) {
+    return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function (e) { if (i === 0) throw e; return { songs: [] }; });
+  }))
+    .then(function (list) {
+      var d = list[0]; deckName = d.deck || '';
+      songs = [];
+      list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; songs.push(s); }); });
       var own = window.HSCodec && HSCodec.fromText(location.search);
       var code = own ? null : codeFromText(location.search);
       var s = own || (code && findSong(code));

@@ -1,0 +1,757 @@
+{
+ "deck": "Кино и мультфильмы",
+ "deck_short": "Кино и мульты",
+ "deck_no": 2,
+ "songs": [
+  {
+   "code": "96339691",
+   "card": 1,
+   "year": 1977,
+   "artist": "Яна Поплавская",
+   "title": "Песенка Красной Шапочки",
+   "film": "Про Красную Шапочку",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dZFr0Eji6gc"
+    }
+   ]
+  },
+  {
+   "code": "41853435",
+   "card": 2,
+   "year": 2010,
+   "artist": "Фиксики",
+   "title": "Кто такие фиксики",
+   "film": "Фиксики",
+   "film_kind": "м/с",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "AO1-TxVJb_s"
+    }
+   ]
+  },
+  {
+   "code": "35162093",
+   "card": 3,
+   "year": 1982,
+   "artist": "Лариса Долина",
+   "title": "Три белых коня",
+   "film": "Чародеи",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Scp3d1nGwxA"
+    }
+   ]
+  },
+  {
+   "code": "51957030",
+   "card": 4,
+   "year": 1971,
+   "artist": "Клара Румянова",
+   "title": "Песенка Чебурашки",
+   "film": "Чебурашка",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fLiuuOEs0KU"
+    }
+   ]
+  },
+  {
+   "code": "20514587",
+   "card": 5,
+   "year": 1973,
+   "artist": "Валерий Золотухин",
+   "title": "Разговор со счастьем",
+   "film": "Иван Васильевич меняет профессию",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1t3h9osiFuE"
+    }
+   ]
+  },
+  {
+   "code": "68442219",
+   "card": 6,
+   "year": 1934,
+   "artist": "Леонид Утёсов",
+   "title": "Сердце",
+   "film": "Весёлые ребята",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Jl3dXwRDPUE"
+    }
+   ]
+  },
+  {
+   "code": "76266769",
+   "card": 7,
+   "year": 1969,
+   "artist": "Евгений Шутов",
+   "title": "Вот оно какое, наше лето (Песенка о лете)",
+   "film": "Дед Мороз и лето",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "lD8T3x06zrA"
+    }
+   ]
+  },
+  {
+   "code": "76264753",
+   "card": 8,
+   "year": 2009,
+   "artist": "Маша и Медведь",
+   "title": "Песня про варенье",
+   "film": "Маша и Медведь",
+   "film_kind": "м/с",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "EJvu6FjTLJg"
+    }
+   ]
+  },
+  {
+   "code": "25143467",
+   "card": 9,
+   "year": 1988,
+   "artist": "Дмитрий Харатьян",
+   "title": "Не вешать нос, гардемарины",
+   "film": "Гардемарины, вперёд!",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ca4xGimYX9E"
+    }
+   ]
+  },
+  {
+   "code": "98215654",
+   "card": 10,
+   "year": 1964,
+   "artist": "Никита Михалков",
+   "title": "Я шагаю по Москве",
+   "film": "Я шагаю по Москве",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4wKXhKwuqrQ"
+    }
+   ]
+  },
+  {
+   "code": "74730564",
+   "card": 11,
+   "year": 2006,
+   "artist": "Город 312",
+   "title": "Вне зоны доступа",
+   "film": "Питер FM",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "K-vajh8RGK8"
+    }
+   ]
+  },
+  {
+   "code": "19913852",
+   "card": 12,
+   "year": 2000,
+   "artist": "Игорь Корнелюк",
+   "title": "Город, которого нет",
+   "film": "Бандитский Петербург",
+   "film_kind": "т/с",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0X9a2dz1B9A"
+    }
+   ]
+  },
+  {
+   "code": "30382671",
+   "card": 13,
+   "year": 2004,
+   "artist": "Uma2rman",
+   "title": "Ночной дозор",
+   "film": "Ночной дозор",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "f4wf9BTViYo"
+    }
+   ]
+  },
+  {
+   "code": "56782453",
+   "card": 14,
+   "year": 1971,
+   "artist": "Евгений Леонов",
+   "title": "Песенка Винни-Пуха (Кто ходит в гости по утрам)",
+   "film": "Винни-Пух идёт в гости",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "nm1fYgJBgO8"
+    }
+   ]
+  },
+  {
+   "code": "46393157",
+   "card": 15,
+   "year": 1973,
+   "artist": "Валентина Толкунова",
+   "title": "Мы выбираем, нас выбирают",
+   "film": "Большая перемена",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9G3XkeKJAIY"
+    }
+   ]
+  },
+  {
+   "code": "17779922",
+   "card": 16,
+   "year": 1938,
+   "artist": "Любовь Орлова",
+   "title": "Песня о Волге",
+   "film": "Волга-Волга",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "oh3gZnEkAs0"
+    }
+   ]
+  },
+  {
+   "code": "45318648",
+   "card": 17,
+   "year": 1997,
+   "artist": "Наутилус Помпилиус",
+   "title": "Крылья",
+   "film": "Брат",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ouKj-7bc-ZQ"
+    }
+   ]
+  },
+  {
+   "code": "21665050",
+   "card": 18,
+   "year": 1970,
+   "artist": "Павел Луспекаев",
+   "title": "Ваше благородие, госпожа удача",
+   "film": "Белое солнце пустыни",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Id9iif6PK0w"
+    }
+   ]
+  },
+  {
+   "code": "75822227",
+   "card": 19,
+   "year": 1972,
+   "artist": "Аида Ведищева",
+   "title": "Лесной олень",
+   "film": "Ох, уж эта Настя!",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ATZxzlrVjFg"
+    }
+   ]
+  },
+  {
+   "code": "50006135",
+   "card": 20,
+   "year": 1984,
+   "artist": "Валентина Талызина",
+   "title": "Кабы не было зимы",
+   "film": "Зима в Простоквашино",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "52cCLLQfotU"
+    }
+   ]
+  },
+  {
+   "code": "72002560",
+   "card": 21,
+   "year": 1981,
+   "artist": "Александр Левенбук и Лев Шимелов",
+   "title": "А может быть, ворона",
+   "film": "Пластилиновая ворона",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "BTWjS1qm9bM"
+    }
+   ]
+  },
+  {
+   "code": "14445749",
+   "card": 22,
+   "year": 2005,
+   "artist": "Юлия Савичева",
+   "title": "Высоко",
+   "film": "Не родись красивой",
+   "film_kind": "т/с",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "MFcNnyvo9ko"
+    }
+   ]
+  },
+  {
+   "code": "65263826",
+   "card": 23,
+   "year": 2000,
+   "artist": "Би-2",
+   "title": "Полковнику никто не пишет",
+   "film": "Брат 2",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "m80mKW7-sJw"
+    }
+   ]
+  },
+  {
+   "code": "27778023",
+   "card": 24,
+   "year": 1976,
+   "artist": "Сергей Никитин",
+   "title": "Я спросил у ясеня",
+   "film": "Ирония судьбы, или С лёгким паром!",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "REy643r7z60"
+    }
+   ]
+  },
+  {
+   "code": "17950468",
+   "card": 25,
+   "year": 1979,
+   "artist": "Татьяна Анциферова",
+   "title": "Ищу тебя",
+   "film": "31 июня",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "uEmKeAMSAc0"
+    }
+   ]
+  },
+  {
+   "code": "64745915",
+   "card": 26,
+   "year": 1981,
+   "artist": "Клара Румянова",
+   "title": "Песенка Мамонтёнка",
+   "film": "Мама для мамонтёнка",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "T967sIrSyVE"
+    }
+   ]
+  },
+  {
+   "code": "90153145",
+   "card": 27,
+   "year": 1979,
+   "artist": "Михаил Боярский",
+   "title": "Пора-пора-порадуемся",
+   "film": "Д’Артаньян и три мушкетёра",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "boMLziTt-Hk"
+    }
+   ]
+  },
+  {
+   "code": "97492428",
+   "card": 28,
+   "year": 1956,
+   "artist": "Николай Рыбников",
+   "title": "Когда весна придёт, не знаю",
+   "film": "Весна на Заречной улице",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IF9UHGB4_oE"
+    }
+   ]
+  },
+  {
+   "code": "79484698",
+   "card": 29,
+   "year": 1984,
+   "artist": "Татьяна Воронина и Павел Смеян",
+   "title": "Ветер перемен",
+   "film": "Мэри Поппинс, до свидания",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5gxs2hh68I4"
+    }
+   ]
+  },
+  {
+   "code": "53404639",
+   "card": 30,
+   "year": 2000,
+   "artist": "Земфира",
+   "title": "Искала",
+   "film": "Брат 2",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Jn1kng-nFuY"
+    }
+   ]
+  },
+  {
+   "code": "47319067",
+   "card": 31,
+   "year": 2008,
+   "artist": "Антон Шагин",
+   "title": "Я — то, что надо",
+   "film": "Стиляги",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "khXGYo4F9Bo"
+    }
+   ]
+  },
+  {
+   "code": "33391858",
+   "card": 32,
+   "year": 1977,
+   "artist": "Андрей Миронов",
+   "title": "Где среди пампасов бегают бизоны",
+   "film": "12 стульев",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1C2XBwIouU0"
+    }
+   ]
+  },
+  {
+   "code": "69093833",
+   "card": 33,
+   "year": 1941,
+   "artist": "Марина Ладынина и Владимир Зельдин",
+   "title": "Песня о Москве",
+   "film": "Свинарка и пастух",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1Fn2JfoUVY0"
+    }
+   ]
+  },
+  {
+   "code": "47886459",
+   "card": 34,
+   "year": 1977,
+   "artist": "Алиса Фрейндлих",
+   "title": "Моей душе покоя нет",
+   "film": "Служебный роман",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "I7copnOqCfw"
+    }
+   ]
+  },
+  {
+   "code": "58061820",
+   "card": 35,
+   "year": 1962,
+   "artist": "Люсьена Овчинникова и Николай Погодин",
+   "title": "Старый клён",
+   "film": "Девчата",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "MC1wqZzlREE"
+    }
+   ]
+  },
+  {
+   "code": "37543045",
+   "card": 36,
+   "year": 1976,
+   "artist": "Ролан Быков и Елена Санаева",
+   "title": "Какое небо голубое (Песня Лисы Алисы и Кота Базилио)",
+   "film": "Приключения Буратино",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JjvKnxw9bvU"
+    }
+   ]
+  },
+  {
+   "code": "51259768",
+   "card": 37,
+   "year": 1979,
+   "artist": "Анатолий Папанов",
+   "title": "Песня Водяного",
+   "film": "Летучий корабль",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KeAph-5qSsc"
+    }
+   ]
+  },
+  {
+   "code": "22514089",
+   "card": 38,
+   "year": 1962,
+   "artist": "Лариса Голубкина",
+   "title": "Колыбельная Светланы",
+   "film": "Гусарская баллада",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "p7jqhKwt7kU"
+    }
+   ]
+  },
+  {
+   "code": "93013132",
+   "card": 39,
+   "year": 1975,
+   "artist": "Александр Калягин",
+   "title": "Любовь и бедность",
+   "film": "Здравствуйте, я ваша тётя!",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "LqTAQRoMEfo"
+    }
+   ]
+  },
+  {
+   "code": "71163829",
+   "card": 40,
+   "year": 1969,
+   "artist": "Андрей Миронов",
+   "title": "Остров невезения",
+   "film": "Бриллиантовая рука",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "goFIxxWru78"
+    }
+   ]
+  },
+  {
+   "code": "15396212",
+   "card": 41,
+   "year": 1950,
+   "artist": "Марина Ладынина",
+   "title": "Каким ты был",
+   "film": "Кубанские казаки",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KCWoGy1fF30"
+    }
+   ]
+  },
+  {
+   "code": "95481286",
+   "card": 42,
+   "year": 1976,
+   "artist": "Михаил Боярский",
+   "title": "Песня Пирата",
+   "film": "Голубой щенок",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "GcJR_Aj9xgU"
+    }
+   ]
+  },
+  {
+   "code": "48759465",
+   "card": 43,
+   "year": 1979,
+   "artist": "Сергей и Татьяна Никитины",
+   "title": "Александра",
+   "film": "Москва слезам не верит",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8A3qXvJMVI8"
+    }
+   ]
+  },
+  {
+   "code": "28771596",
+   "card": 44,
+   "year": 1956,
+   "artist": "Людмила Гурченко",
+   "title": "Песенка о хорошем настроении",
+   "film": "Карнавальная ночь",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "iz2vgkbqq7A"
+    }
+   ]
+  },
+  {
+   "code": "79900360",
+   "card": 45,
+   "year": 1974,
+   "artist": "Олег Анофриев",
+   "title": "Я на солнышке лежу",
+   "film": "Как Львёнок и Черепаха пели песню",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "x_piwY-YpGg"
+    }
+   ]
+  },
+  {
+   "code": "69666290",
+   "card": 46,
+   "year": 1974,
+   "artist": "Клара Румянова и Анатолий Папанов",
+   "title": "Расскажи, Снегурочка",
+   "film": "Ну, погоди!",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "NRdGSXPmn2s"
+    }
+   ]
+  },
+  {
+   "code": "68274647",
+   "card": 47,
+   "year": 1977,
+   "artist": "Вахтанг Кикабидзе",
+   "title": "Чито-грито",
+   "film": "Мимино",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xqHk_FlEnXQ"
+    }
+   ]
+  },
+  {
+   "code": "58514525",
+   "card": 48,
+   "year": 1969,
+   "artist": "Хоровая студия «Спутник»",
+   "title": "Антошка",
+   "film": "Весёлая карусель",
+   "film_kind": "м/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1SdaKO4avBI"
+    }
+   ]
+  },
+  {
+   "code": "81385395",
+   "card": 49,
+   "year": 1967,
+   "artist": "Аида Ведищева",
+   "title": "Песенка о медведях",
+   "film": "Кавказская пленница",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dExwT_pEr9w"
+    }
+   ]
+  },
+  {
+   "code": "23837178",
+   "card": 50,
+   "year": 1982,
+   "artist": "Ирина Отиева",
+   "title": "Позвони мне, позвони",
+   "film": "Карнавал",
+   "film_kind": "к/ф",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "cLWL32hNZAM"
+    }
+   ]
+  }
+ ]
+}
