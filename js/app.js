@@ -314,6 +314,7 @@
   function showSong(s, auto) {
     song = s; srcIdx = 0;
     deck.classList.toggle('kino', !!s.film);  /* колода «Кинохиты» — кассета с киноплёнкой */
+    if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
     els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = 'Карта ' + s.card;
@@ -513,12 +514,35 @@
     scanLoop = setTimeout(scanFrame, 150);
   }
 
+  /* ---------- смена вида кассеты при выборе колоды ---------- */
+  var swapTimer = null;
+  function setLook(look, animate) {
+    var kino = look === 'kino';
+    if (deck.classList.contains('kino') === kino && !els.cassette.classList.contains('swapOut')) return;
+    clearTimeout(swapTimer);
+    if (!animate || state.scanning) { els.cassette.classList.remove('swapOut'); deck.classList.toggle('kino', kino); return; }
+    sfx('eject');
+    els.cassette.classList.remove('insert'); els.cassette.classList.add('swapOut');
+    swapTimer = setTimeout(function () {
+      deck.classList.toggle('kino', kino);
+      els.cassette.classList.remove('swapOut'); void els.cassette.offsetWidth;
+      els.cassette.classList.add('insert'); sfx('insert');
+    }, 1150);
+  }
+
   /* ---------- карты для печати (PDF) ---------- */
   (function () {
     var key = $('pdfKey'), menu = $('pdfMenu'), list = $('pdfList'), go = $('pdfGo'),
         toast = $('dlToast'), ttl = $('dlTitle');
     if (!key) return;
     var decks = [], pick = null, doneTimer = null;
+    /* открыта карта — в меню отмечена её колода */
+    function syncTo(s) {
+      var nm = s.deck || '';
+      decks.some(function (x) { if (x.name === nm) { pick = x; return true; } return false; });
+      if (decks.length) draw();
+    }
+    window.HSDeckMenu = { sync: syncTo };
     function draw() {
       list.innerHTML = '';
       decks.forEach(function (d) {
@@ -531,7 +555,13 @@
         var nm = document.createElement('b'); nm.textContent = d.name;
         var inf = document.createElement('small'); inf.textContent = d.ready ? (d.info || '') : 'в работе';
         tx.appendChild(nm); tx.appendChild(inf); b.appendChild(rd); b.appendChild(tx);
-        b.addEventListener('click', function () { pick = d; draw(); });
+        b.addEventListener('click', function () {
+          var changed = pick !== d; pick = d; draw();
+          if (changed) {
+            try { localStorage.setItem('hitstar-deck', d.id); } catch (e) {}
+            setLook(d.look, true);
+          }
+        });
         list.appendChild(b);
       });
     }
@@ -580,7 +610,10 @@
     });
     fetch('data/decks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       decks = d.decks || [];
-      decks.some(function (x) { if (x.ready) { pick = x; return true; } return false; });
+      var saved = null; try { saved = localStorage.getItem('hitstar-deck'); } catch (e) {}
+      decks.some(function (x) { if (x.ready && x.id === saved) { pick = x; return true; } return false; });
+      if (!pick) decks.some(function (x) { if (x.ready) { pick = x; return true; } return false; });
+      if (song) syncTo(song); else if (pick) setLook(pick.look, false);
       draw();
     }).catch(function () {});
   })();

@@ -5,14 +5,16 @@
    "name": "100 лет хитов",
    "info": "129 карт · 1922–2022",
    "pdf": "print/hitstar-rus-koloda-1.pdf",
-   "ready": true
+   "ready": true,
+   "look": "classic"
   },
   {
    "id": "2",
    "name": "Кинохиты",
    "info": "50 карт · 1934–2010",
    "pdf": "print/hitstar-rus-koloda-2.pdf",
-   "ready": true
+   "ready": true,
+   "look": "kino"
   }
  ]
 }
