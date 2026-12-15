@@ -88,6 +88,41 @@ def neon_back(s):
 if STYLE == 'neon':
     front, back = neon_front, neon_back
 
+# --- стиль «старый забор» (deck['style'] == 'fence'): год намалёван кистью на покосившемся заборе ---
+import random as _rnd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fence_gen import old_fence
+FCARD = NCARD
+def fclip(inner, key):
+    return f'<clipPath id="fc{key}"><path d="{FCARD}"/></clipPath><g clip-path="url(#fc{key})">{inner}</g>'
+def fdigits(y):
+    rr = _rnd.Random(y * 7 + 3); o = ''
+    for c in str(y):
+        d = ''
+        if rr.random() < .6:
+            d = (f'<i style="position:absolute;left:{rr.uniform(38,58):.0f}%;top:{rr.uniform(88,91):.0f}%;width:{rr.choice([.6,.8,1])}mm;'
+                 f'height:{rr.uniform(2,5):.1f}mm;background:#000;border-radius:0 0 .3mm .3mm"></i>')
+        o += (f"<b style='display:inline-block;position:relative;font-weight:700;transform:translateY({rr.uniform(-.6,.6):.1f}mm) "
+              f"rotate({rr.uniform(-5,5):.1f}deg)'>{c}{d}</b>")
+    return o
+def fence_front(s):
+    n, d = qr_path(s['code']); k = 'f' + str(s['card'])
+    bg = fclip(old_fence(1000 + s['card'], 432, 500, False)[0], k)
+    return (f'<div class="c"><svg class="bg" viewBox="0 0 492 492">{bg}{NBORDER}</svg><div class="ffr"><div class="hd">{REELS}<span>HITSTAR RUS</span></div>'
+            f'<svg class="fqr" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path d="{d}"/></svg>'
+            f'<div class="ft">{html.escape(LABEL.upper())} · № {s["card"]}</div></div></div>')
+def fence_back(s):
+    e = html.escape; k = 'b' + str(s['card'])
+    bg, ov = old_fence(2000 + s['card'], 140, 338, True)
+    ti = e(s['title']) if s.get('title_plain') else '«' + e(s['title']) + '»'
+    return (f'<div class="c fb"><svg class="bg" viewBox="0 0 492 492">{fclip(bg, k)}{NBORDER}</svg>'
+            f'<div class="far fit" data-max="2">{e(s["artist"])}</div>'
+            f'<div class="fyr"><span class="sp">{fdigits(s["year"])}</span></div>'
+            f'<svg class="gap" viewBox="0 0 492 492">{fclip(ov, k + "o")}</svg>'
+            f'<div class="fti fit" data-max="2">{ti}</div></div>')
+if STYLE == 'fence':
+    front, back = fence_front, fence_back
+
 EMPTY = '<div class="c e"></div>'
 pages = []
 for p in range(0, len(songs), 12):
@@ -134,6 +169,15 @@ CSS = '''@page{size:A4;margin:0}
 .nyr{height:20mm;margin-top:1mm;width:100%}
 .nyr span{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:700;font-size:19mm;line-height:1;letter-spacing:.6mm}
 .l1{color:#000;-webkit-text-stroke:1.5mm #000}.l2{color:#fff;-webkit-text-stroke:.35mm #fff}.l3{color:transparent;-webkit-text-stroke:.22mm #000}
+
+.ffr{position:absolute;inset:0;padding:5.3mm 0 10mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.fqr{width:29mm;height:29mm;display:block}
+.fb{padding:8mm 5mm 0;display:flex;flex-direction:column;align-items:center;text-align:center}.fb>div{position:relative}
+.far{height:10mm;display:flex;align-items:center;justify-content:center;width:100%;font-weight:600;font-size:4.6mm;line-height:1.12;text-transform:uppercase;letter-spacing:.25mm}
+.fyr{height:23mm;margin-top:2mm;width:100%;display:flex;align-items:center;justify-content:center}
+.fyr .sp{font-weight:700;font-size:20mm;line-height:1;filter:url(#brush);transform:rotate(-3deg);display:inline-block;letter-spacing:.4mm}
+.gap{position:absolute;inset:0;width:65mm;height:65mm;pointer-events:none}
+.fti{height:9mm;margin-top:3.5mm;display:flex;align-items:center;justify-content:center;width:100%;font-family:"PT Serif",serif;font-style:italic;font-size:4.4mm;line-height:1.15}
 .nti{height:9mm;margin-top:1.2mm;display:flex;align-items:center;justify-content:center;width:100%;font-family:"PT Serif",serif;font-style:italic;font-size:4.4mm;line-height:1.15}'''
 
 def marks():
@@ -161,7 +205,7 @@ document.querySelectorAll('.fit').forEach(el=>{
 document.body.dataset.ready='1';
 </script>'''
 CSS = CSS.replace('GXmm', f'{GX}mm').replace('GYmm', f'{GY}mm').replace('ZZ', f'{Z:.5f}')
-doc = f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{body}{FIT}</body></html>'
+doc = f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS}</style></head><body><svg width="0" height="0" style="position:absolute"><defs><filter id="brush" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.035 0.7" numOctaves="2" seed="8" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.25" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter></defs></svg>{body}{FIT}</body></html>'
 open('/tmp/deck_print.html', 'w', encoding='utf-8').write(doc)
 
 with sync_playwright() as p:

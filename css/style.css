@@ -260,3 +260,15 @@ button{-webkit-user-select:none;user-select:none}
 .deck.neon .front .band>.a,.deck.neon .front .band>.b,.deck.neon .front .band>.c{display:none}
 .deck.neon .band .neo{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:700;font-size:19px;letter-spacing:3px;color:#ffe6fb;text-shadow:0 0 4px #ff3cc8,0 0 10px #ff3cc8,0 0 18px #ff3cc8;white-space:nowrap}
 .deck.neon .band .neo b{color:#e6fbff;text-shadow:0 0 4px #29e3ff,0 0 10px #29e3ff,0 0 18px #29e3ff;margin-left:8px}
+
+/* колода 5: русский рок — кирпичная стена и надпись баллончиком */
+.band .rk{display:none}
+.deck.rock .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#2b2b2d,#18181a)}
+.deck.rock .trap{background:linear-gradient(#242426,#121213)}
+.deck.rock .front .label{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23cfc4b2'/><rect x='1' y='1' width='38' height='10' fill='%23a3402f'/><rect x='-19' y='13' width='38' height='10' fill='%238f3527'/><rect x='21' y='13' width='38' height='10' fill='%23b04a36'/></svg>") 0 0/40px 24px}
+.deck.rock .front .label>div[style]{display:none}
+.deck.rock .front .stripe{display:none}
+.deck.rock .front .band{top:2px;height:36px;padding:0;display:block;background:transparent;overflow:visible}
+.deck.rock .front .band>.a,.deck.rock .front .band>.b,.deck.rock .front .band>.c{display:none}
+.deck.rock .band .rk{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:700;color:#f6f3ea;white-space:nowrap;overflow:visible}
+.deck.rock .band .rk b{display:block;position:relative;font-size:24px;letter-spacing:2px;transform:rotate(-3deg);filter:url(#spray);-webkit-text-stroke:1.3px #f6f3ea}

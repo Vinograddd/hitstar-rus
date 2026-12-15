@@ -1,0 +1,876 @@
+{
+ "deck": "Русский рок",
+ "deck_no": 5,
+ "label": "Русский рок",
+ "look": "rock",
+ "style": "fence",
+ "songs": [
+  {
+   "code": "27960087",
+   "card": 1,
+   "year": 2000,
+   "artist": "Танцы Минус",
+   "title": "Половинка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WgimiwDYdVQ"
+    },
+    {
+     "type": "rutube",
+     "id": "e1f32d0ae44046f0af5c6ffd00ee8768"
+    }
+   ]
+  },
+  {
+   "code": "13036641",
+   "card": 2,
+   "year": 1998,
+   "artist": "Сплин",
+   "title": "Выхода нет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "SDTD4pL0mLc"
+    },
+    {
+     "type": "rutube",
+     "id": "5674769dc23c053b2d9da6ea10736012"
+    }
+   ]
+  },
+  {
+   "code": "58042648",
+   "card": 3,
+   "year": 1995,
+   "artist": "Агата Кристи",
+   "title": "Опиум для никого",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "s8BrffDg3bA"
+    },
+    {
+     "type": "rutube",
+     "id": "b2e5384a768530164e6e174bf0ccd062"
+    }
+   ]
+  },
+  {
+   "code": "81842063",
+   "card": 4,
+   "year": 1994,
+   "artist": "Агата Кристи",
+   "title": "Сказочная тайга",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "GELtmwSvSDk"
+    },
+    {
+     "type": "rutube",
+     "id": "b7b286b84849f7abcc348eaaf6721ac6"
+    }
+   ]
+  },
+  {
+   "code": "28619752",
+   "card": 5,
+   "year": 2002,
+   "artist": "Ария",
+   "title": "Беспечный ангел",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ztKl8qqZr0c"
+    },
+    {
+     "type": "rutube",
+     "id": "78b228eeb5bdc82d1138e3d7b6ff35c5"
+    }
+   ]
+  },
+  {
+   "code": "42131188",
+   "card": 6,
+   "year": 2002,
+   "artist": "Ленинград",
+   "title": "Мне бы в небо",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Q5kyzx8nGGs"
+    },
+    {
+     "type": "rutube",
+     "id": "08159a2d60aac5bd3c7717b38eb22c37"
+    }
+   ]
+  },
+  {
+   "code": "51772300",
+   "card": 7,
+   "year": 1997,
+   "artist": "Чайф",
+   "title": "Поплачь о нём",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "UWTHOik86h8"
+    },
+    {
+     "type": "rutube",
+     "id": "633987b51124d3f831f0c9021e902cb0"
+    }
+   ]
+  },
+  {
+   "code": "32456680",
+   "card": 8,
+   "year": 1995,
+   "artist": "Чиж & Co",
+   "title": "Перекрёсток",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "z4Z04kX3MIo"
+    },
+    {
+     "type": "rutube",
+     "id": "4af2731c8e4a58814e14c3789a1bf7f6"
+    }
+   ]
+  },
+  {
+   "code": "57587282",
+   "card": 9,
+   "year": 1997,
+   "artist": "Алиса",
+   "title": "Трасса Е-95",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VIqDvfeV7PU"
+    },
+    {
+     "type": "rutube",
+     "id": "f99a0c2de239b5a68d31a3a3865860af"
+    }
+   ]
+  },
+  {
+   "code": "22929809",
+   "card": 10,
+   "year": 1986,
+   "artist": "Наутилус Помпилиус",
+   "title": "Скованные одной цепью",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "sIljdb6I_IA"
+    },
+    {
+     "type": "rutube",
+     "id": "631f1415dbb2591b2bcf737a9238fc75"
+    }
+   ]
+  },
+  {
+   "code": "12612972",
+   "card": 11,
+   "year": 1999,
+   "artist": "Чайф",
+   "title": "Аргентина — Ямайка 5:0",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Rrk9-ewDjJY"
+    },
+    {
+     "type": "rutube",
+     "id": "1b5b31f193077d87af56855d21ea22da"
+    }
+   ]
+  },
+  {
+   "code": "33048793",
+   "card": 12,
+   "year": 1997,
+   "artist": "Мумий Тролль",
+   "title": "Девочка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qHUeInbFOYE"
+    },
+    {
+     "type": "rutube",
+     "id": "1b11e078818299b3c7bde49434c785cb"
+    }
+   ]
+  },
+  {
+   "code": "11601240",
+   "card": 13,
+   "year": 1976,
+   "artist": "Машина времени",
+   "title": "Марионетки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JbsW2CPCJF0"
+    },
+    {
+     "type": "rutube",
+     "id": "4aea5e2c7b9aac12b6a3c0d2c3398bf3"
+    }
+   ]
+  },
+  {
+   "code": "42088480",
+   "card": 14,
+   "year": 1980,
+   "artist": "Машина времени",
+   "title": "Синяя птица",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "14Z9Ix7eNmQ"
+    },
+    {
+     "type": "rutube",
+     "id": "47541a4b9bb72c629c4b612a1c5d156c"
+    }
+   ]
+  },
+  {
+   "code": "33521560",
+   "card": 15,
+   "year": 2000,
+   "artist": "Земфира",
+   "title": "Ромашки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "g3R9djPCogA"
+    },
+    {
+     "type": "rutube",
+     "id": "83fff77695c10cc049f6547135f083f7"
+    }
+   ]
+  },
+  {
+   "code": "42728520",
+   "card": 16,
+   "year": 1999,
+   "artist": "Мумий Тролль",
+   "title": "Невеста?",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "O6pd9JF3VRA"
+    },
+    {
+     "type": "rutube",
+     "id": "ea5417e9cc04f17fcd2b8014c6e3ac89"
+    }
+   ]
+  },
+  {
+   "code": "50413670",
+   "card": 17,
+   "year": 1988,
+   "artist": "Аквариум",
+   "title": "Поезд в огне",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "v3RQ6x9qD8w"
+    },
+    {
+     "type": "rutube",
+     "id": "740fa9ec5867b3e33ed3287346173841"
+    }
+   ]
+  },
+  {
+   "code": "29859632",
+   "card": 18,
+   "year": 1997,
+   "artist": "Мумий Тролль",
+   "title": "Владивосток 2000",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "nj5nuYYrZvg"
+    },
+    {
+     "type": "rutube",
+     "id": "854bffd82b1d642dc85da5fb1a88a2f2"
+    }
+   ]
+  },
+  {
+   "code": "24993368",
+   "card": 19,
+   "year": 2001,
+   "artist": "Ночные Снайперы",
+   "title": "31-я весна",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zec60-e_yi8"
+    },
+    {
+     "type": "rutube",
+     "id": "1208799d296edbb04ff882636fa1fbf1"
+    }
+   ]
+  },
+  {
+   "code": "36955026",
+   "card": 20,
+   "year": 1998,
+   "artist": "Сплин",
+   "title": "Орбит без сахара",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "t-OvHZbID5s"
+    },
+    {
+     "type": "rutube",
+     "id": "6460130e3e805d5bf2a4ef801f7867c2"
+    }
+   ]
+  },
+  {
+   "code": "80725487",
+   "card": 21,
+   "year": 1992,
+   "artist": "ДДТ",
+   "title": "Родина",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5DRqD6TznoU"
+    },
+    {
+     "type": "rutube",
+     "id": "a2a9e3b30e8c1a8eb1aa9250d66d63a1"
+    }
+   ]
+  },
+  {
+   "code": "72852704",
+   "card": 22,
+   "year": 1987,
+   "artist": "Браво",
+   "title": "Жёлтые ботинки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "c8YU7Vrl_1U"
+    },
+    {
+     "type": "rutube",
+     "id": "379ca1f459bcc5472f39b0c3bd2cd09a"
+    }
+   ]
+  },
+  {
+   "code": "22679819",
+   "card": 23,
+   "year": 1999,
+   "artist": "Король и Шут",
+   "title": "Кукла колдуна",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Nj6aM9ljdQU"
+    },
+    {
+     "type": "rutube",
+     "id": "c215b83b019914d4bb9fce39c5f1296c"
+    }
+   ]
+  },
+  {
+   "code": "57703430",
+   "card": 24,
+   "year": 1993,
+   "artist": "Наутилус Помпилиус",
+   "title": "Прогулки по воде",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FZ0rlskJPDs"
+    },
+    {
+     "type": "rutube",
+     "id": "41953ec68af213c90161569f426d1e6e"
+    }
+   ]
+  },
+  {
+   "code": "51104863",
+   "card": 25,
+   "year": 2001,
+   "artist": "Пикник",
+   "title": "Египтянин",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "waXySddf5ro"
+    },
+    {
+     "type": "rutube",
+     "id": "1d03fa754324f276460f0ee4f8ff4702"
+    }
+   ]
+  },
+  {
+   "code": "86487337",
+   "card": 26,
+   "year": 1999,
+   "artist": "ДДТ",
+   "title": "Метель",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VAyJPrK6WQ8"
+    },
+    {
+     "type": "rutube",
+     "id": "9abe8678243f2641979a7ba10c9a5b58"
+    }
+   ]
+  },
+  {
+   "code": "69969734",
+   "card": 27,
+   "year": 1983,
+   "artist": "Аквариум",
+   "title": "Рок-н-ролл мёртв",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1nTAo_9s5vk"
+    },
+    {
+     "type": "rutube",
+     "id": "8d44911384f1153ecbf15e6438e4bd50"
+    }
+   ]
+  },
+  {
+   "code": "30976955",
+   "card": 28,
+   "year": 1998,
+   "artist": "Агата Кристи",
+   "title": "Ковёр-вертолёт",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zt_tyk3K1dY"
+    },
+    {
+     "type": "rutube",
+     "id": "2a1140f5f51ea6558661e990013416e4"
+    }
+   ]
+  },
+  {
+   "code": "13594736",
+   "card": 29,
+   "year": 1989,
+   "artist": "Кино",
+   "title": "Пачка сигарет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gqNHR-lMS1U"
+    },
+    {
+     "type": "rutube",
+     "id": "ba89fefdc699db3b45739383478b32c1"
+    }
+   ]
+  },
+  {
+   "code": "83983638",
+   "card": 30,
+   "year": 1979,
+   "artist": "Машина времени",
+   "title": "Свеча",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IZTVqQwESRI"
+    },
+    {
+     "type": "rutube",
+     "id": "332831a46018882a0edd46ed26f6f221"
+    }
+   ]
+  },
+  {
+   "code": "15098750",
+   "card": 31,
+   "year": 1997,
+   "artist": "Найк Борзов",
+   "title": "Лошадка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4qcPopWKJlQ"
+    },
+    {
+     "type": "rutube",
+     "id": "cdc6813ed1b5c2c3dc7604bb5b6de0fc"
+    }
+   ]
+  },
+  {
+   "code": "63299463",
+   "card": 32,
+   "year": 1993,
+   "artist": "Агата Кристи",
+   "title": "Как на войне",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1fm1XCJAY0s"
+    },
+    {
+     "type": "rutube",
+     "id": "f0d6ba4f33cd3047f7de68749e03e735"
+    }
+   ]
+  },
+  {
+   "code": "24822206",
+   "card": 33,
+   "year": 1986,
+   "artist": "Наутилус Помпилиус",
+   "title": "Казанова",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Z5Lk_VCcIBg"
+    },
+    {
+     "type": "rutube",
+     "id": "358043bb75f8fd0c24f97c340cfed418"
+    }
+   ]
+  },
+  {
+   "code": "23880385",
+   "card": 34,
+   "year": 1996,
+   "artist": "Король и Шут",
+   "title": "Камнем по голове",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "OQ-sIcHzv0c"
+    },
+    {
+     "type": "rutube",
+     "id": "7553d392cc63501104f93462d73f91b7"
+    }
+   ]
+  },
+  {
+   "code": "69180507",
+   "card": 35,
+   "year": 2000,
+   "artist": "Би-2",
+   "title": "Серебро",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5kX2Sm4URyw"
+    },
+    {
+     "type": "rutube",
+     "id": "95c2a2ec35ea44fd95d34f1763364993"
+    }
+   ]
+  },
+  {
+   "code": "77512849",
+   "card": 36,
+   "year": 2000,
+   "artist": "Би-2",
+   "title": "Полковнику никто не пишет",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1u7WN2zBEDc"
+    },
+    {
+     "type": "rutube",
+     "id": "d7982c273185ac0d29db967fbc3335a2"
+    }
+   ]
+  },
+  {
+   "code": "84060817",
+   "card": 37,
+   "year": 2000,
+   "artist": "Земфира",
+   "title": "Хочешь?",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xpJ_fYyAeYk"
+    },
+    {
+     "type": "rutube",
+     "id": "78cf0f35a4687173c5e0dadf8abee507"
+    }
+   ]
+  },
+  {
+   "code": "33754693",
+   "card": 38,
+   "year": 1987,
+   "artist": "Секрет",
+   "title": "Моя любовь на пятом этаже",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zeSF4_UzOjU"
+    },
+    {
+     "type": "rutube",
+     "id": "cb9cf72992259dbb182a627c46153bab"
+    }
+   ]
+  },
+  {
+   "code": "48219247",
+   "card": 39,
+   "year": 2011,
+   "artist": "Би-2",
+   "title": "Молитва",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "K1UWSMxvqm8"
+    },
+    {
+     "type": "rutube",
+     "id": "eba4af96239b63547c50890228d54111"
+    }
+   ]
+  },
+  {
+   "code": "67863043",
+   "card": 40,
+   "year": 1991,
+   "artist": "Кино",
+   "title": "Красно-жёлтые дни",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1YQE7_56GdU"
+    },
+    {
+     "type": "rutube",
+     "id": "f8ee3dcff71a4f9f99f8f1cdce2203f5"
+    }
+   ]
+  },
+  {
+   "code": "47150636",
+   "card": 41,
+   "year": 1993,
+   "artist": "ДДТ",
+   "title": "Ты не один",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zx9QnCfXBxc"
+    },
+    {
+     "type": "rutube",
+     "id": "642c8b272ce500111e93044435df5ca8"
+    }
+   ]
+  },
+  {
+   "code": "72686076",
+   "card": 42,
+   "year": 1986,
+   "artist": "Крематорий",
+   "title": "Маленькая девочка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Yz3ZPOmVmKo"
+    },
+    {
+     "type": "rutube",
+     "id": "2cda8638c99f9d016e2ce7f505e86df0"
+    }
+   ]
+  },
+  {
+   "code": "83930310",
+   "card": 43,
+   "year": 1982,
+   "artist": "Кино",
+   "title": "Восьмиклассница",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "w5jU_lVQt4o"
+    },
+    {
+     "type": "rutube",
+     "id": "b37a75f955e57963e0dd62be7d5548e9"
+    }
+   ]
+  },
+  {
+   "code": "50626232",
+   "card": 44,
+   "year": 1988,
+   "artist": "Кино",
+   "title": "Спокойная ночь",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "HHLZRx3EImQ"
+    },
+    {
+     "type": "rutube",
+     "id": "5d924ab2f4beb812907c4e15768668a3"
+    }
+   ]
+  },
+  {
+   "code": "40678257",
+   "card": 45,
+   "year": 1991,
+   "artist": "Кино",
+   "title": "Кончится лето",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6VqiMQoMXmw"
+    },
+    {
+     "type": "rutube",
+     "id": "192ac32271a95e59744a5c097ba8291e"
+    }
+   ]
+  },
+  {
+   "code": "25573890",
+   "card": 46,
+   "year": 1987,
+   "artist": "Ария",
+   "title": "Улица роз",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "rwpbVF5SuuU"
+    },
+    {
+     "type": "rutube",
+     "id": "08bb530d4753baf5f477f5bec135f79c"
+    }
+   ]
+  },
+  {
+   "code": "96112702",
+   "card": 47,
+   "year": 2000,
+   "artist": "Би-2",
+   "title": "Варвара",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "T18deTeV0RI"
+    },
+    {
+     "type": "rutube",
+     "id": "455999c7de236ebc32592ba38152eacd"
+    }
+   ]
+  },
+  {
+   "code": "69841815",
+   "card": 48,
+   "year": 1986,
+   "artist": "Алиса",
+   "title": "Моё поколение",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9dKO-eEJDN8"
+    },
+    {
+     "type": "rutube",
+     "id": "de6134fbda548fd085eb0d7f6e467ff7"
+    }
+   ]
+  },
+  {
+   "code": "58516279",
+   "card": 49,
+   "year": 2004,
+   "artist": "Сплин",
+   "title": "Романс",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "29lSd5ucOOI"
+    },
+    {
+     "type": "rutube",
+     "id": "87fbc35159492c366560bb83b2083d7c"
+    }
+   ]
+  },
+  {
+   "code": "81832871",
+   "card": 50,
+   "year": 1996,
+   "artist": "Сектор Газа",
+   "title": "Туман",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "p2ZbgHYONHk"
+    },
+    {
+     "type": "rutube",
+     "id": "f74d21f595df57e01c91f626e95aeac8"
+    }
+   ]
+  },
+  {
+   "code": "72369266",
+   "card": 51,
+   "year": 2000,
+   "artist": "Смысловые галлюцинации",
+   "title": "Вечно молодой",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "go7_y20BE_M"
+    },
+    {
+     "type": "rutube",
+     "id": "8c3d05174ae3c1dc816b6fa73b2eb97e"
+    }
+   ]
+  }
+ ]
+}

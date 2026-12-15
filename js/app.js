@@ -517,7 +517,7 @@
 
   /* ---------- смена вида кассеты при выборе колоды ---------- */
   var swapTimer = null;
-  var LOOKS = ['kino', 'tv', 'neon'];
+  var LOOKS = ['kino', 'tv', 'neon', 'rock'];
   function applyLook(look) { LOOKS.forEach(function (l) { deck.classList.toggle(l, l === look); }); }
   function currentLook() { var c = 'classic'; LOOKS.forEach(function (l) { if (deck.classList.contains(l)) c = l; }); return c; }
   function setLook(look, animate) {
@@ -647,7 +647,7 @@
   /* ---------- старт ---------- */
   render();
   /* все колоды: у каждой свой файл; песня помнит, из какой она колоды */
-  var DECK_FILES = ['data/songs.json', 'data/songs-2.json', 'data/songs-3.json','data/songs-4.json'];
+  var DECK_FILES = ['data/songs.json', 'data/songs-2.json', 'data/songs-3.json','data/songs-4.json','data/songs-5.json'];
   Promise.all(DECK_FILES.map(function (f, i) {
     return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function (e) { if (i === 0) throw e; return { songs: [] }; });

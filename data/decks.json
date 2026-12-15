@@ -32,6 +32,14 @@
    "ready": true,
    "look": "neon",
    "short": "Зарубеж. 80-е"
+  },
+  {
+   "id": "5",
+   "name": "Русский рок",
+   "info": "51 карта · 1976–2011",
+   "pdf": "print/hitstar-rus-koloda-5.pdf",
+   "ready": true,
+   "look": "rock"
   }
  ]
 }
