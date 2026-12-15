@@ -219,7 +219,8 @@ button{-webkit-user-select:none;user-select:none}
 .pm-maker .go{margin-left:auto;font-size:20px;line-height:1}
 /* «100 лет хитов» на карте-кнопке + счётчик «Пройдено» */
 .deckkey{width:86px}
-.deckkey .top{padding:0 13px 0 6px}
+.deckkey .top{padding:0 13px;justify-content:center}
+.deckkey .tx{align-items:center;text-align:center}
 .deckkey .suit{right:3px;width:8px;height:8px}
 .deckkey .tx div:first-child{font-size:10px;letter-spacing:.2px}
 #played b{color:#e9dcc0;font-weight:700;letter-spacing:1.5px}

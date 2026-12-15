@@ -543,8 +543,16 @@
     /* открыта карта — в меню отмечена её колода */
     function syncTo(s) {
       var nm = s.deck || '';
-      decks.some(function (x) { if (x.name === nm) { pick = x; return true; } return false; });
+      decks.some(function (x) { if (x.name === nm || x.short === nm) { pick = x; return true; } return false; });
       if (decks.length) draw();
+    }
+    /* карта ещё не открыта — на кнопке название выбранной колоды */
+    function keyName(d) {
+      if (song || !d) return;
+      var t = d.short || d.name;
+      els.cardInfo.innerHTML = '<div></div><div></div>';
+      els.cardInfo.children[0].textContent = t;
+      els.cardInfo.children[0].style.fontSize = t.length > 11 ? '8.5px' : '';
     }
     window.HSDeckMenu = { sync: syncTo };
     function draw() {
@@ -563,7 +571,7 @@
           var changed = pick !== d; pick = d; draw();
           if (changed) {
             try { localStorage.setItem('hitstar-deck', d.id); } catch (e) {}
-            setLook(d.look, true);
+            setLook(d.look, true); keyName(d);
           }
         });
         list.appendChild(b);
@@ -617,7 +625,7 @@
       var saved = null; try { saved = localStorage.getItem('hitstar-deck'); } catch (e) {}
       decks.some(function (x) { if (x.ready && x.id === saved) { pick = x; return true; } return false; });
       if (!pick) decks.some(function (x) { if (x.ready) { pick = x; return true; } return false; });
-      if (song) syncTo(song); else if (pick) setLook(pick.look, false);
+      if (song) syncTo(song); else if (pick) { setLook(pick.look, false); keyName(pick); }
       draw();
     }).catch(function () {});
   })();
