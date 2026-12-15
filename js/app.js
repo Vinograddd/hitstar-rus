@@ -57,7 +57,11 @@
      шире, чем нужно (горизонтально или на компьютере). */
   var MIN_H = 740;
   function fit() {
-    var w = window.innerWidth, h = window.innerHeight;
+    /* место без вырезов экрана iPhone (отступы body = safe-area) */
+    var cs = getComputedStyle(document.body);
+    var w = document.body.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    var h = document.body.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    if (!(w > 0 && h > 0)) { w = window.innerWidth; h = window.innerHeight; }
     var s = Math.min(w / 390, h / MIN_H);
     var deckH = Math.max(MIN_H, h / s);
     stage.style.height = deckH + 'px';
