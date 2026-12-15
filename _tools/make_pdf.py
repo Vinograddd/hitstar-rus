@@ -57,6 +57,37 @@ def back(s):
 <div class="yr"><i></i><span>{s['year']}</span><i></i></div>
 <div class="ti fit" data-max="2">{e(s['title']) if s.get('title_plain') else '«'+e(s['title'])+'»'}</div></div>'''
 
+
+# --- стиль «неон 80-х» (deck['style'] == 'neon'): перспективная сетка и закатное солнце ---
+STYLE = deck.get('style', '')
+NCARD = 'M28 2H464A26 26 0 0 1 490 28V464A26 26 0 0 1 464 490H28A26 26 0 0 1 2 464V28A26 26 0 0 1 28 2Z'
+NGID = [0]
+def nfloor(y0, sun=False):
+    NGID[0] += 1; g = NGID[0]; h = 490 - y0; vx = 246
+    rays = ''.join(f'<line x1="{vx+(x-vx)*0.12:.1f}" y1="{y0}" x2="{x}" y2="490"/>' for x in range(-394, 900, 80))
+    hs = ''.join(f'<line x1="0" y1="{y0+h*t*t:.1f}" x2="492" y2="{y0+h*t*t:.1f}"/>' for t in [.22, .38, .55, .74, .92])
+    sn = ''
+    if sun:
+        r = 46; bars = ''.join(f'<rect x="{vx-r}" y="{y0-r*0.62+i*11}" width="{2*r}" height="{2.2+i*1.1}" fill="#fff"/>' for i in range(5))
+        sn = f'<clipPath id="sn{g}"><rect x="{vx-r}" y="{y0-r}" width="{2*r}" height="{r}"/></clipPath><g clip-path="url(#sn{g})"><circle cx="{vx}" cy="{y0}" r="{r}" fill="#000"/>{bars}</g>'
+    return (f'<clipPath id="cl{g}"><path d="{NCARD}"/></clipPath><g clip-path="url(#cl{g})">{sn}<rect x="0" y="{y0}" width="492" height="{h}" fill="#fff"/>'
+            f'<g stroke="#000" stroke-width="2.4">{rays}{hs}</g><line x1="0" y1="{y0}" x2="492" y2="{y0}" stroke="#000" stroke-width="4.5"/></g>')
+NBORDER = f'<path d="{NCARD}" fill="none" stroke="#000" stroke-width="4"/>'
+def neon_front(s):
+    n, d = qr_path(s['code'])
+    return (f'<div class="c"><svg class="bg" viewBox="0 0 492 492">{nfloor(410)}{NBORDER}</svg><div class="nfr"><div class="hd">{REELS}<span>HITSTAR RUS</span></div>'
+            f'<svg class="nqr" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path d="{d}"/></svg>'
+            f'<div class="nft">{html.escape(LABEL.upper())} · № {s["card"]}</div></div></div>')
+def neon_back(s):
+    e = html.escape; y = s['year']
+    ti = e(s['title']) if s.get('title_plain') else '«' + e(s['title']) + '»'
+    return (f'<div class="c nb"><svg class="bg" viewBox="0 0 492 492">{nfloor(408, True)}{NBORDER}</svg>'
+            f'<div class="nar fit" data-max="2">{e(s["artist"])}</div>'
+            f'<div class="nyr"><span class="l1">{y}</span><span class="l2">{y}</span><span class="l3">{y}</span></div>'
+            f'<div class="nti fit" data-max="2">{ti}</div></div>')
+if STYLE == 'neon':
+    front, back = neon_front, neon_back
+
 EMPTY = '<div class="c e"></div>'
 pages = []
 for p in range(0, len(songs), 12):
@@ -94,7 +125,16 @@ CSS = '''@page{size:A4;margin:0}
 .fl{height:9.4mm;width:100%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:4.2mm;line-height:1.1;text-transform:uppercase;letter-spacing:.15mm;border-top:.35mm solid #000;padding-top:.8mm}
 .fl b{font-weight:400;font-size:.8em;margin-right:.6mm}
 .mk{position:absolute;background:#999}
-.lbl{position:absolute;left:GXmm;top:6mm;font-size:2.6mm;color:#666;letter-spacing:.3mm}'''
+.lbl{position:absolute;left:GXmm;top:6mm;font-size:2.6mm;color:#666;letter-spacing:.3mm}
+.nfr{position:absolute;inset:0;padding:5.3mm 0 0;display:flex;flex-direction:column;align-items:center}
+.nqr{width:30.5mm;height:30.5mm;display:block;margin-top:3.6mm}.nft{margin-top:2.4mm;font-size:2.1mm;letter-spacing:.4mm}
+.nb{padding:4.6mm 4mm 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.nb>div{position:relative}
+.nar{height:10mm;display:flex;align-items:center;justify-content:center;width:100%;font-weight:600;font-size:4.6mm;line-height:1.12;text-transform:uppercase;letter-spacing:.25mm}
+.nyr{height:20mm;margin-top:1mm;width:100%}
+.nyr span{position:absolute;left:0;right:0;top:0;text-align:center;font-weight:700;font-size:19mm;line-height:1;letter-spacing:.6mm}
+.l1{color:#000;-webkit-text-stroke:1.5mm #000}.l2{color:#fff;-webkit-text-stroke:.35mm #fff}.l3{color:transparent;-webkit-text-stroke:.22mm #000}
+.nti{height:9mm;margin-top:1.2mm;display:flex;align-items:center;justify-content:center;width:100%;font-family:"PT Serif",serif;font-style:italic;font-size:4.4mm;line-height:1.15}'''
 
 def marks():
     m = ''

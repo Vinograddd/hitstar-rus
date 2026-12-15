@@ -23,6 +23,14 @@
    "pdf": "print/hitstar-rus-koloda-3.pdf",
    "ready": true,
    "look": "tv"
+  },
+  {
+   "id": "4",
+   "name": "Зарубежные 80-е",
+   "info": "50 карт · 1980–1999",
+   "pdf": "print/hitstar-rus-koloda-4.pdf",
+   "ready": true,
+   "look": "neon"
   }
  ]
 }

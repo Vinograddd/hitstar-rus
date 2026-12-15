@@ -1,0 +1,860 @@
+{
+ "deck": "Зарубежные 80-е",
+ "deck_short": "Зарубеж. 80-е",
+ "deck_no": 4,
+ "label": "Зарубежные 80-е",
+ "look": "neon",
+ "style": "neon",
+ "songs": [
+  {
+   "code": "97356044",
+   "card": 1,
+   "year": 1982,
+   "artist": "Ricchi e Poveri",
+   "title": "Mamma Maria",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "X3nqLQoewB0"
+    },
+    {
+     "type": "rutube",
+     "id": "447635a7043871c8250536a739700641"
+    }
+   ]
+  },
+  {
+   "code": "62159435",
+   "card": 2,
+   "year": 1985,
+   "artist": "Joy",
+   "title": "Touch by Touch",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YNl-jKuOOlY"
+    },
+    {
+     "type": "rutube",
+     "id": "28b3df5a08068af25b335f518c7979a5"
+    }
+   ]
+  },
+  {
+   "code": "96415287",
+   "card": 3,
+   "year": 1992,
+   "artist": "Ace of Base",
+   "title": "All That She Wants",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "d73tiBBzvFM"
+    },
+    {
+     "type": "rutube",
+     "id": "a0ed9d823b8a8beb4f36c2dd0739b806"
+    }
+   ]
+  },
+  {
+   "code": "30934689",
+   "card": 4,
+   "year": 1989,
+   "artist": "Technotronic",
+   "title": "Pump Up the Jam",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9EcjWd-O4jI"
+    },
+    {
+     "type": "rutube",
+     "id": "fe4709ecd45645a7eae9b64f810cd454"
+    }
+   ]
+  },
+  {
+   "code": "57656190",
+   "card": 5,
+   "year": 1993,
+   "artist": "2 Unlimited",
+   "title": "No Limit",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7kmEEkECFQw"
+    },
+    {
+     "type": "rutube",
+     "id": "4ee630e598a1a979b44c8734774ac04f"
+    }
+   ]
+  },
+  {
+   "code": "79941632",
+   "card": 6,
+   "year": 1992,
+   "artist": "Snap!",
+   "title": "Rhythm Is a Dancer",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JYIaWeVL1JM"
+    },
+    {
+     "type": "rutube",
+     "id": "7bf76f6071e8f5df489771b515b4a8e7"
+    }
+   ]
+  },
+  {
+   "code": "39035640",
+   "card": 7,
+   "year": 1984,
+   "artist": "Adriano Celentano",
+   "title": "Susanna",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "TN6-oHPI968"
+    },
+    {
+     "type": "rutube",
+     "id": "79edc4b73d34725f647ee6c8380ec342"
+    }
+   ]
+  },
+  {
+   "code": "46087646",
+   "card": 8,
+   "year": 1998,
+   "artist": "Eiffel 65",
+   "title": "Blue (Da Ba Dee)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4iwHb189X84"
+    },
+    {
+     "type": "rutube",
+     "id": "9ed083122c618bb17c919b77dd45ad46"
+    }
+   ]
+  },
+  {
+   "code": "11550556",
+   "card": 9,
+   "year": 1993,
+   "artist": "Corona",
+   "title": "The Rhythm of the Night",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QrR_giHTbGI"
+    },
+    {
+     "type": "rutube",
+     "id": "7768293877c5ac18c0325ba3bac7ac94"
+    }
+   ]
+  },
+  {
+   "code": "72156146",
+   "card": 10,
+   "year": 1984,
+   "artist": "Opus",
+   "title": "Live Is Life",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "pATX-lV0VFk"
+    },
+    {
+     "type": "rutube",
+     "id": "0fc0f6fbc18e07ed7c99ed2ea19a431f"
+    }
+   ]
+  },
+  {
+   "code": "23283773",
+   "card": 11,
+   "year": 1986,
+   "artist": "Europe",
+   "title": "The Final Countdown",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9jK-NcRmVcw"
+    },
+    {
+     "type": "rutube",
+     "id": "151cedd0e8ad8839685d3841570716fb"
+    }
+   ]
+  },
+  {
+   "code": "32007681",
+   "card": 12,
+   "year": 1985,
+   "artist": "Sandra",
+   "title": "Maria Magdalena",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qwrrpBc7xWA"
+    },
+    {
+     "type": "rutube",
+     "id": "f7076dcc5d8e9278394e73968d03c2a7"
+    }
+   ]
+  },
+  {
+   "code": "68406341",
+   "card": 13,
+   "year": 1982,
+   "artist": "Al Bano & Romina Power",
+   "title": "Felicità",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xUj-lfx6vbo"
+    },
+    {
+     "type": "rutube",
+     "id": "a7b4c34de8e77aea1a7a1767fe154d75"
+    }
+   ]
+  },
+  {
+   "code": "56242421",
+   "card": 14,
+   "year": 1987,
+   "artist": "Rick Astley",
+   "title": "Never Gonna Give You Up",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dQw4w9WgXcQ"
+    },
+    {
+     "type": "rutube",
+     "id": "b8678b10da22f7b03a836b1e06334902"
+    }
+   ]
+  },
+  {
+   "code": "70648130",
+   "card": 15,
+   "year": 1993,
+   "artist": "Real McCoy",
+   "title": "Another Night",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Pav2f4b-1ZE"
+    },
+    {
+     "type": "rutube",
+     "id": "e4aa4824fad7ffa343ee69fd2c58d0b3"
+    }
+   ]
+  },
+  {
+   "code": "65974723",
+   "card": 16,
+   "year": 1991,
+   "artist": "Army of Lovers",
+   "title": "Crucified",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ocI3McBL3Dk"
+    },
+    {
+     "type": "rutube",
+     "id": "ce2d60619123a3ddfbdbab04e475eedc"
+    }
+   ]
+  },
+  {
+   "code": "56469220",
+   "card": 17,
+   "year": 1993,
+   "artist": "Haddaway",
+   "title": "What Is Love",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "um1Nd7yzaZ8"
+    },
+    {
+     "type": "rutube",
+     "id": "aa91be47af982d1be3efdabb3b1b4abe"
+    }
+   ]
+  },
+  {
+   "code": "13457554",
+   "card": 18,
+   "year": 1998,
+   "artist": "Cher",
+   "title": "Believe",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "nZXRV4MezEw"
+    },
+    {
+     "type": "rutube",
+     "id": "f293afff89998841c3082367d12f154e"
+    }
+   ]
+  },
+  {
+   "code": "74436638",
+   "card": 19,
+   "year": 1992,
+   "artist": "Dr. Alban",
+   "title": "It's My Life",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "oW0VovnyjPY"
+    },
+    {
+     "type": "rutube",
+     "id": "b5a5c236edfe3314b648f6322945f729"
+    }
+   ]
+  },
+  {
+   "code": "33565252",
+   "card": 20,
+   "year": 1980,
+   "artist": "ABBA",
+   "title": "Happy New Year",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6eLnnZnXcX8"
+    },
+    {
+     "type": "rutube",
+     "id": "bd30f5ed9d3f5ac0c975dbcdabff9a9c"
+    }
+   ]
+  },
+  {
+   "code": "45458581",
+   "card": 21,
+   "year": 1989,
+   "artist": "Kaoma",
+   "title": "Lambada",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "iyLdoQGBchQ"
+    },
+    {
+     "type": "rutube",
+     "id": "f76619f8649730027aa2804ce4b88d4c"
+    }
+   ]
+  },
+  {
+   "code": "91456438",
+   "card": 22,
+   "year": 1996,
+   "artist": "Mr. President",
+   "title": "Coco Jamboo",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "pgC4qFj305o"
+    },
+    {
+     "type": "rutube",
+     "id": "0c08d98a996a3585fa6f9f40348be1d1"
+    }
+   ]
+  },
+  {
+   "code": "71221919",
+   "card": 23,
+   "year": 1999,
+   "artist": "Lou Bega",
+   "title": "Mambo No. 5",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "EK_LN3XEcnw"
+    },
+    {
+     "type": "rutube",
+     "id": "be719d7faf8475ef067407700051d98a"
+    }
+   ]
+  },
+  {
+   "code": "90107140",
+   "card": 24,
+   "year": 1981,
+   "artist": "Secret Service",
+   "title": "Flash in the Night",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Jgjrrkfy9yw"
+    },
+    {
+     "type": "rutube",
+     "id": "346e44a233adcee856aa66a2111cacf9"
+    }
+   ]
+  },
+  {
+   "code": "91706354",
+   "card": 25,
+   "year": 1990,
+   "artist": "Scorpions",
+   "title": "Wind of Change",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "n4RjJKxsamQ"
+    },
+    {
+     "type": "rutube",
+     "id": "5c5e78bd8f96ce5c18cf929b1ebef8ac"
+    }
+   ]
+  },
+  {
+   "code": "37749831",
+   "card": 26,
+   "year": 1984,
+   "artist": "Savage",
+   "title": "Only You",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zMeBtd8z9go"
+    },
+    {
+     "type": "rutube",
+     "id": "20ee069ab04b5e3cfad1135d88969d77"
+    }
+   ]
+  },
+  {
+   "code": "43127383",
+   "card": 27,
+   "year": 1985,
+   "artist": "Modern Talking",
+   "title": "Cheri Cheri Lady",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "eNvUS-6PTbs"
+    },
+    {
+     "type": "rutube",
+     "id": "5560110aa5dadb7ce7b469548632452a"
+    }
+   ]
+  },
+  {
+   "code": "73083246",
+   "card": 28,
+   "year": 1985,
+   "artist": "C. C. Catch",
+   "title": "I Can Lose My Heart Tonight",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8SuQ7_ZjbgQ"
+    },
+    {
+     "type": "rutube",
+     "id": "627c9e9ae4468d5a51f53032057519ab"
+    }
+   ]
+  },
+  {
+   "code": "30141364",
+   "card": 29,
+   "year": 1987,
+   "artist": "Madonna",
+   "title": "La Isla Bonita",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "zpzdgmqIHOQ"
+    },
+    {
+     "type": "rutube",
+     "id": "1b7511fe2ee6e136de033ad520bd5924"
+    }
+   ]
+  },
+  {
+   "code": "86623488",
+   "card": 30,
+   "year": 1985,
+   "artist": "Bad Boys Blue",
+   "title": "You're a Woman",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QP34e3r_IOc"
+    },
+    {
+     "type": "rutube",
+     "id": "01e64f6d86c78f5ad58fa1b91beb2376"
+    }
+   ]
+  },
+  {
+   "code": "10851422",
+   "card": 31,
+   "year": 1982,
+   "artist": "F. R. David",
+   "title": "Words",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "PTsSk0r_Tq8"
+    },
+    {
+     "type": "rutube",
+     "id": "e79c997d65583af048d9cd4ad4549067"
+    }
+   ]
+  },
+  {
+   "code": "15647759",
+   "card": 32,
+   "year": 1998,
+   "artist": "Vengaboys",
+   "title": "Boom, Boom, Boom, Boom!!",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "llyiQ4I-mcQ"
+    },
+    {
+     "type": "rutube",
+     "id": "6356ff8cf1c27e7fc8e9c9709e090785"
+    }
+   ]
+  },
+  {
+   "code": "23629938",
+   "card": 33,
+   "year": 1997,
+   "artist": "Aqua",
+   "title": "Barbie Girl",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZyhrYis509A"
+    },
+    {
+     "type": "rutube",
+     "id": "77a7b893eecc94789d8d5bafa26d1920"
+    }
+   ]
+  },
+  {
+   "code": "33663047",
+   "card": 34,
+   "year": 1996,
+   "artist": "Spice Girls",
+   "title": "Wannabe",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gJLIiF15wjQ"
+    },
+    {
+     "type": "rutube",
+     "id": "0cc6a9d8e6dfb1b9889d54c1906017b1"
+    }
+   ]
+  },
+  {
+   "code": "80385787",
+   "card": 35,
+   "year": 1995,
+   "artist": "La Bouche",
+   "title": "Be My Lover",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ViP87WipSm0"
+    },
+    {
+     "type": "rutube",
+     "id": "c5b0ed529b3190a98957482d9222ce58"
+    }
+   ]
+  },
+  {
+   "code": "36968436",
+   "card": 36,
+   "year": 1993,
+   "artist": "Culture Beat",
+   "title": "Mr. Vain",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZMtf_ouMTHw"
+    },
+    {
+     "type": "rutube",
+     "id": "d3d2be615964a04c08ef517acf16ff49"
+    }
+   ]
+  },
+  {
+   "code": "43720596",
+   "card": 37,
+   "year": 1988,
+   "artist": "Roxette",
+   "title": "Listen to Your Heart",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dpfbKWoBpRw"
+    },
+    {
+     "type": "rutube",
+     "id": "17e45fcc844674beb1db7e32900d32f1"
+    }
+   ]
+  },
+  {
+   "code": "61639999",
+   "card": 38,
+   "year": 1986,
+   "artist": "Samantha Fox",
+   "title": "Touch Me (I Want Your Body)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "W1btg3mpEOc"
+    },
+    {
+     "type": "rutube",
+     "id": "139853d06cec73f8b7fb66cbfba8dffa"
+    }
+   ]
+  },
+  {
+   "code": "21218690",
+   "card": 39,
+   "year": 1986,
+   "artist": "Desireless",
+   "title": "Voyage, voyage",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "NlgmH5q9uNk"
+    },
+    {
+     "type": "rutube",
+     "id": "9aa5d5b3516f425ed652d7591ae982fb"
+    }
+   ]
+  },
+  {
+   "code": "16362111",
+   "card": 40,
+   "year": 1983,
+   "artist": "Toto Cutugno",
+   "title": "L'Italiano",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Jx_VYLoJjlA"
+    },
+    {
+     "type": "rutube",
+     "id": "aff208e19903f724b4b15282ca739232"
+    }
+   ]
+  },
+  {
+   "code": "98763884",
+   "card": 41,
+   "year": 1996,
+   "artist": "Gala",
+   "title": "Freed from Desire",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Qvu033SBMYU"
+    },
+    {
+     "type": "rutube",
+     "id": "3a0cb25abca2fe5c63c6ed491338f33f"
+    }
+   ]
+  },
+  {
+   "code": "63167013",
+   "card": 42,
+   "year": 1980,
+   "artist": "Arabesque",
+   "title": "Midnight Dancer",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "UcTHDUyD-GI"
+    },
+    {
+     "type": "rutube",
+     "id": "6b15cb0709c440a8bdcbe34ae337c7d1"
+    }
+   ]
+  },
+  {
+   "code": "99918282",
+   "card": 43,
+   "year": 1983,
+   "artist": "Michael Jackson",
+   "title": "Billie Jean",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Zi_XLOBDo_Y"
+    },
+    {
+     "type": "rutube",
+     "id": "1ba162d4619fff78f82be7a45477fa8e"
+    }
+   ]
+  },
+  {
+   "code": "21308033",
+   "card": 44,
+   "year": 1994,
+   "artist": "Scatman John",
+   "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Hy8kmNEo1i8"
+    },
+    {
+     "type": "rutube",
+     "id": "fe13201e9d82b01a63c804085e312096"
+    }
+   ]
+  },
+  {
+   "code": "13192166",
+   "card": 45,
+   "year": 1987,
+   "artist": "Sabrina",
+   "title": "Boys (Summertime Love)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZDcAnI4f7qk"
+    },
+    {
+     "type": "rutube",
+     "id": "845a2176b3b7296449b117ad95b9bb75"
+    }
+   ]
+  },
+  {
+   "code": "56057328",
+   "card": 46,
+   "year": 1984,
+   "artist": "a-ha",
+   "title": "Take On Me",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "djV11Xbc914"
+    },
+    {
+     "type": "rutube",
+     "id": "c4273f646dba47f1b2dcc6d64898478d"
+    }
+   ]
+  },
+  {
+   "code": "61740921",
+   "card": 47,
+   "year": 1990,
+   "artist": "Enigma",
+   "title": "Sadeness (Part I)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4F9DxYhqmKw"
+    },
+    {
+     "type": "rutube",
+     "id": "60bd930cb00c29133516a3a9fb5adacc"
+    }
+   ]
+  },
+  {
+   "code": "89337190",
+   "card": 48,
+   "year": 1987,
+   "artist": "Pet Shop Boys",
+   "title": "It's a Sin",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dRHetRTOD1Q"
+    },
+    {
+     "type": "rutube",
+     "id": "05593749da67c305195ecfa4fc4158a7"
+    }
+   ]
+  },
+  {
+   "code": "98551240",
+   "card": 49,
+   "year": 1984,
+   "artist": "Modern Talking",
+   "title": "You're My Heart, You're My Soul",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4kHl4FoK1Ys"
+    },
+    {
+     "type": "rutube",
+     "id": "a03f5fd60d3986e0ba852d96c76a927f"
+    }
+   ]
+  },
+  {
+   "code": "83893390",
+   "card": 50,
+   "year": 1990,
+   "artist": "Depeche Mode",
+   "title": "Enjoy the Silence",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "aGSKrC7dGcY"
+    },
+    {
+     "type": "rutube",
+     "id": "c12836a07a899afadb9e8042bcce5cfa"
+    }
+   ]
+  }
+ ]
+}
