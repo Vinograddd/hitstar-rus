@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 BASE = 'https://vinograddd.github.io/hitstar-rus/?c='
 deck = json.load(open(os.environ.get('DATA', 'data/songs.json'), encoding='utf-8'))
 songs = sorted(deck['songs'], key=lambda s: s['card'])
-DECK_NO = str(deck.get('deck_no', '1'))  # номер колоды на картах (название колоды может содержать цифры)
+DECK_NO = str(deck.get('deck_no', '1'))  # номер колоды (имя файла PDF)
+LABEL = deck.get('label') or f'Колода {DECK_NO}'  # подпись на лицевой стороне карты
 OUT = sys.argv[1] if len(sys.argv) > 1 else f'print/hitstar-rus-koloda-{DECK_NO}.pdf'
 CARD_MM = 60  # сторона карты в мм (дизайн нарисован на 65 мм и масштабируется)
 Z = CARD_MM / 65
@@ -37,7 +38,7 @@ def front(s):
     return f'''<div class="c"><svg class="bg" viewBox="0 0 492 492">{CORNERS}{BORDER}</svg>
 <div class="fr"><div class="hd">{REELS}<span>HITSTAR RUS</span></div>
 <svg class="qr" viewBox="0 0 {n} {n}" shape-rendering="crispEdges"><path d="{d}"/></svg>
-<div class="ft">КОЛОДА {DECK_NO} · № {s['card']}</div></div></div>'''
+<div class="ft">{html.escape(LABEL.upper())} · № {s['card']}</div></div></div>'''
 
 def vperf(n=8):
     st = 100 / n
@@ -106,7 +107,7 @@ def marks():
 
 body = ''
 for i, (kind, cells) in enumerate(pages):
-    body += f'<div class="pg"><div class="lbl">HITSTAR RUS · Колода {DECK_NO} · лист {i//2+1} · {kind}</div>{marks()}<div class="grid">{"".join(cells)}</div></div>'
+    body += f'<div class="pg"><div class="lbl">HITSTAR RUS · {html.escape(LABEL)} · лист {i//2+1} · {kind}</div>{marks()}<div class="grid">{"".join(cells)}</div></div>'
 
 FIT = '''<script>
 document.querySelectorAll('.fit').forEach(el=>{
