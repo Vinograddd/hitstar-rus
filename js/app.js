@@ -313,6 +313,7 @@
 
   function showSong(s, auto) {
     song = s; srcIdx = 0;
+    deck.classList.toggle('kino', !!s.film);  /* колода «Кинохиты» — кассета с киноплёнкой */
     els.cardInfo.innerHTML = '<div></div><div></div>';
     els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = 'Карта ' + s.card;

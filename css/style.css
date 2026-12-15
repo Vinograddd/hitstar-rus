@@ -223,3 +223,15 @@ button{-webkit-user-select:none;user-select:none}
 .deckkey .suit{right:3px;width:8px;height:8px}
 .deckkey .tx div:first-child{font-size:10px;letter-spacing:.2px}
 #played b{color:#e9dcc0;font-weight:700;letter-spacing:1.5px}
+
+/* «Кинохиты»: вишнёвая кассета с наклейкой-киноплёнкой (класс .kino у аппарата) */
+.band .pf,.band .fx{display:none}
+.deck.kino .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#3a2226,#241417);box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px #160b0d}
+.deck.kino .front .stripe{display:none}
+.deck.kino .front .band{top:8px;height:44px;padding:0;display:block;background:#1b1b1d}
+.deck.kino .front .band>.a,.deck.kino .front .band>.b,.deck.kino .front .band>.c{display:none}
+.deck.kino .band .pf{display:block;position:absolute;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 4px,#f3ecdc 4px 9px,rgba(0,0,0,0) 9px 13px)}
+.deck.kino .band .pf.t{top:2px}.deck.kino .band .pf.b{bottom:2px}
+.deck.kino .band .fx{display:flex;position:absolute;inset:8px;align-items:center;justify-content:center;color:#f3ecdc;font-weight:700;font-size:16px;letter-spacing:4px}
+.deck.kino .back .stripe{background:#1b1b1d}
+.deck.kino .trap{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#2e1a1d,#1d1012)}
