@@ -15,6 +15,14 @@
    "pdf": "print/hitstar-rus-koloda-2.pdf",
    "ready": true,
    "look": "kino"
+  },
+  {
+   "id": "3",
+   "name": "Телехиты",
+   "info": "41 карта · 1960–2012",
+   "pdf": "print/hitstar-rus-koloda-3.pdf",
+   "ready": true,
+   "look": "tv"
   }
  ]
 }

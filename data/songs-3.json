@@ -1,0 +1,678 @@
+{
+ "deck": "Телехиты",
+ "deck_no": 3,
+ "label": "Телехиты",
+ "look": "tv",
+ "songs": [
+  {
+   "code": "79638895",
+   "card": 1,
+   "year": 1996,
+   "artist": "Улица Сезам",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WCAO6dzWhBU"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "61600604",
+   "card": 2,
+   "year": 1968,
+   "artist": "В мире животных",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "RTDq7NLn4vI"
+    },
+    {
+     "type": "rutube",
+     "id": "339f804c46dc41b73d9045bb54284443"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "23632591",
+   "card": 3,
+   "year": 1990,
+   "artist": "Поле чудес",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "U251PjyCMHM"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "58721698",
+   "card": 4,
+   "year": 1992,
+   "artist": "Сам себе режиссёр",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CRT3MLfCVmw"
+    },
+    {
+     "type": "rutube",
+     "id": "a736f1ac9053f8258f70a891b8a57ae4"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "15521787",
+   "card": 5,
+   "year": 2001,
+   "artist": "Последний герой",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "G_t9ByGAn2Y"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "16015977",
+   "card": 6,
+   "year": 1995,
+   "artist": "Угадай мелодию",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kYDzP12sIy8"
+    },
+    {
+     "type": "rutube",
+     "id": "c87bbdb5115a2b80ee54849c704ce08c"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "86046352",
+   "card": 7,
+   "year": 1989,
+   "artist": "Звёздный час",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "D5JqyE9wY0M"
+    },
+    {
+     "type": "rutube",
+     "id": "3a5feedc6c3d1fbb2000776d2143d7c1"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "16838874",
+   "card": 8,
+   "year": 1960,
+   "artist": "Клуб кинопутешествий",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ezZOygjTZDs"
+    },
+    {
+     "type": "rutube",
+     "id": "7070d2eebb94adc1d89b76ec28da28a0"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "68769392",
+   "card": 9,
+   "year": 1971,
+   "artist": "Песня года",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "T8BtIphy3Z8"
+    },
+    {
+     "type": "rutube",
+     "id": "beb22906fffb19f5178fd938b066376f"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "91958628",
+   "card": 10,
+   "year": 1974,
+   "artist": "Утренняя почта",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2ueYtowoAyg"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "32876038",
+   "card": 11,
+   "year": 2007,
+   "artist": "Битва экстрасенсов",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6XbV3y5IIec"
+    },
+    {
+     "type": "rutube",
+     "id": "ec9723d4d668063b7ece6b1ddf298833"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "49385468",
+   "card": 12,
+   "year": 1976,
+   "artist": "В гостях у сказки",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "mMJlrLkVFG4"
+    },
+    {
+     "type": "rutube",
+     "id": "7167ed413000ca79710d3f7b0e0ae634"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "60200473",
+   "card": 13,
+   "year": 1973,
+   "artist": "Очевидное — невероятное",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "f_PSpuwkk5s"
+    },
+    {
+     "type": "rutube",
+     "id": "9c7175d64b00447f3beb083886cb2e19"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "28635559",
+   "card": 14,
+   "year": 1996,
+   "artist": "Каламбур",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DR2hmBeizcU"
+    },
+    {
+     "type": "rutube",
+     "id": "ee0ebffae72a4b8fb326e06b5c8f7e82"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "12285012",
+   "card": 15,
+   "year": 1964,
+   "artist": "Спокойной ночи, малыши!",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IigQyL6qNwU"
+    },
+    {
+     "type": "rutube",
+     "id": "2c27fb80809ec55ff0cf6625f5e249da"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "57231411",
+   "card": 16,
+   "year": 1975,
+   "artist": "Что? Где? Когда?",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "yMcdZ4qqofs"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "31843995",
+   "card": 17,
+   "year": 2012,
+   "artist": "Голос",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_chlls6Rj2k"
+    },
+    {
+     "type": "rutube",
+     "id": "298e7c92d8ae79302f0f9dbb05c2455a"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "29978085",
+   "card": 18,
+   "year": 2004,
+   "artist": "Дом-2",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6618NcpErbM"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "67593540",
+   "card": 19,
+   "year": 1994,
+   "artist": "Своя игра",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "R71k3s10rCA"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "69736692",
+   "card": 20,
+   "year": 1993,
+   "artist": "Городок",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Gnrs9UnjRRs"
+    },
+    {
+     "type": "rutube",
+     "id": "2f8a711f04ef2e309aeaa4ca69656c4f"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "33749921",
+   "card": 21,
+   "year": 1998,
+   "artist": "Жди меня",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7u50Thvf5j8"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "69725510",
+   "card": 22,
+   "year": 2006,
+   "artist": "Танцы со звёздами",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kc_ihzIEoJ8"
+    },
+    {
+     "type": "rutube",
+     "id": "37b6b039fca3c6468b62bd703d47374c"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "73200408",
+   "card": 23,
+   "year": 2006,
+   "artist": "Ледниковый период",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "huNY8ePQaRA"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "69893924",
+   "card": 24,
+   "year": 1990,
+   "artist": "Брейн-ринг",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "sgxNeSFpmvM"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "62018363",
+   "card": 25,
+   "year": 1974,
+   "artist": "Ералаш",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9Kw71GR1NPY"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "81641539",
+   "card": 26,
+   "year": 2007,
+   "artist": "Модный приговор",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_tiDXVcrF1Q"
+    },
+    {
+     "type": "rutube",
+     "id": "d14fa06d1812640c6f9e870e562dcd03"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "39042921",
+   "card": 27,
+   "year": 1987,
+   "artist": "Взгляд",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qzmtToqQCaE"
+    },
+    {
+     "type": "rutube",
+     "id": "7dd2052a28f4a8698de1739aeb78bfa3"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "81660729",
+   "card": 28,
+   "year": 1962,
+   "artist": "Голубой огонёк",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "43z5g1D2fl4"
+    },
+    {
+     "type": "rutube",
+     "id": "e89e50a2932ac7da3577cc4372740e0e"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "86589505",
+   "card": 29,
+   "year": 1992,
+   "artist": "Пока все дома",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "11tI2yy8A7c"
+    },
+    {
+     "type": "rutube",
+     "id": "950d14de76eb6786c1779950c71e18b0"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "10940961",
+   "card": 30,
+   "year": 2011,
+   "artist": "Орёл и решка",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "aE2q-im3fQk"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "18439148",
+   "card": 31,
+   "year": 1991,
+   "artist": "Маски-шоу",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JoS1L1Nxs8M"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "62989235",
+   "card": 32,
+   "year": 1966,
+   "artist": "Кабачок «13 стульев»",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7cuHjB0FQHU"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "31614201",
+   "card": 33,
+   "year": 1989,
+   "artist": "Счастливый случай",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "AuBWLujH6es"
+    },
+    {
+     "type": "rutube",
+     "id": "07e555a7c22598351da2f9d9651a5e81"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "34618953",
+   "card": 34,
+   "year": 1975,
+   "artist": "АБВГДейка",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8HvIBYuaQNU"
+    },
+    {
+     "type": "rutube",
+     "id": "e7e8e4320f3b3102726a34181ec0bbc3"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "39585067",
+   "card": 35,
+   "year": 2001,
+   "artist": "Слабое звено",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DWnLnVP5kxI"
+    },
+    {
+     "type": "rutube",
+     "id": "99070d0b59b38c13d37a1ffffe077f8c"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "49307373",
+   "card": 36,
+   "year": 2002,
+   "artist": "Фабрика звёзд",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8UDee5CCHLk"
+    },
+    {
+     "type": "rutube",
+     "id": "e3ca765b90b020b230c6ba071240fa3b"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "69637568",
+   "card": 37,
+   "year": 2008,
+   "artist": "Давай поженимся!",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "d2MVfxGuDxI"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "29056893",
+   "card": 38,
+   "year": 2005,
+   "artist": "Comedy Club",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "S_l17Yl0J98"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "58567832",
+   "card": 39,
+   "year": 1965,
+   "artist": "Будильник",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ChpEKfRD0kU"
+    },
+    {
+     "type": "rutube",
+     "id": "fd7febc1d1570d191222b49890c3611b"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "36837182",
+   "card": 40,
+   "year": 1999,
+   "artist": "О, счастливчик!",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "G9xMj8tj0iE"
+    },
+    {
+     "type": "rutube",
+     "id": "888b40f360e5fbb948271c2ea09fcd34"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "91931924",
+   "card": 41,
+   "year": 1968,
+   "artist": "Время",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "v7-rUQ-Vu9w"
+    }
+   ],
+   "title_plain": true
+  }
+ ]
+}

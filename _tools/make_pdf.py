@@ -51,11 +51,11 @@ def back(s):
         return f'''<div class="c b fm"><div class="side l">{vperf()}</div><div class="side r">{vperf()}</div>
 <div class="ar fit" data-max="2">{e(s['artist'])}</div>
 <div class="yr"><i></i><span>{s['year']}</span><i></i></div>
-<div class="ti fit" data-max="2">«{e(s['title'])}»</div>
+<div class="ti fit" data-max="2">{e(s['title']) if s.get('title_plain') else '«'+e(s['title'])+'»'}</div>
 <div class="fl fit" data-max="2"><b>{e(s.get('film_kind','к/ф'))}</b> «{e(s['film'])}»</div></div>'''
     return f'''<div class="c b"><div class="ar fit" data-max="2">{e(s['artist'])}</div>
 <div class="yr"><i></i><span>{s['year']}</span><i></i></div>
-<div class="ti fit" data-max="2">«{e(s['title'])}»</div></div>'''
+<div class="ti fit" data-max="2">{e(s['title']) if s.get('title_plain') else '«'+e(s['title'])+'»'}</div></div>'''
 
 EMPTY = '<div class="c e"></div>'
 pages = []

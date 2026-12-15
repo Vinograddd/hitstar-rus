@@ -313,14 +313,14 @@
 
   function showSong(s, auto) {
     song = s; srcIdx = 0;
-    deck.classList.toggle('kino', !!s.film);  /* колода «Кинохиты» — кассета с киноплёнкой */
+    applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
     els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = 'Карта ' + s.card;
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
-    els.title.textContent = '«' + s.title + '»';
+    els.title.textContent = s.title_plain ? s.title : '«' + s.title + '»';
     els.who.classList.toggle('long', (s.artist + s.title).length > 34);
     say('');
     activate(auto);
@@ -516,15 +516,18 @@
 
   /* ---------- смена вида кассеты при выборе колоды ---------- */
   var swapTimer = null;
+  var LOOKS = ['kino', 'tv'];
+  function applyLook(look) { LOOKS.forEach(function (l) { deck.classList.toggle(l, l === look); }); }
+  function currentLook() { var c = 'classic'; LOOKS.forEach(function (l) { if (deck.classList.contains(l)) c = l; }); return c; }
   function setLook(look, animate) {
-    var kino = look === 'kino';
-    if (deck.classList.contains('kino') === kino && !els.cassette.classList.contains('swapOut')) return;
+    look = look || 'classic';
+    if (currentLook() === look && !els.cassette.classList.contains('swapOut')) return;
     clearTimeout(swapTimer);
-    if (!animate || state.scanning) { els.cassette.classList.remove('swapOut'); deck.classList.toggle('kino', kino); return; }
+    if (!animate || state.scanning) { els.cassette.classList.remove('swapOut'); applyLook(look); return; }
     sfx('eject');
     els.cassette.classList.remove('insert'); els.cassette.classList.add('swapOut');
     swapTimer = setTimeout(function () {
-      deck.classList.toggle('kino', kino);
+      applyLook(look);
       els.cassette.classList.remove('swapOut'); void els.cassette.offsetWidth;
       els.cassette.classList.add('insert'); sfx('insert');
     }, 1150);
@@ -635,7 +638,7 @@
   /* ---------- старт ---------- */
   render();
   /* все колоды: у каждой свой файл; песня помнит, из какой она колоды */
-  var DECK_FILES = ['data/songs.json', 'data/songs-2.json'];
+  var DECK_FILES = ['data/songs.json', 'data/songs-2.json', 'data/songs-3.json'];
   Promise.all(DECK_FILES.map(function (f, i) {
     return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function (e) { if (i === 0) throw e; return { songs: [] }; });
@@ -643,7 +646,7 @@
     .then(function (list) {
       var d = list[0]; deckName = d.deck || '';
       songs = [];
-      list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; songs.push(s); }); });
+      list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; if (!s.look && x.look) s.look = x.look; songs.push(s); }); });
       var own = window.HSCodec && HSCodec.fromText(location.search);
       var code = own ? null : codeFromText(location.search);
       var s = own || (code && findSong(code));
