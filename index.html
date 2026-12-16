@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=202612152300">
+<link rel="stylesheet" href="css/style.css?v=202612161700">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="spray" x="-20%" y="-40%" width="140%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="core"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/><feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="2" result="sp"/><feColorMatrix in="sp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 1.7" result="spk"/><feComposite in="b" in2="spk" operator="in" result="mist"/><feMerge><feMergeNode in="mist"/><feMergeNode in="core"/></feMerge></filter></defs></svg>
@@ -30,9 +30,9 @@
       <div class="lhead">
         <button class="deckkey" id="pdfKey" type="button" aria-label="Выбор колоды" aria-haspopup="true" aria-expanded="false"><span class="card c1" aria-hidden="true"></span><span class="card c2" aria-hidden="true"></span><span class="top"><span class="tx" id="cardInfo"><div>100 лет хитов</div><div></div></span><span class="suit s1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-6-4.2-9-7.2-9-10.7C3 7.6 5 5.5 7.4 5.5c1.9 0 3.4 1 4.6 2.7 1.2-1.7 2.7-2.7 4.6-2.7C19 5.5 21 7.6 21 10.3c0 3.5-3 6.5-9 10.7z" fill="#b8323a"/></svg></span><span class="suit s2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-6-4.2-9-7.2-9-10.7C3 7.6 5 5.5 7.4 5.5c1.9 0 3.4 1 4.6 2.7 1.2-1.7 2.7-2.7 4.6-2.7C19 5.5 21 7.6 21 10.3c0 3.5-3 6.5-9 10.7z" fill="#b8323a"/></svg></span><span class="ok" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2f7d3a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span></button>
       </div>
-      <div class="badge"><div class="n">Hitstar RUS</div><div class="by">by Igor Ales</div></div>
+      <div class="badge" id="badge" role="button" tabindex="0" aria-pressed="false" title="Радио: песни колоды подряд"><div class="n">Hitstar RUS</div><div class="by">by Igor Ales</div></div>
       <div class="lcd" aria-live="off">
-        <div class="lcd-top"><span id="status">Стоп</span><span>макс 2:00</span></div>
+        <div class="lcd-top"><span id="status">Стоп</span><span id="lcdMode" class="md">Игра</span></div>
         <div class="lcd-digits"><span class="ghost">8:88</span><span id="time">0:00</span></div>
       </div>
     </div>
@@ -141,7 +141,7 @@
 </div>
 <script src="js/jsQR.js?v=1"></script>
 <script src="js/card-codec.js?v=1"></script>
-<script src="js/app.js?v=202612152300"></script>
+<script src="js/app.js?v=202612161700"></script>
 <script>window.goatcounter={path:function(p){return p.split("?")[0]}};window.hsCount=function(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};</script>
 <script data-goatcounter="https://vinograddd.goatcounter.com/count" async src="js/count.js?v=1"></script>
 </body>

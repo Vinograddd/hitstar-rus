@@ -17,6 +17,7 @@
 
   var songs = [], deckName = '', song = null, srcIdx = 0;
   var state = { playing: false, rewinding: false, scanning: false };
+  var radio = { on: false, queue: [], freq: '101.8', timer: null, tuning: false };  /* режим радио, см. ниже */
   var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
 
   /* ---------- звуки деки (assets/sounds) ---------- */
@@ -79,7 +80,7 @@
     deck.classList.toggle('scanning', state.scanning);
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : state.playing ? 'Пуск' : 'Стоп';
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : 'Стоп';
   }
 
   function say(text, ms) {
@@ -162,6 +163,8 @@
       var was = srcName(source());
       srcIdx++; activate(!!auto);
       say(was + ' не играет — включаю ' + srcName(source()) + (auto ? '' : '. Нажмите «Пуск»'), 5000);
+    } else if (radio.on) {
+      radioNext();
     } else {
       say('Песня не играет. Нажмите ⇄', 5000);
     }
@@ -209,6 +212,7 @@
       else if (d.state !== 'buffering' && d.state !== 'seeking' && d.state !== 'seeked') RT.base = null;
       if (d.state === 'playing') return;
       if (d.state === 'pause' || d.state === 'paused' || d.state === 'completed' || d.state === 'stopped') onStopped();
+      if (d.state === 'completed' && radio.on) radioNext();
     } else if (m.type === 'player:currentTime') {
       var t = d.currentTime != null ? d.currentTime : d.time;
       if (typeof t === 'number') { RT.t = t; RT.lastT = Date.now(); if (RT.base) RT.base = { wall: Date.now(), t: t }; }
@@ -254,7 +258,7 @@
               if (cur !== YTA) return;
               var S = YT.PlayerState; log('YT ← state ' + e.data);
               if (e.data === S.PLAYING) onPlaying();
-              else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) onStopped();
+              else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { onStopped(); if (e.data === S.ENDED && radio.on) radioNext(); }
             },
             onError: function () { if (cur === YTA) onFail(); }
           }
@@ -360,7 +364,7 @@
     tickTimer = setInterval(function () {
       var t = elapsed();
       els.time.textContent = fmt(t);
-      if (t >= MAX_SECONDS) doStop();
+      if (t >= MAX_SECONDS) { if (radio.on) radioNext(); else doStop(); }
     }, 250);
   }
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
@@ -456,6 +460,7 @@
   try { if ('BarcodeDetector' in window) detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { detector = null; }
 
   function openScan() {
+    if (radio.on) setRadio(false, true);
     doStop(true); revealOff();
     YTA.unlock();
     sfx('eject'); clearTimeout(camSfxTimer); camSfxTimer = setTimeout(function () { if (state.scanning) sfx('camera'); }, 1150);
@@ -515,6 +520,73 @@
     scanLoop = setTimeout(scanFrame, 150);
   }
 
+
+  /* ---------- режим радио: нажатие на табличку HITSTAR RUS ----------
+     Песни выбранной колоды идут подряд вперемешку, карты сканировать не нужно.
+     Год и исполнитель спрятаны до кнопки ответа. Между песнями — шорох настройки. */
+  var badgeEl = $('badge'), modeEl = $('lcdMode');
+  var actx = null;
+  function noise(ms) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      var n = Math.floor(actx.sampleRate * ms / 1000), b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(i / n * Math.PI) * (0.6 + 0.4 * Math.sin(i / 900));
+      var src = actx.createBufferSource(); src.buffer = b;
+      var f = actx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.8;
+      f.frequency.setValueAtTime(600, actx.currentTime); f.frequency.linearRampToValueAtTime(2600, actx.currentTime + ms / 1000);
+      var g = actx.createGain(); g.gain.value = 0.22;
+      src.connect(f); f.connect(g); g.connect(actx.destination); src.start();
+    } catch (e) {}
+  }
+  function radioSongs() {
+    var d = window.HSDeckMenu && HSDeckMenu.current();
+    var nm = d ? [d.name, d.short] : ['100 лет хитов'];
+    var list = songs.filter(function (s) { return nm.indexOf(s.deck) >= 0 && s.sources && s.sources.length; });
+    return list.length ? list : songs.filter(function (s) { return s.sources && s.sources.length; });
+  }
+  function radioNext() {
+    if (!radio.on || radio.tuning) return;
+    radio.tuning = true; clearTimeout(radio.timer);
+    if (cur && cur.ready) { try { cur.pause(); } catch (e) {} }
+    stopTick(); tape(false); revealOff();
+    if (!radio.queue.length) {
+      radio.queue = radioSongs().slice();
+      for (var i = radio.queue.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = radio.queue[i]; radio.queue[i] = radio.queue[j]; radio.queue[j] = t; }
+      if (song && radio.queue.length > 1 && radio.queue[radio.queue.length - 1] === song) radio.queue.unshift(radio.queue.pop());
+    }
+    var next = radio.queue.pop();
+    /* «настройка» приёмника: шорох и бегущая частота */
+    noise(900);
+    var f0 = 87.5 + Math.random() * 20, steps = 7, k = 0;
+    var spin = setInterval(function () {
+      k++; radio.freq = (87.5 + Math.random() * 20.5).toFixed(1); render();
+      if (k >= steps) { clearInterval(spin); radio.freq = f0.toFixed(1); render(); }
+    }, 110);
+    radio.timer = setTimeout(function () { radio.tuning = false; if (radio.on && next) showSong(next, true); }, 850);
+  }
+  function setRadio(on, quiet) {
+    radio.on = on;
+    badgeEl.classList.toggle('pressed', on);
+    badgeEl.setAttribute('aria-pressed', on ? 'true' : 'false');
+    deck.classList.toggle('radio-on', on);
+    modeEl.innerHTML = on ? '<i></i>Радио' : 'Игра';
+    clearTimeout(radio.timer); radio.tuning = false;
+    if (on) {
+      if (state.scanning) closeScan();
+      YTA.unlock();
+      radio.queue = [];
+      say('Радио: песни колоды подряд. Ответ — удерживайте кнопку ответа', 3500);
+      radioNext();
+    } else {
+      doStop(true); render();
+      if (!quiet) say('Режим игры', 2000);
+    }
+  }
+  function toggleRadio() { sfx('stop'); setRadio(!radio.on); }
+  badgeEl.addEventListener('click', toggleRadio);
+  badgeEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRadio(); } });
+
   /* ---------- смена вида кассеты при выборе колоды ---------- */
   var swapTimer = null;
   var LOOKS = ['kino', 'tv', 'neon', 'rock'];
@@ -554,7 +626,7 @@
       els.cardInfo.children[0].textContent = t;
       els.cardInfo.children[0].style.fontSize = t.length > 11 ? '8.5px' : '';
     }
-    window.HSDeckMenu = { sync: syncTo };
+    window.HSDeckMenu = { sync: syncTo, current: function () { return pick; } };
     function draw() {
       list.innerHTML = '';
       decks.forEach(function (d) {
@@ -572,6 +644,7 @@
           if (changed) {
             try { localStorage.setItem('hitstar-deck', d.id); } catch (e) {}
             setLook(d.look, true); keyName(d);
+            if (radio.on) { radio.queue = []; radioNext(); }
           }
         });
         list.appendChild(b);
