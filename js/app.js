@@ -127,7 +127,7 @@
      У каждой карты в songs.json есть список sources: первый — основной,
      остальные включаются кнопкой ⇄. Чтобы добавить новый сайт, достаточно
      написать для него такой же «адаптер», как RT и YTA ниже. */
-  var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube' };
+  var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube', spotify: 'Spotify' };
   var srcTag = $('srcTag');
 
   function source() { return song && song.sources ? song.sources[srcIdx] : null; }
@@ -296,11 +296,77 @@
   };
   window.onYouTubeIframeAPIReady = function () { YTA.api = true; YTA.apply(); };
 
-  var ADAPTERS = { rutube: RT, youtube: YTA };
+
+  /* --- Spotify: встроенный плеер (iFrame API). Целиком песню он играет только тем,
+     кто вошёл в Spotify в этом браузере; остальным — 30-секундный отрывок.
+     Отрывок узнаём по длине трека и тогда переходим на следующий источник. --- */
+  var SP = {
+    box: $('sp'), ctl: null, ready: false, api: null, apiAsked: false, want: null,
+    pos: 0, base: null, playingNow: false, dur: 0, expect: 0, previewOnly: false,
+    ensureApi: function () {
+      if (this.apiAsked) return; this.apiAsked = true;
+      var self = this;
+      window.onSpotifyIframeApiReady = function (api) { self.api = api; self.apply(); };
+      var t = document.createElement('script');
+      t.src = 'https://open.spotify.com/embed/iframe-api/v1';
+      t.onerror = function () { if (cur === SP) onFail(true); };
+      document.head.appendChild(t);
+    },
+    load: function (id, start, auto) {
+      var s = source(); this.expect = s && s.dur ? s.dur : 0;
+      this.want = { uri: 'spotify:track:' + id, auto: auto }; this.auto = auto;
+      this.ready = false; this.pos = 0; this.base = null; this.playingNow = false; this.dur = 0;
+      if (!this.api) { this.ensureApi(); return; }
+      this.apply();
+    },
+    apply: function () {
+      var w = this.want; if (!w || !this.api) return;
+      this.want = null;
+      var self = this;
+      if (this.ctl) { try { this.ctl.loadUri(w.uri); } catch (e) {} self.ready = true; if (w.auto) self.play(); return; }
+      var holder = document.createElement('div'); this.box.innerHTML = ''; this.box.appendChild(holder);
+      this.api.createController(holder, { uri: w.uri, width: '100%', height: 152 }, function (c) {
+        self.ctl = c;
+        c.addListener('ready', function () { self.ready = true; log('SP ← ready'); if (w.auto) self.play(); });
+        c.addListener('playback_update', function (e) { self.update(e.data || {}); });
+      });
+    },
+    update: function (d) {
+      if (cur !== SP) return;
+      if (d.duration) {
+        this.dur = d.duration / 1000;
+        /* отрывок вместо песни: дальше в этом браузере Spotify пропускаем */
+        if (this.dur < 35 && this.expect > 60) {
+          this.previewOnly = true; try { sessionStorage.setItem('hs-sp-preview', '1'); } catch (x) {}
+          log('SP: только отрывок'); try { this.ctl.pause(); } catch (x) {}
+          var was = state.playing || this.auto; onStopped(); srcIdx++; activate(!!was);
+          say('Spotify даёт только отрывок — включаю ' + srcName(source()), 4000);
+          return;
+        }
+      }
+      this.pos = (d.position || 0) / 1000;
+      var playing = !d.isPaused && !d.isBuffering;
+      this.base = playing ? { wall: Date.now(), t: this.pos } : null;
+      if (playing && !this.playingNow) { this.playingNow = true; onPlaying(); }
+      else if (d.isPaused && this.playingNow) {
+        this.playingNow = false; onStopped();
+        if (this.dur && this.pos >= this.dur - 1.5 && radio.on) radioNext();
+      }
+    },
+    play: function () { try { if (this.pos > 0.5) this.ctl.resume(); else this.ctl.play(); log('SP → play'); } catch (e) {} },
+    pause: function () { try { this.ctl.pause(); } catch (e) {} },
+    seek: function (t) { try { this.ctl.seek(t); this.pos = t; if (this.base) this.base = { wall: Date.now(), t: t }; } catch (e) {} },
+    time: function () { return this.base ? this.base.t + (Date.now() - this.base.wall) / 1000 : this.pos; },
+    unload: function () { this.pause(); this.playingNow = false; }
+  };
+  try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
+
+  var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
 
   /* Загрузить текущий источник карты. auto = сразу играть (после сканирования). */
   function activate(auto) {
     var s = source(); if (!s) return;
+    if (s.type === 'spotify' && SP.previewOnly && song.sources.length > srcIdx + 1) { srcIdx++; s = source(); }
     var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
     stopTick(); state.playing = false; render();
     Object.keys(ADAPTERS).forEach(function (k) {

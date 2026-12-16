@@ -10,6 +10,11 @@
    "title": "Эй, ухнем!",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1avOK8odaEBqPzKetpbY1r",
+     "dur": 209
+    },
+    {
      "type": "youtube",
      "id": "dqBwH75M4SA"
     },
@@ -26,6 +31,11 @@
    "artist": "Леонид Утёсов",
    "title": "Бублики",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4TIeK1GdgYuz2Ks45k6l0Q",
+     "dur": 113
+    },
     {
      "type": "youtube",
      "id": "rIPZ137w2_E"
@@ -44,6 +54,11 @@
    "title": "Кирпичики",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4XNvK1G02TcoK5pK5TckuG",
+     "dur": 162
+    },
+    {
      "type": "youtube",
      "id": "o9WjtGUtXlc"
     }
@@ -56,6 +71,11 @@
    "artist": "Тамара Церетели",
    "title": "Дорогой длинною",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0f469AKyqfLD7qyaiHyD8q",
+     "dur": 175
+    },
     {
      "type": "youtube",
      "id": "RjodrgH-gZA"
@@ -73,6 +93,11 @@
    "artist": "Леонид Утёсов",
    "title": "Марш весёлых ребят",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1c1DTkRkpTHYC6Zjm96LMt",
+     "dur": 233
+    },
     {
      "type": "youtube",
      "id": "187rPuVOadA"
@@ -125,6 +150,11 @@
    "title": "Катюша",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5SeW8iKBQRTOOmdqRtUBmI",
+     "dur": 173
+    },
+    {
      "type": "youtube",
      "id": "fsyMCyCcOxk"
     },
@@ -141,6 +171,11 @@
    "artist": "Марк Бернес",
    "title": "Любимый город",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0m87mikdHMpIuSv5tX4asn",
+     "dur": 147
+    },
     {
      "type": "youtube",
      "id": "xYOLYcc9ibg"
@@ -159,6 +194,11 @@
    "title": "Утомлённое солнце",
    "sources": [
     {
+     "type": "spotify",
+     "id": "26B4QsbHj3PADDopBxqRhs",
+     "dur": 182
+    },
+    {
      "type": "youtube",
      "id": "8cTLRYTVvl8"
     },
@@ -175,6 +215,11 @@
    "artist": "Пётр Лещенко",
    "title": "Чубчик",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2Unox37TYgrptyVgTPa2TZ",
+     "dur": 176
+    },
     {
      "type": "youtube",
      "id": "QlQ4Mw57z1Q"
@@ -193,6 +238,11 @@
    "title": "Осень",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1Z07GFHtM2SS3YNZ1tqcnK",
+     "dur": 148
+    },
+    {
      "type": "youtube",
      "id": "OcgyL3WTry4"
     },
@@ -209,6 +259,11 @@
    "artist": "Клавдия Шульженко",
    "title": "Руки",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4nLixokYPZgo39yAMl4mop",
+     "dur": 200
+    },
     {
      "type": "youtube",
      "id": "zoInRUa5kYw"
@@ -227,6 +282,11 @@
    "title": "Синий платочек",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0fPtuuqU2t2pwqTDboUoQe",
+     "dur": 156
+    },
+    {
      "type": "youtube",
      "id": "pefW8euBLuM"
     },
@@ -243,6 +303,11 @@
    "artist": "Леонид Утёсов",
    "title": "В землянке",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6J1qd4D5ipATItv3ElmT9P",
+     "dur": 130
+    },
     {
      "type": "youtube",
      "id": "FQ8e44XElHw"
@@ -261,6 +326,11 @@
    "title": "Тёмная ночь",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0iTYlnFlUt5o9YgW9l5K0g",
+     "dur": 175
+    },
+    {
      "type": "youtube",
      "id": "zfVXgWRK4I8"
     },
@@ -277,6 +347,11 @@
    "artist": "Марк Бернес",
    "title": "Шаланды, полные кефали",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6qsc0T3qhvoaL9LzfMa2jd",
+     "dur": 162
+    },
     {
      "type": "youtube",
      "id": "hDSxfoHWCS8"
@@ -307,6 +382,11 @@
    "artist": "Леонид Утёсов",
    "title": "Случайный вальс",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3zAgKdD9tHqjXzagB1N15D",
+     "dur": 178
+    },
     {
      "type": "youtube",
      "id": "lYGM6hGUcp8"
@@ -342,6 +422,11 @@
    "title": "Валенки",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6Ktw55jsnQVqHabl16r9LQ",
+     "dur": 119
+    },
+    {
      "type": "youtube",
      "id": "Pock5vwy-ko"
     },
@@ -358,6 +443,11 @@
    "artist": "Владимир Нечаев и Владимир Бунчиков",
    "title": "Одинокая гармонь",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "25G4QP3ykxCKlWZBzbWZsY",
+     "dur": 155
+    },
     {
      "type": "youtube",
      "id": "DSQzTr44yMA"
@@ -376,6 +466,11 @@
    "title": "Подмосковные вечера",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6bEkN5u8Ce02ZdYCEhcLGH",
+     "dur": 275
+    },
+    {
      "type": "youtube",
      "id": "1sAYl6sWrlg"
     },
@@ -392,6 +487,11 @@
    "artist": "Марк Бернес",
    "title": "Я люблю тебя, жизнь",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4D03Ze2AeAGjPwjSuxpwY4",
+     "dur": 151
+    },
     {
      "type": "youtube",
      "id": "4TVQPpraTyY"
@@ -410,6 +510,11 @@
    "title": "Пять минут",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1iSYHK334xIhVvfQowW0ey",
+     "dur": 210
+    },
+    {
      "type": "youtube",
      "id": "u3oS_lJHslk"
     },
@@ -426,6 +531,11 @@
    "artist": "Гелена Великанова",
    "title": "Ландыши",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3yYGEYgrhaM0GmXQIGyK2N",
+     "dur": 196
+    },
     {
      "type": "youtube",
      "id": "t3dL2UHfufs"
@@ -444,6 +554,11 @@
    "title": "Полночный троллейбус",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6ihWrTLGCgwURVXzjec4Uo",
+     "dur": 168
+    },
+    {
      "type": "youtube",
      "id": "ZMREaIAsNNA"
     },
@@ -460,6 +575,11 @@
    "artist": "Кубанские казаки",
    "title": "Ой, цветёт калина",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "00WJuLB5b1pZdcYuaZhLEm",
+     "dur": 279
+    },
     {
      "type": "youtube",
      "id": "xo5PiG_DpCw"
@@ -478,6 +598,11 @@
    "title": "У Чёрного моря",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3Doo46vYhl8au8FpNZDZvJ",
+     "dur": 186
+    },
+    {
      "type": "youtube",
      "id": "7DIz1EzBaR4"
     },
@@ -494,6 +619,11 @@
    "artist": "Майя Кристалинская",
    "title": "Нежность",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5W2sGimlxTBbM8Hl9hP90p",
+     "dur": 173
+    },
     {
      "type": "youtube",
      "id": "gGP3hz3R3k4"
@@ -512,6 +642,11 @@
    "title": "Песня о друге",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6nSWV7o6CgT92dzJMXx5VC",
+     "dur": 113
+    },
+    {
      "type": "youtube",
      "id": "kosQgK18rmI"
     },
@@ -528,6 +663,11 @@
    "artist": "Марк Бернес",
    "title": "Журавли",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "32d2cR2JVf6cUCjy6OJTxc",
+     "dur": 256
+    },
     {
      "type": "youtube",
      "id": "oLtLa0Q9eEI"
@@ -546,6 +686,11 @@
    "title": "Луч солнца золотого",
    "sources": [
     {
+     "type": "spotify",
+     "id": "17d8gx9HPJZGm9IlqlSnej",
+     "dur": 152
+    },
+    {
      "type": "youtube",
      "id": "z4FS-23pzGQ"
     },
@@ -562,6 +707,11 @@
    "artist": "Олег Анофриев",
    "title": "Песенка друзей",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0NFNWIbZzR1jTFAeCRUQCk",
+     "dur": 112
+    },
     {
      "type": "youtube",
      "id": "Nc2G6-_pM4Y"
@@ -580,6 +730,11 @@
    "title": "Песня про зайцев",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2tElPMo21QQx2K1E3UCN5W",
+     "dur": 156
+    },
+    {
      "type": "youtube",
      "id": "Y3N8PX-EpfM"
     },
@@ -596,6 +751,11 @@
    "artist": "Людмила Зыкина",
    "title": "Течёт река Волга",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "214SqfOuNH1DmRYjuIg0UP",
+     "dur": 343
+    },
     {
      "type": "youtube",
      "id": "dYz5c8KphJQ"
@@ -614,6 +774,11 @@
    "title": "Королева красоты",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4p0biPuXAXfDZYDW0iNky6",
+     "dur": 151
+    },
+    {
      "type": "youtube",
      "id": "QfDtzencpgg"
     },
@@ -630,6 +795,11 @@
    "artist": "Булат Окуджава",
    "title": "Союз друзей (Возьмёмся за руки, друзья)",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6m2sGrmdcYNWEUL7GnvIMe",
+     "dur": 177
+    },
     {
      "type": "youtube",
      "id": "aYHM7-11dr0"
@@ -682,6 +852,11 @@
    "title": "Как молоды мы были",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5bFEmfOX0kV5voyJ8sRUwr",
+     "dur": 330
+    },
+    {
      "type": "youtube",
      "id": "Y2PLYG1tVXs"
     },
@@ -698,6 +873,11 @@
    "artist": "Нина Бродская",
    "title": "Звенит январская вьюга",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "23NhbKNp91IZTc5K8i8Ice",
+     "dur": 184
+    },
     {
      "type": "youtube",
      "id": "2QdBGUHV0uA"
@@ -716,6 +896,11 @@
    "title": "Как здорово, что все мы здесь сегодня собрались",
    "sources": [
     {
+     "type": "spotify",
+     "id": "22PISCNAqOUuqWTdrkn0Xn",
+     "dur": 194
+    },
+    {
      "type": "youtube",
      "id": "kDCKRKMhNxU"
     },
@@ -732,6 +917,11 @@
    "artist": "Анна Герман",
    "title": "Надежда",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "61kBI7ZbEflXdooP1V75Ci",
+     "dur": 226
+    },
     {
      "type": "youtube",
      "id": "SBiEK7hqX7Y"
@@ -750,6 +940,11 @@
    "title": "Есть только миг",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1RLNpx35d0qWSLVihrtGJi",
+     "dur": 221
+    },
+    {
      "type": "youtube",
      "id": "BoFyLNR-XDs"
     },
@@ -766,6 +961,11 @@
    "artist": "Юрий Визбор",
    "title": "Милая моя",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3D99rwXR7d9wGerfCxYsig",
+     "dur": 123
+    },
     {
      "type": "youtube",
      "id": "uaQx4o8kmLM"
@@ -784,6 +984,11 @@
    "title": "Анастасия",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2KjauStITN1HKKMZ84XdpE",
+     "dur": 184
+    },
+    {
      "type": "youtube",
      "id": "sA-y8YnH2JQ"
     },
@@ -800,6 +1005,11 @@
    "artist": "Большой детский хор",
    "title": "Крылатые качели",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1uQ7CLWIvdMw7BC5IrhqRB",
+     "dur": 201
+    },
     {
      "type": "youtube",
      "id": "YhCFQYe3DCo"
@@ -818,6 +1028,11 @@
    "title": "Арлекино",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3306t0hhmV115XUX87MbYG",
+     "dur": 264
+    },
+    {
      "type": "youtube",
      "id": "HQlCQoDQvVw"
     },
@@ -834,6 +1049,11 @@
    "artist": "Песняры",
    "title": "Вологда",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6PnVUNHjllOunA3lc16MtT",
+     "dur": 221
+    },
     {
      "type": "youtube",
      "id": "wfMtyq3XWD0"
@@ -852,6 +1072,11 @@
    "title": "Кони привередливые",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6Npik1J1pKCIkd9eRSRELS",
+     "dur": 287
+    },
+    {
      "type": "youtube",
      "id": "vA0aWBGqTR4"
     },
@@ -868,6 +1093,11 @@
    "artist": "Алла Пугачёва",
    "title": "Мне нравится, что вы больны не мной",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "42NLt1tVVwhh4KncxJfRHk",
+     "dur": 93
+    },
     {
      "type": "youtube",
      "id": "kRGgwQ2x8JE"
@@ -886,6 +1116,11 @@
    "title": "Если у вас нету тёти",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7n2O0e4lxrM9CVqfJWAcml",
+     "dur": 113
+    },
+    {
      "type": "youtube",
      "id": "Ai_v_0LT2L0"
     },
@@ -902,6 +1137,11 @@
    "artist": "Машина времени",
    "title": "Поворот",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0WSeqoAtxc3vmvupvACRSK",
+     "dur": 220
+    },
     {
      "type": "youtube",
      "id": "pz97EyhDibU"
@@ -920,6 +1160,11 @@
    "title": "Музыкант",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7ejEIHpLWC7AoIKaw2aFoh",
+     "dur": 268
+    },
+    {
      "type": "youtube",
      "id": "XveeOKqOdfI"
     },
@@ -936,6 +1181,11 @@
    "artist": "Кино",
    "title": "Группа крови",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4iRg9tHDgmRPvv56IC46Pl",
+     "dur": 284
+    },
     {
      "type": "youtube",
      "id": "xtxjm7ciwmc"
@@ -954,6 +1204,11 @@
    "title": "Хочу перемен",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1f7YBz1mbr8EnFSiOoCEd2",
+     "dur": 292
+    },
+    {
      "type": "youtube",
      "id": "-vdfEZwPd3M"
     },
@@ -970,6 +1225,11 @@
    "artist": "Кино",
    "title": "Звезда по имени Солнце",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0WMObwSSmP8k9azseajaKt",
+     "dur": 225
+    },
     {
      "type": "youtube",
      "id": "6MagMrsw3O4"
@@ -988,6 +1248,11 @@
    "title": "Я хочу быть с тобой",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1VqHKC0P3LxBmyl3HFBEXH",
+     "dur": 257
+    },
+    {
      "type": "youtube",
      "id": "VcGJl9iF5Gs"
     },
@@ -1005,6 +1270,11 @@
    "title": "Гудбай, Америка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0kHC3w3YGeNPEtv04b6X3W",
+     "dur": 216
+    },
+    {
      "type": "youtube",
      "id": "20MeiEazZvQ"
     },
@@ -1021,6 +1291,11 @@
    "artist": "Аквариум",
    "title": "Город золотой",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0o14iiZlWQLaxFjW7E6vpP",
+     "dur": 153
+    },
     {
      "type": "youtube",
      "id": "0Oe-n8f2Xv8"
@@ -1056,6 +1331,11 @@
    "title": "Красное на чёрном",
    "sources": [
     {
+     "type": "spotify",
+     "id": "36PG1J9iCbDXRXllM5snFE",
+     "dur": 292
+    },
+    {
      "type": "youtube",
      "id": "skslJ5_Z54U"
     },
@@ -1073,6 +1353,11 @@
    "title": "Белые розы",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6VW0308afqZOOLUozSUrYa",
+     "dur": 345
+    },
+    {
      "type": "youtube",
      "id": "CTpyz63q-6c"
     },
@@ -1089,6 +1374,11 @@
    "artist": "Алла Пугачёва",
    "title": "Миллион алых роз",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4izZoKL2bYp3Edh0u34uI1",
+     "dur": 353
+    },
     {
      "type": "youtube",
      "id": "tXfQxidhVEg"
@@ -1124,6 +1414,11 @@
    "title": "Трава у дома",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7HBr5OwIsHxKfcD5tmsWxl",
+     "dur": 291
+    },
+    {
      "type": "youtube",
      "id": "iPIiMvyO-SQ"
     },
@@ -1140,6 +1435,11 @@
    "artist": "Большой детский хор",
    "title": "Прекрасное далёко",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0Nf84nQt8TY3Gv1ovpCJjb",
+     "dur": 197
+    },
     {
      "type": "youtube",
      "id": "9FU3C7vh1jI"
@@ -1158,6 +1458,11 @@
    "title": "Всё идёт по плану",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3VLL26jBEQJrYrxqAFYtVP",
+     "dur": 198
+    },
+    {
      "type": "youtube",
      "id": "99LB0hGGxCo"
     },
@@ -1174,6 +1479,11 @@
    "artist": "Крематорий",
    "title": "Безобразная Эльза",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5NT4QTTKkY7PDJJmQ6cyk0",
+     "dur": 179
+    },
     {
      "type": "youtube",
      "id": "YJO4-aa6PCI"
@@ -1192,6 +1502,11 @@
    "title": "Кукушка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6of17XmoecCKX6LOrXeCw3",
+     "dur": 398
+    },
+    {
      "type": "youtube",
      "id": "B1Nx3SU2izA"
     },
@@ -1208,6 +1523,11 @@
    "artist": "ДДТ",
    "title": "Что такое осень",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4GpN14TnR5kMxwh25bAqXV",
+     "dur": 297
+    },
     {
      "type": "youtube",
      "id": "LvaYk-phy14"
@@ -1226,6 +1546,11 @@
    "title": "Это всё",
    "sources": [
     {
+     "type": "spotify",
+     "id": "74iY6hX5yDlnogEAvXBzQe",
+     "dur": 469
+    },
+    {
      "type": "youtube",
      "id": "uZ3hm4GfVrQ"
     },
@@ -1242,6 +1567,11 @@
    "artist": "Кипелов и Маврин",
    "title": "Я свободен",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6SsgGrsFPJFL9PWIPkpaRI",
+     "dur": 433
+    },
     {
      "type": "youtube",
      "id": "QXDRPtufEbA"
@@ -1277,6 +1607,11 @@
    "title": "Владимирский централ",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3DjECCbbT8olw8EOqaZNZ1",
+     "dur": 265
+    },
+    {
      "type": "youtube",
      "id": "5a4ADLZrEU0"
     },
@@ -1293,6 +1628,11 @@
    "artist": "Земфира",
    "title": "Ариведерчи",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5NHsnQXXOxC0Orkp58XLpg",
+     "dur": 166
+    },
     {
      "type": "youtube",
      "id": "llja-5fmVJk"
@@ -1311,6 +1651,11 @@
    "title": "Утекай",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3P3doXO1s57RwooeBRvth5",
+     "dur": 141
+    },
+    {
      "type": "youtube",
      "id": "Ok1-XYV3k60"
     },
@@ -1327,6 +1672,11 @@
    "artist": "Чайф",
    "title": "Никто не услышит (Ой-йо)",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5bRcz1KCfXG9UzCscvh9jO",
+     "dur": 265
+    },
     {
      "type": "youtube",
      "id": "Bukg9rxUq3g"
@@ -1345,6 +1695,11 @@
    "title": "Дорога в облака",
    "sources": [
     {
+     "type": "spotify",
+     "id": "36GEXVegVJeGrbqwNIgFDA",
+     "dur": 182
+    },
+    {
      "type": "youtube",
      "id": "VyS9GKNUsWI"
     },
@@ -1361,6 +1716,11 @@
    "artist": "Неприкасаемые",
    "title": "Напои меня водой",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5d6GdUhIvLxz9pU6g0Lb8P",
+     "dur": 454
+    },
     {
      "type": "youtube",
      "id": "GmpMZozMLb4"
@@ -1379,6 +1739,11 @@
    "title": "Однажды мир прогнётся под нас",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6segr7iWpQHNeYeoSe2hvg",
+     "dur": 194
+    },
+    {
      "type": "youtube",
      "id": "THwPZNo4dy0"
     },
@@ -1395,6 +1760,11 @@
    "artist": "Иванушки International",
    "title": "Тучи",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2Pl5jJTg4J95lvbYNw5EZr",
+     "dur": 253
+    },
     {
      "type": "youtube",
      "id": "X5Z9-4JV99c"
@@ -1413,6 +1783,11 @@
    "title": "Позови меня с собой",
    "sources": [
     {
+     "type": "spotify",
+     "id": "45F1AIvIq5IWwM3XxyyA2x",
+     "dur": 259
+    },
+    {
      "type": "youtube",
      "id": "lzqHF2pUKBA"
     },
@@ -1430,6 +1805,11 @@
    "title": "Как упоительны в России вечера",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5rGCSeDDRcFjatqaMTjmbJ",
+     "dur": 248
+    },
+    {
      "type": "youtube",
      "id": "fkuYyIYbQXs"
     },
@@ -1446,6 +1826,11 @@
    "artist": "Би-2 и Юлия Чичерина",
    "title": "Мой рок-н-ролл",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3lsmJlnYOjSvMJrsXMDJWE",
+     "dur": 276
+    },
     {
      "type": "youtube",
      "id": "8Qfb6G05oqo"
@@ -1481,6 +1866,11 @@
    "title": "Весна",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5vfg8mxKVeKIHMEvhcAEDN",
+     "dur": 291
+    },
+    {
      "type": "youtube",
      "id": "P47V4SASwGc"
     },
@@ -1497,6 +1887,11 @@
    "artist": "Каста",
    "title": "Вокруг шум",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4xsywhNm9UliJbrp81Bzc7",
+     "dur": 215
+    },
     {
      "type": "youtube",
      "id": "8zHjanBzZt8"
@@ -1515,6 +1910,11 @@
    "title": "Нас не догонят",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5k1k233ab4KvgsjCjLhu5O",
+     "dur": 276
+    },
+    {
      "type": "youtube",
      "id": "_djms7Knbos"
     },
@@ -1531,6 +1931,11 @@
    "artist": "Звери",
    "title": "Районы-кварталы",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "46Y9Jp57brIX3pqfN7zd8W",
+     "dur": 204
+    },
     {
      "type": "youtube",
      "id": "1EozE3URh-8"
@@ -1549,6 +1954,11 @@
    "title": "Полковнику никто не пишет",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7a2tITrS5LZtlefeZscRFf",
+     "dur": 292
+    },
+    {
      "type": "youtube",
      "id": "1u7WN2zBEDc"
     },
@@ -1565,6 +1975,11 @@
    "artist": "Земфира",
    "title": "Итоги",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "01vCFWAEasqytGMhMLfF1b",
+     "dur": 198
+    },
     {
      "type": "youtube",
      "id": "x5SsdA49Uu0"
@@ -1583,6 +1998,11 @@
    "title": "Ой, то не вечер",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3hiipsFEZUxvGV3YKVYeDi",
+     "dur": 310
+    },
+    {
      "type": "youtube",
      "id": "mMx228QVT3E"
     },
@@ -1599,6 +2019,11 @@
    "artist": "Земфира",
    "title": "Жить в твоей голове",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "11dCcDNNcSXn3UhTJ9pfEz",
+     "dur": 324
+    },
     {
      "type": "youtube",
      "id": "lfLBb-Q4hlc"
@@ -1617,6 +2042,11 @@
    "title": "Где нас нет",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3lE8RY6yZoGqqJeZS06u6J",
+     "dur": 265
+    },
+    {
      "type": "youtube",
      "id": "ByEDNOcu7bg"
     },
@@ -1633,6 +2063,11 @@
    "artist": "Баста",
    "title": "Сансара",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1FqXNzbdiIByYfoPNTWrWC",
+     "dur": 362
+    },
     {
      "type": "youtube",
      "id": "aiCL0-U9WxI"
@@ -1651,6 +2086,11 @@
    "title": "Тает лёд",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0cItyj95uqYjvYGchMLzIh",
+     "dur": 209
+    },
+    {
      "type": "youtube",
      "id": "_FcvmypiHg4"
     },
@@ -1667,6 +2107,11 @@
    "artist": "Zivert",
    "title": "Life",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1ZTbdRejDiHv8hTB6zD2ff",
+     "dur": 188
+    },
     {
      "type": "youtube",
      "id": "9LtaOKsbhBk"
@@ -1685,6 +2130,11 @@
    "title": "Попытка № 5",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2sqKRYkaPxu2sw176wokmu",
+     "dur": 203
+    },
+    {
      "type": "youtube",
      "id": "4HvFuzOP8ys"
     },
@@ -1701,6 +2151,11 @@
    "artist": "Сплин",
    "title": "Моё сердце",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5M3OJokRysqWyo1ewy8Yox",
+     "dur": 249
+    },
     {
      "type": "youtube",
      "id": "8sz2kxRxfzM"
@@ -1719,6 +2174,11 @@
    "title": "Знаешь ли ты",
    "sources": [
     {
+     "type": "spotify",
+     "id": "09lOLuCuERLfF9J5AYKFPm",
+     "dur": 242
+    },
+    {
      "type": "youtube",
      "id": "Q8WJz-DmPVg"
     },
@@ -1735,6 +2195,11 @@
    "artist": "Ёлка",
    "title": "Прованс",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "58U02iyZ2UR7fHEG9OcL7W",
+     "dur": 204
+    },
     {
      "type": "youtube",
      "id": "mV5xJT7BnzE"
@@ -1753,6 +2218,11 @@
    "title": "Улыбайся",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3N3QtbAVRvVpuPMgGK0X6z",
+     "dur": 218
+    },
+    {
      "type": "youtube",
      "id": "p6BH7lIoEY0"
     },
@@ -1769,6 +2239,11 @@
    "artist": "Макс Корж",
    "title": "Небо поможет нам",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2JbOwPPXejbYYzantCrMRG",
+     "dur": 208
+    },
     {
      "type": "youtube",
      "id": "ywiWakhl7Yw"
@@ -1787,6 +2262,11 @@
    "title": "Экспонат",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4ON2vZ14hSNRm9LfgZtcvF",
+     "dur": 230
+    },
+    {
      "type": "youtube",
      "id": "et281UHNoOU"
     },
@@ -1803,6 +2283,11 @@
    "artist": "Монеточка",
    "title": "Каждый раз",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4IjiY0sShCYUEEoOSEwsgY",
+     "dur": 208
+    },
     {
      "type": "youtube",
      "id": "qyrDASgwAI8"
@@ -1821,6 +2306,11 @@
    "title": "Юность",
    "sources": [
     {
+     "type": "spotify",
+     "id": "24lCQwPdrekBLHCWyDT7De",
+     "dur": 219
+    },
+    {
      "type": "youtube",
      "id": "aqsgyOhrRMY"
     },
@@ -1837,6 +2327,11 @@
    "artist": "ANNA ASTI",
    "title": "По барам",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5rbKNd54ig1qtSUeK83OOo",
+     "dur": 237
+    },
     {
      "type": "youtube",
      "id": "Cf2ASJCa_Iw"
@@ -1855,6 +2350,11 @@
    "title": "Лондон, гуд бай",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0s5d5Isx09YH1FOLsotaUj",
+     "dur": 332
+    },
+    {
      "type": "youtube",
      "id": "ylpNEb31k4U"
     },
@@ -1871,6 +2371,11 @@
    "artist": "Технология",
    "title": "Нажми на кнопку",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4DGkYSyPbGjpILjfq6nnhx",
+     "dur": 293
+    },
     {
      "type": "youtube",
      "id": "0bshk2Ithlk"
@@ -1889,6 +2394,11 @@
    "title": "Девочка-ночь",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2oSOHre92UBzSc2o0OCBtu",
+     "dur": 284
+    },
+    {
      "type": "youtube",
      "id": "f9cNNI65PqM"
     },
@@ -1905,6 +2415,11 @@
    "artist": "Наталья Ветлицкая",
    "title": "Посмотри в глаза",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3ElGWIufWDr0o8WpzQ21pa",
+     "dur": 215
+    },
     {
      "type": "youtube",
      "id": "hAPVpywbbW0"
@@ -1923,6 +2438,11 @@
    "title": "Осень",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6ZtgjXfyQz5CFFW8gOw0Ou",
+     "dur": 270
+    },
+    {
      "type": "youtube",
      "id": "cGgbQFOK_L4"
     },
@@ -1939,6 +2459,11 @@
    "artist": "Шура",
    "title": "Холодная луна",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4cvqyFCawnj7czgPcGAaXT",
+     "dur": 242
+    },
     {
      "type": "youtube",
      "id": "vShihyoTzKY"
@@ -1957,6 +2482,11 @@
    "title": "18 мне уже",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0tXubSI1kh1XeyIsE2Rtrk",
+     "dur": 245
+    },
+    {
      "type": "youtube",
      "id": "Hxab_Sr132o"
     },
@@ -1973,6 +2503,11 @@
    "artist": "Hi-Fi",
    "title": "Не дано",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4GINaEUvkDxgCNKSFKBV7R",
+     "dur": 215
+    },
     {
      "type": "youtube",
      "id": "NQYA0zmBS8o"
@@ -1991,6 +2526,11 @@
    "title": "Солнышко",
    "sources": [
     {
+     "type": "spotify",
+     "id": "22iACPNXtDuL9a63MAeToL",
+     "dur": 261
+    },
+    {
      "type": "youtube",
      "id": "jYjTijTtlHU"
     },
@@ -2007,6 +2547,11 @@
    "artist": "Гости из будущего",
    "title": "Беги от меня",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4JowqK4G2Xm660uvfyisRv",
+     "dur": 303
+    },
     {
      "type": "youtube",
      "id": "ujnxQlkGi28"
@@ -2025,6 +2570,11 @@
    "title": "Он тебя целует",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1p4qUoDAXKPyyQDFVkvMTL",
+     "dur": 243
+    },
+    {
      "type": "youtube",
      "id": "snta79lX9eo"
     },
@@ -2041,6 +2591,11 @@
    "artist": "Корни",
    "title": "Ты узнаешь её",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0jYy7vEkNAnbmAoXbooQON",
+     "dur": 279
+    },
     {
      "type": "youtube",
      "id": "du-zWWpnZSw"
@@ -2059,6 +2614,11 @@
    "title": "Невеста",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5hzeS9kTsiAANHkRD1TXRP",
+     "dur": 246
+    },
+    {
      "type": "youtube",
      "id": "9P_wHDW2VJY"
     },
@@ -2075,6 +2635,11 @@
    "artist": "Валерия",
    "title": "Часики",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6plfiT0DKXvPmCfjcF5lIX",
+     "dur": 184
+    },
     {
      "type": "youtube",
      "id": "3rAQLk8zDmY"
@@ -2110,6 +2675,11 @@
    "title": "Коламбия Пикчерз не представляет",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0DrNo5XXhNoRkvA1ORQVtu",
+     "dur": 266
+    },
+    {
      "type": "youtube",
      "id": "z2AmjZbEWgE"
     },
@@ -2126,6 +2696,11 @@
    "artist": "Город 312",
    "title": "Останусь",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7AOgUpsh4uWHewUHhQKRS1",
+     "dur": 222
+    },
     {
      "type": "youtube",
      "id": "4tVriTuoll8"
@@ -2144,6 +2719,11 @@
    "title": "Малинки",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5r9pNfrK7BHeC83JXNtGJO",
+     "dur": 244
+    },
+    {
      "type": "youtube",
      "id": "dylbA7M3B5Y"
     },
@@ -2161,6 +2741,11 @@
    "title": "Плохая девочка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4goHaGmnOnE40cQIGBV4gv",
+     "dur": 216
+    },
+    {
      "type": "youtube",
      "id": "kCbxQpn4Yzo"
     },
@@ -2177,6 +2762,11 @@
    "artist": "Нюша",
    "title": "Вою на луну",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7qIEzRMwvpb0UiQezTua1R",
+     "dur": 199
+    },
     {
      "type": "youtube",
      "id": "0ozt6NX8uh0"
