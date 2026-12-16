@@ -3,6 +3,23 @@
 (function () {
   'use strict';
 
+  /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
+     Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
+     поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
+  var BUILD = '202612162300';
+  function checkUpdate() {
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.v || d.v === BUILD) return;
+      if (state && (state.playing || state.scanning)) return;   /* не перебиваем песню — обновимся в следующий раз */
+      var key = 'hs-upd-' + d.v;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+      var q = new URLSearchParams(location.search); q.set('u', d.v);
+      location.replace(location.pathname + '?' + q.toString() + location.hash);
+    }).catch(function () {});
+  }
+  checkUpdate();
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(); });
+
   var MAX_SECONDS = 120;          // песня играет не дольше 2 минут
   var REWIND_MS = 1200;           // длительность «перемотки»
 
