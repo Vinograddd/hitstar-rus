@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612162300';
+  var BUILD = '202612162330';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -377,6 +377,9 @@
     unload: function () { this.pause(); this.playingNow = false; }
   };
   try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
+  /* пока карта не открыта, на клавише ⇄ — источник, с которого начнётся игра */
+  srcTag.textContent = SP.previewOnly ? 'YouTube' : 'Spotify';
+  els.src.textContent = 'Источник: ' + srcTag.textContent;
 
   var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
 
