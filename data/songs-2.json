@@ -32,6 +32,11 @@
    "film_kind": "м/с",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4oP69qPbju1xIbLwi10sXO",
+     "dur": 100
+    },
+    {
      "type": "youtube",
      "id": "AO1-TxVJb_s"
     },
@@ -50,6 +55,11 @@
    "film": "Чародеи",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7fkNw1f7Ews48Sx7m1AXKd",
+     "dur": 141
+    },
     {
      "type": "youtube",
      "id": "Scp3d1nGwxA"
@@ -70,6 +80,11 @@
    "film_kind": "м/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6SgNB2kccsjC9dtv9efjrD",
+     "dur": 173
+    },
+    {
      "type": "youtube",
      "id": "fLiuuOEs0KU"
     },
@@ -89,6 +104,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4pXSpb1yYgjw01XrEKB95L",
+     "dur": 155
+    },
+    {
      "type": "youtube",
      "id": "1t3h9osiFuE"
     },
@@ -107,6 +127,11 @@
    "film": "Весёлые ребята",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2WJ3WwAZt6iyTx00eC1g5I",
+     "dur": 125
+    },
     {
      "type": "youtube",
      "id": "Jl3dXwRDPUE"
@@ -142,6 +167,11 @@
    "film_kind": "м/с",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6fIie9ymHuuSJa8fkIQ6YG",
+     "dur": 75
+    },
+    {
      "type": "youtube",
      "id": "EJvu6FjTLJg"
     },
@@ -160,6 +190,11 @@
    "film": "Гардемарины, вперёд!",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3VJLBQzfUoYjierITELRng",
+     "dur": 168
+    },
     {
      "type": "youtube",
      "id": "ca4xGimYX9E"
@@ -180,6 +215,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "37CmDFttFacuFtJltGDctV",
+     "dur": 126
+    },
+    {
      "type": "youtube",
      "id": "4wKXhKwuqrQ"
     },
@@ -198,6 +238,11 @@
    "film": "Питер FM",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5HzvDf2yrWgawC9zdqHXbM",
+     "dur": 211
+    },
     {
      "type": "youtube",
      "id": "K-vajh8RGK8"
@@ -218,6 +263,11 @@
    "film_kind": "т/с",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5CyO7SwydZoRu3AQP1EbXG",
+     "dur": 254
+    },
+    {
      "type": "youtube",
      "id": "0X9a2dz1B9A"
     },
@@ -237,6 +287,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4ELoMHZllGgaSPBbBTYv5q",
+     "dur": 228
+    },
+    {
      "type": "youtube",
      "id": "f4wf9BTViYo"
     },
@@ -255,6 +310,11 @@
    "film": "Винни-Пух идёт в гости",
    "film_kind": "м/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4PxoprPDGqmMtWmFBXQ2V1",
+     "dur": 43
+    },
     {
      "type": "youtube",
      "id": "nm1fYgJBgO8"
@@ -294,6 +354,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5ARZwV8XlKXnghpsjQBTah",
+     "dur": 132
+    },
+    {
      "type": "youtube",
      "id": "oh3gZnEkAs0"
     },
@@ -312,6 +377,11 @@
    "film": "Брат",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2jHBaZjG5QBfJYz7C8aZj5",
+     "dur": 225
+    },
     {
      "type": "youtube",
      "id": "ouKj-7bc-ZQ"
@@ -332,6 +402,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3GzRCEbIkkmhxZ0yEyqfIQ",
+     "dur": 107
+    },
+    {
      "type": "youtube",
      "id": "Id9iif6PK0w"
     },
@@ -350,6 +425,11 @@
    "film": "Ох, уж эта Настя!",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4vi5SRehFakkY0Ycwbo4CG",
+     "dur": 172
+    },
     {
      "type": "youtube",
      "id": "ATZxzlrVjFg"
@@ -404,6 +484,11 @@
    "film_kind": "т/с",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1yR1QBcKdad813IFqvqRfo",
+     "dur": 294
+    },
+    {
      "type": "youtube",
      "id": "MFcNnyvo9ko"
     },
@@ -422,6 +507,11 @@
    "film": "Брат 2",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7a2tITrS5LZtlefeZscRFf",
+     "dur": 292
+    },
     {
      "type": "youtube",
      "id": "m80mKW7-sJw"
@@ -442,6 +532,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4zm6cI20ROExYIGtdtmhWa",
+     "dur": 188
+    },
+    {
      "type": "youtube",
      "id": "REy643r7z60"
     },
@@ -461,6 +556,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7cNpaNWsC1WwJIESQHW2pB",
+     "dur": 262
+    },
+    {
      "type": "youtube",
      "id": "uEmKeAMSAc0"
     },
@@ -479,6 +579,11 @@
    "film": "Мама для мамонтёнка",
    "film_kind": "м/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1GjuIZpuJ7oXL0WisbjgUu",
+     "dur": 120
+    },
     {
      "type": "youtube",
      "id": "T967sIrSyVE"
@@ -518,6 +623,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5gCHhSz9sBQWlev1ndEMaF",
+     "dur": 221
+    },
+    {
      "type": "youtube",
      "id": "IF9UHGB4_oE"
     },
@@ -537,6 +647,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2sq0835udaFhpkPTN4OWGb",
+     "dur": 312
+    },
+    {
      "type": "youtube",
      "id": "5gxs2hh68I4"
     },
@@ -555,6 +670,11 @@
    "film": "Брат 2",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3NHSz1GyC5IeK1soZSjIIX",
+     "dur": 214
+    },
     {
      "type": "youtube",
      "id": "Jn1kng-nFuY"
@@ -613,6 +733,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "60XZvny24n6buCTVRuZGXv",
+     "dur": 342
+    },
+    {
      "type": "youtube",
      "id": "1Fn2JfoUVY0"
     },
@@ -632,6 +757,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2JFOvDwGYoHFgcPQUE85ZZ",
+     "dur": 140
+    },
+    {
      "type": "youtube",
      "id": "I7copnOqCfw"
     },
@@ -650,6 +780,11 @@
    "film": "Девчата",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1K8T94Frib60vmDGc5rfip",
+     "dur": 167
+    },
     {
      "type": "youtube",
      "id": "MC1wqZzlREE"
@@ -708,6 +843,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6IQSb3oHf9GvrUIYPe0Uqw",
+     "dur": 124
+    },
+    {
      "type": "youtube",
      "id": "p7jqhKwt7kU"
     },
@@ -746,6 +886,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6KQ5qvuRAbXDvtb6UThWu8",
+     "dur": 181
+    },
+    {
      "type": "youtube",
      "id": "goFIxxWru78"
     },
@@ -764,6 +909,11 @@
    "film": "Кубанские казаки",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4bFljuJOxAVIcwaY5YGlxT",
+     "dur": 229
+    },
     {
      "type": "youtube",
      "id": "KCWoGy1fF30"
@@ -784,6 +934,11 @@
    "film_kind": "м/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5B5QrDetImqGnO9a3C6nEJ",
+     "dur": 105
+    },
+    {
      "type": "youtube",
      "id": "GcJR_Aj9xgU"
     }
@@ -798,6 +953,11 @@
    "film": "Москва слезам не верит",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4suofsIW7SZ5zaJjvmliHk",
+     "dur": 219
+    },
     {
      "type": "youtube",
      "id": "8A3qXvJMVI8"
@@ -817,6 +977,11 @@
    "film": "Карнавальная ночь",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "65XcoRQHL8NX9L4sggHmGh",
+     "dur": 159
+    },
     {
      "type": "youtube",
      "id": "iz2vgkbqq7A"
@@ -871,6 +1036,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0QmDhZaYSgI0UW8XTf5Qv9",
+     "dur": 148
+    },
+    {
      "type": "youtube",
      "id": "xqHk_FlEnXQ"
     },
@@ -909,6 +1079,11 @@
    "film_kind": "к/ф",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3LYpAH9WN9PWLd9pm68tUi",
+     "dur": 178
+    },
+    {
      "type": "youtube",
      "id": "dExwT_pEr9w"
     },
@@ -927,6 +1102,11 @@
    "film": "Карнавал",
    "film_kind": "к/ф",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7eBbQUeDE6JgIGqxWhFNHF",
+     "dur": 251
+    },
     {
      "type": "youtube",
      "id": "cLWL32hNZAM"

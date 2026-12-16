@@ -14,6 +14,11 @@
    "title": "Mamma Maria",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7tVEeTbzEJkHP0EqUu6rmf",
+     "dur": 175
+    },
+    {
      "type": "youtube",
      "id": "X3nqLQoewB0"
     },
@@ -30,6 +35,11 @@
    "artist": "Joy",
    "title": "Touch by Touch",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "70uqVHvLsErkLPSr0paCFr",
+     "dur": 236
+    },
     {
      "type": "youtube",
      "id": "YNl-jKuOOlY"
@@ -48,6 +58,11 @@
    "title": "All That She Wants",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6kWJvPfC4DgUpRsXKNa9z9",
+     "dur": 211
+    },
+    {
      "type": "youtube",
      "id": "d73tiBBzvFM"
     },
@@ -64,6 +79,11 @@
    "artist": "Technotronic",
    "title": "Pump Up the Jam",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "21qnJAMtzC6S5SESuqQLEK",
+     "dur": 320
+    },
     {
      "type": "youtube",
      "id": "9EcjWd-O4jI"
@@ -82,6 +102,11 @@
    "title": "No Limit",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1hGvGM76KOX6tpAyaHB0au",
+     "dur": 223
+    },
+    {
      "type": "youtube",
      "id": "7kmEEkECFQw"
     },
@@ -98,6 +123,11 @@
    "artist": "Snap!",
    "title": "Rhythm Is a Dancer",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5uFYYOyT3EclOVhiFzPJSz",
+     "dur": 332
+    },
     {
      "type": "youtube",
      "id": "JYIaWeVL1JM"
@@ -116,6 +146,11 @@
    "title": "Susanna",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5I8ArJnooqkV8825l70VaY",
+     "dur": 287
+    },
+    {
      "type": "youtube",
      "id": "TN6-oHPI968"
     },
@@ -132,6 +167,11 @@
    "artist": "Eiffel 65",
    "title": "Blue (Da Ba Dee)",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7lMIJ4EFWRVoAIPDpeGyM3",
+     "dur": 219
+    },
     {
      "type": "youtube",
      "id": "4iwHb189X84"
@@ -150,6 +190,11 @@
    "title": "The Rhythm of the Night",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5UCPOJs8VJARoIX6acKRuJ",
+     "dur": 264
+    },
+    {
      "type": "youtube",
      "id": "QrR_giHTbGI"
     },
@@ -166,6 +211,11 @@
    "artist": "Opus",
    "title": "Live Is Life",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7hkOgKKybgawYUcrkZD3wV",
+     "dur": 254
+    },
     {
      "type": "youtube",
      "id": "pATX-lV0VFk"
@@ -184,6 +234,11 @@
    "title": "The Final Countdown",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3MrRksHupTVEQ7YbA0FsZK",
+     "dur": 310
+    },
+    {
      "type": "youtube",
      "id": "9jK-NcRmVcw"
     },
@@ -200,6 +255,11 @@
    "artist": "Sandra",
    "title": "Maria Magdalena",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3i78L3PrYSUoz9PhNbm9wb",
+     "dur": 237
+    },
     {
      "type": "youtube",
      "id": "qwrrpBc7xWA"
@@ -218,6 +278,11 @@
    "title": "Felicità",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7sXTcibuNYugjjYNfgf2kY",
+     "dur": 193
+    },
+    {
      "type": "youtube",
      "id": "xUj-lfx6vbo"
     },
@@ -234,6 +299,11 @@
    "artist": "Rick Astley",
    "title": "Never Gonna Give You Up",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4PTG3Z6ehGkBFwjybzWkR8",
+     "dur": 213
+    },
     {
      "type": "youtube",
      "id": "dQw4w9WgXcQ"
@@ -252,6 +322,11 @@
    "title": "Another Night",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3pEuO9J2MTEmec8kUfYYvl",
+     "dur": 236
+    },
+    {
      "type": "youtube",
      "id": "Pav2f4b-1ZE"
     },
@@ -268,6 +343,11 @@
    "artist": "Army of Lovers",
    "title": "Crucified",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "09OKEiKltU6AvvrEtE92OY",
+     "dur": 214
+    },
     {
      "type": "youtube",
      "id": "ocI3McBL3Dk"
@@ -286,6 +366,11 @@
    "title": "What Is Love",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7JkZ2hQdDonRURJjlMuh8q",
+     "dur": 270
+    },
+    {
      "type": "youtube",
      "id": "um1Nd7yzaZ8"
     },
@@ -302,6 +387,11 @@
    "artist": "Cher",
    "title": "Believe",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2goLsvvODILDzeeiT4dAoR",
+     "dur": 239
+    },
     {
      "type": "youtube",
      "id": "nZXRV4MezEw"
@@ -320,6 +410,11 @@
    "title": "It's My Life",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4TOGkYS141L15SkVosAp7Z",
+     "dur": 239
+    },
+    {
      "type": "youtube",
      "id": "oW0VovnyjPY"
     },
@@ -336,6 +431,11 @@
    "artist": "ABBA",
    "title": "Happy New Year",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4AsvGVDWs16fqIiIdDzyvX",
+     "dur": 263
+    },
     {
      "type": "youtube",
      "id": "6eLnnZnXcX8"
@@ -354,6 +454,11 @@
    "title": "Lambada",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6xepovPqjvrkEw9Y5AMmTm",
+     "dur": 207
+    },
+    {
      "type": "youtube",
      "id": "iyLdoQGBchQ"
     },
@@ -370,6 +475,11 @@
    "artist": "Mr. President",
    "title": "Coco Jamboo",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1vXB0If9PfpM5mcTShrQQU",
+     "dur": 217
+    },
     {
      "type": "youtube",
      "id": "pgC4qFj305o"
@@ -388,6 +498,11 @@
    "title": "Mambo No. 5",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6x4tKaOzfNJpEJHySoiJcs",
+     "dur": 220
+    },
+    {
      "type": "youtube",
      "id": "EK_LN3XEcnw"
     },
@@ -404,6 +519,11 @@
    "artist": "Secret Service",
    "title": "Flash in the Night",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2IUWDFVMeFaxDhJ3MXhQsU",
+     "dur": 218
+    },
     {
      "type": "youtube",
      "id": "Jgjrrkfy9yw"
@@ -422,6 +542,11 @@
    "title": "Wind of Change",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3ovjw5HZZv43SxTwApooCM",
+     "dur": 312
+    },
+    {
      "type": "youtube",
      "id": "n4RjJKxsamQ"
     },
@@ -438,6 +563,11 @@
    "artist": "Savage",
    "title": "Only You",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1u5OG6tHdwADWUlHdWomEj",
+     "dur": 233
+    },
     {
      "type": "youtube",
      "id": "zMeBtd8z9go"
@@ -456,6 +586,11 @@
    "title": "Cheri Cheri Lady",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2aEuA8PSqLa17Y4hKPj5rr",
+     "dur": 226
+    },
+    {
      "type": "youtube",
      "id": "eNvUS-6PTbs"
     },
@@ -472,6 +607,11 @@
    "artist": "C. C. Catch",
    "title": "I Can Lose My Heart Tonight",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "77PXfoQlaLLo0hygVBDiDq",
+     "dur": 230
+    },
     {
      "type": "youtube",
      "id": "8SuQ7_ZjbgQ"
@@ -490,6 +630,11 @@
    "title": "La Isla Bonita",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6r8k1vznHrzlEKYxL4dZEe",
+     "dur": 242
+    },
+    {
      "type": "youtube",
      "id": "zpzdgmqIHOQ"
     },
@@ -506,6 +651,11 @@
    "artist": "Bad Boys Blue",
    "title": "You're a Woman",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1oP3OXN5VK57w5UveOjZmW",
+     "dur": 321
+    },
     {
      "type": "youtube",
      "id": "QP34e3r_IOc"
@@ -524,6 +674,11 @@
    "title": "Words",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1HPJOoIVdUPuaebxzMrVaD",
+     "dur": 208
+    },
+    {
      "type": "youtube",
      "id": "PTsSk0r_Tq8"
     },
@@ -540,6 +695,11 @@
    "artist": "Vengaboys",
    "title": "Boom, Boom, Boom, Boom!!",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5N6M8yDiMV32T6Rkzh8EbW",
+     "dur": 202
+    },
     {
      "type": "youtube",
      "id": "llyiQ4I-mcQ"
@@ -558,6 +718,11 @@
    "title": "Barbie Girl",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5ZrDlcxIDZyjOzHdYW1ydr",
+     "dur": 197
+    },
+    {
      "type": "youtube",
      "id": "ZyhrYis509A"
     },
@@ -574,6 +739,11 @@
    "artist": "Spice Girls",
    "title": "Wannabe",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7qpvLstF3L1UgyEDBV4pjx",
+     "dur": 176
+    },
     {
      "type": "youtube",
      "id": "gJLIiF15wjQ"
@@ -592,6 +762,11 @@
    "title": "Be My Lover",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3vSn1frPgFcRXrjWOfhMLl",
+     "dur": 240
+    },
+    {
      "type": "youtube",
      "id": "ViP87WipSm0"
     },
@@ -608,6 +783,11 @@
    "artist": "Culture Beat",
    "title": "Mr. Vain",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2rTYgHxgcndkUrRoU7x0Sv",
+     "dur": 336
+    },
     {
      "type": "youtube",
      "id": "ZMtf_ouMTHw"
@@ -626,6 +806,11 @@
    "title": "Listen to Your Heart",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1WrwmNLeltkG6BuXv2DEWS",
+     "dur": 328
+    },
+    {
      "type": "youtube",
      "id": "dpfbKWoBpRw"
     },
@@ -642,6 +827,11 @@
    "artist": "Samantha Fox",
    "title": "Touch Me (I Want Your Body)",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "13s6dCsNpSZflwVu2uzzPi",
+     "dur": 222
+    },
     {
      "type": "youtube",
      "id": "W1btg3mpEOc"
@@ -660,6 +850,11 @@
    "title": "Voyage, voyage",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2d8D7uk3tbAThjRkdfrx9c",
+     "dur": 266
+    },
+    {
      "type": "youtube",
      "id": "NlgmH5q9uNk"
     },
@@ -676,6 +871,11 @@
    "artist": "Toto Cutugno",
    "title": "L'Italiano",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2S7RApTsKT0CtYojYq2cKz",
+     "dur": 236
+    },
     {
      "type": "youtube",
      "id": "Jx_VYLoJjlA"
@@ -694,6 +894,11 @@
    "title": "Freed from Desire",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3u5N55tHf7hXATSQrjBh2q",
+     "dur": 213
+    },
+    {
      "type": "youtube",
      "id": "Qvu033SBMYU"
     },
@@ -710,6 +915,11 @@
    "artist": "Arabesque",
    "title": "Midnight Dancer",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "64BEWKmZMX5L8ZIvP9VQGF",
+     "dur": 223
+    },
     {
      "type": "youtube",
      "id": "UcTHDUyD-GI"
@@ -728,6 +938,11 @@
    "title": "Billie Jean",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5ChkMS8OtdzJeqyybCc9R5",
+     "dur": 293
+    },
+    {
      "type": "youtube",
      "id": "Zi_XLOBDo_Y"
     },
@@ -744,6 +959,11 @@
    "artist": "Scatman John",
    "title": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "623rRTKwGmgjH6sjE9uWLh",
+     "dur": 215
+    },
     {
      "type": "youtube",
      "id": "Hy8kmNEo1i8"
@@ -762,6 +982,11 @@
    "title": "Boys (Summertime Love)",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1uI848raFaNWwe9HjHpjQ5",
+     "dur": 234
+    },
+    {
      "type": "youtube",
      "id": "ZDcAnI4f7qk"
     },
@@ -778,6 +1003,11 @@
    "artist": "a-ha",
    "title": "Take On Me",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "2WfaOiMkCvy7F5fcp2zZ8L",
+     "dur": 225
+    },
     {
      "type": "youtube",
      "id": "djV11Xbc914"
@@ -796,6 +1026,11 @@
    "title": "Sadeness (Part I)",
    "sources": [
     {
+     "type": "spotify",
+     "id": "57h06SZNL6LJ3YKZ1UGCeu",
+     "dur": 255
+    },
+    {
      "type": "youtube",
      "id": "4F9DxYhqmKw"
     },
@@ -812,6 +1047,11 @@
    "artist": "Pet Shop Boys",
    "title": "It's a Sin",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3GNwCZIv4xKUiyoaQfj9Ah",
+     "dur": 301
+    },
     {
      "type": "youtube",
      "id": "dRHetRTOD1Q"
@@ -830,6 +1070,11 @@
    "title": "You're My Heart, You're My Soul",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0Zn63G0XTiqXwr1KSmARWz",
+     "dur": 334
+    },
+    {
      "type": "youtube",
      "id": "4kHl4FoK1Ys"
     },
@@ -846,6 +1091,11 @@
    "artist": "Depeche Mode",
    "title": "Enjoy the Silence",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6WK9dVrRABMkUXFLNlgWFh",
+     "dur": 255
+    },
     {
      "type": "youtube",
      "id": "aGSKrC7dGcY"

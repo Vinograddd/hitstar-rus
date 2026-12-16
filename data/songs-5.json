@@ -13,6 +13,11 @@
    "title": "Половинка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1AU0x4Unhk4PylFIf0N5Sg",
+     "dur": 171
+    },
+    {
      "type": "youtube",
      "id": "WgimiwDYdVQ"
     },
@@ -29,6 +34,11 @@
    "artist": "Сплин",
    "title": "Выхода нет",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "5eGeIWhWdLFlbCiuROoFwD",
+     "dur": 227
+    },
     {
      "type": "youtube",
      "id": "SDTD4pL0mLc"
@@ -64,6 +74,11 @@
    "title": "Сказочная тайга",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0VzAL4U0ZYmD12EWcvwQJE",
+     "dur": 172
+    },
+    {
      "type": "youtube",
      "id": "GELtmwSvSDk"
     },
@@ -80,6 +95,11 @@
    "artist": "Ария",
    "title": "Беспечный ангел",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "15tCG3LQRDVvvCJmVhkTpC",
+     "dur": 238
+    },
     {
      "type": "youtube",
      "id": "ztKl8qqZr0c"
@@ -98,6 +118,11 @@
    "title": "Мне бы в небо",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7CTSjBzs0S1sbOdo6PLW6y",
+     "dur": 216
+    },
+    {
      "type": "youtube",
      "id": "Q5kyzx8nGGs"
     },
@@ -114,6 +139,11 @@
    "artist": "Чайф",
    "title": "Поплачь о нём",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4jGbNul7YebQ3FjYFVSUQN",
+     "dur": 378
+    },
     {
      "type": "youtube",
      "id": "UWTHOik86h8"
@@ -132,6 +162,11 @@
    "title": "Перекрёсток",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6EWV1nV9UWugKdAPjOBZHL",
+     "dur": 419
+    },
+    {
      "type": "youtube",
      "id": "z4Z04kX3MIo"
     },
@@ -148,6 +183,11 @@
    "artist": "Алиса",
    "title": "Трасса Е-95",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0TE6V8z9NJ941qKNxCreFK",
+     "dur": 216
+    },
     {
      "type": "youtube",
      "id": "VIqDvfeV7PU"
@@ -166,6 +206,11 @@
    "title": "Скованные одной цепью",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4FKnohqhAWuNopXuVAhyLu",
+     "dur": 250
+    },
+    {
      "type": "youtube",
      "id": "sIljdb6I_IA"
     },
@@ -182,6 +227,11 @@
    "artist": "Чайф",
    "title": "Аргентина — Ямайка 5:0",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "15BlxIKqx48pzKcdmPzwZk",
+     "dur": 196
+    },
     {
      "type": "youtube",
      "id": "Rrk9-ewDjJY"
@@ -200,6 +250,11 @@
    "title": "Девочка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3V6hWfpcv7HxeU2VdUp8MN",
+     "dur": 206
+    },
+    {
      "type": "youtube",
      "id": "qHUeInbFOYE"
     },
@@ -216,6 +271,11 @@
    "artist": "Машина времени",
    "title": "Марионетки",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "32ARRFihJBOSLdANj0GJJT",
+     "dur": 248
+    },
     {
      "type": "youtube",
      "id": "JbsW2CPCJF0"
@@ -234,6 +294,11 @@
    "title": "Синяя птица",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3FDovUITeYx2SFN2FJ6WhP",
+     "dur": 135
+    },
+    {
      "type": "youtube",
      "id": "14Z9Ix7eNmQ"
     },
@@ -250,6 +315,11 @@
    "artist": "Земфира",
    "title": "Ромашки",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3cU0nO8u9S6INZPnwQAsy7",
+     "dur": 206
+    },
     {
      "type": "youtube",
      "id": "g3R9djPCogA"
@@ -268,6 +338,11 @@
    "title": "Невеста?",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0p4K4Io5v5PMqTacwd38gl",
+     "dur": 236
+    },
+    {
      "type": "youtube",
      "id": "O6pd9JF3VRA"
     },
@@ -284,6 +359,11 @@
    "artist": "Аквариум",
    "title": "Поезд в огне",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "6nYvrcWjRcIEqrvD3gE9jU",
+     "dur": 239
+    },
     {
      "type": "youtube",
      "id": "v3RQ6x9qD8w"
@@ -302,6 +382,11 @@
    "title": "Владивосток 2000",
    "sources": [
     {
+     "type": "spotify",
+     "id": "62Vf7c3MtB7BR08VbpnAsX",
+     "dur": 161
+    },
+    {
      "type": "youtube",
      "id": "nj5nuYYrZvg"
     },
@@ -318,6 +403,11 @@
    "artist": "Ночные Снайперы",
    "title": "31-я весна",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0sQ74lqBkQqZCemrFRq9cX",
+     "dur": 241
+    },
     {
      "type": "youtube",
      "id": "zec60-e_yi8"
@@ -336,6 +426,11 @@
    "title": "Орбит без сахара",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0pe5DxAMLO9OnD9bUGzZx4",
+     "dur": 137
+    },
+    {
      "type": "youtube",
      "id": "t-OvHZbID5s"
     },
@@ -352,6 +447,11 @@
    "artist": "ДДТ",
    "title": "Родина",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0S9AYGXX4c7Oieyqg0oPuq",
+     "dur": 277
+    },
     {
      "type": "youtube",
      "id": "5DRqD6TznoU"
@@ -370,6 +470,11 @@
    "title": "Жёлтые ботинки",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6dyUdrmGaKYvK5ytom460x",
+     "dur": 207
+    },
+    {
      "type": "youtube",
      "id": "c8YU7Vrl_1U"
     },
@@ -386,6 +491,11 @@
    "artist": "Король и Шут",
    "title": "Кукла колдуна",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "10tFOs5trIbxcBPbLe5nF4",
+     "dur": 203
+    },
     {
      "type": "youtube",
      "id": "Nj6aM9ljdQU"
@@ -404,6 +514,11 @@
    "title": "Прогулки по воде",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1SXmsIAv9U0X43PQOeaecZ",
+     "dur": 224
+    },
+    {
      "type": "youtube",
      "id": "FZ0rlskJPDs"
     },
@@ -420,6 +535,11 @@
    "artist": "Пикник",
    "title": "Египтянин",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7gG7IRAMDbkQxGXZxCHUKM",
+     "dur": 310
+    },
     {
      "type": "youtube",
      "id": "waXySddf5ro"
@@ -438,6 +558,11 @@
    "title": "Метель",
    "sources": [
     {
+     "type": "spotify",
+     "id": "36YFj5KAKdR6oSxUtoC4sv",
+     "dur": 460
+    },
+    {
      "type": "youtube",
      "id": "VAyJPrK6WQ8"
     },
@@ -454,6 +579,11 @@
    "artist": "Аквариум",
    "title": "Рок-н-ролл мёртв",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1foJVbISj58gKThXdc0U4u",
+     "dur": 337
+    },
     {
      "type": "youtube",
      "id": "1nTAo_9s5vk"
@@ -472,6 +602,11 @@
    "title": "Ковёр-вертолёт",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0KDeGAIhgwS8jtWKZj30xj",
+     "dur": 199
+    },
+    {
      "type": "youtube",
      "id": "zt_tyk3K1dY"
     },
@@ -488,6 +623,11 @@
    "artist": "Кино",
    "title": "Пачка сигарет",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7tjVRlo5QYUpPOocaJb387",
+     "dur": 266
+    },
     {
      "type": "youtube",
      "id": "gqNHR-lMS1U"
@@ -506,6 +646,11 @@
    "title": "Свеча",
    "sources": [
     {
+     "type": "spotify",
+     "id": "10FkbzbFNnBbltGn0hAcBp",
+     "dur": 230
+    },
+    {
      "type": "youtube",
      "id": "IZTVqQwESRI"
     },
@@ -522,6 +667,11 @@
    "artist": "Найк Борзов",
    "title": "Лошадка",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "0UBwQkP3mYmCkXK1iAaXka",
+     "dur": 305
+    },
     {
      "type": "youtube",
      "id": "4qcPopWKJlQ"
@@ -540,6 +690,11 @@
    "title": "Как на войне",
    "sources": [
     {
+     "type": "spotify",
+     "id": "6uTcgFOa29uqcnpm8JGzy8",
+     "dur": 245
+    },
+    {
      "type": "youtube",
      "id": "1fm1XCJAY0s"
     },
@@ -556,6 +711,11 @@
    "artist": "Наутилус Помпилиус",
    "title": "Казанова",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4BMlRnVhJCncnmly0E4kgM",
+     "dur": 241
+    },
     {
      "type": "youtube",
      "id": "Z5Lk_VCcIBg"
@@ -574,6 +734,11 @@
    "title": "Камнем по голове",
    "sources": [
     {
+     "type": "spotify",
+     "id": "1yjaT2AATRQCpYCpA8HlTK",
+     "dur": 157
+    },
+    {
      "type": "youtube",
      "id": "OQ-sIcHzv0c"
     },
@@ -590,6 +755,11 @@
    "artist": "Би-2",
    "title": "Серебро",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "1bHDVFIQ2EVwpIluLN1Cd7",
+     "dur": 277
+    },
     {
      "type": "youtube",
      "id": "5kX2Sm4URyw"
@@ -608,6 +778,11 @@
    "title": "Полковнику никто не пишет",
    "sources": [
     {
+     "type": "spotify",
+     "id": "7a2tITrS5LZtlefeZscRFf",
+     "dur": 292
+    },
+    {
      "type": "youtube",
      "id": "1u7WN2zBEDc"
     },
@@ -624,6 +799,11 @@
    "artist": "Земфира",
    "title": "Хочешь?",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4wwqUoX7OweabhkpP2kaTS",
+     "dur": 198
+    },
     {
      "type": "youtube",
      "id": "xpJ_fYyAeYk"
@@ -642,6 +822,11 @@
    "title": "Моя любовь на пятом этаже",
    "sources": [
     {
+     "type": "spotify",
+     "id": "2C1NoGfuZRlp5Cz7AQ6gEt",
+     "dur": 179
+    },
+    {
      "type": "youtube",
      "id": "zeSF4_UzOjU"
     },
@@ -658,6 +843,11 @@
    "artist": "Би-2",
    "title": "Молитва",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4SoXv5KBB0b7dDjiLXlcnz",
+     "dur": 337
+    },
     {
      "type": "youtube",
      "id": "K1UWSMxvqm8"
@@ -676,6 +866,11 @@
    "title": "Красно-жёлтые дни",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0d2h7NxOFut1vxwM4MKLjb",
+     "dur": 348
+    },
+    {
      "type": "youtube",
      "id": "1YQE7_56GdU"
     },
@@ -692,6 +887,11 @@
    "artist": "ДДТ",
    "title": "Ты не один",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "48Ri6PnJrzcwWZUr1B850Y",
+     "dur": 312
+    },
     {
      "type": "youtube",
      "id": "zx9QnCfXBxc"
@@ -710,6 +910,11 @@
    "title": "Маленькая девочка",
    "sources": [
     {
+     "type": "spotify",
+     "id": "5xLOFc72827mJjGNOruwmY",
+     "dur": 132
+    },
+    {
      "type": "youtube",
      "id": "Yz3ZPOmVmKo"
     },
@@ -726,6 +931,11 @@
    "artist": "Кино",
    "title": "Восьмиклассница",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "4sRW57VmiRBylBhV7Uf02Z",
+     "dur": 165
+    },
     {
      "type": "youtube",
      "id": "w5jU_lVQt4o"
@@ -744,6 +954,11 @@
    "title": "Спокойная ночь",
    "sources": [
     {
+     "type": "spotify",
+     "id": "0u6SJZRhC1KSguPxLACkt9",
+     "dur": 382
+    },
+    {
      "type": "youtube",
      "id": "HHLZRx3EImQ"
     },
@@ -760,6 +975,11 @@
    "artist": "Кино",
    "title": "Кончится лето",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7LXrXJM4bPGiKjJ4Y18LhT",
+     "dur": 363
+    },
     {
      "type": "youtube",
      "id": "6VqiMQoMXmw"
@@ -778,6 +998,11 @@
    "title": "Улица роз",
    "sources": [
     {
+     "type": "spotify",
+     "id": "4fKnMPfyWkqyTqWG36M1DE",
+     "dur": 356
+    },
+    {
      "type": "youtube",
      "id": "rwpbVF5SuuU"
     },
@@ -794,6 +1019,11 @@
    "artist": "Би-2",
    "title": "Варвара",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "3XoFQdFLGM1vBsFeP621DA",
+     "dur": 301
+    },
     {
      "type": "youtube",
      "id": "T18deTeV0RI"
@@ -812,6 +1042,11 @@
    "title": "Моё поколение",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3T2plp43xZOyepEOQEU5hD",
+     "dur": 246
+    },
+    {
      "type": "youtube",
      "id": "9dKO-eEJDN8"
     },
@@ -828,6 +1063,11 @@
    "artist": "Сплин",
    "title": "Романс",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "06vtYdnH8J9ItrbEc75YcI",
+     "dur": 205
+    },
     {
      "type": "youtube",
      "id": "29lSd5ucOOI"
@@ -846,6 +1086,11 @@
    "title": "Туман",
    "sources": [
     {
+     "type": "spotify",
+     "id": "3t32EmK8F1TFah03ZjoLma",
+     "dur": 223
+    },
+    {
      "type": "youtube",
      "id": "p2ZbgHYONHk"
     },
@@ -862,6 +1107,11 @@
    "artist": "Смысловые галлюцинации",
    "title": "Вечно молодой",
    "sources": [
+    {
+     "type": "spotify",
+     "id": "7uur39wYNLvayRF11cypG4",
+     "dur": 195
+    },
     {
      "type": "youtube",
      "id": "go7_y20BE_M"
