@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612181600';
+  var BUILD = '202612181800';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -698,7 +698,7 @@
     var box = $('intro'), v = $('introVid'), skip = $('introSkip'), snd = $('introSnd'), help = $('helpGo');
     if (!box || !v) return;
     var KEY = 'hs-intro-seen', timer = null;
-    function seen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+    function seen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
     function close() {
       seen(); if (box.hidden) return;
       box.classList.add('out'); try { v.pause(); } catch (e) {}
@@ -726,9 +726,9 @@
       if (k) { k.classList.remove('down'); k.setAttribute('aria-expanded', 'false'); }
       show(true);
     });
-    /* первое открытие — показываем сами, но не если открыли по ссылке с карты */
+    /* при каждом открытии приложения (один раз за сеанс), но не если открыли по ссылке с карты */
     var first = true;
-    try { first = !localStorage.getItem(KEY); } catch (e) {}
+    try { first = !sessionStorage.getItem(KEY); } catch (e) {}
     var fromCard = (window.HSCodec && HSCodec.fromText(location.search)) || codeFromText(location.search);
     if (first && !fromCard && !/[?&]nointro=1/.test(location.search)) show(false);
   })();
