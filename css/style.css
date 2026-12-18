@@ -283,3 +283,15 @@ button{-webkit-user-select:none;user-select:none}
 .lcd-top .md i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#c8211c;margin-right:2px;vertical-align:0;box-shadow:0 0 3px #ff3b30}
 .deck.radio-on .lcd-top .md i{animation:onair 1.6s ease-in-out infinite}
 @keyframes onair{50%{opacity:.35}}
+
+/* «Как играть»: строка в меню колод и видео-подсказка поверх плеера */
+.pm-help{background:linear-gradient(#3b3833,#2a2824);box-shadow:0 3px 0 #141311;margin-bottom:8px;cursor:pointer}
+.pm-help:active{box-shadow:0 1px 0 #141311}
+.pm-help small{color:#cfc8ba}
+.intro{position:fixed;inset:0;z-index:10000;background:#000;opacity:1;transition:opacity .5s}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;pointer-events:none}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.intro-skip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:12px;font:600 15px Oswald,'PT Sans Narrow',sans-serif;letter-spacing:.5px;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.intro-snd{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font:500 14px Oswald,'PT Sans Narrow',sans-serif;color:#fff;background:rgba(0,0,0,.55);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.intro-snd[hidden]{display:none}

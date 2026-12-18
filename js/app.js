@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612162330';
+  var BUILD = '202612181600';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -691,6 +691,47 @@
       els.cassette.classList.add('insert'); sfx('insert');
     }, 1150);
   }
+
+
+  /* ---------- видео-подсказка «Как играть» ---------- */
+  (function () {
+    var box = $('intro'), v = $('introVid'), skip = $('introSkip'), snd = $('introSnd'), help = $('helpGo');
+    if (!box || !v) return;
+    var KEY = 'hs-intro-seen', timer = null;
+    function seen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+    function close() {
+      seen(); if (box.hidden) return;
+      box.classList.add('out'); try { v.pause(); } catch (e) {}
+      clearTimeout(timer); timer = setTimeout(function () { box.hidden = true; box.classList.remove('out'); }, 520);
+    }
+    function play(sound) {
+      v.muted = !sound; snd.hidden = sound;
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () { if (sound) play(false); });
+    }
+    function show(sound) {
+      clearTimeout(timer); box.classList.remove('out'); box.hidden = false; play(sound);
+      if (window.hsCount) window.hsCount('intro', sound ? 'Подсказка из меню' : 'Подсказка при первом открытии');
+    }
+    v.addEventListener('ended', close);
+    v.addEventListener('error', close);
+    skip.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+    function unmute(e) { e.stopPropagation(); if (v.muted) play(true); }
+    snd.addEventListener('click', unmute);
+    v.addEventListener('click', unmute);
+    if (help) help.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var m = $('pdfMenu'), k = $('pdfKey');
+      if (m) m.hidden = true;
+      if (k) { k.classList.remove('down'); k.setAttribute('aria-expanded', 'false'); }
+      show(true);
+    });
+    /* первое открытие — показываем сами, но не если открыли по ссылке с карты */
+    var first = true;
+    try { first = !localStorage.getItem(KEY); } catch (e) {}
+    var fromCard = (window.HSCodec && HSCodec.fromText(location.search)) || codeFromText(location.search);
+    if (first && !fromCard && !/[?&]nointro=1/.test(location.search)) show(false);
+  })();
 
   /* ---------- карты для печати (PDF) ---------- */
   (function () {
