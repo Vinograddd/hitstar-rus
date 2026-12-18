@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612181800';
+  var BUILD = '202612182030';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -147,6 +147,12 @@
   var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube', spotify: 'Spotify' };
   var srcTag = $('srcTag');
 
+  /* порядок источников: YouTube первым, дальше как в карте (Spotify, RUTUBE) */
+  function ytFirst(s) {
+    if (!s || !s.sources || s._ord) return s;
+    var a = s.sources.filter(function (x) { return x.type === 'youtube'; }), b = s.sources.filter(function (x) { return x.type !== 'youtube'; });
+    s.sources = a.concat(b); s._ord = 1; return s;
+  }
   function source() { return song && song.sources ? song.sources[srcIdx] : null; }
   function startAt() { var s = source(); return s && s.start ? s.start : 0; }
   function srcName(s) { return s ? (SRC_NAMES[s.type] || s.type) : '—'; }
@@ -378,7 +384,7 @@
   };
   try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
   /* пока карта не открыта, на клавише ⇄ — источник, с которого начнётся игра */
-  srcTag.textContent = SP.previewOnly ? 'YouTube' : 'Spotify';
+  srcTag.textContent = 'YouTube';
   els.src.textContent = 'Источник: ' + srcTag.textContent;
 
   var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
@@ -698,10 +704,24 @@
     var box = $('intro'), v = $('introVid'), skip = $('introSkip'), snd = $('introSnd'), help = $('helpGo');
     if (!box || !v) return;
     var KEY = 'hs-intro-seen', timer = null;
+    /* волна снизу вверх: клавиши по очереди приподнимаются к зрителю, чтобы глаз пробежал по всему плееру */
+    function wave() {
+      var d = $('deck'), keys = document.querySelectorAll('.keys'); if (!d) return;
+      var rows = [[].slice.call(keys[1] ? keys[1].children : []), [].slice.call(keys[0] ? keys[0].children : []),
+        [document.querySelector('.grille')], [$('cassette')], [$('pdfKey'), $('badge'), document.querySelector('.lcd')]];
+      var all = [];
+      rows.forEach(function (r, i) { r.forEach(function (el, k) {
+        if (!el) return; el.classList.add('wv'); if (i === 2 || i === 3) el.classList.add('big');
+        el.style.setProperty('--d', (i * 0.2 + k * 0.07) + 's'); all.push(el);
+      }); });
+      d.classList.remove('wave'); void d.offsetWidth; d.classList.add('wave');
+      setTimeout(function () { d.classList.remove('wave'); all.forEach(function (el) { el.classList.remove('wv', 'big'); }); }, 2200);
+    }
     function seen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
     function close() {
       seen(); if (box.hidden) return;
       box.classList.add('out'); try { v.pause(); } catch (e) {}
+      setTimeout(wave, 350);
       clearTimeout(timer); timer = setTimeout(function () { box.hidden = true; box.classList.remove('out'); }, 520);
     }
     function play(sound) {
@@ -855,10 +875,10 @@
     .then(function (list) {
       var d = list[0]; deckName = d.deck || '';
       songs = [];
-      list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; if (!s.look && x.look) s.look = x.look; songs.push(s); }); });
+      list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; if (!s.look && x.look) s.look = x.look; songs.push(ytFirst(s)); }); });
       var own = window.HSCodec && HSCodec.fromText(location.search);
       var code = own ? null : codeFromText(location.search);
-      var s = own || (code && findSong(code));
+      var s = ytFirst(own) || (code && findSong(code));
       if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
       else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
       else { say('Нажмите кнопку камеры и отсканируйте карту'); }
