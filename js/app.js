@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612192000';
+  var BUILD = '202612192030';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -166,9 +166,32 @@
   function source() { return song && song.sources ? song.sources[srcIdx] : null; }
   function startAt() { var s = source(); return s && s.start ? s.start : 0; }
   function srcName(s) { return s ? (SRC_NAMES[s.type] || s.type) : '—'; }
+  /* смена источника: клавиша ⇄ — настоящий кубик. Поверх неё на 0,7 с ставим объёмный кубик
+     из двух граней (старая надпись спереди, новая снизу) и прокатываем его на четверть оборота. */
+  var flipSong = null, flipTimer = null;
+  function flipAlt(n) {
+    var k = els.alt;
+    if (flipSong !== song || srcTag.textContent === n || !k || !k.getBoundingClientRect) { flipSong = song; srcTag.textContent = n; return; }
+    var old = srcTag.textContent, r = k.getBoundingClientRect(), h = r.height;
+    var wrap = document.createElement('div'); wrap.className = 'cubeWrap';
+    wrap.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + h + 'px';
+    wrap.style.fontFamily = getComputedStyle(k).fontFamily;
+    var cube = document.createElement('div'); cube.className = 'cube'; cube.style.setProperty('--h', (h / 2) + 'px');
+    function face(cls, txt) {
+      var f = k.cloneNode(true); f.removeAttribute('id'); f.className = 'key g face ' + cls; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      var t = f.querySelector('.srcTag'); if (t) { t.removeAttribute('id'); t.textContent = txt; }
+      var sh = document.createElement('i'); sh.className = 'shade'; f.appendChild(sh);
+      return f;
+    }
+    cube.appendChild(face('fr', old)); cube.appendChild(face('bt', n));
+    wrap.appendChild(cube); document.body.appendChild(wrap);
+    k.style.visibility = 'hidden'; srcTag.textContent = n;
+    clearTimeout(flipTimer);
+    flipTimer = setTimeout(function () { k.style.visibility = ''; if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 720);
+  }
   function showSrcName() {
     var s = source(), n = srcName(s);
-    srcTag.textContent = n;
+    flipAlt(n);
     var total = song && song.sources ? song.sources.length : 0;
     els.src.textContent = 'Источник: ' + n + (total > 1 ? ' (' + (srcIdx + 1) + ' из ' + total + ')' : '');
   }

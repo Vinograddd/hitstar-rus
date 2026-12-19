@@ -310,3 +310,19 @@ button{-webkit-user-select:none;user-select:none}
 @keyframes hsCall{0%,100%{box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),0 0 0 0 rgba(255,211,77,0),inset 0 1px 0 rgba(255,255,255,.8)}
  50%{box-shadow:0 9px 0 #4f4c47,0 11px 12px rgba(0,0,0,.7),0 0 0 5px rgba(255,211,77,.95),0 0 26px 10px rgba(255,211,77,.65),inset 0 1px 0 rgba(255,255,255,.8)}}
 .key.callme:not(.press){animation:hsCall 1s ease-in-out infinite}
+
+/* ⇄ при смене источника: объёмный кубик катится вперёд на новую грань */
+.cubeWrap{position:fixed;z-index:50;perspective:520px;perspective-origin:50% 30%;pointer-events:none}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:hsRoll .7s cubic-bezier(.45,.05,.35,1) both}
+.cube .face{position:absolute;inset:0;margin:0;width:100%;height:100%;backface-visibility:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.2)!important;animation:none!important;transform-origin:50% 50%}
+.cube .fr{transform:translateZ(var(--h))}
+.cube .bt{transform:rotateX(-90deg) translateZ(var(--h))}
+.cube .shade{position:absolute;inset:0;border-radius:inherit;background:#000;pointer-events:none}
+.cube .fr .shade{animation:hsShadeOut .7s cubic-bezier(.45,.05,.35,1) both}
+.cube .bt .shade{animation:hsShadeIn .7s cubic-bezier(.45,.05,.35,1) both}
+@keyframes hsRoll{0%{transform:translateZ(calc(var(--h) * -1)) rotateX(0)}
+ 78%{transform:translateZ(calc(var(--h) * -1)) rotateX(96deg)}
+ 90%{transform:translateZ(calc(var(--h) * -1)) rotateX(87deg)}
+ 100%{transform:translateZ(calc(var(--h) * -1)) rotateX(90deg)}}
+@keyframes hsShadeOut{0%{opacity:0}100%{opacity:.75}}
+@keyframes hsShadeIn{0%{opacity:.75}78%{opacity:0}100%{opacity:0}}
