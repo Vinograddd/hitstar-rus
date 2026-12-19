@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191840';
+  var BUILD = '202612191900';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -97,7 +97,8 @@
     deck.classList.toggle('scanning', state.scanning);
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : 'Стоп';
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
+    els.play.classList.toggle('callme', !!state.callme && !state.playing);
   }
 
   function say(text, ms) {
@@ -147,8 +148,11 @@
   var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube', spotify: 'Spotify' };
   var srcTag = $('srcTag');
 
-  /* порядок источников: Spotify, потом RUTUBE (без рекламы), YouTube последним */
-  var SRC_RANK = { spotify: 0, rutube: 1, youtube: 2 };
+  /* порядок источников: RUTUBE (без рекламы), потом Spotify, YouTube последним.
+     На iPhone/iPad Spotify внутри сайта не играет — там его пропускаем. */
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  state.callme = false;
+  var SRC_RANK = { rutube: 0, spotify: 1, youtube: 2 };
   function ytFirst(s) {
     if (!s || !s.sources || s._ord) return s;
     s.sources = s.sources.map(function (x, i) { return [x, i]; }).sort(function (a, b) {
@@ -177,7 +181,7 @@
   function onPlaying() {
     if (!state.playing) shineBadge();
     if (song && song !== countedSong) { if (!countedSong) playedMine(); countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
-    state.playing = true; state.rewinding = false; render();
+    state.playing = true; state.rewinding = false; state.callme = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
   function onStopped() {
@@ -215,7 +219,8 @@
     play: function () {
       var self = this, n = 0; this.send('player:play'); log('RT → play');
       clearInterval(this.again);
-      /* RUTUBE (особенно на iPhone) первые секунды после загрузки игнорирует «play» —
+      if (IOS) return;   /* на iPhone без касания не заиграет — повторять бесполезно */
+      /* RUTUBE первые секунды после загрузки игнорирует «play» —
          повторяем раз в секунду до 10 раз, пока песня (или реклама) не пойдёт */
       this.again = setInterval(function () {
         n++;
@@ -396,9 +401,9 @@
     time: function () { return this.base ? this.base.t + (Date.now() - this.base.wall) / 1000 : this.pos; },
     unload: function () { this.pause(); this.playingNow = false; }
   };
-  try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
+  try { SP.previewOnly = IOS || sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) { SP.previewOnly = IOS; }
   /* пока карта не открыта, на клавише ⇄ — источник, с которого начнётся игра */
-  srcTag.textContent = 'Spotify';
+  srcTag.textContent = 'RUTUBE';
   els.src.textContent = 'Источник: ' + srcTag.textContent;
 
   var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
@@ -422,7 +427,7 @@
   }
 
   function showSong(s, auto) {
-    song = s; srcIdx = 0;
+    song = s; srcIdx = 0; state.callme = false;
     applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
@@ -441,12 +446,19 @@
      через несколько секунд просим нажать «Пуск». */
   var autoTimer = null;
   function autoStarted() {
+    clearTimeout(autoTimer);
+    if (IOS && cur === RT) {
+      /* iPhone не даёт RUTUBE заиграть без касания: сразу подсвечиваем «Пуск» */
+      state.playing = false; state.callme = false; render();
+      autoTimer = setTimeout(function () { if (!tickTimer) { state.callme = true; render(); } }, 700);
+      return;
+    }
     sfx('play'); tape(true);
     state.playing = true; render();
     clearTimeout(autoTimer);
     setTimeout(function () { if (!tickTimer && cur && cur.ready) { log('auto: retry play'); cur.play(); } }, 3000);
     autoTimer = setTimeout(function () {
-      if (!tickTimer) { tape(false); state.playing = false; render(); say('Нажмите «Пуск»', 4000); }
+      if (!tickTimer) { tape(false); state.playing = false; state.callme = true; render(); }
     }, 8000);
   }
 
@@ -491,6 +503,7 @@
 
   /* ---------- клавиши ---------- */
   function doPlay() {
+    if (state.callme) { state.callme = false; render(); }
     if (state.scanning) closeScan();
     if (!ready()) return;
     sfx('play');
@@ -502,6 +515,7 @@
   }
 
   function doStop(quiet) {
+    state.callme = false;
     if (quiet !== true) sfx('stop');
     tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
     clearTimeout(rewindTimer);
@@ -597,7 +611,7 @@
   function handleText(text) {
     var own = window.HSCodec && HSCodec.fromText(text);
     var code = own ? null : codeFromText(text);
-    var s = own || (code && findSong(code));
+    var s = ytFirst(own) || (code && findSong(code));
     if (!s) { els.camHint.textContent = 'Эта карта не из колоды'; return false; }
     closeScan(true);
     var q = own ? '?k=' + String(text).match(/[?&]k=([0-9A-Za-z_-]+)/)[1] : '?c=' + encodeURIComponent(s.code);
