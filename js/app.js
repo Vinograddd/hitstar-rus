@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191915';
+  var BUILD = '202612191930';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -152,6 +152,8 @@
      На iPhone/iPad Spotify внутри сайта не играет — там его пропускаем. */
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   state.callme = false;
+  var lastTap = 0;   /* время последнего касания: без свежего касания iPhone не даёт звук */
+  document.addEventListener('pointerdown', function () { lastTap = Date.now(); }, true);
   var SRC_RANK = { rutube: 0, spotify: 1, youtube: 2 };
   function ytFirst(s) {
     if (!s || !s.sources || s._ord) return s;
@@ -428,6 +430,10 @@
     var s = source(); if (!s) return;
     if (s.type === 'spotify' && SP.previewOnly && song.sources.length > srcIdx + 1) { srcIdx++; s = source(); }
     var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
+    /* iPhone: YouTube, запущенный без касания, играет без звука (реклама при этом со звуком).
+       Поэтому сам его не запускаем — подсвечиваем «Пуск», и песня пойдёт от касания. */
+    var askTap = false;
+    if (IOS && auto && next === YTA && Date.now() - lastTap > 1200) { auto = false; askTap = true; }
     stopTick(); state.playing = false; render();
     Object.keys(ADAPTERS).forEach(function (k) {
       var a = ADAPTERS[k];
@@ -439,6 +445,7 @@
     els.time.textContent = '0:00';
     cur.load(s.id, startAt(), !!auto);
     if (auto) autoStarted();
+    else if (askTap) { clearTimeout(autoTimer); state.callme = true; render(); }
   }
 
   function showSong(s, auto) {
