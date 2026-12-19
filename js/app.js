@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191900';
+  var BUILD = '202612191915';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -299,7 +299,7 @@
               if (YTA.unlocking) { if (e.data === YT.PlayerState.PLAYING) YTA.endUnlock(); return; }
               if (cur !== YTA) return;
               var S = YT.PlayerState; log('YT ← state ' + e.data);
-              if (e.data === S.PLAYING) onPlaying();
+              if (e.data === S.PLAYING) { onPlaying(); self.fixMute(); }
               else if (e.data === S.PAUSED || e.data === S.ENDED || e.data === S.CUED) { onStopped(); if (e.data === S.ENDED && radio.on) radioNext(); }
             },
             onError: function () { if (cur === YTA) onFail(); }
@@ -314,6 +314,21 @@
     },
     play: function () { try { this.player.unMute(); this.player.setVolume(100); this.player.playVideo(); log('YT → play'); } catch (e) {} },
     pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
+    /* iPhone после рекламы может включить песню без звука: возвращаем звук,
+       а если не дали — ставим на паузу и просим одно касание «Пуск» */
+    fixMute: function () {
+      var self = this;
+      try { if (!this.player.isMuted() && this.player.getVolume() > 0) return; this.player.unMute(); this.player.setVolume(100); } catch (e) { return; }
+      log('YT: был без звука — включаю звук');
+      clearTimeout(this.muteTimer);
+      this.muteTimer = setTimeout(function () {
+        try {
+          if (cur !== self || !self.player.isMuted()) return;
+          log('YT: звук не дали — жду касания'); self.player.pauseVideo();
+          state.playing = false; state.callme = true; tape(false); render();
+        } catch (e) {}
+      }, 500);
+    },
     seek: function (t) { try { this.player.seekTo(t, true); } catch (e) {} },
     time: function () { try { return this.player.getCurrentTime(); } catch (e) { return 0; } },
     unload: function () { this.pause(); },
