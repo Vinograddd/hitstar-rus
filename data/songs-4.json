@@ -46,7 +46,8 @@
     },
     {
      "type": "rutube",
-     "id": "28b3df5a08068af25b335f518c7979a5"
+     "id": "28b3df5a08068af25b335f518c7979a5",
+     "last": true
     }
    ]
   },
@@ -90,7 +91,8 @@
     },
     {
      "type": "rutube",
-     "id": "fe4709ecd45645a7eae9b64f810cd454"
+     "id": "fe4709ecd45645a7eae9b64f810cd454",
+     "last": true
     }
    ]
   },
@@ -156,7 +158,8 @@
     },
     {
      "type": "rutube",
-     "id": "79edc4b73d34725f647ee6c8380ec342"
+     "id": "79edc4b73d34725f647ee6c8380ec342",
+     "last": true
     }
    ]
   },
@@ -288,7 +291,8 @@
     },
     {
      "type": "rutube",
-     "id": "a7b4c34de8e77aea1a7a1767fe154d75"
+     "id": "a7b4c34de8e77aea1a7a1767fe154d75",
+     "last": true
     }
    ]
   },
@@ -332,7 +336,8 @@
     },
     {
      "type": "rutube",
-     "id": "e4aa4824fad7ffa343ee69fd2c58d0b3"
+     "id": "e4aa4824fad7ffa343ee69fd2c58d0b3",
+     "last": true
     }
    ]
   },
@@ -376,7 +381,8 @@
     },
     {
      "type": "rutube",
-     "id": "aa91be47af982d1be3efdabb3b1b4abe"
+     "id": "aa91be47af982d1be3efdabb3b1b4abe",
+     "last": true
     }
    ]
   },
@@ -398,7 +404,8 @@
     },
     {
      "type": "rutube",
-     "id": "f293afff89998841c3082367d12f154e"
+     "id": "f293afff89998841c3082367d12f154e",
+     "last": true
     }
    ]
   },
@@ -421,28 +428,6 @@
     {
      "type": "rutube",
      "id": "b5a5c236edfe3314b648f6322945f729"
-    }
-   ]
-  },
-  {
-   "code": "33565252",
-   "card": 20,
-   "year": 1980,
-   "artist": "ABBA",
-   "title": "Happy New Year",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "4AsvGVDWs16fqIiIdDzyvX",
-     "dur": 263
-    },
-    {
-     "type": "youtube",
-     "id": "6eLnnZnXcX8"
-    },
-    {
-     "type": "rutube",
-     "id": "bd30f5ed9d3f5ac0c975dbcdabff9a9c"
     }
    ]
   },
@@ -508,7 +493,8 @@
     },
     {
      "type": "rutube",
-     "id": "be719d7faf8475ef067407700051d98a"
+     "id": "be719d7faf8475ef067407700051d98a",
+     "last": true
     }
    ]
   },
@@ -618,7 +604,8 @@
     },
     {
      "type": "rutube",
-     "id": "627c9e9ae4468d5a51f53032057519ab"
+     "id": "627c9e9ae4468d5a51f53032057519ab",
+     "last": true
     }
    ]
   },
@@ -662,7 +649,8 @@
     },
     {
      "type": "rutube",
-     "id": "01e64f6d86c78f5ad58fa1b91beb2376"
+     "id": "01e64f6d86c78f5ad58fa1b91beb2376",
+     "last": true
     }
    ]
   },
@@ -706,7 +694,8 @@
     },
     {
      "type": "rutube",
-     "id": "6356ff8cf1c27e7fc8e9c9709e090785"
+     "id": "6356ff8cf1c27e7fc8e9c9709e090785",
+     "last": true
     }
    ]
   },
@@ -750,7 +739,8 @@
     },
     {
      "type": "rutube",
-     "id": "0cc6a9d8e6dfb1b9889d54c1906017b1"
+     "id": "0cc6a9d8e6dfb1b9889d54c1906017b1",
+     "last": true
     }
    ]
   },
@@ -860,7 +850,8 @@
     },
     {
      "type": "rutube",
-     "id": "9aa5d5b3516f425ed652d7591ae982fb"
+     "id": "9aa5d5b3516f425ed652d7591ae982fb",
+     "last": true
     }
    ]
   },
@@ -948,7 +939,8 @@
     },
     {
      "type": "rutube",
-     "id": "1ba162d4619fff78f82be7a45477fa8e"
+     "id": "1ba162d4619fff78f82be7a45477fa8e",
+     "last": true
     }
    ]
   },
@@ -992,7 +984,8 @@
     },
     {
      "type": "rutube",
-     "id": "845a2176b3b7296449b117ad95b9bb75"
+     "id": "845a2176b3b7296449b117ad95b9bb75",
+     "last": true
     }
    ]
   },
@@ -1014,7 +1007,8 @@
     },
     {
      "type": "rutube",
-     "id": "c4273f646dba47f1b2dcc6d64898478d"
+     "id": "c4273f646dba47f1b2dcc6d64898478d",
+     "last": true
     }
    ]
   },
@@ -1036,7 +1030,8 @@
     },
     {
      "type": "rutube",
-     "id": "60bd930cb00c29133516a3a9fb5adacc"
+     "id": "60bd930cb00c29133516a3a9fb5adacc",
+     "last": true
     }
    ]
   },

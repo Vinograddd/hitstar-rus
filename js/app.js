@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191930';
+  var BUILD = '202612192000';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -98,7 +98,7 @@
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
-    els.play.classList.toggle('callme', !!state.callme && !state.playing);
+    els.play.classList.toggle('callme', !!state.callme);
   }
 
   function say(text, ms) {
@@ -152,13 +152,13 @@
      На iPhone/iPad Spotify внутри сайта не играет — там его пропускаем. */
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   state.callme = false;
-  var lastTap = 0;   /* время последнего касания: без свежего касания iPhone не даёт звук */
+  var lastTap = 0, callTimer = null;   /* время последнего касания: без свежего касания iPhone не даёт звук */
   document.addEventListener('pointerdown', function () { lastTap = Date.now(); }, true);
   var SRC_RANK = { rutube: 0, spotify: 1, youtube: 2 };
   function ytFirst(s) {
     if (!s || !s.sources || s._ord) return s;
     s.sources = s.sources.map(function (x, i) { return [x, i]; }).sort(function (a, b) {
-      var ra = SRC_RANK[a[0].type], rb = SRC_RANK[b[0].type];
+      var ra = a[0].last ? 9 : SRC_RANK[a[0].type], rb = b[0].last ? 9 : SRC_RANK[b[0].type];
       return ((ra == null ? 9 : ra) - (rb == null ? 9 : rb)) || (a[1] - b[1]);
     }).map(function (p) { return p[0]; });
     s._ord = 1; return s;
@@ -450,6 +450,8 @@
 
   function showSong(s, auto) {
     song = s; srcIdx = 0; state.callme = false;
+    /* «Пуск» мигает, пока музыка не заиграла — с любого источника */
+    clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === s && !tickTimer) { state.callme = true; render(); } }, 900);
     applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
@@ -525,7 +527,6 @@
 
   /* ---------- клавиши ---------- */
   function doPlay() {
-    if (state.callme) { state.callme = false; render(); }
     if (state.scanning) closeScan();
     if (!ready()) return;
     sfx('play');
@@ -537,7 +538,7 @@
   }
 
   function doStop(quiet) {
-    state.callme = false;
+    state.callme = false; clearTimeout(callTimer);
     if (quiet !== true) sfx('stop');
     tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
     clearTimeout(rewindTimer);
