@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612182030';
+  var BUILD = '202612191730';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -147,11 +147,15 @@
   var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube', spotify: 'Spotify' };
   var srcTag = $('srcTag');
 
-  /* порядок источников: YouTube первым, дальше как в карте (Spotify, RUTUBE) */
+  /* порядок источников: RUTUBE (без рекламы), потом Spotify, YouTube последним */
+  var SRC_RANK = { rutube: 0, spotify: 1, youtube: 2 };
   function ytFirst(s) {
     if (!s || !s.sources || s._ord) return s;
-    var a = s.sources.filter(function (x) { return x.type === 'youtube'; }), b = s.sources.filter(function (x) { return x.type !== 'youtube'; });
-    s.sources = a.concat(b); s._ord = 1; return s;
+    s.sources = s.sources.map(function (x, i) { return [x, i]; }).sort(function (a, b) {
+      var ra = SRC_RANK[a[0].type], rb = SRC_RANK[b[0].type];
+      return ((ra == null ? 9 : ra) - (rb == null ? 9 : rb)) || (a[1] - b[1]);
+    }).map(function (p) { return p[0]; });
+    s._ord = 1; return s;
   }
   function source() { return song && song.sources ? song.sources[srcIdx] : null; }
   function startAt() { var s = source(); return s && s.start ? s.start : 0; }
@@ -384,7 +388,7 @@
   };
   try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
   /* пока карта не открыта, на клавише ⇄ — источник, с которого начнётся игра */
-  srcTag.textContent = 'YouTube';
+  srcTag.textContent = 'RUTUBE';
   els.src.textContent = 'Источник: ' + srcTag.textContent;
 
   var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
