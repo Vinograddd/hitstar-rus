@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191800';
+  var BUILD = '202612191840';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -147,8 +147,8 @@
   var SRC_NAMES = { rutube: 'RUTUBE', youtube: 'YouTube', spotify: 'Spotify' };
   var srcTag = $('srcTag');
 
-  /* порядок источников: RUTUBE (без рекламы), потом Spotify, YouTube последним */
-  var SRC_RANK = { rutube: 0, spotify: 1, youtube: 2 };
+  /* порядок источников: Spotify, потом RUTUBE (без рекламы), YouTube последним */
+  var SRC_RANK = { spotify: 0, rutube: 1, youtube: 2 };
   function ytFirst(s) {
     if (!s || !s.sources || s._ord) return s;
     s.sources = s.sources.map(function (x, i) { return [x, i]; }).sort(function (a, b) {
@@ -398,7 +398,7 @@
   };
   try { SP.previewOnly = sessionStorage.getItem('hs-sp-preview') === '1'; } catch (e) {}
   /* пока карта не открыта, на клавише ⇄ — источник, с которого начнётся игра */
-  srcTag.textContent = 'RUTUBE';
+  srcTag.textContent = 'Spotify';
   els.src.textContent = 'Источник: ' + srcTag.textContent;
 
   var ADAPTERS = { rutube: RT, youtube: YTA, spotify: SP };
