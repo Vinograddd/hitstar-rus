@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612191730';
+  var BUILD = '202612191745';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -212,9 +212,15 @@
     send: function (type, data) {
       try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
     },
-    play: function () { this.send('player:play'); log('RT → play'); },
+    play: function () {
+      var self = this; this.send('player:play'); log('RT → play');
+      clearTimeout(this.again1); clearTimeout(this.again2);
+      /* RUTUBE (особенно на iPhone) часто пропускает первую команду — повторяем, пока не заиграет */
+      this.again1 = setTimeout(function () { if (cur === self && !tickTimer) { self.send('player:play'); log('RT → play (повтор)'); } }, 450);
+      this.again2 = setTimeout(function () { if (cur === self && !tickTimer) { self.send('player:play'); log('RT → play (повтор 2)'); } }, 1300);
+    },
     loud: function () { this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); },
-    pause: function () { this.send('player:pause'); },
+    pause: function () { clearTimeout(this.again1); clearTimeout(this.again2); this.send('player:pause'); },
     seek: function (t) { this.t = t; if (this.base) this.base = { wall: Date.now(), t: t }; this.send('player:setCurrentTime', { time: t }); },
     base: null, lastT: 0,
     time: function () {
