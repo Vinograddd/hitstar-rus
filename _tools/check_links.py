@@ -3,7 +3,9 @@
 
 YouTube: запрос oEmbed — 200 значит видео живо и его можно встроить,
 401/403 — встраивание запрещено, 404 — видео удалено или скрыто.
-RUTUBE: запрос к открытому API — 404 значит видео удалено.
+RUTUBE: запрос к открытому API — 404 значит видео удалено; затем запрос
+настроек воспроизведения — если плеер не получает поток (например, видео
+закрыто для показа за пределами России), ссылка тоже считается проблемной.
 
 Результат пишется в report.md. Если есть проблемы, скрипт завершается
 с кодом 1, и GitHub присылает владельцу письмо о неудачном запуске.
@@ -39,12 +41,37 @@ def check_youtube(vid):
     return f'YouTube: не удалось проверить (код {c})'
 
 
+def get_json(url):
+    """(HTTP-код, JSON или None)."""
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                return r.status, json.loads(r.read().decode('utf-8', 'replace'))
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503) and attempt < 2:
+                time.sleep(10 * (attempt + 1)); continue
+            try: return e.code, json.loads(e.read().decode('utf-8', 'replace'))
+            except Exception: return e.code, None
+        except Exception:
+            if attempt < 2:
+                time.sleep(10); continue
+            return 0, None
+    return 0, None
+
+
 def check_rutube(vid):
-    c = status(f'https://rutube.ru/api/video/{vid}/')
-    if c == 200: return None
+    c, info = get_json(f'https://rutube.ru/api/video/{vid}/')
     if c in (404, 410): return 'RUTUBE: видео удалено'
     if c == 403: return 'RUTUBE: видео закрыто'
-    return f'RUTUBE: не удалось проверить (код {c})'
+    if c != 200: return f'RUTUBE: не удалось проверить (код {c})'
+    title = (info or {}).get('title', '')
+    pc, po = get_json(f'https://rutube.ru/api/play/options/{vid}/?no_404=true&referer=' + urllib.parse.quote('https://vinograddd.github.io/'))
+    vb = (po or {}).get('video_balancer') if isinstance(po, dict) else None
+    ok = bool(vb) and any(vb.get(k) for k in ('m3u8', 'default', 'json')) if isinstance(vb, dict) else False
+    print(f'  RT {vid} [{pc}] {"OK " if ok else "НЕТ"} «{title[:60]}»' + ('' if ok else '  ' + json.dumps({k: po.get(k) for k in list(po)[:12]} if isinstance(po, dict) else po, ensure_ascii=False)[:400]))
+    if ok: return None
+    if pc == 0: return 'RUTUBE: не удалось проверить воспроизведение'
+    return 'RUTUBE: видео не воспроизводится (нет потока у плеера)'
 
 
 CHECK = {'youtube': check_youtube, 'rutube': check_rutube}
