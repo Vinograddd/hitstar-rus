@@ -328,7 +328,7 @@ button{-webkit-user-select:none;user-select:none}
 @keyframes hsShadeIn{0%{opacity:.75}78%{opacity:0}100%{opacity:0}}
 
 /* кольцо-таймер рекламы вокруг «Пуск»: яркое у кнопки, затухает наружу */
-.hasglow{position:relative;overflow:visible!important}
+.hasglow{position:relative;z-index:5;overflow:visible!important}
 #play{z-index:2}
 .adglow{position:absolute;pointer-events:none;z-index:1;border-radius:26px;--p:0%;transition:opacity .35s}
 .adglow.gone{opacity:0}

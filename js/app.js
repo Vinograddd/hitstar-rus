@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212315';
+  var BUILD = '202612212330';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -606,7 +606,8 @@
   function ringPlace() {
     var g = ring.el; if (!g) return; var k = els.play, pad = 34;
     /* offset* — в единицах раскладки, их не искажает масштаб деки на телефоне */
-    var x = k.offsetLeft, y = k.offsetTop, w = k.offsetWidth, h = k.offsetHeight, c = g.querySelector('.core');
+    /* +5: у клавиши снизу «толщина» 9 px (тень), кольцо должно обнимать и её */
+    var x = k.offsetLeft, y = k.offsetTop, w = k.offsetWidth, h = k.offsetHeight + 5, c = g.querySelector('.core');
     g.style.left = (x - pad) + 'px'; g.style.top = (y - pad) + 'px'; g.style.width = (w + 2 * pad) + 'px'; g.style.height = (h + 2 * pad) + 'px';
     c.style.cssText = 'left:' + (pad - 4) + 'px;top:' + (pad - 4) + 'px;width:' + (w + 8) + 'px;height:' + (h + 8) + 'px';
   }
