@@ -269,7 +269,8 @@
     },
     {
      "type": "rutube",
-     "id": "f7076dcc5d8e9278394e73968d03c2a7"
+     "id": "f7076dcc5d8e9278394e73968d03c2a7",
+     "last": true
     }
    ]
   },
@@ -560,7 +561,8 @@
     },
     {
      "type": "rutube",
-     "id": "20ee069ab04b5e3cfad1135d88969d77"
+     "id": "20ee069ab04b5e3cfad1135d88969d77",
+     "last": true
     }
    ]
   },
