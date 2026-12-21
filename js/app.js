@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212340';
+  var BUILD = '202612212345';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -598,7 +598,7 @@
     ring.t0 = Date.now();
     (function step() {
       if (!ring.el || ring.el.classList.contains('full')) return;
-      var s = (Date.now() - ring.t0) / 1000, p = 95 * (1 - Math.exp(-s / 9));   /* ~15 с до почти полного круга */
+      var s = (Date.now() - ring.t0) / 1000, p = 95 * (1 - Math.exp(-s / 2.8));   /* за ~6 с почти полный круг: реклама обычно короткая */
       ring.el.style.setProperty('--p', p.toFixed(1) + '%'); ring.raf = requestAnimationFrame(step);
     })();
     render();
