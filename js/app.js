@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212215';
+  var BUILD = '202612212230';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -333,31 +333,41 @@
         return;
       }
       try {
-        if (w.auto) this.player.loadVideoById({ videoId: w.id, startSeconds: w.start });
+        if (w.auto) { this.player.loadVideoById({ videoId: w.id, startSeconds: w.start }); this.adWatch(); }
         else this.player.cueVideoById({ videoId: w.id, startSeconds: w.start });
       } catch (e) {}
     },
-    play: function () { try { this.player.unMute(); this.player.setVolume(100); this.player.playVideo(); log('YT → play'); } catch (e) {} },
+    play: function () { try { this.player.unMute(); this.player.setVolume(100); this.player.playVideo(); log('YT → play'); } catch (e) {} this.adWatch(); },
     pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
     /* реклама YouTube: время песни стоит, а плеер «играет» — глушим звук, пока не пойдёт песня */
-    adLast: -1, adStill: 0, adMode: false,
-    adReset: function () { this.adLast = -1; this.adStill = 0; if (this.adMode) this.adEnd(); },
-    adCheck: function () {
-      var p = this.player, ct, st; if (!p) return;
-      try { ct = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { return; }
-      if (this.adLast >= 0 && Math.abs(ct - this.adLast) < 0.05) this.adStill += 0.25;
-      else { this.adStill = 0; if (this.adMode && this.adLast >= 0) this.adEnd(); }
-      this.adLast = ct;
-      if (!this.adMode && st === 1 && this.adStill >= 1.25) {
-        this.adMode = true; log('YT: похоже на рекламу — без звука');
-        try { p.mute(); } catch (e) {}
-        state.ad = true; ringStart();
-      }
+    /* Во время рекламы YouTube плеер не всегда сообщает «играю», поэтому следим сами:
+       после команды «играть» время песни стоит больше 1,8 с — значит, идёт реклама (или долгая загрузка). */
+    adMode: false, adIv: null, adT0: 0, adBase: null,
+    adWatch: function () {
+      var self = this; clearInterval(this.adIv); this.adT0 = Date.now(); this.adBase = null;
+      this.adIv = setInterval(function () {
+        if (cur !== self) { clearInterval(self.adIv); return; }
+        var ct, st; try { ct = self.player.getCurrentTime(); st = self.player.getPlayerState(); } catch (e) { return; }
+        if (self.adBase == null) self.adBase = ct;
+        if (ct > self.adBase + 0.4) { clearInterval(self.adIv); if (self.adMode) self.adEnd(); return; }
+        if (st === 2 || st === 0) return;
+        if (!self.adMode && Date.now() - self.adT0 > 1800) {
+          self.adMode = true; log('YT: время песни стоит — похоже на рекламу, глушу');
+          try { self.player.mute(); } catch (e) {}
+          state.ad = true; ringStart();
+        }
+      }, 250);
     },
     adEnd: function () {
       this.adMode = false; log('YT: реклама кончилась — звук обратно');
       try { this.player.unMute(); this.player.setVolume(100); } catch (e) {}
-      state.ad = false; ringFull(); render(); this.fixMute();
+      state.ad = false; ringFull();
+      if (IOS) {
+        /* iPhone без касания вернёт звук не всегда — ставим песню на паузу, кольцо замкнуто: одно касание «Пуск» */
+        try { this.player.pauseVideo(); } catch (e) {}
+        state.playing = false; state.callme = true; tape(false); render(); return;
+      }
+      render(); this.fixMute();
     },
     /* iPhone после рекламы может включить песню без звука: возвращаем звук,
        а если не дали — ставим на паузу и просим одно касание «Пуск» */
@@ -556,7 +566,6 @@
     stopTick(); progT = null; progN = 0;
     tickTimer = setInterval(function () {
       /* «Пуск» гаснет, только когда время песни реально пошло (iPhone может сказать «играю» и тут же встать) */
-      if (cur === YTA) YTA.adCheck();
       if (!state.progress) {
         var rt = realTime();
         if (rt != null) { if (progT != null && rt > progT + 0.15) progN++; progT = rt; }
@@ -594,7 +603,7 @@
     if (ring.el) { var r = ring.el; ring.el = null; r.classList.add('gone'); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 400); render(); }
   }
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
-  function adOff() { if (YTA.adMode) YTA.adEnd(); YTA.adLast = -1; YTA.adStill = 0; state.ad = false; ringOff(); }
+  function adOff() { clearInterval(YTA.adIv); if (YTA.adMode) { YTA.adMode = false; try { YTA.player.unMute(); YTA.player.setVolume(100); } catch (e) {} } state.ad = false; ringOff(); }
 
   function keepAwake(on) {
     try {
