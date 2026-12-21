@@ -326,3 +326,18 @@ button{-webkit-user-select:none;user-select:none}
  100%{transform:translateZ(calc(var(--h) * -1)) rotateX(90deg)}}
 @keyframes hsShadeOut{0%{opacity:0}100%{opacity:.75}}
 @keyframes hsShadeIn{0%{opacity:.75}78%{opacity:0}100%{opacity:0}}
+
+/* кольцо-таймер рекламы вокруг «Пуск»: яркое у кнопки, затухает наружу */
+.hasglow{position:relative;overflow:visible!important}
+#play{z-index:2}
+.adglow{position:absolute;pointer-events:none;z-index:1;border-radius:26px;--p:0%;transition:opacity .35s}
+.adglow.gone{opacity:0}
+.adglow .halo{position:absolute;inset:0;border-radius:inherit;
+ background:conic-gradient(from 0deg,rgba(255,214,90,1) 0,rgba(255,190,60,.95) var(--p),transparent calc(var(--p) + .5%));
+ -webkit-mask:radial-gradient(closest-side,transparent 52%,#000 64%,rgba(0,0,0,.45) 80%,transparent 100%);
+ mask:radial-gradient(closest-side,transparent 52%,#000 64%,rgba(0,0,0,.45) 80%,transparent 100%);filter:blur(7px)}
+.adglow .core{position:absolute;border-radius:12px;
+ background:conic-gradient(from 0deg,#fff6c9 0,#ffd34d var(--p),transparent calc(var(--p) + .3%));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:2.5px;filter:blur(.6px) drop-shadow(0 0 4px #ffd34d)}
+@keyframes hsGlowFull{0%,100%{filter:blur(9px) brightness(1.1)}50%{filter:blur(11px) brightness(1.4)}}
+.adglow.full .halo{animation:hsGlowFull 1.4s ease-in-out infinite}

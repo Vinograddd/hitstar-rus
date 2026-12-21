@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212200';
+  var BUILD = '202612212215';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -98,7 +98,7 @@
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : state.ad ? 'Реклама' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
-    els.play.classList.toggle('callme', !!state.callme && !state.ad);
+    els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
   }
 
   function say(text, ms) {
@@ -351,13 +351,13 @@
       if (!this.adMode && st === 1 && this.adStill >= 1.25) {
         this.adMode = true; log('YT: похоже на рекламу — без звука');
         try { p.mute(); } catch (e) {}
-        state.ad = true; render();
+        state.ad = true; ringStart();
       }
     },
     adEnd: function () {
       this.adMode = false; log('YT: реклама кончилась — звук обратно');
       try { this.player.unMute(); this.player.setVolume(100); } catch (e) {}
-      state.ad = false; render(); this.fixMute();
+      state.ad = false; ringFull(); render(); this.fixMute();
     },
     /* iPhone после рекламы может включить песню без звука: возвращаем звук,
        а если не дали — ставим на паузу и просим одно касание «Пуск» */
@@ -560,15 +560,41 @@
       if (!state.progress) {
         var rt = realTime();
         if (rt != null) { if (progT != null && rt > progT + 0.15) progN++; progT = rt; }
-        if (progN >= 2) { state.progress = true; if (state.callme) { state.callme = false; render(); } }
+        if (progN >= 2) { state.progress = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
       }
       var t = elapsed();
       els.time.textContent = fmt(t);
       if (t >= MAX_SECONDS) { if (radio.on) radioNext(); else doStop(); }
     }, 250);
   }
+  /* кольцо-таймер вокруг «Пуск» на время рекламы: мягкий свет заполняется по кругу */
+  var ring = { el: null, raf: 0, t0: 0 };
+  function ringStart() {
+    ringOff(); var k = els.play, row = k && k.parentNode; if (!row) return;
+    var g = document.createElement('div'); g.className = 'adglow'; g.innerHTML = '<i class="halo"></i><i class="core"></i>';
+    row.classList.add('hasglow'); row.appendChild(g); ring.el = g; ringPlace();
+    ring.t0 = Date.now();
+    (function step() {
+      if (!ring.el || ring.el.classList.contains('full')) return;
+      var s = (Date.now() - ring.t0) / 1000, p = 95 * (1 - Math.exp(-s / 9));   /* ~15 с до почти полного круга */
+      ring.el.style.setProperty('--p', p.toFixed(1) + '%'); ring.raf = requestAnimationFrame(step);
+    })();
+    render();
+  }
+  function ringPlace() {
+    var g = ring.el; if (!g) return; var k = els.play, row = k.parentNode, pad = 34;
+    var rr = row.getBoundingClientRect(), r = k.getBoundingClientRect(), c = g.querySelector('.core');
+    g.style.cssText += ';left:' + (r.left - rr.left - pad) + 'px;top:' + (r.top - rr.top - pad) + 'px;width:' + (r.width + 2 * pad) + 'px;height:' + (r.height + 2 * pad) + 'px';
+    c.style.cssText = 'left:' + (pad - 4) + 'px;top:' + (pad - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
+  }
+  if (DEBUG) window.HSRing = { start: function () { ringStart(); }, full: function () { ringFull(); }, off: function () { ringOff(); } };
+  function ringFull() { if (!ring.el) return; cancelAnimationFrame(ring.raf); ring.el.style.setProperty('--p', '100%'); ring.el.classList.add('full'); }
+  function ringOff() {
+    cancelAnimationFrame(ring.raf);
+    if (ring.el) { var r = ring.el; ring.el = null; r.classList.add('gone'); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 400); render(); }
+  }
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
-  function adOff() { if (YTA.adMode) YTA.adEnd(); YTA.adLast = -1; YTA.adStill = 0; state.ad = false; }
+  function adOff() { if (YTA.adMode) YTA.adEnd(); YTA.adLast = -1; YTA.adStill = 0; state.ad = false; ringOff(); }
 
   function keepAwake(on) {
     try {
