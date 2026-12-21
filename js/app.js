@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212145';
+  var BUILD = '202612212200';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -97,8 +97,8 @@
     deck.classList.toggle('scanning', state.scanning);
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
-    els.play.classList.toggle('callme', !!state.callme);
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : state.ad ? 'Реклама' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
+    els.play.classList.toggle('callme', !!state.callme && !state.ad);
   }
 
   function say(text, ms) {
@@ -339,6 +339,26 @@
     },
     play: function () { try { this.player.unMute(); this.player.setVolume(100); this.player.playVideo(); log('YT → play'); } catch (e) {} },
     pause: function () { try { this.player.pauseVideo(); } catch (e) {} },
+    /* реклама YouTube: время песни стоит, а плеер «играет» — глушим звук, пока не пойдёт песня */
+    adLast: -1, adStill: 0, adMode: false,
+    adReset: function () { this.adLast = -1; this.adStill = 0; if (this.adMode) this.adEnd(); },
+    adCheck: function () {
+      var p = this.player, ct, st; if (!p) return;
+      try { ct = p.getCurrentTime(); st = p.getPlayerState(); } catch (e) { return; }
+      if (this.adLast >= 0 && Math.abs(ct - this.adLast) < 0.05) this.adStill += 0.25;
+      else { this.adStill = 0; if (this.adMode && this.adLast >= 0) this.adEnd(); }
+      this.adLast = ct;
+      if (!this.adMode && st === 1 && this.adStill >= 1.25) {
+        this.adMode = true; log('YT: похоже на рекламу — без звука');
+        try { p.mute(); } catch (e) {}
+        state.ad = true; render();
+      }
+    },
+    adEnd: function () {
+      this.adMode = false; log('YT: реклама кончилась — звук обратно');
+      try { this.player.unMute(); this.player.setVolume(100); } catch (e) {}
+      state.ad = false; render(); this.fixMute();
+    },
     /* iPhone после рекламы может включить песню без звука: возвращаем звук,
        а если не дали — ставим на паузу и просим одно касание «Пуск» */
     fixMute: function () {
@@ -452,7 +472,7 @@
   function activate(auto) {
     var s = source(); if (!s) return;
     /* новый источник: «Пуск» снова мигает, пока у него реально не пойдёт время */
-    state.progress = false; var forSong = song;
+    state.progress = false; adOff(); var forSong = song;
     clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === forSong && !state.progress) { state.callme = true; render(); } }, 900);
     if (s.type === 'spotify' && SP.previewOnly && song.sources.length > srcIdx + 1) { srcIdx++; s = source(); }
     var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
@@ -475,7 +495,7 @@
   }
 
   function showSong(s, auto) {
-    song = s; srcIdx = 0; state.callme = false; state.progress = false;
+    song = s; srcIdx = 0; state.callme = false; state.progress = false; adOff();
 
     applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
@@ -536,6 +556,7 @@
     stopTick(); progT = null; progN = 0;
     tickTimer = setInterval(function () {
       /* «Пуск» гаснет, только когда время песни реально пошло (iPhone может сказать «играю» и тут же встать) */
+      if (cur === YTA) YTA.adCheck();
       if (!state.progress) {
         var rt = realTime();
         if (rt != null) { if (progT != null && rt > progT + 0.15) progN++; progT = rt; }
@@ -547,6 +568,7 @@
     }, 250);
   }
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
+  function adOff() { if (YTA.adMode) YTA.adEnd(); YTA.adLast = -1; YTA.adStill = 0; state.ad = false; }
 
   function keepAwake(on) {
     try {
@@ -575,6 +597,7 @@
   }
 
   function doStop(quiet) {
+    adOff();
     state.callme = false; clearTimeout(callTimer);
     if (quiet !== true) sfx('stop');
     tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
