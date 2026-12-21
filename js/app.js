@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212230';
+  var BUILD = '202612212300';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -227,7 +227,13 @@
   }
 
   /* --- Rutube: встроенный плеер, управление через postMessage --- */
+  /* RUTUBE возится с рекламой (иногда секунд 5–10): показываем кольцо-таймер, чтобы было видно, что идёт загрузка */
+  function rtAdPhase() {
+    RT.adSeen = Date.now();
+    if (!state.ad && (state.playing || state.callme)) { state.ad = true; ringStart(); }
+  }
   var RT = {
+    adSeen: 0,
     box: $('rt'), iframe: null, ready: false, t: 0, auto: false,
     load: function (id, start, auto) {
       this.ready = false; this.t = start; this.auto = auto;
@@ -275,7 +281,8 @@
     } else if (m.type === 'player:changeState') {
       if (cur !== RT) return;
       RT.adActive = d.state === 'advert';
-      if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; RT.loud(); onPlaying(); }
+      if (RT.adActive) rtAdPhase();
+      if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; RT.loud(); if (state.ad) { state.ad = false; ringFull(); } onPlaying(); }
       else if (d.state !== 'buffering' && d.state !== 'seeking' && d.state !== 'seeked') RT.base = null;
       if (d.state === 'playing') return;
       if (d.state === 'pause' || d.state === 'paused' || d.state === 'completed' || d.state === 'stopped') onStopped();
@@ -286,7 +293,7 @@
     } else if (m.type === 'player:playComplete') {
       if (cur === RT) onStopped();
     } else if (m.type === 'player:adError') {
-      RT.adActive = false;
+      RT.adActive = false; if (cur === RT) rtAdPhase();
     } else if (m.type === 'player:error') {
       if (cur === RT) onFail();
     }
@@ -548,7 +555,8 @@
     clearTimeout(watchTimer);
     watchTimer = setTimeout(function check() {
       if (tickTimer || !song) return;
-      if (cur === RT && RT.adActive) { watchTimer = setTimeout(check, 3000); return; }
+      /* RUTUBE сначала долго пытается показать рекламу (поток adError) — это не поломка, ждём */
+      if (cur === RT && (RT.adActive || Date.now() - RT.adSeen < 2500)) { watchTimer = setTimeout(check, 2000); return; }
       log('watchdog: не стартовало');
       onFail(true);
     }, 7000);
