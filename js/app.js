@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612192030';
+  var BUILD = '202612212145';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -206,7 +206,7 @@
   function onPlaying() {
     if (!state.playing) shineBadge();
     if (song && song !== countedSong) { if (!countedSong) playedMine(); countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
-    state.playing = true; state.rewinding = false; state.callme = false; render();
+    state.playing = true; state.rewinding = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
   function onStopped() {
@@ -451,6 +451,9 @@
   /* Загрузить текущий источник карты. auto = сразу играть (после сканирования). */
   function activate(auto) {
     var s = source(); if (!s) return;
+    /* новый источник: «Пуск» снова мигает, пока у него реально не пойдёт время */
+    state.progress = false; var forSong = song;
+    clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === forSong && !state.progress) { state.callme = true; render(); } }, 900);
     if (s.type === 'spotify' && SP.previewOnly && song.sources.length > srcIdx + 1) { srcIdx++; s = source(); }
     var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
     /* iPhone: YouTube, запущенный без касания, играет без звука (реклама при этом со звуком).
@@ -472,9 +475,8 @@
   }
 
   function showSong(s, auto) {
-    song = s; srcIdx = 0; state.callme = false;
-    /* «Пуск» мигает, пока музыка не заиграла — с любого источника */
-    clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === s && !tickTimer) { state.callme = true; render(); } }, 900);
+    song = s; srcIdx = 0; state.callme = false; state.progress = false;
+
     applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
@@ -497,7 +499,7 @@
     if (IOS && cur === RT) {
       /* iPhone не даёт RUTUBE заиграть без касания: сразу подсвечиваем «Пуск» */
       state.playing = false; state.callme = false; render();
-      autoTimer = setTimeout(function () { if (!tickTimer) { state.callme = true; render(); } }, 700);
+      autoTimer = setTimeout(function () { if (!state.progress) { state.callme = true; render(); } }, 700);
       return;
     }
     sfx('play'); tape(true);
@@ -524,9 +526,21 @@
 
   function elapsed() { return cur ? cur.time() - startAt() : 0; }
 
+  /* настоящее время проигрывания: у RUTUBE — только по его сообщениям, без досчёта по часам */
+  function realTime() {
+    if (cur === RT) return Date.now() - RT.lastT < 1500 ? RT.t : null;
+    return cur ? cur.time() : null;
+  }
+  var progT = null, progN = 0;
   function startTick() {
-    stopTick();
+    stopTick(); progT = null; progN = 0;
     tickTimer = setInterval(function () {
+      /* «Пуск» гаснет, только когда время песни реально пошло (iPhone может сказать «играю» и тут же встать) */
+      if (!state.progress) {
+        var rt = realTime();
+        if (rt != null) { if (progT != null && rt > progT + 0.15) progN++; progT = rt; }
+        if (progN >= 2) { state.progress = true; if (state.callme) { state.callme = false; render(); } }
+      }
       var t = elapsed();
       els.time.textContent = fmt(t);
       if (t >= MAX_SECONDS) { if (radio.on) radioNext(); else doStop(); }
