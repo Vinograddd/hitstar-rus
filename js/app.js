@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212300';
+  var BUILD = '202612212315';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -233,9 +233,10 @@
     if (!state.ad && (state.playing || state.callme)) { state.ad = true; ringStart(); }
   }
   var RT = {
-    adSeen: 0,
+    adSeen: 0, muted: false,
     box: $('rt'), iframe: null, ready: false, t: 0, auto: false,
     load: function (id, start, auto) {
+      this.muted = false;
       this.ready = false; this.t = start; this.auto = auto;
       this.box.innerHTML = '';
       var f = document.createElement('iframe');
@@ -248,7 +249,7 @@
       try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
     },
     play: function () {
-      var self = this, n = 0; this.send('player:play'); log('RT → play');
+      var self = this, n = 0; this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); this.send('player:play'); log('RT → play');
       clearInterval(this.again);
       if (IOS) return;   /* на iPhone без касания не заиграет — повторять бесполезно */
       /* RUTUBE первые секунды после загрузки игнорирует «play» —
@@ -274,7 +275,8 @@
     var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!m || !m.type) return;
     var d = m.data || {};
-    if (m.type !== 'player:currentTime') log('RT ← ' + m.type.replace('player:', '') + (d.state ? ':' + d.state : '') + (d.volume != null ? ' vol=' + d.volume : '') + (d.message ? ' ' + d.message : ''));
+    if (m.type !== 'player:currentTime') log('RT ← ' + m.type.replace('player:', '') + (d.state ? ':' + d.state : '') + (d.volume != null ? ' vol=' + d.volume : '') + (d.muted != null ? ' muted=' + d.muted : '') + (d.message ? ' ' + d.message : ''));
+    if (m.type === 'player:volumeChange') { RT.muted = !!d.muted || d.volume === 0; }
     if (m.type === 'player:ready') {
       RT.ready = true;
       if (RT.auto) { RT.auto = false; RT.play(); }
@@ -577,7 +579,10 @@
       if (!state.progress) {
         var rt = realTime();
         if (rt != null) { if (progT != null && rt > progT + 0.15) progN++; progT = rt; }
-        if (progN >= 2) { state.progress = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
+        if (progN >= 2 && cur === RT && RT.muted) {
+          /* видео идёт, но без звука (iPhone): ждём касания «Пуск» — оно вернёт звук */
+          if (!state.callme) { state.callme = true; render(); }
+        } else if (progN >= 2) { state.progress = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
       }
       var t = elapsed();
       els.time.textContent = fmt(t);
@@ -599,10 +604,11 @@
     render();
   }
   function ringPlace() {
-    var g = ring.el; if (!g) return; var k = els.play, row = k.parentNode, pad = 34;
-    var rr = row.getBoundingClientRect(), r = k.getBoundingClientRect(), c = g.querySelector('.core');
-    g.style.cssText += ';left:' + (r.left - rr.left - pad) + 'px;top:' + (r.top - rr.top - pad) + 'px;width:' + (r.width + 2 * pad) + 'px;height:' + (r.height + 2 * pad) + 'px';
-    c.style.cssText = 'left:' + (pad - 4) + 'px;top:' + (pad - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
+    var g = ring.el; if (!g) return; var k = els.play, pad = 34;
+    /* offset* — в единицах раскладки, их не искажает масштаб деки на телефоне */
+    var x = k.offsetLeft, y = k.offsetTop, w = k.offsetWidth, h = k.offsetHeight, c = g.querySelector('.core');
+    g.style.left = (x - pad) + 'px'; g.style.top = (y - pad) + 'px'; g.style.width = (w + 2 * pad) + 'px'; g.style.height = (h + 2 * pad) + 'px';
+    c.style.cssText = 'left:' + (pad - 4) + 'px;top:' + (pad - 4) + 'px;width:' + (w + 8) + 'px;height:' + (h + 8) + 'px';
   }
   if (DEBUG) window.HSRing = { start: function () { ringStart(); }, full: function () { ringFull(); }, off: function () { ringOff(); } };
   function ringFull() { if (!ring.el) return; cancelAnimationFrame(ring.raf); ring.el.style.setProperty('--p', '100%'); ring.el.classList.add('full'); }
