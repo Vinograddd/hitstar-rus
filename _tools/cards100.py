@@ -17,7 +17,7 @@ FN=['limelight','lobster','shrikhand','audiowide','bungee','russo-one','unbounde
 def ff(n):
   w='900' if n=='unbounded' else '400';p=f'{ROOT}/_tools/fonts/{n}.woff2'
   return f'@font-face{{font-family:"{n}";src:url(data:font/woff2;base64,{base64.b64encode(open(p,"rb").read()).decode()}) format("woff2")}}'
-FCSS=''.join(ff(n) for n in FN)+'.yy{top:14.6mm;height:25mm;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}.yy span{display:inline-block}'
+FCSS=''.join(ff(n) for n in FN)+'.nn{position:absolute;right:2.6mm;bottom:2mm;font-weight:600;font-size:2.7mm;line-height:1;padding:.7mm 1.1mm .8mm;border-radius:1mm;letter-spacing:.1mm}.yy{top:14.6mm;height:25mm;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap}.yy span{display:inline-block}'
 def burst(x,y,r,c,n=8,w=.5): return ''.join(f'<path d="M{x} {y}L{x+(r if i%2 else r*.6)*math.cos(i*math.pi/n):.2f} {y+(r if i%2 else r*.6)*math.sin(i*math.pi/n):.2f}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/><circle cx="{x+(r if i%2 else r*.6)*math.cos(i*math.pi/n):.2f}" cy="{y+(r if i%2 else r*.6)*math.sin(i*math.pi/n):.2f}" r="{w*.95}" fill="{c}"/>' for i in range(2*n))
 def fan(cx,cy,r,c1,c2,n=17,a0=-math.pi,a1=0):
   st=(a1-a0)/n
@@ -75,7 +75,10 @@ def poster(s,col):
     bg='#5b2be0' if col else '#fff';rr=random.Random(4);h=[5,8,11,7,10,13,9,6,0,0,0,7,10,13,9,12,8,10,5]
     sv=('<defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4326d9"/><stop offset=".55" stop-color="#a52be0"/><stop offset="1" stop-color="#ff5f6d"/></linearGradient><linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#3ff0d0"/></linearGradient></defs><rect width="66" height="66" fill="url(#ga)"/>' if col else '')+''.join(f'<rect x="{3.1+i*3.2:.1f}" y="{66-v}" width="2.1" height="{v+1}" rx=".9" fill="{"url(#gb)" if col else K}"/>' for i,v in enumerate(h) if v)+phone(33,52,8.4,'#120a33' if col else K,'#fff','#a52be0' if col else K)
     ac,tc,yc=('#fff',)*3 if col else (K,)*3;bd='#5b2be0' if col else K
-  return card(sv,f'<div class="a ar" style="top:3.4mm;padding:0 6.6mm;color:{ac};font-size:{fs(A,[(13,6.2),(19,4.9),(26,4.5),(99,4)])}mm">{A}</div><div class="a yy" style="color:{yc};font-family:{FN[k]};{ys}"><span>{y}</span></div><div class="a ti" style="top:39.4mm;height:11.4mm;padding:0 5mm;font-weight:600;color:{tc};font-size:{fs(T,[(18,5.7),(23,5.1),(36,4.5),(99,4)])}mm">{T}</div>',bg,bd)
+  return card(sv,f'<div class="a ar" style="top:3.4mm;padding:0 6.6mm;color:{ac};font-size:{fs(A,[(13,6.2),(19,4.9),(26,4.5),(99,4)])}mm">{A}</div><div class="a yy" style="color:{yc};font-family:{FN[k]};{ys}"><span>{y}</span></div><div class="a ti" style="top:39.4mm;height:11.4mm;padding:0 5mm;font-weight:600;color:{tc};font-size:{fs(T,[(18,5.7),(23,5.1),(36,4.5),(99,4)])}mm">{T}</div><div class="nn" style="background:{NB[k] if col else '#fff'};color:{NC[k] if col else K}">№ {s["card"]}</div>',bg,bd)
+# номер карты — мелко на обороте: на лице он подсказывал бы год (номера идут по времени)
+NB=['#15120f','#0f5a57','#ffcf4d','#1a0533','#1c2f9c','#a6e01b','#120a33']
+NC=['#f6e6bd','#f6e7c4','#5a2114','#fff','#fff','#14240a','#fff']
 EB=['#e2b34f','#0f7a72','#f58a1f','#c01f9c','#1c4fd0','#8ccc12','#ff5f6d']
 def face(s,col):
   n=14;o=''
@@ -84,7 +87,7 @@ def face(s,col):
     o+=f'<path d="M33 32L{33+60*math.cos(a):.1f} {32+60*math.sin(a):.1f}L{33+60*math.cos(b):.1f} {32+60*math.sin(b):.1f}z" fill="{c}"/>'
   hb='#15120f' if col else '#fff';hc='#ffd15c' if col else K
   x=f'<rect width="66" height="9.8" fill="{hb}"/><rect y="54.6" width="66" height="12" fill="{hb}"/><path d="M0 9.8H66M0 54.6H66" stroke="{hc}" stroke-width=".7"/>'
-  return card(o+x,hd('#fff' if col else K,'2.7mm')+Q(s,'10.9mm',f'border:.7mm solid {hb if col else K};')+f'<div class="a" style="top:55.6mm;height:9.6mm;display:flex;align-items:center;justify-content:center;gap:2.4mm;color:{hc};font-weight:700;text-transform:uppercase;letter-spacing:.3mm"><span style="font-size:5mm">100 лет хитов</span><span style="font-size:5.6mm;color:{"#fff" if col else K}">№ {s["card"]}</span></div>','#fff',K)
+  return card(o+x,hd('#fff' if col else K,'2.7mm')+Q(s,'10.9mm',f'border:.7mm solid {hb if col else K};')+f'<div class="a" style="top:55.6mm;height:9.6mm;display:flex;align-items:center;justify-content:center;gap:2.4mm;color:{hc};font-weight:700;text-transform:uppercase;letter-spacing:.3mm"><span style="font-size:6.2mm;letter-spacing:.6mm">100 лет хитов</span></div>','#fff',K)
 
 FIT="""()=>{document.querySelectorAll('.yy span').forEach(e=>{const k=e.closest('.c').getBoundingClientRect().width/66;let f=24.5;e.style.fontSize=f+'mm';const w=e.getBoundingClientRect().width/k;if(w>54.5)e.style.fontSize=(f*54.5/w)+'mm'})}"""
 CHK="""()=>{const o=[];document.querySelectorAll('.ar,.ti,.yy span').forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const a=r.getBoundingClientRect(),b=e.closest('.c').getBoundingClientRect(),k=b.width/66,y=e.closest('.yy');if(a.left<b.left+(y?4:5)*k||a.right>b.right-(y?4:5)*k||(!y&&a.height>12.6*k))o.push(e.textContent+' '+(a.width/k).toFixed(1)+'x'+(a.height/k).toFixed(1))});return o}"""
