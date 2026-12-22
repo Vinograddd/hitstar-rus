@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612222130';
+  var BUILD = '202612222140';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -721,6 +721,7 @@
   }
 
   function doRewind() {
+    if (radio.on) { if (!radio.tuning) { sfx('play'); radioNext(); } return; }   /* в радио эта клавиша — «Дальше» */
     if (state.scanning) closeScan();
     if (!ready()) return;
     clearTimeout(rewindTimer);
@@ -886,6 +887,7 @@
     badgeEl.classList.toggle('pressed', on);
     badgeEl.setAttribute('aria-pressed', on ? 'true' : 'false');
     deck.classList.toggle('radio-on', on);
+    els.rewind.setAttribute('aria-label', on ? 'Дальше: следующая песня' : 'Повтор');
     modeEl.innerHTML = on ? '<i></i>Радио' : 'Игра';
     clearTimeout(radio.timer); radio.tuning = false;
     if (on) {
