@@ -370,3 +370,52 @@ button{-webkit-user-select:none;user-select:none}
 .k-next i{font-style:normal;font-size:12px;letter-spacing:1px}
 .deck.radio-on .k-rep{display:none}
 .deck.radio-on .k-next{display:flex}
+
+/* ===================== Ответ в стиле колоды ===================== */
+@font-face{font-family:'yBungee';src:url(../assets/fonts/y-bungee.woff2) format('woff2')}
+@font-face{font-family:'yRusso';src:url(../assets/fonts/y-russo.woff2) format('woff2')}
+@font-face{font-family:'yAudio';src:url(../assets/fonts/y-audiowide.woff2) format('woff2')}
+@font-face{font-family:'yDirt';src:url(../assets/fonts/y-dirt.woff2) format('woff2')}
+.back .label{height:124px}
+.year{top:17px;height:48px;font-family:'yBungee','PT Sans Narrow',sans-serif;font-weight:400;font-size:46px;letter-spacing:2px;z-index:1}
+.who{top:69px;z-index:1}
+.back .label>div[style]{z-index:1}
+
+/* «Кинохиты»: кадр плёнки с перфорацией */
+.deck.kino .back .stripe{display:none}
+.deck.kino .back .label::before{content:"";position:absolute;left:0;right:0;top:0;height:66px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 4px,#f3ecdc 4px 9px,rgba(0,0,0,0) 9px 13px) 0 3px/100% 6px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 4px,#f3ecdc 4px 9px,rgba(0,0,0,0) 9px 13px) 0 57px/100% 6px no-repeat,#1b1b1d}
+.deck.kino .year{top:10px;height:46px;background:none;color:#f3ecdc;font-family:'yRusso','PT Sans Narrow',sans-serif;font-size:42px;letter-spacing:4px}
+.deck.kino .who{top:70px}
+.deck.kino .back .label>div[style]{background:#7d2a35!important}
+
+/* «Телехиты»: цветные полосы, год на чёрной плашке */
+.deck.tv .back .stripe{display:none}
+.deck.tv .back .label::before{content:"";position:absolute;left:0;right:0;top:0;height:66px;background:linear-gradient(90deg,#2f4fa0 0 14.3%,#111 14.3% 28.6%,#a8489b 28.6% 42.9%,#111 42.9% 57.1%,#4fb3c0 57.1% 71.4%,#111 71.4% 85.7%,#d9d9d9 85.7%) 0 100%/100% 6px no-repeat,linear-gradient(90deg,#d9d9d9 0 14.3%,#d8c542 14.3% 28.6%,#4fb3c0 28.6% 42.9%,#4f9f4a 42.9% 57.1%,#a8489b 57.1% 71.4%,#b8323a 71.4% 85.7%,#2f4fa0 85.7%)}
+.deck.tv .year{left:50%;right:auto;width:166px;margin-left:-83px;top:6px;height:46px;background:#111;border-radius:5px;box-shadow:0 0 0 2px #f3ecdc;color:#ffe14a;font-family:'yRusso','PT Sans Narrow',sans-serif;font-size:42px;letter-spacing:2px}
+.deck.tv .who{top:71px}
+.deck.tv .back .label>div[style]{background:#2f4fa0!important}
+
+/* «Зарубежные 80-е»: неон над сеткой */
+.deck.neon .back .stripe,.deck.neon .back .label>div[style]{display:none}
+.deck.neon .back .label{background:linear-gradient(#120d24,#2a1450)}
+.deck.neon .back .label::after{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:44px;background:repeating-linear-gradient(90deg,rgba(255,60,200,.5) 0 1px,rgba(0,0,0,0) 1px 22px),repeating-linear-gradient(0deg,rgba(255,60,200,.5) 0 1px,rgba(0,0,0,0) 1px 10px);transform:perspective(60px) rotateX(35deg);transform-origin:bottom;opacity:.38;pointer-events:none}
+.deck.neon .year{top:8px;height:52px;background:none;color:#fff0fb;font-family:'yAudio','PT Sans Narrow',sans-serif;font-size:45px;letter-spacing:2px;text-shadow:0 0 4px #ff3cc8,0 0 12px #ff3cc8,0 0 24px #ff3cc8}
+.deck.neon .who{top:66px;color:#fff;text-shadow:0 1px 3px #120d24,0 0 6px #120d24}
+.deck.neon .who .ar{color:#8ff3ff}
+
+/* «Русский рок»: год баллончиком на кирпичной стене */
+.deck.rock .back .stripe,.deck.rock .back .label>div[style]{display:none}
+.deck.rock .back .label{background:linear-gradient(rgba(20,10,8,.08),rgba(20,10,8,.08) 52%,rgba(16,12,11,.9) 60%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23742c20'/><rect x='.5' y='.5' width='39' height='11' fill='%239c3b28'/><rect x='-19.5' y='12.5' width='39' height='11' fill='%238f3527'/><rect x='20.5' y='12.5' width='39' height='11' fill='%23a5402b'/></svg>") 0 0/40px 24px}
+.deck.rock .year{top:8px;height:56px;background:none;color:#f8f5ec;font-family:'yDirt','PT Sans Narrow',sans-serif;font-size:52px;letter-spacing:1px;-webkit-text-stroke:.8px #f8f5ec;transform:rotate(-2.5deg);text-shadow:0 2px 5px rgba(0,0,0,.45)}
+.deck.rock .who{top:74px;color:#f3efe4}
+.deck.rock .who .ar{color:#ffd23f}
+
+/* ===================== Стол на компьютере ===================== */
+@media (min-width:900px) and (min-height:500px){
+ html{background:#2a180c}
+ body{background:url(../assets/img/table.webp) center/cover no-repeat #2a180c}
+ #stage{box-shadow:0 0 0 2px #0c0704,0 0 70px 26px rgba(0,0,0,.75)}
+}
+/* ссылка на советы по печати под «Скачать PDF» */
+.pm-tip{display:block;text-align:center;margin:11px 0 -3px;font-size:13px;color:#6d6455;text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+.back .label>.who.long~div[style]{display:none}

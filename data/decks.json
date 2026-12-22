@@ -5,6 +5,7 @@
    "name": "100 лет хитов",
    "info": "129 карт · 1922–2022",
    "pdf": "print/hitstar-rus-koloda-1.pdf",
+   "pages": 44,
    "ready": true,
    "look": "classic"
   },
@@ -13,6 +14,7 @@
    "name": "Кинохиты",
    "info": "50 карт · 1934–2010",
    "pdf": "print/hitstar-rus-koloda-2.pdf",
+   "pages": 20,
    "ready": true,
    "look": "kino"
   },
@@ -21,6 +23,7 @@
    "name": "Телехиты",
    "info": "41 карта · 1960–2012",
    "pdf": "print/hitstar-rus-koloda-3.pdf",
+   "pages": 16,
    "ready": true,
    "look": "tv"
   },
@@ -29,6 +32,7 @@
    "name": "Зарубежные 80-е",
    "info": "48 карт · 1980–1999",
    "pdf": "print/hitstar-rus-koloda-4.pdf",
+   "pages": 16,
    "ready": true,
    "look": "neon",
    "short": "Зарубеж. 80-е"
@@ -38,6 +42,7 @@
    "name": "Русский рок",
    "info": "60 карт · 1976–2011",
    "pdf": "print/hitstar-rus-koloda-5.pdf",
+   "pages": 20,
    "ready": true,
    "look": "rock"
   }

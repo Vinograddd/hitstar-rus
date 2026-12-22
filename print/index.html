@@ -5,37 +5,75 @@
 <meta name="apple-mobile-web-app-title" content="Hitstar RUS">
 <link rel="apple-touch-icon" sizes="180x180" href="https://vinograddd.github.io/hitstar-rus/icons/apple-touch-icon.png?v=2">
 <link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://vinograddd.github.io/hitstar-rus/icons/apple-touch-icon.png?v=2">
-<title>Hitstar RUS — скачать колоду</title>
+<title>Hitstar RUS — карты для печати</title>
+<meta name="theme-color" content="#1a1410">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:Georgia,serif;margin:0;background:#f4f1ea;color:#111}
-.w{max-width:640px;margin:0 auto;padding:32px 20px 48px}
-h1{font-family:Arial Narrow,Arial,sans-serif;letter-spacing:2px;font-size:28px;margin:0 0 4px}
-.sub{color:#555;margin:0 0 28px}
-.btn{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:16px 26px;border-radius:10px;font-family:Arial,sans-serif;font-size:18px;letter-spacing:1px}
-.meta{font-family:Arial,sans-serif;font-size:14px;color:#555;margin:10px 0 32px}
-h2{font-family:Arial,sans-serif;font-size:18px;margin:28px 0 10px}
-ol{padding-left:22px;line-height:1.6}li{margin-bottom:6px}
-a.back{color:#111}
-</style></head><body><div class="w">
-<h1>HITSTAR RUS</h1>
-<p class="sub">«100 лет хитов» · 129 карт для печати дома</p>
-<a class="btn" href="hitstar-rus-koloda-1.pdf" download>Скачать PDF</a>
-<div class="meta">A4 · 44 страницы · 12 карт на листе · карты 66×66 мм · страницы 1–22 чёрно-белые, 23–44 цветные</div>
-<h2>Как напечатать</h2>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#1a1410}
+body{margin:0;font-family:'PT Sans Narrow','Arial Narrow',Arial,sans-serif;color:#e9dcc0;font-size:18px;line-height:1.4}
+.box{max-width:1040px;min-height:100vh;margin:0 auto;padding:env(safe-area-inset-top) 22px env(safe-area-inset-bottom);position:relative;background:linear-gradient(#2b2a28,#1f1e1c)}
+.box::before,.box::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:repeating-linear-gradient(92deg,#6b3f1f 0 3px,#7a4a26 3px 7px,#5e361a 7px 9px,#83532c 9px 14px)}
+.box::before{left:0;box-shadow:inset -3px 0 6px rgba(0,0,0,.5)}.box::after{right:0;box-shadow:inset 3px 0 6px rgba(0,0,0,.5)}
+.w{padding:20px 10px 44px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.plate{display:inline-block;padding:7px 15px;border-radius:4px;background:linear-gradient(135deg,#e7c77e,#b38a3c 45%,#e2c27a 60%,#9c7430);color:#2a1d14;font-weight:700;font-size:16px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.back{color:#e9dcc0;font-size:16px;text-underline-offset:4px;padding:8px 0}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#f6efe0}
+.sub{margin:0 0 22px;color:#b9ab8f}
+.decks{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:760px){.decks{grid-template-columns:1fr 1fr}.decks .d:first-child{grid-column:1/-1}.decks .d:first-child img{max-width:430px}.w{padding:26px 22px 56px}h1{font-size:38px}}
+.d{background:#0f0e0d;border-radius:10px;padding:10px 14px 18px;box-shadow:inset 0 4px 14px rgba(0,0,0,.9),0 1px 0 #3a3835;display:flex;flex-direction:column;align-items:center;text-align:center}
+.d img{width:100%;max-width:380px;height:auto;aspect-ratio:620/330}
+.d h2{margin:2px 0 0;font-size:22px;letter-spacing:1px;text-transform:uppercase;color:#f6efe0}
+.d .i{color:#b9ab8f;margin:0 0 8px}
+.d .p{margin:0 0 14px;font-size:17px}.d .p b{color:#ffd34d}
+.btn{margin-top:auto;display:block;width:100%;max-width:330px;padding:14px 10px;border-radius:4px 4px 7px 7px;font-weight:700;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:#3a3733;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(180deg,#e2dfd8 0%,#c2beb6 50%,#a29e96 100%);box-shadow:0 6px 0 #4f4c47,0 8px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .07s,box-shadow .07s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #4f4c47,0 2px 4px rgba(0,0,0,.6)}
+.paper{margin-top:26px;background:#f3ecdc;color:#2a2622;border-radius:8px;padding:20px 22px 14px;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.paper h2{margin:0 0 10px;font-size:23px}
+.paper ol{margin:0;padding-left:24px}.paper li{margin-bottom:9px}.paper a{color:#8f2f3a}
+@media (min-width:1200px){html{background:url(../assets/img/table.webp) center/cover fixed #1a1410}}
+a:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
+</style></head><body><div class="box"><div class="w">
+<div class="top"><a class="plate" href="../">Hitstar RUS</a><a class="back" href="../">‹ К плееру</a></div>
+<h1>Карты для печати</h1>
+<p class="sub">Пять колод, карты 66 × 66 мм. В каждом файле два набора: чёрно-белый и цветной.</p>
+<div class="decks" id="decks"></div>
+<div class="paper"><h2>Как напечатать</h2>
 <ol>
-<li>Выберите страницы: <b>1–22 — чёрно-белый набор, 23–44 — цветной</b>. Иначе напечатаются оба.</li>
+<li>Выберите в печати <b>только нужные страницы</b>, они указаны под каждой колодой. Иначе напечатаются оба набора.</li>
 <li>Включите <b>двустороннюю печать с переворотом по длинному краю</b>.</li>
-<li>Масштаб — <b>100 % (фактический размер)</b>, не «по размеру страницы», иначе лицо и оборот не совпадут.</li>
-<li>Лучше всего плотная бумага или картон 200–300 г/м², если принтер его берёт.</li>
-<li>Сначала напечатайте один лист и проверьте на просвет, что QR-код и ответ попадают на одну карту.</li>
-<li>Разрежьте лист по меткам на полях: 3 разреза по вертикали и 4 по горизонтали.</li>
-</ol>
-<h2>Как играть</h2>
+<li>Поставьте масштаб <b>100 % (фактический размер)</b>, а не «по размеру страницы», иначе лицо и оборот не совпадут.</li>
+<li>Возьмите плотную бумагу или картон 200–300 г/м², если принтер их принимает.</li>
+<li>Сначала напечатайте один лист и посмотрите на просвет: QR-код и ответ должны попасть на одну карту.</li>
+<li>Разрежьте лист по меткам на полях. Цветные карты режьте точно по меткам: у соседних карт бывают разные цвета.</li>
+</ol></div>
+<div class="paper"><h2>Как играть</h2>
 <ol>
-<li>Откройте <a class="back" href="../">плеер Hitstar RUS</a> на телефоне.</li>
-<li>Нажмите кнопку камеры и наведите её на QR-код карты — песня запустится сама.</li>
+<li>Откройте <a href="../">плеер Hitstar RUS</a> на телефоне.</li>
+<li>Нажмите кнопку камеры, наведите её на QR-код карты и нажмите «Пуск», если песня не началась сама.</li>
 <li>Угадайте год, потом переверните карту и проверьте ответ.</li>
-</ol>
-</div><script>window.goatcounter={path:function(p){return p.split("?")[0]}};window.hsCount=function(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};</script>
+</ol></div>
+</div></div><script>
+/* список колод — из общего data/decks.json, чтобы страница не устаревала */
+(function(){
+  var box=document.getElementById('decks');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  fetch('../data/decks.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){
+    j.decks.forEach(function(d){
+      if(!d.pdf||!d.ready)return;
+      var h=d.pages/2,c=el('section','d'),m=new Image(),p=el('p','p');
+      m.src='../assets/cards/'+d.id+'.webp';m.width=620;m.height=330;m.alt='Карты колоды «'+d.name+'»';
+      p.innerHTML='Чёрно-белые: <b>стр. 1–'+h+'</b> · Цветные: <b>стр. '+(h+1)+'–'+d.pages+'</b>';
+      var a=el('a','btn','Скачать PDF');a.href='../'+d.pdf;a.setAttribute('download','');
+      a.setAttribute('aria-label','Скачать PDF: '+d.name);
+      a.addEventListener('click',function(){if(window.hsCount)hsCount('pdf-print-'+d.id,'PDF со страницы печати: '+d.name)});
+      c.appendChild(m);c.appendChild(el('h2','',d.name));c.appendChild(el('p','i',d.info));c.appendChild(p);c.appendChild(a);box.appendChild(c);
+    });
+  }).catch(function(){box.textContent='Не удалось загрузить список колод. Обновите страницу.'});
+})();
+window.goatcounter={path:function(p){return p.split("?")[0]}};window.hsCount=function(p,t){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};</script>
 <script data-goatcounter="https://vinograddd.goatcounter.com/count" async src="../js/count.js?v=1"></script>
 </body></html>
