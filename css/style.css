@@ -344,3 +344,22 @@ button{-webkit-user-select:none;user-select:none}
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:2.5px;filter:blur(.6px) drop-shadow(0 0 4px #ffd34d)}
 @keyframes hsGlowFull{0%,100%{filter:blur(9px) brightness(1.1)}50%{filter:blur(11px) brightness(1.4)}}
 .adglow.full .halo{animation:hsGlowFull 1.4s ease-in-out infinite}
+
+/* экранчик: крупное главное, верхняя строка читаемая */
+.lcd{width:104px;padding:4px 7px 5px;transition:background .2s,box-shadow .2s}
+.lcd-top{font-size:10px;font-weight:700;letter-spacing:.3px;opacity:.95;align-items:center;height:12px;white-space:nowrap}
+.lcd-top .md{order:-1;border:none;padding:0}
+.lcd-digits{height:29px}
+.lcd-big{display:none;align-items:center;justify-content:center;gap:6px;height:29px;font:700 19px/1 'PT Sans Narrow',sans-serif;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.lcd.call .lcd-digits,.lcd.ad .lcd-digits{display:none}
+.lcd.call .b-call,.lcd.ad .b-ad{display:flex}
+.lcd.call{background:linear-gradient(170deg,#e3e9a6,#cdd884 60%,#bcc872);box-shadow:inset 0 2px 5px rgba(0,0,0,.3),0 0 0 2px #121110,0 0 0 4px #3a3835,0 0 16px 5px rgba(225,235,140,.45)}
+/* меню колод: кассета каждой колоды вместо кружка */
+.pdfmenu{width:274px;padding:12px 12px 14px}
+.pm-title{font-size:12px;padding:0 4px 8px}
+.pm-item{gap:12px;padding:6px;border:none;border-radius:6px;margin-bottom:3px;position:relative;-webkit-tap-highlight-color:transparent}
+.pm-item .th{width:78px;height:49px;flex:none;border-radius:4px;box-shadow:0 3px 7px rgba(0,0,0,.45);display:block}
+.pm-item b{display:block;font-size:14.5px;letter-spacing:.6px;line-height:1.1}
+.pm-item small{font-size:12px;margin-top:2px}
+.pm-item[aria-checked="true"]{background:#fffaf0;box-shadow:0 0 0 2px #b8323a}
+.pm-item[aria-checked="true"]::after{content:"\2713";position:absolute;right:-5px;top:-6px;width:19px;height:19px;border-radius:50%;background:#b8323a;color:#fff;font:700 12px/19px sans-serif;text-align:center}

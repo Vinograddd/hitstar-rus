@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612212345';
+  var BUILD = '202612222050';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -26,7 +26,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var deck = $('deck'), stage = $('stage');
   var els = {
-    cardInfo: $('cardInfo'), status: $('status'), time: $('time'), msg: $('msg'), src: $('src'),
+    cardInfo: $('cardInfo'), status: $('status'), lcd: document.querySelector('.lcd'), time: $('time'), msg: $('msg'), src: $('src'),
     cassette: $('cassette'), cam: $('cam'), camVideo: $('camVideo'), camHint: $('camHint'),
     year: $('ansYear'), who: $('ansWho'), artist: $('ansArtist'), title: $('ansTitle'),
     play: $('play'), stop: $('stop'), rewind: $('rewind'), scan: $('scan'), reveal: $('reveal'), alt: $('altsrc')
@@ -97,7 +97,12 @@
     deck.classList.toggle('scanning', state.scanning);
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Перемотка' : state.ad ? 'Реклама' : radio.on ? 'FM ' + radio.freq : state.playing ? 'Пуск' : state.callme ? 'Жми «Пуск»' : 'Стоп';
+    /* экранчик: крупно — главное сейчас («Жми ▶», «Реклама» или время), мелко сверху — режим и состояние */
+    var busy = state.scanning || state.rewinding;
+    var ad = !busy && !!state.ad;
+    var call = !busy && !ad && !!state.callme && (!state.playing || (cur === RT && RT.muted));
+    els.lcd.classList.toggle('call', call); els.lcd.classList.toggle('ad', ad);
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
     els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
   }
 
@@ -942,7 +947,7 @@
         b.type = 'button'; b.className = 'pm-item'; b.setAttribute('role', 'radio');
         b.setAttribute('aria-checked', d === pick ? 'true' : 'false');
         if (!d.ready) b.disabled = true;
-        var rd = document.createElement('span'); rd.className = 'rd';
+        var rd = new Image(); rd.className = 'th'; rd.alt = ''; rd.width = 78; rd.height = 49; rd.src = 'assets/covers/' + (d.look || 'classic') + '.webp';
         var tx = document.createElement('span');
         var nm = document.createElement('b'); nm.textContent = d.name;
         var inf = document.createElement('small'); inf.textContent = d.ready ? (d.info || '') : 'в работе';
