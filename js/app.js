@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612222050';
+  var BUILD = '202612222130';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -240,23 +240,58 @@
   var RT = {
     adSeen: 0, muted: false,
     box: $('rt'), iframe: null, ready: false, t: 0, auto: false,
-    load: function (id, start, auto) {
-      this.muted = false;
-      this.ready = false; this.t = start; this.auto = auto;
-      this.box.innerHTML = '';
+    /* «Разогрев»: плеер открываем заранее и дальше не закрываем — песни меняем внутри него (player:changeVideo).
+       Так не ждём загрузку и рекламу на каждой карте, а iPhone помнит, что этот плеер уже запускали касанием.
+       WARM_ID — ролик, который начинается с 10 секунд тишины: при разогреве ничего не слышно. */
+    WARM_ID: 'e8c112c3276c7c368fd8cec6069f7997',
+    id: null, start: 0, loading: false, pending: false, warm: false, warming: false, warmT: null, loadTimer: null,
+    open: function (id, start) {
+      this.box.innerHTML = ''; this.ready = false; this.id = id;
       var f = document.createElement('iframe');
       f.src = 'https://rutube.ru/play/embed/' + id + '/?t=' + start + '&skinColor=b14c57';
       f.allow = 'autoplay; encrypted-media; clipboard-write';
       f.setAttribute('allowfullscreen', '');
       this.box.appendChild(f); this.iframe = f;
     },
+    preload: function () { if (!this.iframe && !song) { log('RT: открываю плеер заранее'); this.open(this.WARM_ID, 0); this.box.classList.add('on'); } },
+    /* зовём из касания, пока песни нет: ролик с тишиной на мгновение запускается и встаёт на паузу */
+    wake: function () {
+      if (this.warm || !this.ready || this.id !== this.WARM_ID || cur === this) return;
+      log('RT: разогрев'); this.warming = true; this.warmT = null;
+      this.send('player:unMute'); this.send('player:play');
+    },
+    load: function (id, start, auto) {
+      var self = this;
+      this.muted = false; this.warming = false; this.t = start; this.start = start; this.auto = auto; this.base = null; this.lastT = 0;
+      clearInterval(this.again); clearTimeout(this.loadTimer);
+      if (!this.iframe) { this.loading = false; this.pending = false; this.open(id, start); return; }
+      var same = this.ready && this.id === id && !this.loading;
+      this.id = id; this.loading = true;
+      /* тот же ролик уже в плеере — просто с начала */
+      if (same) { if (!start) this.send('player:setCurrentTime', { time: 0 }); setTimeout(function () { if (cur === self) self.loaded(); }, 60); return; }
+      if (!this.ready) this.pending = true; else this.change();
+      /* плеер не ответил на смену песни — открываем его заново, как раньше */
+      this.loadTimer = setTimeout(function () {
+        if (!self.loading || cur !== self) return;
+        log('RT: смена не удалась — открываю заново'); self.loading = false; self.pending = false; self.warm = false; self.open(id, start);
+      }, 5000);
+    },
+    change: function () { this.pending = false; log('RT → changeVideo'); this.send('player:changeVideo', { id: this.id }); },
+    /* новая песня загружена: ставим на нужную секунду и, если надо, запускаем */
+    loaded: function () {
+      if (!this.loading) return;
+      this.loading = false; clearTimeout(this.loadTimer);
+      if (this.start) this.send('player:setCurrentTime', { time: this.start });
+      if (this.auto) { this.auto = false; this.play(); }
+    },
     send: function (type, data) {
       try { this.iframe.contentWindow.postMessage(JSON.stringify({ type: type, data: data || {} }), '*'); } catch (e) {}
     },
     play: function () {
+      if (this.loading) { this.auto = true; return; }   /* песня ещё меняется — запустим, как загрузится */
       var self = this, n = 0; this.send('player:unMute'); this.send('player:setVolume', { volume: 1 }); this.send('player:play'); log('RT → play');
       clearInterval(this.again);
-      if (IOS) return;   /* на iPhone без касания не заиграет — повторять бесполезно */
+      if (IOS && !this.warm) return;   /* на iPhone без касания не заиграет — повторять бесполезно */
       /* RUTUBE первые секунды после загрузки игнорирует «play» —
          повторяем раз в секунду до 10 раз, пока песня (или реклама) не пойдёт */
       this.again = setInterval(function () {
@@ -273,7 +308,8 @@
       if (this.base && Date.now() - this.lastT > 1500) return this.base.t + (Date.now() - this.base.wall) / 1000;
       return this.t;
     },
-    unload: function () { clearInterval(this.again); this.box.innerHTML = ''; this.iframe = null; this.ready = false; }
+    /* плеер не закрываем, только пауза: он ещё пригодится следующей карте */
+    unload: function () { clearInterval(this.again); clearTimeout(this.loadTimer); this.auto = false; this.loading = false; this.base = null; if (this.ready) this.send('player:pause'); }
   };
   window.addEventListener('message', function (e) {
     if (!RT.iframe || e.source !== RT.iframe.contentWindow) return;
@@ -284,9 +320,14 @@
     if (m.type === 'player:volumeChange') { RT.muted = !!d.muted || d.volume === 0; }
     if (m.type === 'player:ready') {
       RT.ready = true;
-      if (RT.auto) { RT.auto = false; RT.play(); }
+      if (RT.pending && cur === RT) RT.change();
+      else if (RT.auto) { RT.auto = false; RT.play(); }
+    } else if (m.type === 'player:durationChange' || m.type === 'player:canPlay') {
+      /* ответ на смену песни; ролик уже сменился, если плеер прислал его длину */
+      if (RT.loading && !RT.pending) setTimeout(function () { RT.loaded(); }, m.type === 'player:canPlay' ? 0 : 350);
     } else if (m.type === 'player:changeState') {
       if (cur !== RT) return;
+      if (RT.loading) return;   /* это ещё прошлая песня */
       RT.adActive = d.state === 'advert';
       if (RT.adActive) rtAdPhase();
       if (d.state === 'playing') { RT.base = { wall: Date.now(), t: RT.t }; RT.loud(); if (state.ad) { state.ad = false; ringFull(); } onPlaying(); }
@@ -296,6 +337,13 @@
       if (d.state === 'completed' && radio.on) radioNext();
     } else if (m.type === 'player:currentTime') {
       var t = d.currentTime != null ? d.currentTime : d.time;
+      if (d.videoId && d.videoId !== RT.id) return;   /* время прошлой песни */
+      if (RT.warming && typeof t === 'number') {
+        if (RT.warmT == null) RT.warmT = t;
+        else if (t > RT.warmT + 0.15) { RT.warming = false; RT.warm = true; RT.send('player:pause'); log('RT: плеер разогрет'); }
+        return;
+      }
+      if (cur !== RT || RT.loading) return;
       if (typeof t === 'number') { RT.t = t; RT.lastT = Date.now(); if (RT.base) RT.base = { wall: Date.now(), t: t }; }
     } else if (m.type === 'player:playComplete') {
       if (cur === RT) onStopped();
@@ -497,7 +545,9 @@
     var s = source(); if (!s) return;
     /* новый источник: «Пуск» снова мигает, пока у него реально не пойдёт время */
     state.progress = false; adOff(); var forSong = song;
-    clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === forSong && !state.progress) { state.callme = true; render(); } }, 900);
+    /* разогретому плееру даём время запуститься самому */
+    var hot = auto && RT.warm && s.type === 'rutube';
+    clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === forSong && !state.progress) { state.callme = true; render(); } }, hot ? 3500 : 900);
     if (s.type === 'spotify' && SP.previewOnly && song.sources.length > srcIdx + 1) { srcIdx++; s = source(); }
     var next = ADAPTERS[s.type]; if (!next) { onFail(); return; }
     /* iPhone: YouTube, запущенный без касания, играет без звука (реклама при этом со звуком).
@@ -540,7 +590,7 @@
   var autoTimer = null;
   function autoStarted() {
     clearTimeout(autoTimer);
-    if (IOS && cur === RT) {
+    if (IOS && cur === RT && !RT.warm) {
       /* iPhone не даёт RUTUBE заиграть без касания: сразу подсвечиваем «Пуск» */
       state.playing = false; state.callme = false; render();
       autoTimer = setTimeout(function () { if (!state.progress) { state.callme = true; render(); } }, 700);
@@ -587,7 +637,7 @@
         if (progN >= 2 && cur === RT && RT.muted) {
           /* видео идёт, но без звука (iPhone): ждём касания «Пуск» — оно вернёт звук */
           if (!state.callme) { state.callme = true; render(); }
-        } else if (progN >= 2) { state.progress = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
+        } else if (progN >= 2) { state.progress = true; if (cur === RT) RT.warm = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
       }
       var t = elapsed();
       els.time.textContent = fmt(t);
@@ -640,6 +690,14 @@
   }
 
   /* ---------- клавиши ---------- */
+  /* касания, от которых плеер RUTUBE «просыпается» (пока песни нет): «Пропустить», камера, меню, табличка */
+  document.addEventListener('click', function (e) {
+    var intro = $('intro');
+    if (intro && !intro.hidden && !(e.target.closest && e.target.closest('#introSkip'))) return;
+    RT.wake();
+  }, true);
+  setTimeout(function () { RT.preload(); }, 1500);
+
   function doPlay() {
     if (state.scanning) closeScan();
     if (!ready()) return;
