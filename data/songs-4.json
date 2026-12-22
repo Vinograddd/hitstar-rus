@@ -356,37 +356,6 @@
    ]
   },
   {
-   "code": "70648130",
-   "card": 15,
-   "year": 1993,
-   "artist": "Real McCoy",
-   "title": "Another Night",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "3pEuO9J2MTEmec8kUfYYvl",
-     "dur": 236
-    },
-    {
-     "type": "youtube",
-     "id": "Pav2f4b-1ZE"
-    },
-    {
-     "type": "rutube",
-     "id": "a059bc10f1ef7b5bd4d9ff6a46ecb539"
-    },
-    {
-     "type": "rutube",
-     "id": "4a3bf0500b31a2b9c5d80b426532ba13"
-    },
-    {
-     "type": "rutube",
-     "id": "e4aa4824fad7ffa343ee69fd2c58d0b3",
-     "last": true
-    }
-   ]
-  },
-  {
    "code": "65974723",
    "card": 16,
    "year": 1991,
