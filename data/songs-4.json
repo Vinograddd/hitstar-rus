@@ -42,7 +42,7 @@
     },
     {
      "type": "youtube",
-     "id": "YNl-jKuOOlY"
+     "id": "s8Ip7c0N6is"
     },
     {
      "type": "rutube",
@@ -96,11 +96,6 @@
     {
      "type": "rutube",
      "id": "a78b0bbefd79c4ad516395c7db11720e"
-    },
-    {
-     "type": "rutube",
-     "id": "fe4709ecd45645a7eae9b64f810cd454",
-     "last": true
     }
    ]
   },
@@ -715,10 +710,6 @@
     },
     {
      "type": "rutube",
-     "id": "90a05a526a193c5c725fb3dc9eae35c3"
-    },
-    {
-     "type": "rutube",
      "id": "01e64f6d86c78f5ad58fa1b91beb2376",
      "last": true
     }
@@ -768,12 +759,7 @@
     },
     {
      "type": "rutube",
-     "id": "c01485e75b1fecb8d13b1f7fff622f3f"
-    },
-    {
-     "type": "rutube",
-     "id": "6356ff8cf1c27e7fc8e9c9709e090785",
-     "last": true
+     "id": "6356ff8cf1c27e7fc8e9c9709e090785"
     }
    ]
   },
@@ -1196,10 +1182,6 @@
     {
      "type": "rutube",
      "id": "309e38b30e38c3ee022d86a547270d29"
-    },
-    {
-     "type": "rutube",
-     "id": "a03f5fd60d3986e0ba852d96c76a927f"
     }
    ]
   },
