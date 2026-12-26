@@ -1211,6 +1211,213 @@
      "id": "c12836a07a899afadb9e8042bcce5cfa"
     }
    ]
+  },
+  {
+   "code": "15405397",
+   "card": 51,
+   "year": 1983,
+   "artist": "Gazebo",
+   "title": "I Like Chopin",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "pURWvYInal0"
+    },
+    {
+     "type": "youtube",
+     "id": "Xl5Tpctvw08"
+    }
+   ]
+  },
+  {
+   "code": "90735778",
+   "card": 52,
+   "year": 1983,
+   "artist": "Righeira",
+   "title": "Vamos a la playa",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "9c084850d60a188d865f65bc7087ea59"
+    },
+    {
+     "type": "youtube",
+     "id": "yhImEHqMUTo"
+    }
+   ]
+  },
+  {
+   "code": "55854260",
+   "card": 53,
+   "year": 1983,
+   "artist": "Nena",
+   "title": "99 Luftballons",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "46451869083658049d69fde43891d26e"
+    },
+    {
+     "type": "youtube",
+     "id": "AT_0zXw2rRo"
+    }
+   ]
+  },
+  {
+   "code": "58526105",
+   "card": 54,
+   "year": 1985,
+   "artist": "Silent Circle",
+   "title": "Touch in the Night",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "654728e5a036171fbc45ccf65e7c7224"
+    },
+    {
+     "type": "rutube",
+     "id": "6e5f79fc9b22c7826af19ef8342341e2",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "12299345",
+   "card": 55,
+   "year": 1985,
+   "artist": "Radiorama",
+   "title": "Desire",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KW4UBca2u1Q"
+    },
+    {
+     "type": "youtube",
+     "id": "wauLlA9Dh98"
+    }
+   ]
+  },
+  {
+   "code": "81233827",
+   "card": 56,
+   "year": 1981,
+   "artist": "Ottawan",
+   "title": "Hands Up",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "b432362e3917ef95282a66ff59d66b05"
+    },
+    {
+     "type": "rutube",
+     "id": "2cf8e4880d9c6630a461487c7c7276e8",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "35642244",
+   "card": 57,
+   "year": 1984,
+   "artist": "Ken Laszlo",
+   "title": "Hey Hey Guy",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "7f4a49d44e8dc837558417bf24f8609a"
+    },
+    {
+     "type": "youtube",
+     "id": "XHBRD-8dV4k"
+    }
+   ]
+  },
+  {
+   "code": "79635768",
+   "card": 58,
+   "year": 1984,
+   "artist": "Laura Branigan",
+   "title": "Self Control",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "8d8f785112ae9b918f9ae3c0e757af11"
+    },
+    {
+     "type": "youtube",
+     "id": "Ucmo6hDZRSY"
+    },
+    {
+     "type": "rutube",
+     "id": "b3d295ec7008752a99e7728e8c486e01",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "66383665",
+   "card": 59,
+   "year": 1981,
+   "artist": "Depeche Mode",
+   "title": "Just Can't Get Enough",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_6FBfAQ-NDE"
+    },
+    {
+     "type": "youtube",
+     "id": "jON3_RHKSls"
+    }
+   ]
+  },
+  {
+   "code": "87291856",
+   "card": 60,
+   "year": 1988,
+   "artist": "Yello",
+   "title": "The Race",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "d990b2c7b58ade90a7a1fa7a40c70343"
+    },
+    {
+     "type": "youtube",
+     "id": "h_-huq3rDSk"
+    }
+   ]
+  },
+  {
+   "code": "91801331",
+   "card": 61,
+   "year": 1988,
+   "artist": "Fancy",
+   "title": "Flames of Love",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1Op8W7ob-4A"
+    },
+    {
+     "type": "youtube",
+     "id": "8C35sdjc_cw"
+    }
+   ]
+  },
+  {
+   "code": "28716542",
+   "card": 62,
+   "year": 1984,
+   "artist": "Scotch",
+   "title": "Disco Band",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "ae3a4d39b92c1d738109c85c6eb42639"
+    }
+   ]
   }
  ]
 }
