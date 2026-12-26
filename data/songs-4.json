@@ -1225,7 +1225,7 @@
     },
     {
      "type": "youtube",
-     "id": "Xl5Tpctvw08"
+     "id": "Dtrgwqei7ww"
     }
    ]
   },
@@ -1237,12 +1237,12 @@
    "title": "Vamos a la playa",
    "sources": [
     {
-     "type": "rutube",
-     "id": "9c084850d60a188d865f65bc7087ea59"
+     "type": "youtube",
+     "id": "yhImEHqMUTo"
     },
     {
      "type": "youtube",
-     "id": "yhImEHqMUTo"
+     "id": "x0OMFm8FO90"
     }
    ]
   },
@@ -1275,9 +1275,8 @@
      "id": "654728e5a036171fbc45ccf65e7c7224"
     },
     {
-     "type": "rutube",
-     "id": "6e5f79fc9b22c7826af19ef8342341e2",
-     "last": true
+     "type": "youtube",
+     "id": "SmVNyvdOig4"
     }
    ]
   },
@@ -1307,12 +1306,11 @@
    "sources": [
     {
      "type": "rutube",
-     "id": "b432362e3917ef95282a66ff59d66b05"
+     "id": "2cf8e4880d9c6630a461487c7c7276e8"
     },
     {
-     "type": "rutube",
-     "id": "2cf8e4880d9c6630a461487c7c7276e8",
-     "last": true
+     "type": "youtube",
+     "id": "rEbqDp_HUDA"
     }
    ]
   },
@@ -1324,12 +1322,13 @@
    "title": "Hey Hey Guy",
    "sources": [
     {
-     "type": "rutube",
-     "id": "7f4a49d44e8dc837558417bf24f8609a"
-    },
-    {
      "type": "youtube",
      "id": "XHBRD-8dV4k"
+    },
+    {
+     "type": "rutube",
+     "id": "7f4a49d44e8dc837558417bf24f8609a",
+     "last": true
     }
    ]
   },
@@ -1380,12 +1379,12 @@
    "title": "The Race",
    "sources": [
     {
-     "type": "rutube",
-     "id": "d990b2c7b58ade90a7a1fa7a40c70343"
+     "type": "youtube",
+     "id": "h_-huq3rDSk"
     },
     {
      "type": "youtube",
-     "id": "h_-huq3rDSk"
+     "id": "oK6LeQLbCTw"
     }
    ]
   },
@@ -1414,8 +1413,12 @@
    "title": "Disco Band",
    "sources": [
     {
-     "type": "rutube",
-     "id": "ae3a4d39b92c1d738109c85c6eb42639"
+     "type": "youtube",
+     "id": "RyEOiZAUprE"
+    },
+    {
+     "type": "youtube",
+     "id": "frmYo1RSJlM"
     }
    ]
   }

@@ -14,6 +14,10 @@
     {
      "type": "rutube",
      "id": "4595f2c2db35200789bc35752c2fd5b5"
+    },
+    {
+     "type": "youtube",
+     "id": "EToH6Z72Drw"
     }
    ]
   },
@@ -62,6 +66,10 @@
     {
      "type": "rutube",
      "id": "04b434a94ca856396070269be2a3f7b5"
+    },
+    {
+     "type": "youtube",
+     "id": "JPdVZU3r4uI"
     }
    ]
   },
@@ -75,6 +83,10 @@
     {
      "type": "rutube",
      "id": "d3df63738f0e0be21b3bcb2482a51ec5"
+    },
+    {
+     "type": "youtube",
+     "id": "NEvyjqzgZ5E"
     }
    ]
   },
@@ -106,6 +118,10 @@
     {
      "type": "rutube",
      "id": "222e67ec6aeff1026c1465284ded52d5"
+    },
+    {
+     "type": "youtube",
+     "id": "bL4UB0JczPk"
     }
    ]
   },
@@ -153,6 +169,10 @@
     {
      "type": "rutube",
      "id": "beb6711558058a4d10aa978ef52b2c1b"
+    },
+    {
+     "type": "youtube",
+     "id": "GY1LsIvN9zQ"
     }
    ]
   },
@@ -201,6 +221,10 @@
     {
      "type": "rutube",
      "id": "fb78c16ca55afcda624d445c5480ba55"
+    },
+    {
+     "type": "youtube",
+     "id": "i853cmySVq0"
     }
    ]
   },
@@ -277,17 +301,12 @@
    "title": "Две звезды",
    "sources": [
     {
-     "type": "rutube",
-     "id": "352a5d742badf95395365701d7e9443e"
+     "type": "youtube",
+     "id": "vzNJNlFfCOM"
     },
     {
      "type": "youtube",
      "id": "RtcC18l5FMc"
-    },
-    {
-     "type": "rutube",
-     "id": "9e1bd773b8e257b7540182e7cb13bb2a",
-     "last": true
     }
    ]
   },
@@ -301,6 +320,10 @@
     {
      "type": "rutube",
      "id": "d97f9bd5c0685952f990ae384a5fe5c8"
+    },
+    {
+     "type": "youtube",
+     "id": "_J5utYuhVGI"
     }
    ]
   },
@@ -367,6 +390,10 @@
     {
      "type": "rutube",
      "id": "407eac2b215b00166652724ae11bace7"
+    },
+    {
+     "type": "youtube",
+     "id": "IlbhnBbwdwg"
     }
    ]
   },
@@ -397,6 +424,10 @@
     {
      "type": "rutube",
      "id": "a05fc44e10a2689cfe697d965920f826"
+    },
+    {
+     "type": "youtube",
+     "id": "cgiyfTG63N8"
     }
    ]
   },
@@ -472,13 +503,17 @@
   {
    "code": "26342380",
    "card": 30,
-   "year": 2003,
+   "year": 2001,
    "artist": "Дискотека Авария",
    "title": "Небо",
    "sources": [
     {
-     "type": "rutube",
-     "id": "c9444a1fe5abed12ffa819ce9eba3f6a"
+     "type": "youtube",
+     "id": "NmrVQXz-4SQ"
+    },
+    {
+     "type": "youtube",
+     "id": "h7wwsyolB48"
     }
    ]
   },
@@ -492,6 +527,10 @@
     {
      "type": "rutube",
      "id": "e10ddbb511d4b7387e2ff6fb56982b40"
+    },
+    {
+     "type": "youtube",
+     "id": "ekk00XFpVIY"
     }
    ]
   },
@@ -540,6 +579,10 @@
     {
      "type": "rutube",
      "id": "6a6dd750ea895d642bd134bc38e53aec"
+    },
+    {
+     "type": "youtube",
+     "id": "6iiynAsUjT0"
     }
    ]
   },
@@ -552,11 +595,11 @@
    "sources": [
     {
      "type": "youtube",
-     "id": "_dEItRYj1dU"
+     "id": "KSViOTIzS4I"
     },
     {
      "type": "youtube",
-     "id": "KSViOTIzS4I"
+     "id": "rHe4Y6NDlIM"
     }
    ]
   },
@@ -655,11 +698,11 @@
    "sources": [
     {
      "type": "youtube",
-     "id": "LClwmEtSq18"
+     "id": "gUJy5DsDILE"
     },
     {
      "type": "youtube",
-     "id": "gUJy5DsDILE"
+     "id": "HyGngB-14MQ"
     }
    ]
   },
@@ -691,6 +734,10 @@
     {
      "type": "rutube",
      "id": "5b18a0f24e4bf7d25ac1f89e18470cc8"
+    },
+    {
+     "type": "youtube",
+     "id": "EYgbNls_7x8"
     }
    ]
   },
@@ -774,7 +821,7 @@
     },
     {
      "type": "youtube",
-     "id": "Z7Rr3lxkSTs"
+     "id": "8dy0VnDok98"
     }
    ]
   },
@@ -786,12 +833,12 @@
    "title": "Чёрные глаза",
    "sources": [
     {
-     "type": "rutube",
-     "id": "c0d50588639c83dffe8a3e2e5a415ed2"
+     "type": "youtube",
+     "id": "RXsLgAeKHqU"
     },
     {
      "type": "rutube",
-     "id": "09c8b705dd651b852503bb209754fdf0",
+     "id": "c0d50588639c83dffe8a3e2e5a415ed2",
      "last": true
     }
    ]
@@ -822,8 +869,17 @@
    "title": "Ты меня не ищи",
    "sources": [
     {
+     "type": "youtube",
+     "id": "EbbU7m-6Q4M"
+    },
+    {
+     "type": "youtube",
+     "id": "doyaZWfbhIg"
+    },
+    {
      "type": "rutube",
-     "id": "c10ddb310c3b300884008ca817050226"
+     "id": "c10ddb310c3b300884008ca817050226",
+     "last": true
     }
    ]
   },
@@ -908,6 +964,10 @@
     {
      "type": "rutube",
      "id": "c72e412a62f195179603c1e1d62d9548"
+    },
+    {
+     "type": "youtube",
+     "id": "Nt8k6lAK2Rg"
     }
    ]
   },
