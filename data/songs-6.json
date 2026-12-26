@@ -12,12 +12,13 @@
    "title": "Улетели навсегда",
    "sources": [
     {
-     "type": "rutube",
-     "id": "4595f2c2db35200789bc35752c2fd5b5"
-    },
-    {
      "type": "youtube",
      "id": "EToH6Z72Drw"
+    },
+    {
+     "type": "rutube",
+     "id": "4595f2c2db35200789bc35752c2fd5b5",
+     "last": true
     }
    ]
   },
@@ -29,12 +30,17 @@
    "title": "Зайка моя",
    "sources": [
     {
-     "type": "rutube",
-     "id": "b58fb7c7b6bb34ac79e78b48b254a381"
+     "type": "youtube",
+     "id": "PpjNxERIVbI"
     },
     {
      "type": "youtube",
      "id": "jlh4PtZAN5U"
+    },
+    {
+     "type": "rutube",
+     "id": "b58fb7c7b6bb34ac79e78b48b254a381",
+     "last": true
     }
    ]
   },
@@ -46,8 +52,13 @@
    "title": "Стюардесса по имени Жанна",
    "sources": [
     {
+     "type": "youtube",
+     "id": "IFSEdxJyrPk"
+    },
+    {
      "type": "rutube",
-     "id": "be4d1449c2fce9e9a77e4d46c7d89db9"
+     "id": "be4d1449c2fce9e9a77e4d46c7d89db9",
+     "last": true
     },
     {
      "type": "rutube",
@@ -64,12 +75,13 @@
    "title": "Хоп хэй, лала лэй",
    "sources": [
     {
-     "type": "rutube",
-     "id": "04b434a94ca856396070269be2a3f7b5"
-    },
-    {
      "type": "youtube",
      "id": "JPdVZU3r4uI"
+    },
+    {
+     "type": "rutube",
+     "id": "04b434a94ca856396070269be2a3f7b5",
+     "last": true
     }
    ]
   },
@@ -81,12 +93,13 @@
    "title": "Эскадрон",
    "sources": [
     {
-     "type": "rutube",
-     "id": "d3df63738f0e0be21b3bcb2482a51ec5"
-    },
-    {
      "type": "youtube",
      "id": "NEvyjqzgZ5E"
+    },
+    {
+     "type": "rutube",
+     "id": "d3df63738f0e0be21b3bcb2482a51ec5",
+     "last": true
     }
    ]
   },
@@ -98,8 +111,13 @@
    "title": "Крошка моя",
    "sources": [
     {
+     "type": "youtube",
+     "id": "ZGGpCRcMovs"
+    },
+    {
      "type": "rutube",
-     "id": "ca4c9bb5983d518ec9e72b337b1fadaf"
+     "id": "ca4c9bb5983d518ec9e72b337b1fadaf",
+     "last": true
     },
     {
      "type": "rutube",
@@ -116,12 +134,13 @@
    "title": "Любовь спасёт мир",
    "sources": [
     {
-     "type": "rutube",
-     "id": "222e67ec6aeff1026c1465284ded52d5"
-    },
-    {
      "type": "youtube",
      "id": "bL4UB0JczPk"
+    },
+    {
+     "type": "rutube",
+     "id": "222e67ec6aeff1026c1465284ded52d5",
+     "last": true
     }
    ]
   },
@@ -133,12 +152,17 @@
    "title": "Девочка-видение",
    "sources": [
     {
-     "type": "rutube",
-     "id": "37037269863593eb4b3158e2faf9dadf"
+     "type": "youtube",
+     "id": "HftMv4OC-rY"
     },
     {
      "type": "youtube",
      "id": "2ZD8-dOkzO8"
+    },
+    {
+     "type": "rutube",
+     "id": "37037269863593eb4b3158e2faf9dadf",
+     "last": true
     }
    ]
   },
@@ -150,12 +174,17 @@
    "title": "Мадонна",
    "sources": [
     {
-     "type": "rutube",
-     "id": "f8b7ade6a10e1ee00803ae25fe75048c"
+     "type": "youtube",
+     "id": "V1RW0Xn34AU"
     },
     {
      "type": "youtube",
      "id": "oH6o2iat4oY"
+    },
+    {
+     "type": "rutube",
+     "id": "f8b7ade6a10e1ee00803ae25fe75048c",
+     "last": true
     }
    ]
   },
@@ -167,12 +196,13 @@
    "title": "На вечеринке",
    "sources": [
     {
-     "type": "rutube",
-     "id": "beb6711558058a4d10aa978ef52b2c1b"
-    },
-    {
      "type": "youtube",
      "id": "GY1LsIvN9zQ"
+    },
+    {
+     "type": "rutube",
+     "id": "beb6711558058a4d10aa978ef52b2c1b",
+     "last": true
     }
    ]
   },
@@ -184,12 +214,13 @@
    "title": "Ясный мой свет",
    "sources": [
     {
-     "type": "rutube",
-     "id": "b43a12134dabf16c89e0a7daec02fb16"
-    },
-    {
      "type": "youtube",
      "id": "UKfQTQvmQ2s"
+    },
+    {
+     "type": "rutube",
+     "id": "b43a12134dabf16c89e0a7daec02fb16",
+     "last": true
     }
    ]
   },
@@ -201,8 +232,13 @@
    "title": "Я устал",
    "sources": [
     {
+     "type": "youtube",
+     "id": "DANSiOmQENY"
+    },
+    {
      "type": "rutube",
-     "id": "9db58ce5f0752175c9c736b2d36f6382"
+     "id": "9db58ce5f0752175c9c736b2d36f6382",
+     "last": true
     },
     {
      "type": "rutube",
@@ -219,12 +255,13 @@
    "title": "Мальчик хочет в Тамбов",
    "sources": [
     {
-     "type": "rutube",
-     "id": "fb78c16ca55afcda624d445c5480ba55"
-    },
-    {
      "type": "youtube",
      "id": "i853cmySVq0"
+    },
+    {
+     "type": "rutube",
+     "id": "fb78c16ca55afcda624d445c5480ba55",
+     "last": true
     }
    ]
   },
@@ -253,8 +290,13 @@
    "title": "Ветер с моря дул",
    "sources": [
     {
+     "type": "youtube",
+     "id": "GqWwl0shrVA"
+    },
+    {
      "type": "rutube",
-     "id": "13b33c7161ead4e8bddc3eba13e26b4e"
+     "id": "13b33c7161ead4e8bddc3eba13e26b4e",
+     "last": true
     },
     {
      "type": "rutube",
@@ -318,12 +360,13 @@
    "title": "Играй, музыкант",
    "sources": [
     {
-     "type": "rutube",
-     "id": "d97f9bd5c0685952f990ae384a5fe5c8"
-    },
-    {
      "type": "youtube",
      "id": "_J5utYuhVGI"
+    },
+    {
+     "type": "rutube",
+     "id": "d97f9bd5c0685952f990ae384a5fe5c8",
+     "last": true
     }
    ]
   },
@@ -352,8 +395,13 @@
    "title": "Мой мармеладный",
    "sources": [
     {
+     "type": "youtube",
+     "id": "_-Nf59hG1N4"
+    },
+    {
      "type": "rutube",
-     "id": "e9c97fa4bde5fdc3799b6a7740c2e094"
+     "id": "e9c97fa4bde5fdc3799b6a7740c2e094",
+     "last": true
     },
     {
      "type": "rutube",
@@ -370,8 +418,13 @@
    "title": "Всё будет хорошо",
    "sources": [
     {
+     "type": "youtube",
+     "id": "hKI-tnSeDzs"
+    },
+    {
      "type": "rutube",
-     "id": "636a6d83daebcbf93a5685c5c92cee8d"
+     "id": "636a6d83daebcbf93a5685c5c92cee8d",
+     "last": true
     },
     {
      "type": "rutube",
@@ -388,12 +441,13 @@
    "title": "Я сошла с ума",
    "sources": [
     {
-     "type": "rutube",
-     "id": "407eac2b215b00166652724ae11bace7"
-    },
-    {
      "type": "youtube",
      "id": "IlbhnBbwdwg"
+    },
+    {
+     "type": "rutube",
+     "id": "407eac2b215b00166652724ae11bace7",
+     "last": true
     }
    ]
   },
@@ -422,12 +476,13 @@
    "title": "Московская ночь",
    "sources": [
     {
-     "type": "rutube",
-     "id": "a05fc44e10a2689cfe697d965920f826"
-    },
-    {
      "type": "youtube",
      "id": "cgiyfTG63N8"
+    },
+    {
+     "type": "rutube",
+     "id": "a05fc44e10a2689cfe697d965920f826",
+     "last": true
     }
    ]
   },
@@ -439,12 +494,17 @@
    "title": "Position № 2",
    "sources": [
     {
-     "type": "rutube",
-     "id": "c2e89595eacf43a929fcfcd35052955c"
+     "type": "youtube",
+     "id": "RpR_BMj-OZA"
     },
     {
      "type": "youtube",
      "id": "l2k5uHczglc"
+    },
+    {
+     "type": "rutube",
+     "id": "c2e89595eacf43a929fcfcd35052955c",
+     "last": true
     }
    ]
   },
@@ -490,8 +550,13 @@
    "title": "Сэра",
    "sources": [
     {
+     "type": "youtube",
+     "id": "VNtmO1fy03M"
+    },
+    {
      "type": "rutube",
-     "id": "8d157bc8944025918921e4f9970712cf"
+     "id": "8d157bc8944025918921e4f9970712cf",
+     "last": true
     },
     {
      "type": "rutube",
@@ -525,12 +590,13 @@
    "title": "Выпьем за любовь",
    "sources": [
     {
-     "type": "rutube",
-     "id": "e10ddbb511d4b7387e2ff6fb56982b40"
-    },
-    {
      "type": "youtube",
      "id": "ekk00XFpVIY"
+    },
+    {
+     "type": "rutube",
+     "id": "e10ddbb511d4b7387e2ff6fb56982b40",
+     "last": true
     }
    ]
   },
@@ -555,12 +621,17 @@
    "title": "Яблоки на снегу",
    "sources": [
     {
-     "type": "rutube",
-     "id": "bceffaa925fcf77a66c7bf9ee6a2a1f0"
+     "type": "youtube",
+     "id": "d8-NRCzYULc"
     },
     {
      "type": "youtube",
      "id": "vFZFijjQ3pg"
+    },
+    {
+     "type": "rutube",
+     "id": "bceffaa925fcf77a66c7bf9ee6a2a1f0",
+     "last": true
     },
     {
      "type": "rutube",
@@ -577,12 +648,13 @@
    "title": "Притяженья больше нет",
    "sources": [
     {
-     "type": "rutube",
-     "id": "6a6dd750ea895d642bd134bc38e53aec"
-    },
-    {
      "type": "youtube",
      "id": "6iiynAsUjT0"
+    },
+    {
+     "type": "rutube",
+     "id": "6a6dd750ea895d642bd134bc38e53aec",
+     "last": true
     }
    ]
   },
@@ -628,8 +700,13 @@
    "title": "Жёлтые тюльпаны",
    "sources": [
     {
+     "type": "youtube",
+     "id": "ebsgzBVh_dA"
+    },
+    {
      "type": "rutube",
-     "id": "4deeabbf65331ce7364eaf39bd454c9e"
+     "id": "4deeabbf65331ce7364eaf39bd454c9e",
+     "last": true
     },
     {
      "type": "rutube",
@@ -663,12 +740,13 @@
    "title": "Невозможное возможно",
    "sources": [
     {
-     "type": "rutube",
-     "id": "4e7abdc81873f1bc5540cf79e79a2238"
-    },
-    {
      "type": "youtube",
      "id": "kPy-PMlGZhM"
+    },
+    {
+     "type": "rutube",
+     "id": "4e7abdc81873f1bc5540cf79e79a2238",
+     "last": true
     }
    ]
   },
@@ -714,8 +792,13 @@
    "title": "Старший брат",
    "sources": [
     {
+     "type": "youtube",
+     "id": "JXENjT_ONOI"
+    },
+    {
      "type": "rutube",
-     "id": "b682bba85a6b1e5729f88940d19779f1"
+     "id": "b682bba85a6b1e5729f88940d19779f1",
+     "last": true
     },
     {
      "type": "rutube",
@@ -732,12 +815,13 @@
    "title": "Влюблённый самолёт",
    "sources": [
     {
-     "type": "rutube",
-     "id": "5b18a0f24e4bf7d25ac1f89e18470cc8"
-    },
-    {
      "type": "youtube",
      "id": "EYgbNls_7x8"
+    },
+    {
+     "type": "rutube",
+     "id": "5b18a0f24e4bf7d25ac1f89e18470cc8",
+     "last": true
     }
    ]
   },
@@ -780,8 +864,13 @@
    "title": "Зимний сон",
    "sources": [
     {
+     "type": "youtube",
+     "id": "BpYOJ_B1syA"
+    },
+    {
      "type": "rutube",
-     "id": "c50d8f397245b9840b3e2a49673ca23b"
+     "id": "c50d8f397245b9840b3e2a49673ca23b",
+     "last": true
     },
     {
      "type": "rutube",
@@ -798,8 +887,13 @@
    "title": "Чашка кофею",
    "sources": [
     {
+     "type": "youtube",
+     "id": "BWXWAUxZeO0"
+    },
+    {
      "type": "rutube",
-     "id": "fafd0929083f471d847412bba3c2ca3b"
+     "id": "fafd0929083f471d847412bba3c2ca3b",
+     "last": true
     },
     {
      "type": "rutube",
@@ -851,8 +945,13 @@
    "title": "Тополиный пух",
    "sources": [
     {
+     "type": "youtube",
+     "id": "_SuuCHs2xcw"
+    },
+    {
      "type": "rutube",
-     "id": "05d26b305e0cc31281074e1b69f75a1e"
+     "id": "05d26b305e0cc31281074e1b69f75a1e",
+     "last": true
     },
     {
      "type": "rutube",
@@ -891,8 +990,13 @@
    "title": "Я убью тебя, лодочник",
    "sources": [
     {
+     "type": "youtube",
+     "id": "KjNuTNjpegA"
+    },
+    {
      "type": "rutube",
-     "id": "a5d4f3949c33f25de426c5410776450a"
+     "id": "a5d4f3949c33f25de426c5410776450a",
+     "last": true
     },
     {
      "type": "rutube",
@@ -909,8 +1013,13 @@
    "title": "Чумачечая весна",
    "sources": [
     {
+     "type": "youtube",
+     "id": "_T-hoD8upMo"
+    },
+    {
      "type": "rutube",
-     "id": "d8aee7410c61ee9aa0f1e209ded551eb"
+     "id": "d8aee7410c61ee9aa0f1e209ded551eb",
+     "last": true
     },
     {
      "type": "rutube",
@@ -927,12 +1036,13 @@
    "title": "Там, только там",
    "sources": [
     {
-     "type": "rutube",
-     "id": "43f6662919df7bd10f845aa3c9a76f71"
-    },
-    {
      "type": "youtube",
      "id": "5EhFIGuxw_w"
+    },
+    {
+     "type": "rutube",
+     "id": "43f6662919df7bd10f845aa3c9a76f71",
+     "last": true
     }
    ]
   },
@@ -951,6 +1061,10 @@
      "type": "rutube",
      "id": "549b74260ef8ca8267dfbd8e10672873",
      "last": true
+    },
+    {
+     "type": "youtube",
+     "id": "qQhg9GUnO6U"
     }
    ]
   },
@@ -962,12 +1076,13 @@
    "title": "Волна",
    "sources": [
     {
-     "type": "rutube",
-     "id": "c72e412a62f195179603c1e1d62d9548"
-    },
-    {
      "type": "youtube",
      "id": "Nt8k6lAK2Rg"
+    },
+    {
+     "type": "rutube",
+     "id": "c72e412a62f195179603c1e1d62d9548",
+     "last": true
     }
    ]
   },
@@ -979,8 +1094,13 @@
    "title": "Розовый фламинго",
    "sources": [
     {
+     "type": "youtube",
+     "id": "h0mYp3SyVqw"
+    },
+    {
      "type": "rutube",
-     "id": "a5026e6b814ff156810e884b55fb6104"
+     "id": "a5026e6b814ff156810e884b55fb6104",
+     "last": true
     },
     {
      "type": "rutube",
@@ -997,12 +1117,17 @@
    "title": "Ксюша",
    "sources": [
     {
-     "type": "rutube",
-     "id": "e4c25f036ecfbe7f498b4406bc340454"
+     "type": "youtube",
+     "id": "VfoOrtu8MHs"
     },
     {
      "type": "youtube",
      "id": "i3BKno94r1E"
+    },
+    {
+     "type": "rutube",
+     "id": "e4c25f036ecfbe7f498b4406bc340454",
+     "last": true
     }
    ]
   },
@@ -1014,8 +1139,13 @@
    "title": "Мелом",
    "sources": [
     {
+     "type": "youtube",
+     "id": "le242eriFaI"
+    },
+    {
      "type": "rutube",
-     "id": "331c9e7e4e85f3f9a0aa0afbe8fcf04b"
+     "id": "331c9e7e4e85f3f9a0aa0afbe8fcf04b",
+     "last": true
     },
     {
      "type": "rutube",
