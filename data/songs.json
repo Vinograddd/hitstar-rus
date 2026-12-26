@@ -1855,6 +1855,7 @@
     {
      "type": "spotify",
      "id": "3lsmJlnYOjSvMJrsXMDJWE",
+     "last": true,
      "dur": 276
     },
     {
@@ -1863,7 +1864,8 @@
     },
     {
      "type": "rutube",
-     "id": "7aa9ca85730ab7448f975df887a2144b"
+     "id": "7aa9ca85730ab7448f975df887a2144b",
+     "last": true
     }
    ]
   },
