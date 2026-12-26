@@ -1,0 +1,820 @@
+{
+ "deck": "Восточный базар",
+ "deck_no": 7,
+ "label": "Восточный базар",
+ "look": "bazar",
+ "songs": [
+  {
+   "code": "86977038",
+   "card": 1,
+   "year": 2018,
+   "artist": "Jah Khalib",
+   "title": "Медина",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9v7Ppb1nTsI"
+    },
+    {
+     "type": "youtube",
+     "id": "jFBJnbTW_z8"
+    }
+   ]
+  },
+  {
+   "code": "57012680",
+   "card": 2,
+   "year": 2002,
+   "artist": "Сосо Павлиашвили",
+   "title": "Ждёт тебя грузин",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "-zabraUdIWE"
+    },
+    {
+     "type": "youtube",
+     "id": "1cvux7PFICw"
+    }
+   ]
+  },
+  {
+   "code": "59947034",
+   "card": 3,
+   "year": 2005,
+   "artist": "Блестящие и Arash",
+   "title": "Восточные сказки",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "so_9FV69hIY"
+    },
+    {
+     "type": "youtube",
+     "id": "-Csy4lhryf4"
+    }
+   ]
+  },
+  {
+   "code": "27658142",
+   "card": 4,
+   "year": 1986,
+   "artist": "Ялла",
+   "title": "Голубые купола Самарканда",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gT4B89gJQi0"
+    }
+   ]
+  },
+  {
+   "code": "34602689",
+   "card": 5,
+   "year": 2018,
+   "artist": "HammAli и Navai",
+   "title": "Пустите меня на танцпол",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gnvSSa4uCto"
+    },
+    {
+     "type": "youtube",
+     "id": "1dURhL_-_mY"
+    }
+   ]
+  },
+  {
+   "code": "66884644",
+   "card": 6,
+   "year": 1995,
+   "artist": "Игорь Саруханов",
+   "title": "Скрипка-лиса",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2_h-BKlPNc4"
+    },
+    {
+     "type": "youtube",
+     "id": "RduvsRuMsoM"
+    }
+   ]
+  },
+  {
+   "code": "69963518",
+   "card": 7,
+   "year": 1996,
+   "artist": "Mr. Credo",
+   "title": "HSH-Bola",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "r9cibJYXT2s"
+    },
+    {
+     "type": "youtube",
+     "id": "CPBvn2v4UoM"
+    }
+   ]
+  },
+  {
+   "code": "59688653",
+   "card": 8,
+   "year": 1967,
+   "artist": "Юрий Никулин",
+   "title": "Если б я был султан",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "n0F5ubBTOYY"
+    },
+    {
+     "type": "youtube",
+     "id": "H_9-PGe5kx4"
+    }
+   ]
+  },
+  {
+   "code": "91536509",
+   "card": 9,
+   "year": 1969,
+   "artist": "Валерий Ободзинский",
+   "title": "Восточная песня",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "14hzorNQD4s"
+    },
+    {
+     "type": "youtube",
+     "id": "XDPh9NRsR8Y"
+    }
+   ]
+  },
+  {
+   "code": "47757235",
+   "card": 10,
+   "year": 2016,
+   "artist": "Эльбрус Джанмирзоев и Александрос Тсопозидис",
+   "title": "Бродяга",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "cJOjy1BAzlk"
+    },
+    {
+     "type": "youtube",
+     "id": "pQSJvf87IUM"
+    }
+   ]
+  },
+  {
+   "code": "25953402",
+   "card": 11,
+   "year": 1979,
+   "artist": "Роза Рымбаева",
+   "title": "Любовь настала",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2BgIy3-8mCM"
+    },
+    {
+     "type": "youtube",
+     "id": "ifQIm26zHd8"
+    }
+   ]
+  },
+  {
+   "code": "76180598",
+   "card": 12,
+   "year": 2015,
+   "artist": "Natan и Тимати",
+   "title": "Дерзкая",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9l6NxH4ofg4"
+    },
+    {
+     "type": "youtube",
+     "id": "vcgnQ_RJucI"
+    }
+   ]
+  },
+  {
+   "code": "18040887",
+   "card": 13,
+   "year": 1989,
+   "artist": "Тамара Гвердцители",
+   "title": "Виват, король!",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fFwnGwbjAvc"
+    },
+    {
+     "type": "youtube",
+     "id": "w6s0YsOVpJ0"
+    }
+   ]
+  },
+  {
+   "code": "91147922",
+   "card": 14,
+   "year": 2014,
+   "artist": "Doni",
+   "title": "Борода",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7mvqAEe58oM"
+    },
+    {
+     "type": "youtube",
+     "id": "bwch9-puvbo"
+    }
+   ]
+  },
+  {
+   "code": "80040150",
+   "card": 15,
+   "year": 1988,
+   "artist": "Ялла",
+   "title": "Музыкальная чайхана",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DuZlkwN8F-g"
+    },
+    {
+     "type": "youtube",
+     "id": "zaYVEhGbFQw"
+    },
+    {
+     "type": "youtube",
+     "id": "kJLFBrcZFPc"
+    }
+   ]
+  },
+  {
+   "code": "74857049",
+   "card": 16,
+   "year": 1967,
+   "artist": "Муслим Магомаев",
+   "title": "Чёртово колесо",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "C7OqHvkLGxA"
+    },
+    {
+     "type": "youtube",
+     "id": "0WvYVyj_nco"
+    }
+   ]
+  },
+  {
+   "code": "28463085",
+   "card": 17,
+   "year": 1997,
+   "artist": "Валерий Меладзе",
+   "title": "Самба белого мотылька",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QfeJWo5dVs0"
+    },
+    {
+     "type": "youtube",
+     "id": "7HhFaPgFwj0"
+    }
+   ]
+  },
+  {
+   "code": "53691976",
+   "card": 18,
+   "year": 1984,
+   "artist": "Ялла",
+   "title": "Шахрисабз",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1BDW3d9D-XA"
+    },
+    {
+     "type": "youtube",
+     "id": "kq-cMekWyDQ"
+    }
+   ]
+  },
+  {
+   "code": "99943766",
+   "card": 19,
+   "year": 2020,
+   "artist": "Хабиб",
+   "title": "Ягода малинка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "wWgmsN850JY"
+    },
+    {
+     "type": "youtube",
+     "id": "n9X6v3nP9xU"
+    }
+   ]
+  },
+  {
+   "code": "70680426",
+   "card": 20,
+   "year": 1981,
+   "artist": "Ялла",
+   "title": "Учкудук",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WJLcPja_6V8"
+    },
+    {
+     "type": "youtube",
+     "id": "XzQeDZOtgqs"
+    }
+   ]
+  },
+  {
+   "code": "73541904",
+   "card": 21,
+   "year": 1989,
+   "artist": "Азиза",
+   "title": "Твоя улыбка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "iPomT3ql9Ao"
+    },
+    {
+     "type": "youtube",
+     "id": "rpo8D_Z9_qk"
+    }
+   ]
+  },
+  {
+   "code": "94499107",
+   "card": 22,
+   "year": 1971,
+   "artist": "Муслим Магомаев",
+   "title": "Свадьба",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "f-MVXE4qhzM"
+    },
+    {
+     "type": "youtube",
+     "id": "gOQzm6vV8hI"
+    }
+   ]
+  },
+  {
+   "code": "58055079",
+   "card": 23,
+   "year": 1995,
+   "artist": "А'Студио",
+   "title": "Нелюбимая",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "faIrhV66qso"
+    },
+    {
+     "type": "youtube",
+     "id": "Goc9q95nwT8"
+    }
+   ]
+  },
+  {
+   "code": "60185779",
+   "card": 24,
+   "year": 2016,
+   "artist": "Miyagi и Эндшпиль",
+   "title": "I Got Love",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YkY4X_OaF6o"
+    },
+    {
+     "type": "youtube",
+     "id": "nidQCt_HEsY"
+    }
+   ]
+  },
+  {
+   "code": "37921350",
+   "card": 25,
+   "year": 1985,
+   "artist": "Самоцветы",
+   "title": "Али-Баба",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "yCV0UBfwpoA"
+    },
+    {
+     "type": "youtube",
+     "id": "VUY8WUr6xHc"
+    }
+   ]
+  },
+  {
+   "code": "78560092",
+   "card": 26,
+   "year": 2015,
+   "artist": "Наргиз",
+   "title": "Ты — моя нежность",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7v9jLT2s3TU"
+    },
+    {
+     "type": "youtube",
+     "id": "RlVXEjD3xYM"
+    }
+   ]
+  },
+  {
+   "code": "71932838",
+   "card": 27,
+   "year": 1989,
+   "artist": "Игорь Саруханов",
+   "title": "Зелёные глаза",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "bRlmTq6gLSs"
+    },
+    {
+     "type": "youtube",
+     "id": "XmOlGBXcR4Q"
+    }
+   ]
+  },
+  {
+   "code": "11359673",
+   "card": 28,
+   "year": 1992,
+   "artist": "А'Студио",
+   "title": "Солдат любви",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "3hciBWfByZM"
+    },
+    {
+     "type": "youtube",
+     "id": "G-CX6ZxOocA"
+    }
+   ]
+  },
+  {
+   "code": "28972976",
+   "card": 29,
+   "year": 1965,
+   "artist": "Полад Бюль-Бюль оглы",
+   "title": "Шейк",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ozeeZxHFXMQ"
+    },
+    {
+     "type": "youtube",
+     "id": "4RszOXZpQWc"
+    }
+   ]
+  },
+  {
+   "code": "76434958",
+   "card": 30,
+   "year": 2019,
+   "artist": "Jony",
+   "title": "Комета",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0VIMEJR5l00"
+    },
+    {
+     "type": "youtube",
+     "id": "yM1QjdoLmxQ"
+    }
+   ]
+  },
+  {
+   "code": "28940517",
+   "card": 31,
+   "year": 2005,
+   "artist": "Сосо Павлиашвили",
+   "title": "Помолимся за родителей",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "niFjey70ies"
+    },
+    {
+     "type": "youtube",
+     "id": "NpeKDONagJw"
+    }
+   ]
+  },
+  {
+   "code": "40853957",
+   "card": 32,
+   "year": 2000,
+   "artist": "Жасмин",
+   "title": "Долгие дни",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "whYsDO1t4aY"
+    }
+   ]
+  },
+  {
+   "code": "42000936",
+   "card": 33,
+   "year": 1998,
+   "artist": "Мурат Насыров",
+   "title": "Я — это ты",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "AI2p4spWyLQ"
+    },
+    {
+     "type": "youtube",
+     "id": "7jLnjf-bKUA"
+    }
+   ]
+  },
+  {
+   "code": "19220188",
+   "card": 34,
+   "year": 1997,
+   "artist": "Mr. Credo",
+   "title": "Мама Азия",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "g30KbOcN84g"
+    },
+    {
+     "type": "youtube",
+     "id": "qcbHirjoy-I"
+    }
+   ]
+  },
+  {
+   "code": "87083205",
+   "card": 35,
+   "year": 1980,
+   "artist": "Вахтанг Кикабидзе",
+   "title": "Мои года",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5cI-Yy-U1w0"
+    },
+    {
+     "type": "youtube",
+     "id": "hpkuwov5NB4"
+    }
+   ]
+  },
+  {
+   "code": "51732112",
+   "card": 36,
+   "year": 2002,
+   "artist": "Mr. Credo",
+   "title": "Чудная долина",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZGe2yo4M5NY"
+    },
+    {
+     "type": "youtube",
+     "id": "rHB004c10ew"
+    }
+   ]
+  },
+  {
+   "code": "75600983",
+   "card": 37,
+   "year": 1991,
+   "artist": "Кар-Мэн",
+   "title": "Бомбей-буги",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "yaiV5_Hvowo"
+    },
+    {
+     "type": "youtube",
+     "id": "F0_ou4Vm39A"
+    }
+   ]
+  },
+  {
+   "code": "84681202",
+   "card": 38,
+   "year": 2007,
+   "artist": "Согдиана",
+   "title": "Синее небо",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qLVPcDqtkeU"
+    },
+    {
+     "type": "youtube",
+     "id": "Wqufue2YrTI"
+    }
+   ]
+  },
+  {
+   "code": "98852495",
+   "card": 39,
+   "year": 2013,
+   "artist": "Султан-Ураган и Мурат Тхагалегов",
+   "title": "На дискотеку",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "malKzJqcVF0"
+    },
+    {
+     "type": "youtube",
+     "id": "AkdEMDYGvLY"
+    }
+   ]
+  },
+  {
+   "code": "52038725",
+   "card": 40,
+   "year": 1991,
+   "artist": "Кар-Мэн",
+   "title": "В Багдаде всё спокойно",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YCobTpKyylU"
+    },
+    {
+     "type": "youtube",
+     "id": "xsoK_stXaI4"
+    }
+   ]
+  },
+  {
+   "code": "94686663",
+   "card": 41,
+   "year": 2005,
+   "artist": "Авраам Руссо",
+   "title": "Обручальная",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ZTxojQ4NzAY"
+    },
+    {
+     "type": "youtube",
+     "id": "Lh0lN_TMJfw"
+    }
+   ]
+  },
+  {
+   "code": "88592221",
+   "card": 42,
+   "year": 1998,
+   "artist": "Филипп Киркоров",
+   "title": "Ой, мама, шика дам",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CEVSek1Y9bU"
+    },
+    {
+     "type": "youtube",
+     "id": "UThf8za8G-Q"
+    }
+   ]
+  },
+  {
+   "code": "99689896",
+   "card": 43,
+   "year": 2021,
+   "artist": "Султан Лагучев",
+   "title": "Горький вкус",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Wa29AenQ0Pg"
+    },
+    {
+     "type": "youtube",
+     "id": "Bx8Fo7WRpXg"
+    }
+   ]
+  },
+  {
+   "code": "79059519",
+   "card": 44,
+   "year": 1957,
+   "artist": "Рашид Бейбутов",
+   "title": "Я встретил девушку",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0dzskSKwidw"
+    },
+    {
+     "type": "youtube",
+     "id": "bU4lqc1UWRo"
+    }
+   ]
+  },
+  {
+   "code": "20148258",
+   "card": 45,
+   "year": 1994,
+   "artist": "Валерий Меладзе",
+   "title": "Не тревожь мне душу, скрипка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Re6rDTnwd3Y"
+    },
+    {
+     "type": "youtube",
+     "id": "vb-Rhq-XAxk"
+    }
+   ]
+  },
+  {
+   "code": "47086284",
+   "card": 46,
+   "year": 2016,
+   "artist": "Jah Khalib",
+   "title": "Лейла",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8UzQTeWaBPw"
+    },
+    {
+     "type": "youtube",
+     "id": "PmRAbsV9ySo"
+    }
+   ]
+  },
+  {
+   "code": "96165184",
+   "card": 47,
+   "year": 1964,
+   "artist": "Жан Татлян",
+   "title": "Уличные фонари",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "jlQIpsr6-ZU"
+    },
+    {
+     "type": "youtube",
+     "id": "OeoG0VW20B8"
+    }
+   ]
+  },
+  {
+   "code": "24088358",
+   "card": 48,
+   "year": 2002,
+   "artist": "Mr. Credo",
+   "title": "Медляк",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WcmxlSupYdo"
+    },
+    {
+     "type": "youtube",
+     "id": "Yzj1f4veBZQ"
+    }
+   ]
+  }
+ ]
+}

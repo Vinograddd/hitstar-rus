@@ -54,6 +54,16 @@
    "pages": 52,
    "ready": true,
    "look": "pop"
+  },
+  {
+   "id": "7",
+   "name": "Восточный базар",
+   "info": "48 карт · 1957–2021",
+   "pdf": "print/hitstar-rus-koloda-7.pdf",
+   "pages": 16,
+   "ready": true,
+   "look": "bazar",
+   "short": "Вост. базар"
   }
  ]
 }
