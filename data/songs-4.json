@@ -557,7 +557,12 @@
     },
     {
      "type": "rutube",
-     "id": "346e44a233adcee856aa66a2111cacf9"
+     "id": "8df47069c437fee7ba5c889d1e448620"
+    },
+    {
+     "type": "rutube",
+     "id": "346e44a233adcee856aa66a2111cacf9",
+     "last": true
     }
    ]
   },
