@@ -10,7 +10,7 @@ RUTUBE: запрос к открытому API — 404 значит видео �
 Результат пишется в report.md. Если есть проблемы, скрипт завершается
 с кодом 1, и GitHub присылает владельцу письмо о неудачном запуске.
 """
-import glob, json, sys, time, urllib.request, urllib.error, urllib.parse
+import glob, json, os, sys, time, urllib.request, urllib.error, urllib.parse
 
 UA = {'User-Agent': 'Mozilla/5.0 (hitstar-rus link check)'}
 
@@ -34,7 +34,8 @@ def status(url):
 
 def check_youtube(vid):
     u = 'https://www.youtube.com/oembed?format=json&url=' + urllib.parse.quote(f'https://www.youtube.com/watch?v={vid}')
-    c = status(u)
+    c, info = get_json(u)
+    print(f'  YT {vid} [{c}] «{(info or {}).get("title", "")[:70]}» — {(info or {}).get("author_name", "")}' if isinstance(info, dict) else f'  YT {vid} [{c}]')
     if c == 200: return None
     if c in (401, 403): return 'YouTube: встраивание запрещено'
     if c in (400, 404): return 'YouTube: видео удалено или скрыто'
@@ -76,8 +77,17 @@ def check_rutube(vid):
 
 CHECK = {'youtube': check_youtube, 'rutube': check_rutube}
 
+# DECKS="4,6" — проверить только эти колоды; EXTRA="id id" — дополнительно посмотреть ролики-кандидаты
+only = [x.strip() for x in os.environ.get('DECKS', '').split(',') if x.strip()]
+for vid in os.environ.get('EXTRA', '').split():
+    fn = check_rutube if len(vid) == 32 else check_youtube
+    print('кандидат', vid, fn(vid) or 'в порядке', flush=True)
+    time.sleep(0.4)
+
 problems, total = [], 0
 for path in sorted(glob.glob('data/songs*.json')):
+    num = os.path.basename(path)[5:-5].lstrip('-') or '1'
+    if only and num not in only: continue
     deck = json.load(open(path, encoding='utf-8'))
     name = deck.get('deck', path)
     for s in deck['songs']:
@@ -85,6 +95,7 @@ for path in sorted(glob.glob('data/songs*.json')):
             fn = CHECK.get(src.get('type'))
             if not fn: continue
             total += 1
+            print(f"{num}/{s['card']} {s['artist']} — {s['title']}")
             err = fn(src['id'])
             if err:
                 problems.append((name, s['card'], s['artist'], s['title'], err, src['id']))
