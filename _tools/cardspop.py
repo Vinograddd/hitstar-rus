@@ -51,7 +51,7 @@ def Gbk(s,col):
   zt=fs(TT,[(16,5.3),(20,4.9),(25,4.3),(99,4.1)])
   yr=f'<div class="a yy" style="top:14.2mm;height:22.4mm;color:{"#fff" if col else K};font-family:bungee;'+(f'-webkit-text-stroke:.0mm {L};text-shadow:'+','.join(f'{a*.55}mm {b*.55}mm 0 {L}' for a in(-1,0,1) for b in(-1,0,1) if a or b)+f',1.1mm 1.1mm 0 {p},1.35mm 1.35mm 0 {L};' if col else '')+f'"><span>{y}</span></div>'
   tt=f'<div class="a" style="top:37.2mm;height:11mm;display:flex;align-items:center;justify-content:center"><div class="ti" style="position:static;transform:rotate(-1.6deg);background:{"#fff" if col else "#fff"};border:.5mm solid {L};{"box-shadow:.8mm .8mm 0 "+L+";"}padding:.9mm 2.4mm 1.1mm;max-width:'+('57' if len(TT)<=25 else '52')+'mm;'+('white-space:nowrap;' if len(TT)<=25 else '')+f'text-align:center;font-weight:700;line-height:1.08;color:{L};font-size:{zt}mm;display:inline-block;height:auto;width:auto">{TT}</div></div>'
-  return card(sv,f'<div class="a ar" style="top:.6mm;padding:0 5mm;color:#fff;font-size:{fs(A,[(13,6.4),(17,5.4),(26,4.6),(99,4)])}mm">{A}</div>'+yr+tt+f'<div class="nn" style="background:{L};color:#fff">№ {s["card"]}</div>',bg,L)
+  return card(sv,f'<div class="a ar" style="top:.6mm;padding:0 5mm;color:#fff;font-size:{fs(A,[(13,6.4),(16,5.4),(26,4.6),(99,4)])}mm">{A}</div>'+yr+tt+f'<div class="nn" style="background:{L};color:#fff">№ {s["card"]}</div>',bg,L)
 def Gfr(s,col):
   y,ra,p,c,L=('#ffe23d','#ffcf1f','#ff2f86','#19c8e8','#1c0f2e') if col else ('#fff','#fff',K,'#fff',K)
   sv=(f'<rect x="-3" y="-3" width="72" height="72" fill="{y}"/>'+fan(33,34,70,ra,y,30,-math.pi,math.pi) if col else halft(K,-1,16,68,56,2.2,.8,lambda x,yy:max(0,(abs(x-33)-17)/17)))
