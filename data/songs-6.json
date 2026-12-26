@@ -14,10 +14,6 @@
     {
      "type": "rutube",
      "id": "4595f2c2db35200789bc35752c2fd5b5"
-    },
-    {
-     "type": "youtube",
-     "id": "lwrxs6zEfrc"
     }
    ]
   },
@@ -156,12 +152,7 @@
    "sources": [
     {
      "type": "rutube",
-     "id": "5bcf2b0780eb85c991b73f0369e029e6"
-    },
-    {
-     "type": "rutube",
-     "id": "beb6711558058a4d10aa978ef52b2c1b",
-     "last": true
+     "id": "beb6711558058a4d10aa978ef52b2c1b"
     }
    ]
   },
@@ -210,11 +201,6 @@
     {
      "type": "rutube",
      "id": "fb78c16ca55afcda624d445c5480ba55"
-    },
-    {
-     "type": "rutube",
-     "id": "758c0808b58b8de961522ac398536a3f",
-     "last": true
     }
    ]
   },
@@ -227,11 +213,11 @@
    "sources": [
     {
      "type": "youtube",
-     "id": "e0LH4DFpZew"
+     "id": "YfdUdoE8QdQ"
     },
     {
      "type": "youtube",
-     "id": "YfdUdoE8QdQ"
+     "id": "T5N09awDxIQ"
     }
    ]
   },
@@ -263,10 +249,6 @@
     {
      "type": "youtube",
      "id": "1WsZdC0vTkY"
-    },
-    {
-     "type": "youtube",
-     "id": "D4u8Fi3XnvY"
     }
    ]
   },
@@ -448,9 +430,8 @@
      "id": "YAnZolxW_4U"
     },
     {
-     "type": "rutube",
-     "id": "eb6b7c6997101e29c1a43ccc318ad490",
-     "last": true
+     "type": "youtube",
+     "id": "vjrkBWhoBQQ"
     }
    ]
   },
@@ -462,12 +443,12 @@
    "title": "Мальчик-бродяга",
    "sources": [
     {
-     "type": "rutube",
-     "id": "da06c9eaa6d9c53904afdab1d02074ef"
+     "type": "youtube",
+     "id": "iTYjr4tLtcA"
     },
     {
      "type": "youtube",
-     "id": "iTYjr4tLtcA"
+     "id": "e3Wmuq2Vi1w"
     }
    ]
   },
@@ -571,8 +552,12 @@
    "title": "Ах, какая женщина",
    "sources": [
     {
-     "type": "rutube",
-     "id": "5df371e444540ac7cb46ed89fd46474b"
+     "type": "youtube",
+     "id": "_dEItRYj1dU"
+    },
+    {
+     "type": "youtube",
+     "id": "KSViOTIzS4I"
     }
    ]
   },
@@ -589,7 +574,7 @@
     },
     {
      "type": "youtube",
-     "id": "E_4NKRb20cI"
+     "id": "S03DZ462wOA"
     }
    ]
   },
@@ -718,12 +703,8 @@
    "title": "Угонщица",
    "sources": [
     {
-     "type": "rutube",
-     "id": "77c63eaf936f194a68942d39904f4158"
-    },
-    {
      "type": "youtube",
-     "id": "EY_w0jnqGbs"
+     "id": "ACn3qHPP7lA"
     }
    ]
   },
@@ -789,8 +770,12 @@
    "title": "Мальчик мой",
    "sources": [
     {
-     "type": "rutube",
-     "id": "34d2038cbe391d36eac779cf303d658c"
+     "type": "youtube",
+     "id": "7bOXKb7686Q"
+    },
+    {
+     "type": "youtube",
+     "id": "Z7Rr3lxkSTs"
     }
    ]
   },
@@ -923,12 +908,7 @@
    "sources": [
     {
      "type": "rutube",
-     "id": "a695210dcf25ef098d4accd183ff37b2"
-    },
-    {
-     "type": "rutube",
-     "id": "c72e412a62f195179603c1e1d62d9548",
-     "last": true
+     "id": "c72e412a62f195179603c1e1d62d9548"
     }
    ]
   },
@@ -993,13 +973,12 @@
    "title": "Голубые глазки",
    "sources": [
     {
-     "type": "rutube",
-     "id": "f3bda05ffb68abaea685aa1869455c7b"
+     "type": "youtube",
+     "id": "Qw8N0Ejf0J4"
     },
     {
-     "type": "rutube",
-     "id": "5d50c5abf773c2fb6b7909bd1fb2a8de",
-     "last": true
+     "type": "youtube",
+     "id": "VuBq1lmtryo"
     }
    ]
   }
