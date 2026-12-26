@@ -63,7 +63,7 @@ def Gfr(s,col):
   sv+=f'<rect x="-3" y="59.2" width="72" height="10" fill="{L}"/>'
   body=f'<div class="q" style="left:14.2mm;top:18.2mm;width:37.6mm;height:37.6mm;background:#fff;border:.6mm solid {L};padding:1.7mm;box-sizing:border-box">{qr(s["code"],34.2-1.2)}</div>'
   tx=lambda x,y0,ls,cc:''.join(T(x,y0+i*z*1.12+0,z,t,cc,'Oswald',0,'font-weight="700"') for i,(t,z) in enumerate(ls))
-  over=boom(7.9,24.8,6.1,c if col else '#fff',14,.84,f'stroke="{L}" stroke-width=".55"')+T(7.9,24.9,3.7,'60',L,'dela',-10)+T(8.1,27.6,2.15,'ХИТОВ',L,'Oswald',-10,'font-weight="700"')
+  over=boom(7.9,24.8,6.1,c if col else '#fff',14,.84,f'stroke="{L}" stroke-width=".55"')+T(8,24.3,2.35,'СУПЕР',L,'Oswald',-10,'font-weight="700"')+T(8.2,27.5,3,'ХИТ!',L,'dela',-10)
   over+=f'<circle cx="58.3" cy="47.6" r="5.7" fill="{p}" stroke="{L}" stroke-width=".55"/>'+''.join(T(58.3,46.9+i*2.8,2.3,t,'#fff','Oswald',10,'font-weight="700"') for i,t in enumerate(('УГАДАЙ','ГОД!')))
   over+=heart(58.8,24.4,3.2,p if col else '#fff',12,f'stroke="{L}" stroke-width=".17"')+bolt(7.2,46.6,1.05,p if col else '#fff',L,-10)
   over+=barcode(4,60.3,11.4,4.1)+T(40.5,64.1,3.9,'РУССКИЕ ПОП-ХИТЫ','#ffe23d' if col else '#fff','Oswald',0,'font-weight="700"',ls=.35)

@@ -305,20 +305,19 @@
    ]
   },
   {
-   "code": "83446959",
+   "code": "99470767",
    "card": 20,
-   "year": 1991,
-   "artist": "Богдан Титомир",
-   "title": "Делай как я",
+   "year": 1996,
+   "artist": "Ирина Салтыкова",
+   "title": "Голубые глазки",
    "sources": [
     {
-     "type": "rutube",
-     "id": "1f7f2d00deff5d91fff5e412399d3f9d"
+     "type": "youtube",
+     "id": "Qw8N0Ejf0J4"
     },
     {
-     "type": "rutube",
-     "id": "9fc80e7d8432cb918ede1155193588e6",
-     "last": true
+     "type": "youtube",
+     "id": "VuBq1lmtryo"
     }
    ]
   },
@@ -962,23 +961,6 @@
      "type": "rutube",
      "id": "abe0e456a0d37c4befa6bdaca1b8472d",
      "last": true
-    }
-   ]
-  },
-  {
-   "code": "99470767",
-   "card": 60,
-   "year": 1996,
-   "artist": "Ирина Салтыкова",
-   "title": "Голубые глазки",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Qw8N0Ejf0J4"
-    },
-    {
-     "type": "youtube",
-     "id": "VuBq1lmtryo"
     }
    ]
   }

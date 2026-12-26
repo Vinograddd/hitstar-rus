@@ -14,7 +14,6 @@ S={
 'Жёлтые тюльпаны':[r('4deeabbf65331ce7364eaf39bd454c9e'),z('cfeef71c639e99455e5ffa3a6459a6be')],
 'Играй, музыкант':[r('d97f9bd5c0685952f990ae384a5fe5c8')],
 'Бухгалтер':[y('DM5JLyJAGQE'),z('cb85b36fcf7650727f58e296565efbdc')],
-'Делай как я':[r('1f7f2d00deff5d91fff5e412399d3f9d'),z('9fc80e7d8432cb918ede1155193588e6')],
 'Фаина':[y('oQ2R05kChas'),y('S03DZ462wOA')],
 'Ксюша':[r('e4c25f036ecfbe7f498b4406bc340454'),y('i3BKno94r1E')],
 'Стюардесса по имени Жанна':[r('be4d1449c2fce9e9a77e4d46c7d89db9'),z('4900baa5949cf66b0475cc431aa6a27c')],
