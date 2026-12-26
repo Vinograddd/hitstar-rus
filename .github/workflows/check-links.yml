@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   check:
@@ -16,13 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Проверить все колоды
         id: run
-        run: python3 _tools/check_links.py
-      - name: Сообщить о пропавших видео
-        if: failure() && steps.run.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh issue create \
-            --title "Пропали видео: проверка $(date +%Y-%m)" \
-            --body-file report.md \
-            --assignee "${{ github.repository_owner }}"
+        run: python3 _tools/titles.py
