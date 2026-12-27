@@ -57,9 +57,23 @@ button{-webkit-user-select:none;user-select:none}
 .band .a{font-size:11px;letter-spacing:1px}.band .b{font-size:26px;line-height:1;letter-spacing:1px}.band .c{font-size:10px;letter-spacing:1px;padding:1px 5px;border:1.5px solid #f6efe6;border-radius:3px}
 .dirt{position:absolute;inset:0;background:radial-gradient(ellipse 60px 26px at 78% 70%,rgba(120,88,48,.28),rgba(0,0,0,0) 70%),radial-gradient(ellipse 40px 18px at 18% 30%,rgba(90,70,40,.18),rgba(0,0,0,0) 70%)}
 .window{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:176px;height:52px;border-radius:26px;background:#1e222c;box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 2px #15181f;display:flex;align-items:center;justify-content:space-between;padding:0 7px;box-sizing:border-box}
-.reel{animation:spin 2.4s linear infinite;animation-play-state:paused}
-.deck.moving .reel{animation-play-state:running}
-.deck.rewinding .reel{animation-duration:.35s;animation-direction:reverse}
+/* кассета при игре: катушки, рулоны плёнки и дрожь двигает app.js («кассета живёт»), лампа и блик — здесь */
+.deck{--lamp:255,165,65}
+.deck.neon{--lamp:255,70,205}
+.reel{position:relative;z-index:1;will-change:transform}
+.packs{position:absolute;left:0;top:0;border-radius:26px;overflow:hidden}
+.packs .lamp{opacity:0;transition:opacity .9s ease-out}
+.packs stop{stop-color:rgb(var(--lamp))}
+.packs stop:nth-child(1){stop-color:#ffe0a0}.deck.neon .packs stop:nth-child(1){stop-color:#8ff3ff}
+.packs stop:nth-child(2){stop-opacity:.5}.packs stop:nth-child(3){stop-opacity:0}
+.window{transition:box-shadow .9s ease-out}
+.deck.lit .packs .lamp{opacity:.9}
+.deck.lit .window{box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 0 0 2px #15181f,0 0 16px 4px rgba(var(--lamp),.55)}
+.bay-glass{overflow:hidden}
+.bay-glass::after{content:"";position:absolute;inset:-10% -20%;opacity:0;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.18) 50%,rgba(255,255,255,.05) 55%,rgba(255,255,255,0) 58%);transform:translateX(-80%)}
+.deck.lit .bay-glass::after{animation:hsGlint 8s ease-in-out 1.5s infinite}
+@keyframes hsGlint{0%{opacity:1;transform:translateX(-80%)}22%{opacity:1;transform:translateX(80%)}22.1%,100%{opacity:0;transform:translateX(80%)}}
+@media (prefers-reduced-motion:reduce){.deck.lit .bay-glass::after{animation:none}}
 .tape{position:relative;flex:1;height:38px;margin:0 6px}
 .trap{position:absolute;left:34px;right:34px;bottom:0;height:44px;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#2c3346,#222838)}
 .trap i{position:absolute;border-radius:50%;background:#0c0e13}

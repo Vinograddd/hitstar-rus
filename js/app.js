@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612272230';
+  var BUILD = '202612272300';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -95,6 +95,8 @@
     deck.classList.toggle('rewinding', state.rewinding);
     deck.classList.toggle('moving', state.playing || state.rewinding);
     deck.classList.toggle('scanning', state.scanning);
+    deck.classList.toggle('lit', state.playing && !state.ad && !state.rewinding);
+    if (reels) reels.kick();
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     /* экранчик: крупно — главное сейчас («Жми ▶», «Реклама» или время), мелко сверху — режим и состояние */
@@ -687,6 +689,54 @@
     ring.el = null; els.play.classList.add('adoff'); ring.cool = setTimeout(ringClear, 1100);
     render();
   }
+  /* ---------- кассета живёт: плёнка перематывается с левой катушки на правую за MAX_SECONDS,
+     катушка с меньшим рулоном крутится быстрее, разгон и остановка плавные, корпус чуть дрожит ---------- */
+  var reels = (function () {
+    var rL = $('reelL'), rR = $('reelR'), pL = $('packL'), pR = $('packR'), cas = $('cassette');
+    if (!rL || !rR || !pL || !pR) return null;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var v = 0, pos = 0, shown = -1, aL = 0, aR = 0, beat = 0, last = 0, raf = 0, sim = null;
+    function radius(p) { return Math.sqrt(441 + (3364 - 441) * p); }   /* 21…58: площадь рулона растёт равномерно, как у настоящей плёнки */
+    function pack(g, cx, r) {
+      g.setAttribute('transform', 'translate(' + cx + ',26)');
+      g.querySelector('.z').setAttribute('r', r.toFixed(2));
+      [].forEach.call(g.querySelectorAll('.n'), function (c, i) { c.setAttribute('r', (19 + (r - 19) * (i + 1) / 8.5).toFixed(2)); });
+      var x = r * 0.5, y = r * 0.87, f = function (n) { return n.toFixed(1); };
+      g.querySelector('.s').setAttribute('d', 'M0 0L' + f(x - r * 0.22) + ' ' + f(-y - r * 0.05) + 'L' + f(x + r * 0.12) + ' ' + f(-y + r * 0.1) + 'ZM0 0L' + f(-x + r * 0.22) + ' ' + f(y + r * 0.05) + 'L' + f(-x - r * 0.12) + ' ' + f(y - r * 0.1) + 'Z');
+    }
+    function target() {
+      if (sim != null) return sim;
+      if (state.rewinding) return 0;
+      if (!state.playing) return state.callme ? pos : 0;
+      var t = elapsed() / MAX_SECONDS;
+      return t > 0 ? Math.min(1, t) : 0;   /* заодно отсекает NaN */
+    }
+    function step(now) {
+      raf = 0;
+      var dt = Math.min(0.05, Math.max(0, (now - last) / 1000)), tg = target(), run = state.playing && !state.ad, goal, k; last = now;
+      if (state.rewinding) { goal = -7; k = 6; }
+      else if (run) { goal = 1; k = 3; }
+      else if (Math.abs(v) < 0.05 && pos > tg + 0.004 || v < -0.05 && pos > tg + 0.004) { goal = -5; k = 6; }   /* после «Стоп» плёнка сама возвращается в начало */
+      else { goal = 0; k = v < 0 ? 9 : 2.5; }
+      v += (goal - v) * Math.min(1, dt * k); if (Math.abs(goal - v) < 0.01) v = goal;
+      if (state.scanning) pos = tg;
+      else if (tg > pos || v < 0 || run) { pos += (tg - pos) * Math.min(1, dt * 5); if (Math.abs(tg - pos) < 0.0004) pos = tg; }
+      var l = radius(1 - pos), r = radius(pos);
+      if (Math.abs(pos - shown) > 0.001 || (pos === tg && pos !== shown)) { shown = pos; pack(pL, 26, l); pack(pR, 150, r); }
+      aL = (aL + dt * v * 150 * 36 / l) % 360; aR = (aR + dt * v * 150 * 36 / r) % 360;
+      rL.style.transform = 'rotate(' + aL.toFixed(2) + 'deg)'; rR.style.transform = 'rotate(' + aR.toFixed(2) + 'deg)';
+      if (cas && !calm) {   /* отдельное свойство translate: не мешает анимациям вставки и выброса кассеты */
+        var s = Math.max(0, Math.min(1, v)); beat = (beat + dt / 0.46) % 2;
+        cas.style.translate = s > 0.02 ? (0.35 * s * Math.sin(beat * Math.PI)).toFixed(2) + 'px ' + (0.8 * s * Math.max(0, Math.sin(beat * 2 * Math.PI))).toFixed(2) + 'px' : '';
+      }
+      if (run || state.rewinding || v !== 0 || pos > tg + 0.004) kick();
+    }
+    function kick() { if (raf) return; raf = requestAnimationFrame(function (n) { if (n - last > 200) last = n; step(n); }); }
+    pack(pL, 26, radius(1)); pack(pR, 150, radius(0));
+    return { kick: kick, get: function () { return { v: v, pos: pos, aL: aL, aR: aR }; }, sim: function (p) { sim = p; kick(); } };
+  })();
+  if (DEBUG) window.HSReels = { get: function () { return reels.get(); }, sim: reels.sim, set: function (o) { for (var i in o) state[i] = o[i]; render(); } };
+
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
   function adOff() { clearInterval(YTA.adIv); if (YTA.adMode) { YTA.adMode = false; try { YTA.player.unMute(); YTA.player.setVolume(100); } catch (e) {} } state.ad = false; ringOff(); }
 
