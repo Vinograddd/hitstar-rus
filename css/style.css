@@ -330,20 +330,38 @@ button{-webkit-user-select:none;user-select:none}
 @keyframes hsShadeOut{0%{opacity:0}100%{opacity:.75}}
 @keyframes hsShadeIn{0%{opacity:.75}78%{opacity:0}100%{opacity:0}}
 
-/* реклама: клавиша «Пуск» горит янтарём и медленно пульсирует, свет заполняет её снизу вверх */
+/* реклама: лампа внутри клавиши «Пуск». --g — сила сияния (0…1), её ставит app.js вместе с высотой света */
 .hasglow{position:relative;z-index:5;overflow:visible!important}
 #play{z-index:2;position:relative}
-#play.adlit{--th:9px;overflow:hidden;gap:5px;animation:hsAdLit 1s ease-in-out infinite alternate}
+#play.adlit{--th:9px;--g:.3;--c:255,180,30;--e:#8a5a10;overflow:hidden;gap:5px;animation:hsAdLit 1s ease-in-out infinite alternate}
 #play.adlit:active,#play.adlit.press,#play.adlit.down{--th:2px}
 #play.adlit>svg{position:relative;z-index:1;width:30px;height:30px;fill:#3a2300}
-.adtx{position:relative;z-index:1;font-size:14px;line-height:1;font-weight:700;letter-spacing:1px;color:#3a2300}
-.adfill{position:absolute;left:0;right:0;bottom:0;height:6%;box-sizing:border-box;border-top:3px solid #fff3b8;background:linear-gradient(#ffe066,#ffae1a);pointer-events:none}
-.adfill.full{transition:height .35s ease-out}
-/* «Нажми»: надпись крупнее, клавиша мигает быстрее */
-#play.adpress{animation-duration:.55s}
-#play.adpress .adtx{font-size:18px}
-@keyframes hsAdLit{from{box-shadow:0 var(--th) 0 #8a5a10,0 0 10px 2px rgba(255,180,30,.4)}to{box-shadow:0 var(--th) 0 #8a5a10,0 0 34px 12px rgba(255,180,30,.9)}}
-@media (prefers-reduced-motion:reduce){#play.adlit{animation:none;box-shadow:0 var(--th) 0 #8a5a10,0 0 24px 8px rgba(255,180,30,.7)}}
+.adtx{position:relative;z-index:1;font-size:14px;line-height:18px;height:18px;font-weight:700;letter-spacing:1px;color:#3a2300}
+.adfill{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(#ffe066,#ffae1a);pointer-events:none}
+.adfill.full{transition:height .3s ease-out}
+.adwave{position:absolute;left:0;right:-48px;bottom:calc(100% - 1px);height:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='6' viewBox='0 0 48 6'%3E%3Cpath d='M0 6V3Q12 -2 24 3T48 3V6Z' fill='%23fff3b8'/%3E%3C/svg%3E") 0 0/48px 6px repeat-x;animation:hsAdWave 1.3s linear infinite}
+.adfill.full .adwave{opacity:0;transition:opacity .2s .15s}
+.adbody{position:absolute;inset:0;overflow:hidden}
+.adgreen{position:absolute;inset:0;background:linear-gradient(#a6f56e,#35b83a);opacity:0;transition:opacity .3s}
+/* свет изнутри: ярко в середине, темнее к краям, сквозь него видны рёбрышки пластика */
+.adlamp{position:absolute;left:0;right:0;bottom:0;height:92px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 1px,rgba(0,0,0,0) 1px 3px),radial-gradient(ellipse at 50% 52%,rgba(255,255,225,.75),rgba(255,240,150,.25) 45%,rgba(170,80,0,.3) 100%)}
+.adflash{position:absolute;inset:0;z-index:2;background:#fffbe0;pointer-events:none;animation:hsAdFlash .5s ease-out both}
+#play.adpress{--c:90,230,80;--e:#1c6a16;animation-duration:.55s}
+#play.adpress .adgreen{opacity:1}
+#play.adpress .adlamp{background:repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 1px,rgba(0,0,0,0) 1px 3px),radial-gradient(ellipse at 50% 52%,rgba(250,255,225,.75),rgba(215,255,170,.25) 45%,rgba(0,80,10,.3) 100%)}
+#play.adpress>svg{fill:#0d3306}
+#play.adpress .adtx{font-size:18px;color:#0d3306;animation:hsAdPop .4s ease-out}
+/* песня пошла: лампа остывает */
+#play.adoff{animation:hsAdOut 1.1s ease-out both}
+#play.adoff .adfill{opacity:0;transition:opacity 1s ease-out}
+#play.adoff>svg{fill:#2f2c29;transform:translateY(11.5px) scale(1.133);transition:transform .6s ease-in-out,fill .6s}
+#play.adoff .adtx{opacity:0;transition:opacity .25s}
+@keyframes hsAdLit{from{box-shadow:0 var(--th) 0 var(--e),0 0 calc(12px*var(--g)) calc(3px*var(--g)) rgba(var(--c),.4)}to{box-shadow:0 var(--th) 0 var(--e),0 0 calc(38px*var(--g)) calc(13px*var(--g)) rgba(var(--c),.9)}}
+@keyframes hsAdOut{from{box-shadow:0 var(--th) 0 var(--e),0 0 26px 8px rgba(var(--c),.7),inset 0 1px 0 rgba(255,255,255,0)}to{box-shadow:0 var(--th) 0 #4f4c47,0 0 0 0 rgba(var(--c),0),inset 0 1px 0 rgba(255,255,255,.8)}}
+@keyframes hsAdWave{to{transform:translateX(-48px)}}
+@keyframes hsAdFlash{from{opacity:.95}to{opacity:0}}
+@keyframes hsAdPop{0%{transform:scale(.8)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#play.adlit{animation:none;box-shadow:0 var(--th) 0 var(--e),0 0 24px 8px rgba(var(--c),.7)}#play.adoff{box-shadow:0 var(--th) 0 #4f4c47}.adwave,.adflash,#play.adpress .adtx{animation:none}.adflash{opacity:0}}
 
 /* экранчик: крупное главное, верхняя строка читаемая */
 .lcd{width:104px;padding:4px 7px 5px;transition:background .2s,box-shadow .2s}
