@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612262300';
+  var BUILD = '202612272200';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -104,6 +104,7 @@
     els.lcd.classList.toggle('call', call); els.lcd.classList.toggle('ad', ad);
     els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
     els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
+    if (state.callme && !state.ad && ring && ring.el && ring.el.classList.contains('full')) ringPress();
   }
 
   function say(text, ms) {
@@ -644,33 +645,40 @@
       if (t >= MAX_SECONDS) { if (radio.on) radioNext(); else doStop(); }
     }, 250);
   }
-  /* кольцо-таймер вокруг «Пуск» на время рекламы: мягкий свет заполняется по кругу */
+  /* реклама: клавиша «Пуск» сама горит янтарём, свет поднимается снизу вверх, под треугольником — «Реклама» */
   var ring = { el: null, raf: 0, t0: 0 };
   function ringStart() {
-    ringOff(); var k = els.play, row = k && k.parentNode; if (!row) return;
-    var g = document.createElement('div'); g.className = 'adglow'; g.innerHTML = '<i class="halo"></i><i class="core"></i>';
-    row.classList.add('hasglow'); row.appendChild(g); ring.el = g; ringPlace();
-    ring.t0 = Date.now();
+    ringOff(true); var k = els.play; if (!k) return;
+    var f = document.createElement('i'); f.className = 'adfill'; k.insertBefore(f, k.firstChild);
+    var t = document.createElement('span'); t.className = 'adtx'; t.textContent = 'Реклама'; t.setAttribute('aria-hidden', 'true'); k.appendChild(t);
+    k.classList.add('adlit'); if (k.parentNode) k.parentNode.classList.add('hasglow');
+    ring.el = f; ring.t0 = Date.now();
     (function step() {
-      if (!ring.el || ring.el.classList.contains('full')) return;
-      var s = (Date.now() - ring.t0) / 1000, p = 95 * (1 - Math.exp(-s / 2.8));   /* за ~6 с почти полный круг: реклама обычно короткая */
-      ring.el.style.setProperty('--p', p.toFixed(1) + '%'); ring.raf = requestAnimationFrame(step);
+      if (ring.el !== f || f.classList.contains('full')) return;
+      var s = (Date.now() - ring.t0) / 1000, p = 6 + 88 * (1 - Math.exp(-s / 3.5));   /* точной длины рекламы не знаем: быстро вначале, потом всё медленнее */
+      f.style.height = p.toFixed(1) + '%'; ring.raf = requestAnimationFrame(step);
     })();
     render();
   }
-  function ringPlace() {
-    var g = ring.el; if (!g) return; var k = els.play, pad = 34;
-    /* offset* — в единицах раскладки, их не искажает масштаб деки на телефоне */
-    /* +5: у клавиши снизу «толщина» 9 px (тень), кольцо должно обнимать и её */
-    var x = k.offsetLeft, y = k.offsetTop, w = k.offsetWidth, h = k.offsetHeight + 5, c = g.querySelector('.core');
-    g.style.left = (x - pad) + 'px'; g.style.top = (y - pad) + 'px'; g.style.width = (w + 2 * pad) + 'px'; g.style.height = (h + 2 * pad) + 'px';
-    c.style.cssText = 'left:' + (pad - 4) + 'px;top:' + (pad - 4) + 'px;width:' + (w + 8) + 'px;height:' + (h + 8) + 'px';
-  }
   if (DEBUG) window.HSRing = { start: function () { ringStart(); }, full: function () { ringFull(); }, off: function () { ringOff(); } };
-  function ringFull() { if (!ring.el) return; cancelAnimationFrame(ring.raf); ring.el.style.setProperty('--p', '100%'); ring.el.classList.add('full'); }
-  function ringOff() {
+  /* реклама кончилась: клавиша заполнена, вместо «Реклама» — «Нажми».
+     Если песня пошла сама, клавиша гаснет раньше, чем появится «Нажми». */
+  function ringFull() {
+    if (!ring.el) return;
+    var f = ring.el; cancelAnimationFrame(ring.raf); f.classList.add('full'); f.style.height = '100%';
+    if (state.callme) ringPress();
+    else setTimeout(function () { if (ring.el === f && !state.ad) ringPress(); }, 900);
+  }
+  function ringPress() {
+    var t = els.play.querySelector('.adtx');
+    if (t && t.textContent !== 'Нажми') { t.textContent = 'Нажми'; els.play.classList.add('adpress'); }
+  }
+  function ringOff(quiet) {
     cancelAnimationFrame(ring.raf);
-    if (ring.el) { var r = ring.el; ring.el = null; r.classList.add('gone'); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 400); render(); }
+    if (!ring.el) return;
+    ring.el = null; els.play.classList.remove('adlit', 'adpress');
+    [].slice.call(els.play.querySelectorAll('.adfill,.adtx')).forEach(function (n) { n.parentNode.removeChild(n); });
+    if (!quiet) render();
   }
   function stopTick() { clearInterval(tickTimer); tickTimer = null; }
   function adOff() { clearInterval(YTA.adIv); if (YTA.adMode) { YTA.adMode = false; try { YTA.player.unMute(); YTA.player.setVolume(100); } catch (e) {} } state.ad = false; ringOff(); }
