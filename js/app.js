@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612291502';
+  var BUILD = '202612292325';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -1015,20 +1015,23 @@
       d.classList.remove('wave'); void d.offsetWidth; d.classList.add('wave');
       setTimeout(function () { d.classList.remove('wave'); all.forEach(function (el) { el.classList.remove('wv', 'big'); }); }, 2200);
     }
-    function seen() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+    var VID = 'hs-video-2';   /* новое видео показываем на устройстве один раз, потом оно в меню */
+    function seen() { try { sessionStorage.setItem(KEY, '1'); localStorage.setItem(VID, '1'); } catch (e) {} }
     function close() {
       seen(); if (box.hidden) return;
       box.classList.add('out'); try { v.pause(); } catch (e) {}
-      setTimeout(wave, 350);
+      if (!document.querySelector('.pt-ask')) setTimeout(wave, 350);
       clearTimeout(timer); timer = setTimeout(function () { box.hidden = true; box.classList.remove('out'); }, 520);
     }
     function play(sound) {
       v.muted = !sound; snd.hidden = sound;
       try { v.currentTime = 0; } catch (e) {}
-      var p = v.play(); if (p && p.catch) p.catch(function () { if (sound) play(false); });
+      var p = v.play(); if (p && p.catch) p.catch(function (e) { if (sound) play(false); else if (e && e.name === 'NotAllowedError') close(); });
     }
     function show(sound) {
       clearTimeout(timer); box.classList.remove('out'); box.hidden = false; play(sound);
+      /* медленный интернет: видео не пошло за 7 секунд — не держим человека на чёрном экране */
+      if (!sound) timer = setTimeout(function () { if (!box.hidden && v.currentTime < 0.1) close(); }, 7000);
       if (window.hsCount) window.hsCount('intro', sound ? 'Подсказка из меню' : 'Подсказка при первом открытии');
     }
     v.addEventListener('ended', close);
@@ -1048,8 +1051,13 @@
     var first = true;
     try { first = !sessionStorage.getItem(KEY); } catch (e) {}
     var fromCard = (window.HSCodec && HSCodec.fromText(location.search)) || codeFromText(location.search);
-    window.HSIntro = function (sound) { if (first) { first = false; show(sound); } };
-    /* сначала вопрос «Как играем?»; подсказка про карты — после ответа «С картами» */
+    window.HSIntro = function (sound) {
+      var old = false; try { old = !!localStorage.getItem(VID); } catch (e) {}
+      if (first && !old) { first = false; show(sound); return true; }
+      return false;
+    };
+    window.HSWave = function () { setTimeout(wave, 300); };
+    /* самое первое открытие: видео про оба способа, под ним уже ждёт вопрос «Как играем?» */
     window.HSAsk = first && !fromCard && !/[?&]nointro=1/.test(location.search);
   })();
 

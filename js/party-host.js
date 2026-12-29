@@ -65,7 +65,7 @@
       var b = e.target.closest('button'); if (!b) return; var a = b.dataset.a;
       try { sessionStorage.setItem('hs-intro-seen', '1'); } catch (x) {}
       var el = ask; ask = null; el.classList.add('out'); setTimeout(function () { el.remove(); }, 260);
-      if (a === 'cont') resume(saved); else { if (saved) drop(); if (a === 'phones') phones(); else if (window.HSIntro && window.HSAsk) HSIntro(true); }
+      if (a === 'cont') resume(saved); else { if (saved) drop(); if (a === 'phones') phones(); else if (window.HSWave) HSWave(); }
       if (window.hsCount) hsCount('rezhim-' + a, a === 'cards' ? 'С картами' : a === 'phones' ? 'На телефонах' : 'Продолжить игру');
     });
   }
@@ -267,6 +267,6 @@ line(); q('.pt-lamps').innerHTML = lamps(true); q('.pt-link').onclick = function
 
   menuSync();
   var s0 = saved(), card = /[?&][ck]=/.test(location.search);
-  if (window.HSAsk || (s0 && !card)) showAsk(null);
+  if (window.HSAsk || (s0 && !card)) { showAsk(null); if (window.HSAsk && !s0 && window.HSIntro) HSIntro(false); }
   if (s0 && ask) H.loaded.then(function () { if (!ask) return; ask.remove(); ask = null; (function wait(n) { if (HSDeckMenu.list().length || n > 40) showAsk(s0); else setTimeout(wait, 100, n + 1); })(0); });
 })();
