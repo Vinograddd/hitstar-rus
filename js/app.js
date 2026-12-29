@@ -6,11 +6,11 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612291215';
+  var BUILD = '202612291358';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
-      if (state && (state.playing || state.scanning)) return;   /* не перебиваем песню — обновимся в следующий раз */
+      if (state && (state.playing || state.scanning) || party.on) return;   /* не перебиваем песню — обновимся в следующий раз */
       var key = 'hs-upd-' + d.v;
       try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
       var q = new URLSearchParams(location.search); q.set('u', d.v);
@@ -34,6 +34,7 @@
 
   var songs = [], deckName = '', song = null, srcIdx = 0;
   var state = { playing: false, rewinding: false, scanning: false };
+  var party = { on: false, n: 0, fail: null, change: null };   /* игра на телефонах, см. js/party-host.js */
   var radio = { on: false, queue: [], freq: '101.8', timer: null, tuning: false };  /* режим радио, см. ниже */
   var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
 
@@ -75,6 +76,7 @@
      шире, чем нужно (горизонтально или на компьютере). */
   var MIN_H = 740;
   function fit() {
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') return;   /* клавиатура на экране: размер не трогаем */
     /* место без вырезов экрана iPhone (отступы body = safe-area) */
     var cs = getComputedStyle(document.body);
     var w = document.body.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
@@ -86,6 +88,7 @@
     stage.style.transform = 'scale(' + s + ')';
   }
   window.addEventListener('resize', fit);
+  document.addEventListener('focusout', function () { setTimeout(fit, 80); });
   window.addEventListener('orientationchange', function () { setTimeout(fit, 200); });
   fit();
 
@@ -97,6 +100,7 @@
     deck.classList.toggle('scanning', state.scanning);
     deck.classList.toggle('lit', state.playing && !state.ad && !state.rewinding);
     if (reels) reels.kick();
+    if (party.change) party.change();
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
     /* экранчик: крупно — главное сейчас («Жми ▶», «Реклама» или время), мелко сверху — режим и состояние */
@@ -104,7 +108,7 @@
     var ad = !busy && !!state.ad;
     var call = !busy && !ad && !!state.callme && (!state.playing || (cur === RT && RT.muted));
     els.lcd.classList.toggle('call', call); els.lcd.classList.toggle('ad', ad);
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : party.on ? (party.n ? 'Песня ' + party.n : '') : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
     els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
     if (state.callme && !state.ad && ring && ring.el && ring.el.classList.contains('full')) ringPress();
   }
@@ -229,6 +233,8 @@
       say(was + ' не играет — включаю ' + srcName(source()) + (auto ? '' : '. Нажмите «Пуск»'), 5000);
     } else if (radio.on) {
       radioNext();
+    } else if (party.on) {
+      if (party.fail) party.fail();
     } else {
       say('Песня не играет. Нажмите ⇄', 5000);
     }
@@ -578,7 +584,7 @@
     if (window.HSDeckMenu) HSDeckMenu.sync(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
     els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
-    els.cardInfo.children[1].textContent = 'Карта ' + s.card;
+    els.cardInfo.children[1].textContent = party.on ? '' : 'Карта ' + s.card;
     els.cardInfo.children[0].style.fontSize = els.cardInfo.children[0].textContent.length > 11 ? '8.5px' : '';
     els.year.textContent = s.year;
     els.artist.textContent = s.artist;
@@ -744,7 +750,7 @@
     try {
       if (on && 'wakeLock' in navigator && !wakeLock) {
         navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; l.addEventListener('release', function () { wakeLock = null; }); }).catch(function () {});
-      } else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; }
+      } else if (!on && wakeLock && !party.on) { wakeLock.release(); wakeLock = null; }
     } catch (e) {}
   }
 
@@ -825,7 +831,8 @@
     });
   });
 
-  els.play.addEventListener('click', doPlay);
+  /* в игре на телефонах «Пуск» и «Стоп» — одна клавиша */
+  els.play.addEventListener('click', function () { if (party.on && state.playing && state.progress && !state.callme && !state.ad) doStop(); else doPlay(); });
   els.stop.addEventListener('click', doStop);
   els.rewind.addEventListener('click', doRewind);
   els.alt.addEventListener('click', doAlt);
@@ -833,8 +840,8 @@
   els.reveal.addEventListener('pointerdown', revealOn);
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { els.reveal.addEventListener(ev, revealOff); });
   els.reveal.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  document.addEventListener('keydown', function (e) { if (e.code === 'KeyA' && !e.repeat) revealOn(); });
-  document.addEventListener('keyup', function (e) { if (e.code === 'KeyA') revealOff(); });
+  document.addEventListener('keydown', function (e) { if (e.code === 'KeyA' && !e.repeat && !party.on) revealOn(); });
+  document.addEventListener('keyup', function (e) { if (e.code === 'KeyA' && !party.on) revealOff(); });
 
   /* ---------- сканер QR ---------- */
   var stream = null, scanLoop = null, canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -966,7 +973,7 @@
       if (!quiet) say('Режим игры', 2000);
     }
   }
-  function toggleRadio() { sfx('stop'); setRadio(!radio.on); }
+  function toggleRadio() { if (party.on) return; sfx('stop'); setRadio(!radio.on); }
   badgeEl.addEventListener('click', toggleRadio);
   badgeEl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleRadio(); } });
 
@@ -1041,7 +1048,9 @@
     var first = true;
     try { first = !sessionStorage.getItem(KEY); } catch (e) {}
     var fromCard = (window.HSCodec && HSCodec.fromText(location.search)) || codeFromText(location.search);
-    if (first && !fromCard && !/[?&]nointro=1/.test(location.search)) show(false);
+    window.HSIntro = function (sound) { if (first) { first = false; show(sound); } };
+    /* сначала вопрос «Как играем?»; подсказка про карты — после ответа «С картами» */
+    window.HSAsk = first && !fromCard && !/[?&]nointro=1/.test(location.search);
   })();
 
   /* ---------- карты для печати (PDF) ---------- */
@@ -1064,7 +1073,8 @@
       els.cardInfo.children[0].textContent = t;
       els.cardInfo.children[0].style.fontSize = t.length > 11 ? '8.5px' : '';
     }
-    window.HSDeckMenu = { sync: syncTo, current: function () { return pick; } };
+    function choose(d, still) { pick = d; draw(); try { localStorage.setItem('hitstar-deck', d.id); } catch (e) {} setLook(d.look, !still); keyName(d); }
+    window.HSDeckMenu = { sync: syncTo, current: function () { return pick; }, list: function () { return decks.filter(function (d) { return d.ready; }); }, choose: choose, close: function () { open(false); } };
     function draw() {
       list.innerHTML = '';
       decks.forEach(function (d) {
@@ -1155,6 +1165,19 @@
     .then(function (d) { var n = parseInt(String(d.count || '0').replace(/\D/g, ''), 10); playedBase = isNaN(n) ? 0 : n; playedShow(); })
     .catch(function () { playedShow(); });
 
+  /* ---------- для игры на телефонах (js/party-host.js) ---------- */
+  var songsReady, songsLoaded = new Promise(function (ok) { songsReady = ok; });
+  window.HSPlayer = {
+    party: party, state: state, loaded: songsLoaded, sfx: sfx,
+    songsOf: function (d) { var nm = [d.name, d.short]; return songs.filter(function (s) { return nm.indexOf(s.deck) >= 0 && s.sources && s.sources.length; }); },
+    play: function (s, auto) { deck.classList.remove('revealed'); showSong(s, auto); },
+    stop: function () { doStop(true); }, start: doPlay, alt: doAlt, render: render, awake: function (on) { keepAwake(on); },
+    hasAlt: function () { return !!(song && song.sources && song.sources.length > 1); },
+    reveal: function (on) { deck.classList.toggle('revealed', !!on); },
+    enter: function () { if (state.scanning) closeScan(); if (radio.on) setRadio(false, true); doStop(true); revealOff(); party.on = true; song = null; render(); },
+    leave: function () { doStop(true); revealOff(); party.on = false; party.n = 0; song = null; keepAwake(false); render(); if (window.HSDeckMenu && HSDeckMenu.current()) HSDeckMenu.choose(HSDeckMenu.current()); say('Нажмите кнопку камеры и отсканируйте карту'); }
+  };
+
   /* ---------- старт ---------- */
   render();
   /* все колоды: у каждой свой файл; песня помнит, из какой она колоды */
@@ -1167,6 +1190,7 @@
       var d = list[0]; deckName = d.deck || '';
       songs = [];
       list.forEach(function (x) { (x.songs || []).forEach(function (s) { if (!s.deck && (x.deck_short || x.deck)) s.deck = x.deck_short || x.deck; if (!s.look && x.look) s.look = x.look; songs.push(ytFirst(s)); }); });
+      songsReady();
       var own = window.HSCodec && HSCodec.fromText(location.search);
       var code = own ? null : codeFromText(location.search);
       var s = ytFirst(own) || (code && findSong(code));

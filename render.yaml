@@ -1,0 +1,14 @@
+# Сервер игры на телефонах для render.com (бесплатный план)
+services:
+  - type: web
+    name: hitstar-rus
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - server/**
