@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612300040';
+  var BUILD = '202612300050';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -93,6 +93,7 @@
   fit();
 
   /* ---------- вывод состояния ---------- */
+  var idleOk = false;
   function render() {
     deck.classList.toggle('playing', state.playing);
     deck.classList.toggle('rewinding', state.rewinding);
@@ -112,6 +113,9 @@
     var call = !busy && !ad && !!state.callme && (!state.playing || (cur === RT && RT.muted));
     els.lcd.classList.toggle('call', call); els.lcd.classList.toggle('ad', ad);
     els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : state.paused ? 'Пауза' : party.on ? (party.n ? 'Песня ' + party.n : '') : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
+    /* карты ещё нет: экранчик говорит, с чего начать, и мягко светится клавиша с камерой */
+    var idle = idleOk && !song && !busy && !party.on && !radio.on;
+    els.lcd.classList.toggle('idle', idle); els.scan.classList.toggle('hint', idle); if (idle) els.status.textContent = 'Готово';
     els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
     if (state.callme && !state.ad && ring && ring.el && ring.el.classList.contains('full')) ringPress();
   }
@@ -834,7 +838,18 @@
     say('Источник: ' + srcName(source()) + '. Нажмите «Пуск»', 2500);
   }
   function revealOn(e) { if (e) e.preventDefault(); if (!song || state.scanning) return; deck.classList.add('revealed'); els.reveal.classList.add('down'); }
-  function revealOff() { deck.classList.remove('revealed'); els.reveal.classList.remove('down'); }
+  function revealOff() { clearTimeout(showT); deck.classList.remove('revealed'); els.reveal.classList.remove('down'); }
+  /* клавиша ответа: держишь — ответ виден, пока держишь; коротко нажал — виден 4 секунды; нажал ещё раз — спрятался */
+  var showT = null, showAt = 0, SHOW_MS = 4000;
+  function revealDown(e) {
+    if (deck.classList.contains('revealed')) { if (e) e.preventDefault(); showAt = 0; revealOff(); return; }
+    revealOn(e); showAt = deck.classList.contains('revealed') ? Date.now() : 0;
+  }
+  function revealUp() {
+    if (!showAt) return; var held = Date.now() - showAt; showAt = 0;
+    if (held > 400) { revealOff(); return; }
+    els.reveal.classList.remove('down'); clearTimeout(showT); showT = setTimeout(revealOff, SHOW_MS);
+  }
 
   /* Нажатие клавиш видно и на телефоне: класс press держится, пока палец на клавише,
      и не меньше 140 мс, чтобы короткое касание тоже было заметно. */
@@ -854,8 +869,9 @@
   els.rewind.addEventListener('click', doRewind);
   els.alt.addEventListener('click', doAlt);
   els.scan.addEventListener('click', function () { state.scanning ? closeScan() : openScan(); });
-  els.reveal.addEventListener('pointerdown', revealOn);
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { els.reveal.addEventListener(ev, revealOff); });
+  els.reveal.addEventListener('pointerdown', revealDown);
+  els.reveal.addEventListener('click', function (e) { if (e.detail === 0) { revealDown(); revealUp(); } });   /* с клавиатуры */
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { els.reveal.addEventListener(ev, revealUp); });
   els.reveal.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('keydown', function (e) { if (e.code === 'KeyA' && !e.repeat && !party.on) revealOn(); });
   document.addEventListener('keyup', function (e) { if (e.code === 'KeyA' && !party.on) revealOff(); });
@@ -1234,8 +1250,9 @@
       var code = own ? null : codeFromText(location.search);
       var s = ytFirst(own) || (code && findSong(code));
       if (s) { showSong(s); say('Нажмите «Пуск»', 3000); }
-      else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); }
-      else { say('Нажмите кнопку камеры и отсканируйте карту'); }
+      else if (code) { say('Карта не найдена. Нажмите кнопку камеры'); idleOk = true; render(); }
+      else { say('Нажмите кнопку камеры и отсканируйте карту'); idleOk = true; render(); }
+      idleOk = true;
       if (!s || cur !== YTA) {
         /* Заранее готовим плеер YouTube, чтобы после сканирования песня стартовала сразу */
         var first = null;
