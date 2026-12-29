@@ -1,4 +1,4 @@
-# PDF колоды 5 «Русский рок»: карты 66 мм, стиль «Концерт». Сначала чёрно-белые листы, потом цветные.
+# PDF колоды 5 «Рок»: карты 66 мм, стиль «Концерт». Сначала чёрно-белые листы, потом цветные.
 # Запуск: python3 _tools/cardsrock.py  →  print/hitstar-rus-koloda-5.pdf   (шрифт Rubik Dirt, OFL, лежит в _tools/fonts)
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cards100 import *
@@ -10,7 +10,7 @@ def guitar(x,y,k,rot,b,p,n,w):
 def ink(s,ac,yc,tc,font,ys='',nb='#fff',nc=K,tt='top:39.4mm;height:11.4mm;',at='top:3.4mm;'):
   A,T=s['artist'],'«'+s['title']+'»'
   return f'<div class="a ar" style="{at}padding:0 6mm;color:{ac};font-size:{fs(A,[(13,6.4),(17,5),(26,4.7),(99,4)])}mm">{A}</div><div class="a yy" style="color:{yc};font-family:{font};{ys}"><span>{s["year"]}</span></div><div class="a ti" style="{tt}padding:0 5mm;font-weight:600;color:{tc};font-size:{fs(T,[(18,5.7),(22,5.1),(36,4.5),(99,4)])}mm">{T}</div><div class="nn" style="background:{nb};color:{nc}">№ {s["card"]}</div>'
-def ft(c,t='55.6mm',f='Oswald',z=6.4): return f'<div class="a" style="top:{t};height:9.6mm;display:flex;align-items:center;justify-content:center;color:{c};font:700 {z}mm {f};text-transform:uppercase;letter-spacing:.6mm">Русский рок</div>'
+def ft(c,t='55.6mm',f='Oswald',z=6.4): return f'<div class="a" style="top:{t};height:9.6mm;display:flex;align-items:center;justify-content:center;color:{c};font:700 {z}mm {f};text-transform:uppercase;letter-spacing:.6mm">Рок</div>'
 def crowd2(c,seed,y,n,k,flame=None,arms=.6,avoid=()):
   r=random.Random(seed);o=fl='';st=70/n
   for i in range(n):
@@ -65,14 +65,14 @@ def sheet5(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Русский рок · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Рок · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main5():
   P=[S5[i:i+12] for i in range(0,len(S5),12)]
   html=''.join(sheet5(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   css=FCSS+RD+CSS+'@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c,.neon .bd{border-radius:0}'
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Русский рок</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Рок</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(1500);await pg.evaluate(FIT);await pg.wait_for_timeout(500)
     print('не влезло:',sorted(set(await pg.evaluate(CHK))))
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-5.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()

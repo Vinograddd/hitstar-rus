@@ -275,7 +275,7 @@ button{-webkit-user-select:none;user-select:none}
 .deck.neon .band .neo{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:700;font-size:19px;letter-spacing:3px;color:#ffe6fb;text-shadow:0 0 4px #ff3cc8,0 0 10px #ff3cc8,0 0 18px #ff3cc8;white-space:nowrap}
 .deck.neon .band .neo b{color:#e6fbff;text-shadow:0 0 4px #29e3ff,0 0 10px #29e3ff,0 0 18px #29e3ff;margin-left:8px}
 
-/* колода 5: русский рок — кирпичная стена и надпись баллончиком */
+/* колода 5: рок — кирпичная стена и надпись баллончиком */
 .band .rk{display:none}
 .deck.rock .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#2b2b2d,#18181a)}
 .deck.rock .trap{background:linear-gradient(#242426,#121213)}
@@ -285,7 +285,7 @@ button{-webkit-user-select:none;user-select:none}
 .deck.rock .front .band{top:2px;height:36px;padding:0;display:block;background:transparent;overflow:visible}
 .deck.rock .front .band>.a,.deck.rock .front .band>.b,.deck.rock .front .band>.c{display:none}
 .deck.rock .band .rk{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:700;color:#f6f3ea;white-space:nowrap;overflow:visible}
-.deck.rock .band .rk b{display:block;position:relative;font-size:24px;letter-spacing:2px;transform:rotate(-3deg);filter:url(#spray);-webkit-text-stroke:1.3px #f6f3ea}
+.deck.rock .band .rk b{display:block;position:relative;font-size:31px;letter-spacing:7px;margin-right:-7px;transform:rotate(-3deg);filter:url(#spray);-webkit-text-stroke:1.3px #f6f3ea}
 
 /* режим радио: табличка — кнопка, утапливается внутрь */
 .badge{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .12s,background .12s;user-select:none;-webkit-user-select:none}
@@ -435,7 +435,7 @@ button{-webkit-user-select:none;user-select:none}
 .deck.neon .who{top:66px;color:#fff;text-shadow:0 1px 3px #120d24,0 0 6px #120d24}
 .deck.neon .who .ar{color:#8ff3ff}
 
-/* «Русский рок»: год баллончиком на кирпичной стене */
+/* «Рок»: год баллончиком на кирпичной стене */
 .deck.rock .back .stripe,.deck.rock .back .label>div[style]{display:none}
 .deck.rock .back .label{background:linear-gradient(rgba(20,10,8,.08),rgba(20,10,8,.08) 52%,rgba(16,12,11,.9) 60%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='24'><rect width='40' height='24' fill='%23742c20'/><rect x='.5' y='.5' width='39' height='11' fill='%239c3b28'/><rect x='-19.5' y='12.5' width='39' height='11' fill='%238f3527'/><rect x='20.5' y='12.5' width='39' height='11' fill='%23a5402b'/></svg>") 0 0/40px 24px}
 .deck.rock .year{top:8px;height:56px;background:none;color:#f8f5ec;font-family:'yDirt','PT Sans Narrow',sans-serif;font-size:52px;letter-spacing:1px;-webkit-text-stroke:.8px #f8f5ec;transform:rotate(-2.5deg);text-shadow:0 2px 5px rgba(0,0,0,.45)}
@@ -452,7 +452,7 @@ button{-webkit-user-select:none;user-select:none}
 .pm-tip{display:block;text-align:center;margin:11px 0 -3px;font-size:13px;color:#6d6455;text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
 .back .label>.who.long~div[style]{display:none}
 
-/* «Русская попса»: обложка глянцевого журнала (логотип и лучи — картинки прямо в стилях) */
+/* «Попса»: обложка глянцевого журнала (логотип и лучи — картинки прямо в стилях) */
 .deck.pop .side{background:linear-gradient(#ff57a2,#e01e72)}
 .deck.pop .trap{background:linear-gradient(#e92a7d,#b8145a)}
 .deck.pop .front .stripe,.deck.pop .front .label>div[style],.deck.pop .front .band>span,.deck.pop .back .stripe,.deck.pop .back .label>div[style]{display:none}

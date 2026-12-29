@@ -1,4 +1,4 @@
-# PDF колоды 6 «Русская попса»: карты 66 мм, стиль «Глянцевый журнал». Сначала чёрно-белые листы, потом цветные.
+# PDF колоды 6 «Попса»: карты 66 мм, стиль «Глянцевый журнал». Сначала чёрно-белые листы, потом цветные.
 # Запуск: python3 _tools/cardspop.py  →  print/hitstar-rus-koloda-6.pdf   (шрифт Dela Gothic One, OFL, лежит в _tools/fonts)
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cardsrock import *
@@ -66,7 +66,7 @@ def Gfr(s,col):
   over=boom(7.9,24.8,6.1,c if col else '#fff',14,.84,f'stroke="{L}" stroke-width=".55"')+T(8,24.3,2.35,'СУПЕР',L,'Oswald',-10,'font-weight="700"')+T(8.2,27.5,3,'ХИТ!',L,'dela',-10)
   over+=f'<circle cx="58.3" cy="47.6" r="5.7" fill="{p}" stroke="{L}" stroke-width=".55"/>'+''.join(T(58.3,46.9+i*2.8,2.3,t,'#fff','Oswald',10,'font-weight="700"') for i,t in enumerate(('УГАДАЙ','ГОД!')))
   over+=heart(58.8,24.4,3.2,p if col else '#fff',12,f'stroke="{L}" stroke-width=".17"')+bolt(7.2,46.6,1.05,p if col else '#fff',L,-10)
-  over+=barcode(4,60.3,11.4,4.1)+T(40.5,64.1,3.9,'РУССКИЕ ПОП-ХИТЫ','#ffe23d' if col else '#fff','Oswald',0,'font-weight="700"',ls=.35)
+  over+=barcode(4,60.3,11.4,4.1)+T(40.5,64.1,3.9,'ПОП-ХИТЫ','#ffe23d' if col else '#fff','Oswald',0,'font-weight="700"',ls=.35)
   return card(sv,body+SV(over),y,L)
 def sheet6(cards,front_,col,n,tot):
   cells=bg=m=''
@@ -81,14 +81,14 @@ def sheet6(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Русская попса · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Попса · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main6():
   P=[S6[i:i+12] for i in range(0,len(S6),12)]
   html=''.join(sheet6(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   css=DG+FCSS+RD+CSS+'@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c,.neon .bd{border-radius:0}'
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Русская попса</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Попса</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(1500);await pg.evaluate(FIT);await pg.wait_for_timeout(500)
     print('не влезло:',sorted(set(await pg.evaluate(CHK))))
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-6.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()
