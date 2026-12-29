@@ -482,3 +482,13 @@ button{-webkit-user-select:none;user-select:none}
 .deck.bazar .who.long{top:65px;gap:0}.deck.bazar .who.long .ar{font-size:13px;letter-spacing:.6px}.deck.bazar .who.long .ti{font-size:14.5px}
 /* семь колод: строки меню плотнее, чтобы помещались на низком экране */
 .pdfmenu .pm-item{padding-top:3px;padding-bottom:3px}.pdfmenu .pm-item .th{width:72px;height:45px}
+
+/* полоска «Радио» с лампочкой на табличке в шапке: видно, что это кнопка */
+.head #badge{padding:4px 9px 0;gap:0}
+.head #badge .by{font-size:8.5px}
+.badge .ra{display:flex;align-items:center;justify-content:center;gap:5px;align-self:stretch;margin:3px -9px 0;padding:2px 0 3px;background:#2a1d14;color:#ffd98a;font:700 11px/1 'PT Sans Narrow',sans-serif;letter-spacing:2.4px;text-transform:uppercase}
+.badge .ra i{width:6px;height:6px;border-radius:50%;background:#6b5a3a;transition:background .2s,box-shadow .2s}
+.badge.pressed .ra i{background:#ff3b30;box-shadow:0 0 6px #ff3b30;animation:onair 1.6s ease-in-out infinite}
+.deck.party .badge .ra{display:none}
+.deck.party .head #badge{padding:4px 9px;gap:1px}
+@media (prefers-reduced-motion:reduce){.badge.pressed .ra i{animation:none}}
