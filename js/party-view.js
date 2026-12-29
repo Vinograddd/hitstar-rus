@@ -230,5 +230,5 @@
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
   /* первое касание страницы уже готовит звук */
   document.addEventListener('click', unlock, { once: true, passive: true });
-  window.HSView = { esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
+  window.HSView = { wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();

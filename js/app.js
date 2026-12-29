@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612292325';
+  var BUILD = '202612300010';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -35,7 +35,7 @@
   var songs = [], deckName = '', song = null, srcIdx = 0;
   var state = { playing: false, rewinding: false, scanning: false };
   var party = { on: false, n: 0, fail: null, change: null };   /* игра на телефонах, см. js/party-host.js */
-  var radio = { on: false, queue: [], freq: '101.8', timer: null, tuning: false };  /* режим радио, см. ниже */
+  var radio = { on: false, queue: [], freq: '101.8', timer: null, tuning: false, year: null };  /* режим радио, см. ниже */
   var rewindTimer = null, tickTimer = null, msgTimer = null, wakeLock = null;
 
   /* ---------- звуки деки (assets/sounds) ---------- */
@@ -215,7 +215,10 @@
     b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
   }
   var countedSong = null;
+  /* остановили, пока песня ещё загружалась: через секунду она могла заиграть сама. Несколько секунд после «Стоп» такой запуск гасим */
+  var haltUntil = 0;
   function onPlaying() {
+    if (Date.now() < haltUntil) { log('поздний запуск после «Стоп» — пауза'); try { cur.pause(); } catch (e) {} return; }
     if (!state.playing) shineBadge();
     if (song && song !== countedSong) { if (!countedSong) playedMine(); countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
     state.playing = true; state.rewinding = false; render();
@@ -563,6 +566,7 @@
        Поэтому сам его не запускаем — подсвечиваем «Пуск», и песня пойдёт от касания. */
     var askTap = false;
     if (IOS && auto && next === YTA && Date.now() - lastTap > 1200) { auto = false; askTap = true; }
+    if (auto) haltUntil = 0;
     stopTick(); state.playing = false; render();
     Object.keys(ADAPTERS).forEach(function (k) {
       var a = ADAPTERS[k];
@@ -581,7 +585,8 @@
     song = s; srcIdx = 0; state.callme = false; state.progress = false; adOff();
 
     applyLook(s.look || (s.film ? 'kino' : 'classic'));  /* вид кассеты по колоде карты */
-    if (window.HSDeckMenu) HSDeckMenu.sync(s);
+    if (window.HSDeckMenu && !radio.year) HSDeckMenu.sync(s);   /* «Машина времени» берёт песни из всех колод, выбранную колоду не меняем */
+    if (radio.year) radio.year.song(s);
     els.cardInfo.innerHTML = '<div></div><div></div>';
     els.cardInfo.children[0].textContent = (s.deck || deckName || '100 лет хитов').replace(/\s*\(.*\)/, '');
     els.cardInfo.children[1].textContent = party.on ? '' : 'Карта ' + s.card;
@@ -608,7 +613,7 @@
     sfx('play'); tape(true);
     state.playing = true; render();
     clearTimeout(autoTimer);
-    setTimeout(function () { if (!tickTimer && cur && cur.ready) { log('auto: retry play'); cur.play(); } }, 3000);
+    setTimeout(function () { if (Date.now() >= haltUntil && !tickTimer && cur && cur.ready) { log('auto: retry play'); cur.play(); } }, 3000);
     autoTimer = setTimeout(function () {
       if (!tickTimer) { tape(false); state.playing = false; state.callme = true; render(); }
     }, 8000);
@@ -776,12 +781,12 @@
     if (!state.playing) tape(true);
     clearTimeout(rewindTimer); state.rewinding = false;
     if (elapsed() >= MAX_SECONDS) cur.seek(startAt());
-    cur.play(); watchStart();
+    haltUntil = 0; cur.play(); watchStart();
     state.playing = true; render();
   }
 
   function doStop(quiet) {
-    adOff();
+    adOff(); haltUntil = Date.now() + 5000; RT.auto = false;
     state.callme = false; clearTimeout(callTimer);
     if (quiet !== true) sfx('stop');
     tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
@@ -802,7 +807,7 @@
     els.time.textContent = '0:00';
     rewindTimer = setTimeout(function () {
       state.rewinding = false;
-      cur.play();
+      haltUntil = 0; cur.play();
       render();
     }, REWIND_MS);
   }
@@ -929,6 +934,7 @@
     } catch (e) {}
   }
   function radioSongs() {
+    if (radio.year) return radio.year.songs();
     var d = window.HSDeckMenu && HSDeckMenu.current();
     var nm = d ? [d.name, d.short] : ['100 лет хитов'];
     var list = songs.filter(function (s) { return nm.indexOf(s.deck) >= 0 && s.sources && s.sources.length; });
@@ -946,7 +952,7 @@
     }
     var next = radio.queue.pop();
     /* «настройка» приёмника: шорох и бегущая частота */
-    noise(900);
+    if (radio.year) radio.year.tuning(); else noise(900);
     var f0 = 87.5 + Math.random() * 20, steps = 7, k = 0;
     var spin = setInterval(function () {
       k++; radio.freq = (87.5 + Math.random() * 20.5).toFixed(1); render();
@@ -955,6 +961,7 @@
     radio.timer = setTimeout(function () { radio.tuning = false; if (radio.on && next) showSong(next, true); }, 850);
   }
   function setRadio(on, quiet) {
+    if (radio.year) radio.year.close(true);
     radio.on = on;
     badgeEl.classList.toggle('pressed', on);
     badgeEl.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -962,11 +969,12 @@
     els.rewind.setAttribute('aria-label', on ? 'Дальше: следующая песня' : 'Повтор');
     modeEl.innerHTML = on ? '<i></i>Радио' : 'Игра';
     clearTimeout(radio.timer); radio.tuning = false;
+    if (window.HSYears) HSYears.radio(on);
     if (on) {
       if (state.scanning) closeScan();
       YTA.unlock();
       radio.queue = [];
-      say('Радио: песни колоды подряд. Ответ — удерживайте кнопку ответа', 3500);
+      say('Радио: песни колоды подряд. Свой год — нажмите на экранчик', 4500);
       radioNext();
     } else {
       doStop(true); render();
@@ -1100,7 +1108,8 @@
           if (changed) {
             try { localStorage.setItem('hitstar-deck', d.id); } catch (e) {}
             setLook(d.look, true); keyName(d);
-            if (radio.on) { radio.queue = []; radioNext(); }
+            if (radio.year) radio.year.close(true);
+            if (radio.on) { radio.queue = []; radio.tuning = false; clearTimeout(radio.timer); radioNext(); }
           }
         });
         list.appendChild(b);
@@ -1172,6 +1181,16 @@
     .then(function (r) { if (r.status === 404) return { count: '0' }; if (!r.ok) throw 0; return r.json(); })
     .then(function (d) { var n = parseInt(String(d.count || '0').replace(/\D/g, ''), 10); playedBase = isNaN(n) ? 0 : n; playedShow(); })
     .catch(function () { playedShow(); });
+
+  /* ---------- для «Машины времени» (js/radio-years.js) ---------- */
+  window.HSRadio = {
+    state: radio, songs: function () { return songs.filter(function (s) { return s.sources && s.sources.length; }); },
+    next: function () { radio.queue = []; radio.tuning = false; clearTimeout(radio.timer); radioNext(); },
+    /* крутят колесо: песня смолкает сразу */
+    hush: function () { clearTimeout(radio.timer); radio.tuning = false; doStop(true); },
+    /* назад к обычному радио: песни забыли, вид кассеты — по выбранной колоде */
+    forget: function () { song = null; var d = window.HSDeckMenu && HSDeckMenu.current(); if (d) HSDeckMenu.choose(d, true); }
+  };
 
   /* ---------- для игры на телефонах (js/party-host.js) ---------- */
   var songsReady, songsLoaded = new Promise(function (ok) { songsReady = ok; });

@@ -171,3 +171,36 @@ button.pt-lamp{cursor:pointer}
 .pt-seg button{height:40px;min-width:58px;padding:0 8px;border:0;border-radius:6px;background:none;color:#d8cfbd;font:700 17px 'PT Sans Narrow',sans-serif;cursor:pointer}.pt-seg button.on{background:linear-gradient(#ffe066,#ffae1a);color:#3a2300}
 .pt-line .hurry{color:#ff9c8a;font-weight:700}
 .deck.party[data-scr=new] .speaker{flex:0 1 60px;min-height:0}.deck.party[data-scr=new] .pt-main{flex:1 0 auto;gap:9px}.deck.party[data-scr=new] .bay{height:192px}.deck.party[data-scr=new] .cassette{top:6px}.deck.party[data-scr=new] .pt-link{padding:5px 10px}
+
+/* ===================== «Машина времени»: радио по годам ===================== */
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-cyr.woff2) format('woff2');unicode-range:U+0401,U+0410-044F,U+0451;font-display:swap}
+@font-face{font-family:'Caveat';font-weight:700;src:url(../assets/fonts/caveat-lat.woff2) format('woff2');unicode-range:U+0020-007E,U+00AB,U+00BB,U+2013,U+2014;font-display:swap}
+.lcd.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lcd.yr:not(.call):not(.ad) .lcd-digits{display:none}
+.lcd.yr:not(.call):not(.ad) .b-yr{display:flex;animation:ryBlink .65s steps(2,jump-none) 4}
+@keyframes ryBlink{from{opacity:1}to{opacity:.35}}
+.deck.year-on .bay,.deck.year-on .keys+.keys,.deck.year-on .foot{display:none}
+.deck.year-on .speaker{overflow:visible;background:none;box-shadow:none}
+.deck.year-on .speaker .grille{opacity:0}
+.ry{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column}
+.ry[hidden]{display:none}
+.ry .pt-face{padding-bottom:22px}
+.ry .pt-glass{position:relative}
+.ry-now{position:absolute;left:0;right:0;bottom:27px;height:46px;padding:0 8px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;line-height:1.15;color:#ffe7a8;text-align:center;text-shadow:0 0 9px rgba(255,190,70,.7);pointer-events:none}
+.ry-now b,.ry-now span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ry-now b{font-size:19px}.ry-now span{font-size:16px;color:#e3ca90}
+.ry .pt-lcd::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='130'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .08 0 0 0 9 -4.5'/%3E%3C/filter%3E%3Crect width='160' height='130' filter='url(%23n)'/%3E%3C/svg%3E");transition:opacity .25s}
+.ry.tune .pt-lcd::after{opacity:.4;animation:rySnow .32s steps(4) infinite}
+@keyframes rySnow{from{background-position:0 0}to{background-position:97px 61px}}
+.ry-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.ry-keys button{height:52px;padding:0 2px;border:0;border-radius:4px 4px 8px 8px;background:linear-gradient(#e2dfd8,#bdb9b1 60%,#a29e96);box-shadow:0 5px 0 #4f4c47,0 7px 9px rgba(0,0,0,.6);color:#3a3631;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.ry-keys button:active,.ry-keys button.on{transform:translateY(3px);box-shadow:0 2px 0 #4f4c47}
+.ry-keys button.on{background:linear-gradient(#ffe9a0,#ffbf3a);box-shadow:0 2px 0 #8a5a10,0 0 16px rgba(255,200,70,.55)}
+.ry-keys .tp{display:block;width:calc(100% - 4px);height:23px;line-height:23px;box-sizing:border-box;overflow:hidden;background:#f6efdd;border-radius:2px;font:700 18px/23px Caveat,cursive;color:#1f3f9e;white-space:nowrap;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.35);transform:rotate(-1.2deg)}
+.ry-keys button:nth-child(even) .tp{transform:rotate(1deg)}
+.ry-keys b{font-size:14px;line-height:1}.ry-keys b.big{font-size:21px}
+.ry-keys .add{font-size:25px;font-weight:700;line-height:.8}.ry-keys .add small{font-size:12px;font-weight:400;line-height:1}
+.ry-ch{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 8px;margin-bottom:20px}
+.pt-dlg .ry-ch button{height:38px;font-size:16px;box-shadow:0 3px 0 #7d786e}
+.ry-dlg .pt-in{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:#1f3f9e}
+@media (prefers-reduced-motion:reduce){.ry.tune .pt-lcd::after,.lcd.yr .b-yr{animation:none!important}}
