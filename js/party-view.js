@@ -18,6 +18,33 @@
     cards.forEach(function (c) { var s = m[c.y]; if (!s) { s = m[c.y] = { y: c.y, c: c.c, n: 0, g: 0 }; o.push(s); } s.n++; if (c.g) s.g = 1; });
     return o.sort(function (a, b) { return a.y - b.y; });
   }
+  /* тихий щелчок колеса на каждом годе. iPhone разрешает звук только после касания, поэтому готовим его при любом нажатии */
+  var ac = null, snap = null, lastTick = 0;
+  function unlock() {
+    try {
+      if (!ac) {
+        var A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A();
+        var n = Math.floor(ac.sampleRate * 0.006), d, i; snap = ac.createBuffer(1, n, ac.sampleRate); d = snap.getChannelData(0);
+        for (i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.11));
+      }
+      if (ac.state !== 'running') ac.resume();
+    } catch (e) {}
+  }
+  function tick() {
+    var t = performance.now(); if (!ac || ac.state !== 'running' || t - lastTick < 28) return; lastTick = t;
+    try { var b = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'bandpass'; f.frequency.value = 2600; g.gain.value = 0.35; b.buffer = snap; b.connect(f); f.connect(g); g.connect(ac.destination); b.start(); } catch (e) {}
+  }
+  /* сигнал новой песни: две короткие ноты и дрожь телефона */
+  function chime() {
+    if (navigator.vibrate) try { navigator.vibrate([90, 60, 90]); } catch (e) {}
+    if (!ac || ac.state !== 'running') return;
+    try {
+      [[660, 0], [880, 0.13]].forEach(function (n) {
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + n[1]; o.type = 'triangle'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.3);
+      });
+    } catch (e) {}
+  }
   var PX = 13;
   /* полоса шкалы целиком; окно двигает её под неподвижной стрелкой */
   function strip(range, cards, hot) {
@@ -53,23 +80,23 @@
       stacks(o.cards).forEach(function (c) { s += '<circle cx="' + (p + (c.y - a) * k) + '" cy="13" r="4" fill="' + (c.g ? '#ffd34d' : '#f3ecdc') + '"/>'; });
       ov.innerHTML = s + '<rect x="' + (p + (pos - a) * k - 1.5) + '" y="1" width="3" height="24" rx="1.500" fill="#ff4a36"/>';
     }
-    function put() { svg.style.transform = 'translateX(' + (width() / 2 - st.px(pos)).toFixed(2) + 'px)'; drawOver(); }
+    function put(user) { svg.style.transform = 'translateX(' + (width() / 2 - st.px(pos)).toFixed(2) + 'px)'; drawOver(); if (o.onpos) o.onpos(pos, user); }
     function light() {
       if (o.still || years.indexOf(year) >= 0 || !years.length) { gap.setAttribute('width', 0); return; }
       var lo = a - 14, hi = b + 14; years.forEach(function (c) { if (c < year && c > lo) lo = c; if (c > year && c < hi) hi = c; });
       gap.setAttribute('x', st.px(lo)); gap.setAttribute('width', st.px(hi) - st.px(lo));
     }
     function clamp(v) { return Math.max(a, Math.min(b, v)); }
-    function report(y) { if (y === year) return; year = y; el.setAttribute('aria-valuenow', y); light(); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} if (o.onyear) o.onyear(y); }
+    function report(y) { if (y === year) return; year = y; el.setAttribute('aria-valuenow', y); light(); tick(); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} if (o.onyear) o.onyear(y); }
     function glide(to, ms) {
       cancelAnimationFrame(anim); var from = pos, t0 = performance.now(); ms = ms || 160;
-      (function step(n) { var k = Math.min(1, (n - t0) / ms); pos = from + (to - from) * (1 - Math.pow(1 - k, 3)); put(); if (k < 1) anim = requestAnimationFrame(step); })(t0);
+      (function step(n) { var k = Math.min(1, (n - t0) / ms); pos = from + (to - from) * (1 - Math.pow(1 - k, 3)); put(true); if (k < 1) anim = requestAnimationFrame(step); })(t0);
     }
     function set(y, ms) { y = clamp(Math.round(y)); report(y); glide(y, ms); }
     if (!o.still) {
       var d = null;
       el.addEventListener('pointerdown', function (e) { cancelAnimationFrame(anim); d = { x: e.clientX, p: pos, k: el.getBoundingClientRect().width / width() || 1, moved: false }; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
-      el.addEventListener('pointermove', function (e) { if (!d) return; var dx = (e.clientX - d.x) / d.k; if (Math.abs(dx) > 4) d.moved = true; if (!d.moved) return; pos = clamp(d.p - dx / PX); put(); report(Math.round(pos)); });
+      el.addEventListener('pointermove', function (e) { if (!d) return; var dx = (e.clientX - d.x) / d.k; if (Math.abs(dx) > 4) d.moved = true; if (!d.moved) return; pos = clamp(d.p - dx / PX); put(true); report(Math.round(pos)); });
       var up = function (e) {
         if (!d) return; var q = d; d = null;
         if (q.moved) { glide(year); return; }
@@ -85,47 +112,108 @@
       }
     }
     el.setAttribute('aria-valuenow', year); light(); put();
-    return { get: function () { return year; }, set: set, move: function (n) { set(year + n); } };
+    if (window.ResizeObserver) new ResizeObserver(function () { if (el.clientWidth && el.clientWidth !== W) { W = 0; put(); } }).observe(el);
+    /* колесо ведёт шкалу напрямую: дробное положение, на краях — небольшой упор */
+    function roll(v) { cancelAnimationFrame(anim); pos = Math.max(a - 0.6, Math.min(b + 0.6, v)); put(true); report(clamp(Math.round(pos))); return pos; }
+    return { get: function () { return year; }, set: set, move: function (n) { set(year + n); }, roll: roll, pos: function () { return pos; }, range: [a, b] };
   }
-  /* ручка: один год — 15 градусов */
-  function knob(box, onstep) {
-    var t = ''; for (var i = 0; i < 360; i += 8) t += '<path d="M0 -86V-74" stroke="#77736c" stroke-width="5" transform="rotate(' + i + ')"/>';
-    box.innerHTML = '<svg class="pt-knob" viewBox="-95 -95 190 190" aria-hidden="true"><circle r="93" fill="#0d0c0b"/><g class="r">' + t + '<circle r="73" fill="#c2beb6"/><circle r="66" fill="#d6d2ca"/><circle r="50" fill="#bcb8b0"/><circle cx="26" cy="-34" r="9" fill="#5b5751"/></g></svg>';
-    var el = box.querySelector('svg'), g = box.querySelector('.r'), ang = 0, acc = 0, last = null;
-    function at(e) { var r = el.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; }
-    el.addEventListener('pointerdown', function (e) { last = at(e); acc = 0; try { el.setPointerCapture(e.pointerId); } catch (x) {} });
-    el.addEventListener('pointermove', function (e) {
-      if (last == null) return; var n = at(e), dd = n - last; if (dd > 180) dd -= 360; if (dd < -180) dd += 360; last = n; ang += dd; acc += dd;
-      g.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')');
-      var k = acc > 0 ? Math.floor(acc / 15) : Math.ceil(acc / 15); if (k) { acc -= k * 15; onstep(k); }
+  /* Колесо настройки, как у старых ресиверов: ребристое, лежит в прорези, крутится вбок, с разгоном.
+     Один год — 24 точки хода. Касание левой или правой половины — на один год. sc — шкала, которую оно ведёт. */
+  function wheel(box) {
+    var GO = 24, STEP = Math.PI / 46, calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.innerHTML = '<canvas class="pt-wheel" aria-hidden="true"></canvas>';
+    var cv = box.querySelector('canvas'), x = cv.getContext('2d'), W = 0, HH = 0, sc = null, p = 0, d = null, v = 0, raf = 0, last = 0;
+    function rr(a, b, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, r); else x.rect(a, b, w, h); }
+    function lin(x0, y0, x1, y1, st) { var g = x.createLinearGradient(x0, y0, x1, y1); st.forEach(function (q) { g.addColorStop(q[0], q[1]); }); return g; }
+    function size() {
+      var w = box.clientWidth, h = Math.min(box.clientHeight - 20, 268), k = Math.min(3, window.devicePixelRatio || 1) * 1.15; if (!w || !h) return;
+      W = w; HH = h; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cv.width = Math.round(w * k); cv.height = Math.round(h * k); x.setTransform(cv.width / w, 0, 0, cv.height / h, 0, 0); draw();
+    }
+    function draw() {
+      if (!W) return; x.clearRect(0, 0, W, HH);
+      var lab = HH > 128 ? 24 : 0, m = 11, a = m, b = m, w = W - 2 * m, h = HH - 2 * m - lab, R = w * 0.535, c = a + w / 2, rot = p * GO / R, rim = h * 0.15, k, t;
+      /* латунная рамка, как табличка HITSTAR RUS */
+      rr(a - 9, b - 9, w + 18, h + 18, 13); x.fillStyle = lin(0, b - 9, W, b + h, [[0, '#e7c77e'], [0.3, '#a67d33'], [0.48, '#f0d793'], [0.66, '#9c7430'], [1, '#d9b868']]); x.fill();
+      rr(a - 5, b - 5, w + 10, h + 10, 10); x.fillStyle = '#080605'; x.fill();
+      x.save(); rr(a, b, w, h, 7); x.clip();
+      x.fillStyle = lin(a, 0, a + w, 0, [[0, '#0a0a0b'], [0.08, '#2b2a2b'], [0.22, '#7b7976'], [0.36, '#d2cec7'], [0.43, '#fffdf8'], [0.5, '#cbc6bd'], [0.64, '#8d8983'], [0.78, '#aeaaa3'], [0.9, '#3a3836'], [1, '#0a0a0b']]); x.fillRect(a, b, w, h);
+      for (k = Math.ceil((-Math.PI / 2 - rot) / STEP); (t = k * STEP + rot) < Math.PI / 2; k++) {
+        var X = c + R * Math.sin(t), cs = Math.cos(t), q = R * STEP * cs, red = ((k % 23) + 23) % 23 === 0; if (q < 0.7) continue;
+        x.fillStyle = 'rgba(0,0,0,.8)'; x.fillRect(X, b + rim, q * 0.42, h - 2 * rim);
+        x.fillStyle = 'rgba(255,255,255,' + (0.55 * cs).toFixed(2) + ')'; x.fillRect(X + q * 0.42, b + rim, Math.max(0.6, q * 0.12), h - 2 * rim);
+        if (red) { x.fillStyle = lin(0, b + rim, 0, b + h - rim, [[0, '#ff6a50'], [0.5, '#ff4a36'], [1, '#b32718']]); x.fillRect(X + q * 0.42, b + rim, q * 0.58, h - 2 * rim); }
+      }
+      /* полированные ободья: сверху — тёплый отсвет шкалы */
+      x.fillStyle = lin(0, b, 0, b + rim, [[0, 'rgba(0,0,0,.65)'], [0.45, 'rgba(255,190,90,.4)'], [0.8, 'rgba(255,240,210,.35)'], [1, 'rgba(0,0,0,.75)']]); x.fillRect(a, b, w, rim);
+      x.fillStyle = lin(0, b + h - rim, 0, b + h, [[0, 'rgba(0,0,0,.7)'], [0.2, 'rgba(255,255,255,.4)'], [0.55, 'rgba(255,255,255,.08)'], [1, 'rgba(0,0,0,.75)']]); x.fillRect(a, b + h - rim, w, rim);
+      /* тень прорези и свет лампы на середине */
+      x.fillStyle = lin(0, b, 0, b + h * 0.26, [[0, 'rgba(0,0,0,.7)'], [1, 'rgba(0,0,0,0)']]); x.fillRect(a, b, w, h * 0.26);
+      x.fillStyle = lin(0, b + h * 0.8, 0, b + h, [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,.6)']]); x.fillRect(a, b + h * 0.8, w, h * 0.2);
+      var g = x.createRadialGradient(c - w * 0.07, b, 4, c - w * 0.07, b, w * 0.42); g.addColorStop(0, 'rgba(255,196,96,.3)'); g.addColorStop(1, 'rgba(255,196,96,0)'); x.fillStyle = g; x.fillRect(a, b, w, h);
+      x.restore();
+      if (lab) {
+        x.font = "700 16px 'PT Sans Narrow',sans-serif"; x.textBaseline = 'middle'; x.fillStyle = '#d2b06a'; var y = HH - 9;
+        x.textAlign = 'left'; x.fillText('‹  раньше', 6, y); x.textAlign = 'right'; x.fillText('позже  ›', W - 6, y);
+      }
+    }
+    function loop(n) {
+      raf = 0; var dt = Math.min(40, n - last || 16); last = n; if (d) return;
+      if (Math.abs(v) > 0.0045) { var was = p; sc.roll(p + v * dt); v *= Math.exp(-dt / 260); if (p === was) v = 0; if (p < sc.range[0] || p > sc.range[1]) v *= 0.5; raf = requestAnimationFrame(loop); }
+      else { v = 0; sc.set(sc.pos(), 180); }   /* доводка до целого года */
+    }
+    function at(e) { var r = cv.getBoundingClientRect(); return (e.clientX - r.left) * W / (r.width || 1); }
+    cv.addEventListener('pointerdown', function (e) { cancelAnimationFrame(raf); raf = 0; v = 0; var a = at(e); d = { x0: a, x: a, m: 0, h: [], p: sc.pos() }; try { cv.setPointerCapture(e.pointerId); } catch (z) {} });
+    cv.addEventListener('pointermove', function (e) {
+      if (!d) return; var a = at(e); d.m = Math.max(d.m, Math.abs(a - d.x0)); if (d.m < 4) return; d.p += (a - d.x) / GO; d.x = a; d.p = Math.max(sc.range[0] - 0.6, Math.min(sc.range[1] + 0.6, d.p));
+      sc.roll(d.p); d.h.push([e.timeStamp, d.p]); while (d.h.length > 2 && e.timeStamp - d.h[0][0] > 90) d.h.shift();
     });
-    ['pointerup', 'pointercancel'].forEach(function (x) { el.addEventListener(x, function () { last = null; }); });
-    return { turn: function (n) { ang += n * 15; g.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')'); } };
+    function up(e) {
+      if (!d) return; var q = d, h = q.h; d = null;
+      if (q.m < 7) { if (e.type === 'pointerup') sc.move(q.x0 > W / 2 ? 1 : -1); else sc.set(sc.get()); return; }
+      if (!calm && h.length > 1 && e.timeStamp - h[h.length - 1][0] < 70) { var t = h[h.length - 1][0] - h[0][0]; if (t > 0) v = Math.max(-0.075, Math.min(0.075, (h[h.length - 1][1] - h[0][1]) / t)); }
+      last = performance.now(); raf = requestAnimationFrame(loop);
+    }
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    if (window.ResizeObserver) new ResizeObserver(size).observe(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    return { bind: function (s) { sc = s; p = s.pos(); size(); }, turn: function (n) { p = n; draw(); } };
   }
-  /* клавиша с повтором при удержании */
-  function hold(b, fn) {
-    var t = null, n = 0; function stop() { clearTimeout(t); t = null; }
-    b.addEventListener('pointerdown', function (e) { if (e.button) return; e.preventDefault(); n = 0; fn(); (function rep() { t = setTimeout(function () { n++; fn(); rep(); }, n ? 80 : 420); })(); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (x) { b.addEventListener(x, stop); });
-    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
-  }
-  /* экран ответа целиком. o = { name, pts, target, range, cards, year, onanswer(y), onback } */
+  function clock(ms) { var t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function bar(o) { return '<div class="pt-bar">' + cells(o.pts, o.target) + '</div>'; }
+  /* Экран ответа — один прибор: окошко, шкала и колесо на общей панели.
+     o = { name, n, seen, hit, pts, target, range, cards, year, onanswer(y), onback }
+     Кнопка «Ответить» включается только после поворота колеса: изменить ответ потом нельзя. */
   function dial(box, o) {
-    var years = o.cards.map(function (c) { return c.y; });
-    box.innerHTML = '<div class="pt-head">' + (o.onback ? '<button type="button" class="pt-back" aria-label="Назад">‹</button>' : '') + '<b class="nm">' + esc(o.name) + '</b><span class="cnt">' + o.pts + ' из ' + o.target + '</span></div>' +
-      '<h1 class="pt-h c">Какой это год?</h1><div class="pt-lcd big"><small>Твой ответ</small><span class="y"></span></div><div class="pt-sc"></div><div class="pt-place"></div><div class="pt-kn"></div>' +
-      '<div class="pt-hint">Точно в год: золотая карта, она считается за две</div>' +
-      '<div class="pt-keys d"><button type="button" class="pt-key m" aria-label="На год раньше">−1</button><button type="button" class="pt-key y go">Ответить</button><button type="button" class="pt-key p" aria-label="На год позже">+1</button></div>';
-    var y = box.querySelector('.y'), pl = box.querySelector('.pt-place');
-    function show(v) { y.textContent = v; pl.textContent = C.place(years, v); }
-    var kn, sc = scale(box.querySelector('.pt-sc'), { range: o.range, cards: o.cards, year: o.year, onyear: show });
-    kn = knob(box.querySelector('.pt-kn'), function (n) { sc.move(n); });
-    hold(box.querySelector('.m'), function () { sc.move(-1); kn.turn(-1); }); hold(box.querySelector('.p'), function () { sc.move(1); kn.turn(1); });
-    box.querySelector('.go').addEventListener('click', function () { o.onanswer(sc.get()); });
-    if (o.onback) box.querySelector('.pt-back').addEventListener('click', o.onback);
-    show(o.year);
-    return sc;
+    if (!dial.ready) { dial.ready = true; ['pointerdown', 'touchend', 'click'].forEach(function (t) { document.addEventListener(t, unlock, { capture: true, passive: true }); }); }
+    var years = o.cards.map(function (c) { return c.y; }), touched = false, locked = false, sl = null, wh, sc, left = null, right = 'Угадано ' + (o.hit || 0) + ' из ' + (o.seen || 0);
+    box.innerHTML = '<div class="pt-head">' + (o.onback ? '<button type="button" class="pt-back" aria-label="Назад">‹</button>' : '') + '<b class="nm">' + esc(o.name) + '</b><span class="cnt">' + o.pts + ' из ' + o.target + ' карт</span></div>' + bar(o) +
+      '<div class="pt-face"><i class="sc a"></i><i class="sc b"></i><i class="sc c1"></i><i class="sc d"></i><div class="pt-glass"><div class="pt-lcd big"><div class="lt"><span class="l"></span><span class="r"></span></div><b class="y"></b><i class="tm" hidden></i></div><div class="pt-sc"></div></div><div class="pt-kn"></div></div>' +
+      '<div class="pt-foot"><div class="pt-keys"><button type="button" class="pt-key y go" disabled>Поверни колесо</button></div></div>';
+    function q(x) { return box.querySelector(x); }
+    var y = q('.pt-lcd .y'), go = q('.go'), face = q('.pt-face'), foot = q('.pt-foot'), L = q('.lt .l'), R = q('.lt .r'), tm = q('.tm');
+    function head() { L.textContent = 'Песня ' + o.n + (left != null && !locked ? ' · ' + clock(left) : ''); R.textContent = right; }
+    function show(v) { y.textContent = v; if (touched && !locked) go.textContent = 'Ответить: ' + v; if (sl) sl.setAttribute('aria-valuetext', v + '. ' + C.place(years, v)); }
+    wh = wheel(q('.pt-kn'));
+    sc = scale(q('.pt-sc'), { range: o.range, cards: o.cards, year: o.year, onyear: show, onpos: function (p, user) { wh.turn(p); if (user && !touched && !locked) { touched = true; go.disabled = false; show(sc.get()); } } });
+    wh.bind(sc); sl = q('.pt-scale');
+    go.addEventListener('click', function () { if (touched && !locked) o.onanswer(sc.get()); });
+    if (o.onback) q('.pt-back').addEventListener('click', o.onback);
+    show(o.year); head();
+    return {
+      get: function () { return sc.get(); },
+      /* ответ отправлен: колесо гаснет, окошко загорается, внизу видно, кто ещё думает */
+      lock: function (v, players) {
+        if (!locked) { locked = true; if (sc.get() !== v) sc.set(v); y.textContent = v; face.classList.add('lock'); sl.tabIndex = -1; tm.hidden = true; }
+        var wait = players.filter(function (p) { return p.on && !p.done && !p.me; }), list = players.length <= 6 ? players : wait.concat(players.filter(function (p) { return wait.indexOf(p) < 0; })).slice(0, 6);
+        L.textContent = 'Ответ принят'; R.textContent = wait.length ? 'Думают ещё: ' + wait.length : 'Ответили все';
+        foot.innerHTML = '<div class="pt-who">' + list.map(function (p) { return '<div class="' + (p.done || p.me ? 'on' : '') + '"><i></i><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div>';
+      },
+      time: function (ms, all) { if (locked) return; left = ms; tm.hidden = ms == null; if (ms != null) { tm.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ms / all)).toFixed(3) + ')'; face.classList.toggle('hurry', ms < 6000); } head(); },
+      flash: function () { face.classList.add('fresh'); setTimeout(function () { face.classList.remove('fresh'); }, 1300); }
+    };
   }
+  /* итоги в конце игры */
+  function awards(a) { return !a || !a.length ? '' : '<div class="pt-aw">' + a.map(function (x) { return '<div><span>' + esc(x.t) + '</span><b>' + esc(x.w) + '</b><em>' + esc(x.v) + '</em></div>'; }).join('') + '</div>'; }
   function cells(pts, target, add, gold) {
     var s = ''; pts = Math.min(pts, target);
     for (var i = 0; i < target; i++) s += '<i class="' + (i < pts ? (add && i >= pts - add ? (gold ? 'g' : 'n') : 'f') : '') + '"></i>';
@@ -140,5 +228,7 @@
   }
   var RES = { gold: 'золотая', card: 'карта', miss: 'мимо', none: 'нет ответа' };
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
-  window.HSView = { esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, RES: RES, middle: middle, stacks: stacks };
+  /* первое касание страницы уже готовит звук */
+  document.addEventListener('click', unlock, { once: true, passive: true });
+  window.HSView = { esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();

@@ -9,9 +9,10 @@
   try { if (/[?&]novoe=1/.test(location.search)) localStorage.setItem('hs-novoe', '1'); see = OPEN || localStorage.getItem('hs-novoe') === '1'; } catch (e) {}
   if (!see) { if (window.HSAsk && window.HSIntro) HSIntro(false); return; }
   var deck = document.getElementById('deck'), panel = deck.querySelector('.panel'), bay = deck.querySelector('.bay'), keys = deck.querySelector('.keys'), menu = document.getElementById('pdfMenu');
-  var STORE = 'hs-party', TKEY = 'hs-party-target', ME = 'host', KEEP_MS = 6 * 3600 * 1000;
-  var P = null, by = {}, scr = null, conn = null, target = 10, dialBox = null, lost = null, sendT = null, shown = '', lastYear = null, qrLib = null, failed = false;
+  var STORE = 'hs-party', TKEY = 'hs-party-target', CKEY = 'hs-party-timer', ME = 'host', KEEP_MS = 6 * 3600 * 1000;
+  var P = null, by = {}, scr = null, conn = null, target = 10, timer = 0, dialBox = null, mine = null, lost = null, sendT = null, shown = '', lastYear = null, qrLib = null, failed = false;
   try { target = +localStorage.getItem(TKEY) || 10; } catch (e) {} if (C.TARGETS.indexOf(target) < 0) target = 10;
+  try { timer = +localStorage.getItem(CKEY) || 0; } catch (e) {} if (C.TIMERS.indexOf(timer) < 0) timer = 0;
   var SONGS_HINT = { 5: '3–4', 10: '8–12', 15: '13–22', 20: '18–35' };
 
   /* ---------- разметка ---------- */
@@ -40,7 +41,7 @@
   }
   function shut(btn) { if (box && (!btn || box.contains(btn))) { box.remove(); box = null; } }
   function rules() {
-    dialog('<h2>Правила</h2><ol><li>У каждого на шкале есть одна карта с годом.</li><li>Играет песня. Поставь на своём телефоне год, когда она вышла.</li><li>Попал между теми же своими картами, что и песня: карта твоя.</li><li>Угадал точно в год: карта золотая, она считается за две.</li><li>Ошибка на один год прощается.</li><li>Кто первым соберёт нужное число карт, тот победил.</li></ol><div class="bt"><button type="button" data-a="no">Понятно</button></div>');
+    dialog('<h2>Правила</h2><ol><li>У каждого на шкале есть одна карта с годом.</li><li>Играет песня. Поставь на своём телефоне год, когда она вышла.</li><li>Попал между теми же своими картами, что и песня: карта твоя.</li><li>Угадал точно в год: карта золотая, она считается за две.</li><li>Ошибка на один год прощается.</li><li>Изменить отправленный ответ нельзя.</li><li>Кто первым соберёт нужное число карт, тот победил.</li></ol><div class="bt"><button type="button" data-a="no">Понятно</button></div>');
   }
   function url() { return new URL('igra/?' + P.room, location.href.split(/[?#]/)[0]).href; }
   function qrSvg(size) {
@@ -91,19 +92,19 @@
   }
   function useDeck(d) { by = {}; H.songsOf(d).forEach(function (s) { by[s.code] = s; }); }
   function songs() { return Object.keys(by).map(function (k) { return by[k]; }); }
-  function fresh(d) { return C.create({ deck: d.id, deckName: d.name, look: d.look, target: target, songs: songs() }); }
+  function fresh(d) { return C.create({ deck: d.id, deckName: d.name, look: d.look, target: target, timer: timer, songs: songs() }); }
 
   function createGame() {
     var d = HSDeckMenu.current(); if (!d) return; useDeck(d); if (!songs().length) return;
     var old = P, g = fresh(d);
-    if (old) { g.players = old.g.players.map(function (p) { return { id: p.id, name: p.name, on: p.on, cards: [], ans: null, res: null }; }); old.g = g; }
+    if (old) { g.players = old.g.players.map(function (p) { return { id: p.id, name: p.name, on: p.on, cards: [], ans: null, res: null, seen: 0, hit: 0 }; }); old.g = g; }
     else P = { g: g, key: N.id(24), room: null };
     scr = 'lobby'; if (!conn) connect(); changed();
     if (window.hsCount && !old) hsCount('igra-telefony', 'Создана игра на телефонах');
   }
   function resume(s) {
     H.enter(); deck.classList.add('party'); loadQr(); go.hidden = false; main.hidden = false; H.awake(true); H.party.fail = fail; H.party.change = tick;
-    P = s; target = s.g.target;
+    P = s; target = s.g.target; timer = s.g.timer || 0;
     var d = HSDeckMenu.list().filter(function (x) { return x.id === s.g.deck; })[0]; if (!d) { leave(); return; }
     HSDeckMenu.choose(d, true); useDeck(d);
     var g = P.g, lostSong = g.players.some(function (p) { return p.cards.some(function (c) { return !by[c.c]; }); }) || (g.cur && !by[g.cur]);
@@ -139,7 +140,7 @@
         }
         if (m.t === 'off') { p = C.find(g, m.id); if (p) { p.on = false; changed(); } return; }
         if (m.t === 'msg' && m.d) {
-          if (m.d.a === 'answer') C.answer(g, m.id, m.d.y, m.d.n); else if (m.d.a === 'undo' && m.d.n === g.n) C.unanswer(g, m.id); else return;
+          if (m.d.a === 'answer') C.answer(g, m.id, m.d.y, m.d.r); else return;
           changed();
         }
       }
@@ -160,14 +161,14 @@
   }
   function showAnswer() {
     var w = C.waiting(P.g);
-    if (w.length) { dialog('<h2>Показать ответ?</h2><p>Ещё думают: ' + esc(w.map(function (p) { return p.name; }).join(', ')) + '.</p><div class="bt"><button type="button" data-a="no">Подождать</button><button type="button" class="w" data-a="yes">Показать</button></div>', { yes: open }); return; }
+    if (w.length && !(P.g.end && Date.now() > P.g.end + 2000)) { dialog('<h2>Показать ответ?</h2><p>Ещё думают: ' + esc(w.map(function (p) { return p.name; }).join(', ')) + '.</p><div class="bt"><button type="button" data-a="no">Подождать</button><button type="button" class="w" data-a="yes">Показать</button></div>', { yes: open }); return; }
     open();
   }
   function open() { if (P.g.phase !== 'song') return; C.reveal(P.g, by); closeDial(); H.reveal(true); H.sfx('stop'); scr = 'answer'; changed(); }
   function fail() { failed = true; if (scr === 'song') trouble(); }
   function trouble() {
     dialog('<h2>' + (failed ? 'Песня не играет' : 'Песня не играет?') + '</h2><p>Можно включить другую запись или взять другую песню.</p><div class="bt v">' + (H.hasAlt() ? '<button type="button" data-a="alt">Другая запись</button>' : '') + '<button type="button" data-a="skip">Другая песня</button><button type="button" class="w" data-a="no">Назад</button></div>',
-      { alt: function () { failed = false; H.alt(); }, skip: function () { C.skip(P.g); playNow(); return false; } });
+      { alt: function () { failed = false; H.state.progress = false; P.g.end = null; H.alt(); changed(); }, skip: function () { C.skip(P.g); playNow(); return false; } });
   }
   function playerDialog(id) {
     var p = C.find(P.g, id); if (!p) return;
@@ -179,12 +180,22 @@
       { yes: function () { var n = C.cleanName(box.querySelector('input').value); if (!n) { box.querySelector('input').focus(); return false; } try { localStorage.setItem('hs-party-me', n); } catch (e) {} C.join(P.g, ME, n); changed(); } });
     box.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Enter') box.querySelector('[data-a=yes]').click(); });
   }
+  function myYear(g) { return lastYear == null ? V.middle(g.range) : Math.max(g.range[0], Math.min(g.range[1], lastYear)); }
   function openDial() {
-    var g = P.g, p = C.find(g, ME); closeDial(); var y = p.ans != null ? p.ans : lastYear == null ? V.middle(g.range) : Math.max(g.range[0], Math.min(g.range[1], lastYear));
+    var g = P.g, p = C.find(g, ME); closeDial(); var y = myYear(g);
     dialBox = add('<div class="pt-mine"></div>', 'beforeend', panel);
-    V.dial(dialBox, { name: p.name, pts: C.points(p), target: g.target, range: g.range, cards: C.tape(p, by), year: y, onback: closeDial, onanswer: function (v) { lastYear = v; C.answer(g, ME, v, g.n); closeDial(); changed(); } });
+    mine = V.dial(dialBox, { name: p.name, n: g.n, seen: p.seen, hit: p.hit, pts: C.points(p), target: g.target, range: g.range, cards: C.tape(p, by), year: y, onback: closeDial, onanswer: function (v) { lastYear = v; C.answer(g, ME, v, g.r); closeDial(); changed(); } });
   }
-  function closeDial() { if (dialBox) { dialBox.remove(); dialBox = null; } }
+  function closeDial() { if (dialBox) { dialBox.remove(); dialBox = null; mine = null; } }
+
+  /* таймер идёт с того момента, как песня зазвучала (реклама не считается) */
+  setInterval(function () {
+    if (scr !== 'song' || !P || !P.g.timer) return; var g = P.g, now = Date.now(), h;
+    if (!g.end) { if (H.state.playing && H.state.progress) { g.end = now + g.timer * 1000; changed(); } return; }
+    if (mine) mine.time(g.end - now, g.timer * 1000);
+    h = C.find(g, ME); if (now >= g.end && h && h.ans == null) { C.answer(g, ME, mine ? mine.get() : myYear(g), g.r); closeDial(); changed(); return; }
+    line();
+  }, 250);
 
   /* ---------- экраны ---------- */
   function put(k, html) { if (shown === k) return false; shown = k; main.innerHTML = html; return true; }
@@ -196,11 +207,13 @@
     if (!scr) return; var g = P && P.g; deck.dataset.scr = scr; deck.classList.toggle('pt-nobay', scr === 'lobby' || scr === 'win'); menuSync();
     if (scr === 'new') {
       var ds = HSDeckMenu.list(), d = HSDeckMenu.current(), i = Math.max(0, ds.indexOf(d));
-      put('new' + (d ? d.id : '') + target, '<div class="pt-pick"><button type="button" class="pt-back" data-d="-1" aria-label="Предыдущая колода">‹</button><div><b>' + esc(d ? d.name : '') + '</b><span>' + esc(d ? d.info : '') + '</span></div><button type="button" class="pt-back" data-d="1" aria-label="Следующая колода">›</button></div>' +
+      put('new' + (d ? d.id : '') + target + '-' + timer, '<div class="pt-pick"><button type="button" class="pt-back" data-d="-1" aria-label="Предыдущая колода">‹</button><div><b>' + esc(d ? d.name : '') + '</b><span>' + esc(d ? d.info : '') + '</span></div><button type="button" class="pt-back" data-d="1" aria-label="Следующая колода">›</button></div>' +
         '<h1 class="pt-h" style="font-size:24px;margin-top:6px">Сколько карт для победы?</h1><div class="pt-keys t" role="radiogroup" aria-label="Карт для победы">' + C.TARGETS.map(function (t) { return '<button type="button" role="radio" aria-checked="' + (t === target) + '" class="pt-key' + (t === target ? ' on' : '') + '" data-t="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
-        '<div class="pt-hint">Обычно это ' + SONGS_HINT[target] + (target === 5 ? ' песни' : ' песен') + '</div>' + (P ? '' : '<a class="pt-link" href="igra/">У меня есть код игры</a>'));
+        '<div class="pt-hint">Обычно это ' + SONGS_HINT[target] + (target === 5 ? ' песни' : ' песен') + '</div>' +
+        '<div class="pt-seg"><span>Время на ответ</span><div role="radiogroup" aria-label="Время на ответ">' + C.TIMERS.map(function (t) { return '<button type="button" role="radio" aria-checked="' + (t === timer) + '" class="' + (t === timer ? 'on' : '') + '" data-c="' + t + '">' + (t ? t + ' с' : 'любое') + '</button>'; }).join('') + '</div></div>' + (P ? '' : '<a class="pt-link" href="igra/">У меня есть код игры</a>'));
       [].forEach.call(main.querySelectorAll('[data-d]'), function (b) { b.onclick = function () { HSDeckMenu.choose(ds[(i + +b.dataset.d + ds.length) % ds.length]); render(); }; });
       [].forEach.call(main.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { target = +b.dataset.t; try { localStorage.setItem(TKEY, target); } catch (e) {} render(); }; });
+      [].forEach.call(main.querySelectorAll('[data-c]'), function (b) { b.onclick = function () { timer = +b.dataset.c; try { localStorage.setItem(CKEY, timer); } catch (e) {} render(); }; });
       key(alt, ''); key(go, P ? 'К игрокам' : 'Создать игру');
       return;
     }
@@ -214,9 +227,8 @@
     }
     if (scr === 'song') {
       var left = C.waiting(g), h = C.find(g, ME);
-      put('song' + g.n + (g.players.length > 8), '<div class="pt-line"><h1 class="pt-h">Какой это год?</h1><span></span></div><div class="pt-lamps' + (g.players.length > 8 ? ' many' : '') + '"></div><button type="button" class="pt-link">Песня не играет?</button>');
-      var got = g.players.filter(function (p) { return p.ans != null; }).length;
-      q('.pt-line span').textContent = left.length ? 'ответили ' + got + ' из ' + (got + left.length) : 'ответили все'; q('.pt-lamps').innerHTML = lamps(true); q('.pt-link').onclick = function () { trouble(); }; tapPlayers();
+      put('song' + g.r + (g.players.length > 8), '<div class="pt-line"><h1 class="pt-h">Какой это год?</h1><span></span></div><div class="pt-lamps' + (g.players.length > 8 ? ' many' : '') + '"></div><button type="button" class="pt-link">Песня не играет?</button>');
+line(); q('.pt-lamps').innerHTML = lamps(true); q('.pt-link').onclick = function () { trouble(); }; tapPlayers();
       key(alt, ''); var my = h && h.ans == null; key(go, my ? 'Мой ответ' : 'Показать ответ', false, !my && !left.length); tick();
       return;
     }
@@ -228,10 +240,15 @@
     }
     if (scr === 'win') {
       var win = g.players.filter(function (p) { return g.winners.indexOf(p.id) >= 0; });
-      put('win' + g.n + g.players.length, '<div class="pt-sub">Сыграно песен: ' + g.n + '</div><h1 class="pt-big gold">' + esc((win.length > 1 ? 'Побеждают ' : 'Побеждает ') + win.map(function (p) { return p.name; }).join(' и ') + '!') + '</h1>' + (win.length === 1 ? V.wall(C.tape(win[0], by)) : '') +
+      put('win' + g.n + g.players.length, '<div class="pt-sub">Сыграно песен: ' + g.n + '</div><h1 class="pt-big gold">' + esc((win.length > 1 ? 'Побеждают ' : 'Побеждает ') + win.map(function (p) { return p.name; }).join(' и ') + '!') + '</h1>' + (win.length === 1 ? V.wall(C.tape(win[0], by)) : '') + V.awards(C.awards(g)) +
         '<div class="pt-board">' + C.board(g).map(function (p, i) { var n = C.points(p); return '<div class="pt-b' + (g.winners.indexOf(p.id) >= 0 ? ' w' : '') + '"><span>' + (i + 1) + '</span><em>' + esc(p.name) + '</em>' + V.cells(n, g.target) + '<span class="p">' + n + '</span></div>'; }).join('') + '</div>');
       key(alt, 'Другая колода'); key(go, 'Ещё раз');
     }
+  }
+  function line() {
+    var e = q('.pt-line span'), g = P.g; if (scr !== 'song' || !e) return;
+    var left = C.waiting(g).length, got = g.players.filter(function (p) { return p.ans != null; }).length, ms = g.end ? g.end - Date.now() : null;
+    e.textContent = (left ? 'ответили ' + got + ' из ' + (got + left) : 'ответили все') + (ms != null && left ? ' · ' + V.clock(ms) : ''); e.classList.toggle('hurry', !!left && ms != null && ms < 6000);
   }
   function lamps(song) {
     var g = P.g, bars = song && g.players.length <= 8;

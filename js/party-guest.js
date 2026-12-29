@@ -3,7 +3,7 @@
   'use strict';
   var C = window.HSParty, V = window.HSView, N = window.HSNet, esc = V.esc;
   var app = document.getElementById('app'), bar = document.getElementById('net'), stage = document.getElementById('stage');
-  var KEY = 'hs-guest', MIN_H = 640, me = {}, conn = null, view = null, shown = '', hostOn = true, noroom = 0, lastYear = null, dial = null, sent = null, editing = 0, wake = null;
+  var KEY = 'hs-guest', MIN_H = 730, me = {}, conn = null, view = null, shown = '', hostOn = true, noroom = 0, lastYear = null, dial = null, sent = null, end = null, wake = null;
   try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   if (!me.id) me.id = N.id();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
@@ -80,15 +80,26 @@
 
   function got(v) {
     if (v.phase === 'full') { ended('Мест нет', 'В этой игре уже ' + C.MAX_PLAYERS + ' игроков.', 'Ввести код'); return; }
-    if (!view || view.n !== v.n || view.phase !== v.phase) sent = null;
+    if (!view || view.r !== v.r || view.phase !== v.phase) sent = null;
     view = v; if (v.me && v.me.name) me.now = v.me.name;
+    /* связь пропала в момент ответа: ведущий его не получил — отправляем ещё раз */
+    if (v.phase === 'song' && sent != null && v.me.ans == null) conn.send({ t: 'msg', d: { a: 'answer', y: sent, r: v.r } });
     render();
   }
   function lamps(ps, done) {
     return ps.map(function (p) { return '<div class="pt-lamp' + ((done ? p.done : p.on) ? ' on' : '') + (p.on ? '' : ' off') + '"><span><i class="l"></i><em>' + esc(p.name) + '</em></span></div>'; }).join('');
   }
-  function answer(y) { editing = 0; lastYear = y; sent = y; conn.send({ t: 'msg', d: { a: 'answer', y: y, n: view.n } }); render(); }
-  function headline() { return '<div class="pt-head"><b class="nm">' + esc(view.me.name) + '</b><span class="cnt">' + view.me.pts + ' из ' + view.target + '</span></div>'; }
+  function answer(y) { if (sent != null) return; lastYear = y; sent = y; conn.send({ t: 'msg', d: { a: 'answer', y: y, r: view.r } }); render(); }
+  function firstYear(v) { return lastYear == null ? V.middle(v.range) : Math.max(v.range[0], Math.min(v.range[1], lastYear)); }
+  /* таймер ведущего: время вышло — засчитываем год, который стоит на колесе */
+  function clockTick() {
+    if (!dial || !view || view.phase !== 'song' || view.me.ans != null || sent != null) return;
+    if (end == null) { dial.time(null); return; }
+    var ms = end - performance.now(); dial.time(ms, view.timer * 1000);
+    if (ms <= 0 && view.timer) answer(dial.get());
+  }
+  setInterval(clockTick, 250);
+  function headline() { return '<div class="pt-head"><b class="nm">' + esc(view.me.name) + '</b><span class="cnt">' + Math.min(view.me.pts, view.target) + ' из ' + view.target + ' карт</span></div>' + V.bar({ pts: view.me.pts, target: view.target }); }
 
   function render() {
     var v = view, m = v.me;
@@ -98,20 +109,14 @@
       $('.pt-sub').textContent = 'Колода «' + v.deck + '», победа на ' + v.target + ' картах'; $('.pt-lamps').innerHTML = lamps(v.players, false); return;
     }
     if (v.phase === 'song') {
-      var a = editing === v.n ? null : m.ans != null ? m.ans : sent;
-      if (a == null) {
-        if (shown !== 'dial' + v.n) {
-          put('dial' + v.n, '');
-          var y0 = lastYear == null ? V.middle(v.range) : Math.max(v.range[0], Math.min(v.range[1], lastYear));
-          dial = V.dial(app, { name: m.name, pts: m.pts, target: v.target, range: v.range, cards: m.cards, year: y0, onanswer: answer });
-        }
-        return;
+      var a = m.ans != null ? m.ans : sent;
+      if (shown !== 'dial' + v.r) {
+        var was = shown; put('dial' + v.r, '');
+        dial = V.dial(app, { name: m.name, n: v.n, seen: m.seen, hit: m.hit, pts: m.pts, target: v.target, range: v.range, cards: m.cards, year: a != null ? a : firstYear(v), onanswer: answer });
+        if (a == null && /^(lobby|ans|win)/.test(was)) { dial.flash(); V.chime(); }   /* новая песня */
       }
-      if (put('sent' + v.n + '-' + a, headline() + '<div class="sp"></div><h1 class="pt-h c">Ответ принят</h1><div class="pt-lcd big"><small>Твой ответ</small><span>' + a + '</span></div><div class="pt-lamps"></div><p class="pt-sub"></p><div class="sp"></div><div class="pt-keys"><button type="button" class="pt-key">Изменить ответ</button></div>'))
-        $('button').addEventListener('click', function () { lastYear = a; sent = null; editing = v.n; conn.send({ t: 'msg', d: { a: 'undo', n: view.n } }); render(); });
-      $('.pt-lamps').innerHTML = lamps(v.players, true);
-      var left = v.players.filter(function (p) { return p.on && !p.done && !(p.me && a != null); }).length;
-      $('.pt-sub').textContent = left ? 'Думают ещё: ' + left : 'Ответили все. Ждём ответ!';
+      end = v.left == null ? null : performance.now() + v.left;
+      if (a != null) dial.lock(a, v.players); else clockTick();
       return;
     }
     if (v.phase === 'answer') {
@@ -125,7 +130,7 @@
     }
     if (v.phase === 'win') {
       var w = v.players.filter(function (p) { return p.win; }).map(function (p) { return p.name; });
-      put('win' + v.n, headline() + '<h1 class="pt-big gold">' + (m.win ? 'Победа!' : esc((w.length > 1 ? 'Побеждают ' : 'Побеждает ') + w.join(' и ') + '!')) + '</h1><p class="pt-sub">Твои карты</p>' + V.wall(m.cards) + '<div class="pt-board">' + board(v.players, v.target) + '</div><div class="sp"></div><p class="pt-sub">Ведущий может начать ещё одну игру</p>');
+      put('win' + v.n, headline() + '<h1 class="pt-big gold">' + (m.win ? 'Победа!' : esc((w.length > 1 ? 'Побеждают ' : 'Побеждает ') + w.join(' и ') + '!')) + '</h1><p class="pt-sub">Твои карты</p>' + V.wall(m.cards) + V.awards(v.awards) + '<div class="pt-board">' + board(v.players, v.target) + '</div><div class="sp"></div><p class="pt-sub">Ведущий может начать ещё одну игру</p>');
     }
   }
   function board(ps, target) { return ps.map(function (p, i) { return '<div class="pt-b' + (p.win ? ' w' : '') + '"><span>' + (i + 1) + '</span><em>' + esc(p.name) + '</em>' + V.cells(p.pts, target) + '<span class="p">' + p.pts + '</span></div>'; }).join(''); }
