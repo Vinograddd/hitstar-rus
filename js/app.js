@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612300015';
+  var BUILD = '202612300030';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -103,12 +103,15 @@
     if (party.change) party.change();
     els.play.classList.toggle('down', state.playing);
     els.play.setAttribute('aria-pressed', state.playing ? 'true' : 'false');
+    /* песня идёт — на клавише «Пуск» знак паузы */
+    var cp = canPause(); deck.classList.toggle('can-pause', cp); deck.classList.toggle('paused', !!state.paused);
+    els.play.setAttribute('aria-label', cp ? 'Пауза' : 'Пуск');
     /* экранчик: крупно — главное сейчас («Жми ▶», «Реклама» или время), мелко сверху — режим и состояние */
     var busy = state.scanning || state.rewinding;
     var ad = !busy && !!state.ad;
     var call = !busy && !ad && !!state.callme && (!state.playing || (cur === RT && RT.muted));
     els.lcd.classList.toggle('call', call); els.lcd.classList.toggle('ad', ad);
-    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : party.on ? (party.n ? 'Песня ' + party.n : '') : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
+    els.status.textContent = state.scanning ? 'Скан' : state.rewinding ? 'Назад' : ad ? 'Ждём…' : state.paused ? 'Пауза' : party.on ? (party.n ? 'Песня ' + party.n : '') : radio.on ? radio.freq : call ? 'Готово' : state.playing ? 'Играет' : 'Стоп';
     els.play.classList.toggle('callme', !!state.callme && !state.ad && !(ring && ring.el));
     if (state.callme && !state.ad && ring && ring.el && ring.el.classList.contains('full')) ringPress();
   }
@@ -221,7 +224,7 @@
     if (Date.now() < haltUntil) { log('поздний запуск после «Стоп» — пауза'); try { cur.pause(); } catch (e) {} return; }
     if (!state.playing) shineBadge();
     if (song && song !== countedSong) { if (!countedSong) playedMine(); countedSong = song; if (window.hsCount) hsCount('igra-pesnya', 'Сыграна песня'); }
-    state.playing = true; state.rewinding = false; render();
+    state.playing = true; state.rewinding = false; state.paused = false; render();
     startTick(); keepAwake(true); tapeFadeOut(); say('');
   }
   function onStopped() {
@@ -556,7 +559,7 @@
   function activate(auto) {
     var s = source(); if (!s) return;
     /* новый источник: «Пуск» снова мигает, пока у него реально не пойдёт время */
-    state.progress = false; adOff(); var forSong = song;
+    state.progress = false; state.paused = false; adOff(); var forSong = song;
     /* разогретому плееру даём время запуститься самому */
     var hot = auto && RT.warm && s.type === 'rutube';
     clearTimeout(callTimer); callTimer = setTimeout(function () { if (song === forSong && !state.progress) { state.callme = true; render(); } }, hot ? 3500 : 900);
@@ -651,7 +654,7 @@
         if (progN >= 2 && cur === RT && RT.muted) {
           /* видео идёт, но без звука (iPhone): ждём касания «Пуск» — оно вернёт звук */
           if (!state.callme) { state.callme = true; render(); }
-        } else if (progN >= 2) { state.progress = true; if (cur === RT) RT.warm = true; ringOff(); if (state.callme) { state.callme = false; render(); } }
+        } else if (progN >= 2) { state.progress = true; if (cur === RT) RT.warm = true; ringOff(); state.callme = false; render(); }
       }
       var t = elapsed();
       els.time.textContent = fmt(t);
@@ -774,6 +777,15 @@
   }, true);
   setTimeout(function () { RT.preload(); }, 1500);
 
+  function canPause() { return !party.on && state.playing && !!state.progress && !state.callme && !state.ad && !state.rewinding; }
+  /* пауза: место в песне сохраняется, следующее нажатие продолжает с него */
+  function doPause() {
+    sfx('stop'); tape(false); haltUntil = Date.now() + 5000; RT.auto = false;
+    clearTimeout(autoTimer); clearTimeout(watchTimer); clearTimeout(callTimer);
+    try { cur.pause(); } catch (e) {}
+    state.playing = false; state.paused = true; state.progress = false; stopTick(); keepAwake(false); render();
+  }
+
   function doPlay() {
     if (state.scanning) closeScan();
     if (!ready()) return;
@@ -781,7 +793,7 @@
     if (!state.playing) tape(true);
     clearTimeout(rewindTimer); state.rewinding = false;
     if (elapsed() >= MAX_SECONDS) cur.seek(startAt());
-    haltUntil = 0; cur.play(); watchStart();
+    state.paused = false; haltUntil = 0; cur.play(); watchStart();
     state.playing = true; render();
   }
 
@@ -791,7 +803,7 @@
     if (quiet !== true) sfx('stop');
     tape(false); clearTimeout(autoTimer); clearTimeout(watchTimer);
     clearTimeout(rewindTimer);
-    state.playing = false; state.rewinding = false; render(); stopTick(); keepAwake(false);
+    state.playing = false; state.rewinding = false; state.paused = false; render(); stopTick(); keepAwake(false);
     if (cur && cur.ready) { cur.pause(); cur.seek(startAt()); }
     els.time.textContent = '0:00';
   }
@@ -803,7 +815,7 @@
     clearTimeout(rewindTimer);
     tape(false); sfx('rewind');
     cur.pause(); cur.seek(startAt());
-    state.playing = false; state.rewinding = true; render(); stopTick();
+    state.playing = false; state.rewinding = true; state.paused = false; render(); stopTick();
     els.time.textContent = '0:00';
     rewindTimer = setTimeout(function () {
       state.rewinding = false;
@@ -837,7 +849,7 @@
   });
 
   /* в игре на телефонах «Пуск» и «Стоп» — одна клавиша */
-  els.play.addEventListener('click', function () { if (party.on && state.playing && state.progress && !state.callme && !state.ad) doStop(); else doPlay(); });
+  els.play.addEventListener('click', function () { if (party.on && state.playing && state.progress && !state.callme && !state.ad) doStop(); else if (canPause()) doPause(); else doPlay(); });
   els.stop.addEventListener('click', doStop);
   els.rewind.addEventListener('click', doRewind);
   els.alt.addEventListener('click', doAlt);

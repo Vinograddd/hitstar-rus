@@ -492,3 +492,11 @@ button{-webkit-user-select:none;user-select:none}
 .deck.party .badge .ra{display:none}
 .deck.party .head #badge{padding:4px 9px;gap:1px}
 @media (prefers-reduced-motion:reduce){.badge.pressed .ra i{animation:none}}
+
+/* пауза на клавише «Пуск» */
+#play>.ps{display:none}
+.deck.can-pause #play:not(.adlit)>.tri{display:none}
+.deck.can-pause #play:not(.adlit)>.ps{display:block}
+.deck.paused #time{animation:hsPause 1.1s steps(2,jump-none) infinite}
+@keyframes hsPause{from{opacity:1}to{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.deck.paused #time{animation:none}}
