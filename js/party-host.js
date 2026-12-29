@@ -4,8 +4,8 @@
   'use strict';
   var H = window.HSPlayer, C = window.HSParty, V = window.HSView, N = window.HSNet, esc = V.esc;
   if (!H || !C || !V || !N) return;
-  /* Пока игра проверяется, её видно только по ссылке с ?novoe=1 (браузер это запоминает). Открыть для всех: OPEN = true. */
-  var OPEN = false, see = OPEN;
+  /* Игра открыта для всех. Спрятать обратно: OPEN = false, тогда её видно только по ссылке с ?novoe=1. */
+  var OPEN = true, see = OPEN;
   try { if (/[?&]novoe=1/.test(location.search)) localStorage.setItem('hs-novoe', '1'); see = OPEN || localStorage.getItem('hs-novoe') === '1'; } catch (e) {}
   if (!see) { if (window.HSAsk && window.HSIntro) HSIntro(false); return; }
   var deck = document.getElementById('deck'), panel = deck.querySelector('.panel'), bay = deck.querySelector('.bay'), keys = deck.querySelector('.keys'), menu = document.getElementById('pdfMenu');
