@@ -493,10 +493,12 @@ button{-webkit-user-select:none;user-select:none}
 .deck.party .head #badge{padding:4px 9px;gap:1px}
 @media (prefers-reduced-motion:reduce){.badge.pressed .ra i{animation:none}}
 
-/* пауза на клавише «Пуск» */
-#play>.ps{display:none}
-.deck.can-pause #play:not(.adlit)>.tri{display:none}
-.deck.can-pause #play:not(.adlit)>.ps{display:block}
+/* клавиша «Пуск / Пауза»: оба знака всегда на месте, тёмный — то, что сделает следующее нажатие.
+   Во время рекламы и в игре на телефонах остаётся один треугольник. */
+.deck:not(.party) #play:not(.adlit):not(.adoff)>.tri,.deck.party #play>.pp,#play.adlit>.pp,#play.adoff>.pp{display:none}
+#play>.pp .a,#play>.pp .b{transition:opacity .2s}
+#play>.pp .b,.deck.can-pause #play>.pp .a{opacity:.36}
+.deck.can-pause #play>.pp .b{opacity:1}
 .deck.paused #time{animation:hsPause 1.1s steps(2,jump-none) infinite}
 @keyframes hsPause{from{opacity:1}to{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.deck.paused #time{animation:none}}
