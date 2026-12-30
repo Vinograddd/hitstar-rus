@@ -1,33 +1,6 @@
 {
  "decks": [
   {
-   "id": "1",
-   "name": "100 лет хитов",
-   "info": "129 карт · 1922–2022",
-   "pdf": "print/hitstar-rus-koloda-1.pdf",
-   "pages": 44,
-   "ready": true,
-   "look": "classic"
-  },
-  {
-   "id": "2",
-   "name": "Кинохиты",
-   "info": "50 карт · 1934–2010",
-   "pdf": "print/hitstar-rus-koloda-2.pdf",
-   "pages": 20,
-   "ready": true,
-   "look": "kino"
-  },
-  {
-   "id": "3",
-   "name": "Телехиты",
-   "info": "41 карта · 1960–2012",
-   "pdf": "print/hitstar-rus-koloda-3.pdf",
-   "pages": 16,
-   "ready": true,
-   "look": "tv"
-  },
-  {
    "id": "4",
    "name": "Зарубежные 80-е",
    "info": "120 карт · 1980–2000",
@@ -56,14 +29,13 @@
    "look": "pop"
   },
   {
-   "id": "7",
-   "name": "Восточный базар",
-   "info": "48 карт · 1957–2021",
-   "pdf": "print/hitstar-rus-koloda-7.pdf",
-   "pages": 16,
+   "id": "1",
+   "name": "100 лет хитов",
+   "info": "129 карт · 1922–2022",
+   "pdf": "print/hitstar-rus-koloda-1.pdf",
+   "pages": 44,
    "ready": true,
-   "look": "bazar",
-   "short": "Вост. базар"
+   "look": "classic"
   },
   {
    "id": "8",
@@ -73,6 +45,34 @@
    "pages": 40,
    "ready": true,
    "look": "post"
+  },
+  {
+   "id": "2",
+   "name": "Кинохиты",
+   "info": "50 карт · 1934–2010",
+   "pdf": "print/hitstar-rus-koloda-2.pdf",
+   "pages": 20,
+   "ready": true,
+   "look": "kino"
+  },
+  {
+   "id": "3",
+   "name": "Телехиты",
+   "info": "41 карта · 1960–2012",
+   "pdf": "print/hitstar-rus-koloda-3.pdf",
+   "pages": 16,
+   "ready": true,
+   "look": "tv"
+  },
+  {
+   "id": "7",
+   "name": "Восточный базар",
+   "info": "48 карт · 1957–2021",
+   "pdf": "print/hitstar-rus-koloda-7.pdf",
+   "pages": 16,
+   "ready": true,
+   "look": "bazar",
+   "short": "Вост. базар"
   }
  ]
 }
