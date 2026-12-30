@@ -492,8 +492,25 @@ button{-webkit-user-select:none;user-select:none}
 .deck.post .who{color:#fff;top:70px}
 .deck.post .who .ar{color:#ffd98a}
 .deck.post .who.long{top:72px;gap:1px}.deck.post .who.long .ar{font-size:13px;letter-spacing:.6px}.deck.post .who.long .ti{font-size:14.5px}
-/* семь колод: строки меню плотнее, чтобы помещались на низком экране */
-.pdfmenu .pm-item{padding-top:3px;padding-bottom:3px}.pdfmenu .pm-item .th{width:72px;height:45px}
+/* «Хохма»: стендап-клуб. Этикетки — картинки (python3 _tools/cardsjoke.py cassette); на обороте микрофон одет по эпохе (data-era) */
+@font-face{font-family:'yDela';src:url(../assets/fonts/y-dela.woff2) format('woff2')}
+.deck.joke .front .stripe,.deck.joke .front .label>div[style],.deck.joke .front .band,.deck.joke .back .stripe,.deck.joke .back .label>div[style]{display:none}
+.deck.joke .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#c3303a,#7d1019)}
+.deck.joke .trap{background:linear-gradient(#a8222c,#640b13)}
+.deck.joke .front .label{background:#6b3022 url(../assets/cassette/joke-front.webp) center/100% 100% no-repeat;clip-path:none}
+.deck.joke[data-era="0"] .back .label{background:#533624 url(../assets/cassette/joke-b0.webp) center/100% 100% no-repeat;--dk:#4c0f11}
+.deck.joke[data-era="1"] .back .label{background:#5e2c1f url(../assets/cassette/joke-b1.webp) center/100% 100% no-repeat;--dk:#07332e}
+.deck.joke[data-era="2"] .back .label{background:#564023 url(../assets/cassette/joke-b2.webp) center/100% 100% no-repeat;--dk:#522c0a}
+.deck.joke[data-era="3"] .back .label{background:#53261a url(../assets/cassette/joke-b3.webp) center/100% 100% no-repeat;--dk:#0d2843}
+.deck.joke[data-era="4"] .back .label{background:#382c40 url(../assets/cassette/joke-b4.webp) center/100% 100% no-repeat;--dk:#490c20}
+.deck.joke[data-era="5"] .back .label{background:#623040 url(../assets/cassette/joke-b5.webp) center/100% 100% no-repeat;--dk:#521033}
+.deck.joke[data-era="6"] .back .label{background:#26363e url(../assets/cassette/joke-b6.webp) center/100% 100% no-repeat;--dk:#281855}
+.deck.joke .year{left:0;right:auto;width:196px;top:3px;height:52px;background:none;font-family:'yDela';font-size:37px;line-height:52px;letter-spacing:1px;color:#fff2cf;text-shadow:-1.5px -1.5px 0 var(--dk),1.5px -1.5px 0 var(--dk),-1.5px 1.5px 0 var(--dk),1.5px 1.5px 0 var(--dk),0 -2px 0 var(--dk),0 2px 0 var(--dk),-2px 0 0 var(--dk),2px 0 0 var(--dk),2px 4px 0 var(--dk)}
+.deck.joke .who,.deck.joke .who.long{left:11px;right:auto;width:181px;top:66px;height:48px;gap:0;justify-content:center;color:#17191c}
+.deck.joke .who .ar{color:#a8161d;font-size:15px;letter-spacing:.3px;line-height:1}.deck.joke .who .ti{font-size:17.5px;line-height:1;font-weight:700}
+.deck.joke .who.long .ar{font-size:13px;letter-spacing:.2px}.deck.joke .who.long .ti{font-size:16px;line-height:1}
+/* девять колод: строки меню плотнее, чтобы помещались на низком экране */
+.pdfmenu .pm-item{padding-top:2px;padding-bottom:2px}.pdfmenu .pm-item .th{width:62px;height:39px}
 
 /* полоска «Радио» с лампочкой на табличке в шапке: видно, что это кнопка */
 .head #badge{padding:4px 9px 0;gap:0}
