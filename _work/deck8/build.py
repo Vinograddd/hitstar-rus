@@ -15,6 +15,6 @@ for c,(y,n,a,t,v) in enumerate(T,1):
   while (k:=str(r.randint(10000000,99999999))) in codes: pass
   codes.add(k);S.append(dict(code=k,card=c,year=y,artist=a,title=t,sources=[{'type':'youtube','id':i} for i in v]))
 ids=[x['id'] for s in S for x in s['sources']];assert len(set(ids))==240 and all(len(i)==11 for i in ids)
-json.dump({'deck':'Немецкие хиты','deck_no':8,'label':'Немецкие хиты','look':'post','songs':S},open(R+'data/songs-8.json','w'),ensure_ascii=False,indent=1)
-p=R+'data/decks.json';d=json.load(open(p));d['decks']=[x for x in d['decks'] if x['id']!='8']+[dict(id='8',name='Немецкие хиты',info=f'120 карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-8.pdf',pages=40,ready=True,look='post')]
+json.dump({'deck':'Deutsch','deck_no':8,'label':'Deutsch','look':'post','songs':S},open(R+'data/songs-8.json','w'),ensure_ascii=False,indent=1)
+p=R+'data/decks.json';d=json.load(open(p));d['decks']=[x for x in d['decks'] if x['id']!='8']+[dict(id='8',name='Deutsch',info=f'120 карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-8.pdf',pages=40,ready=True,look='post')]
 json.dump(d,open(p,'w'),ensure_ascii=False,indent=1);open(p,'a').write('\n')

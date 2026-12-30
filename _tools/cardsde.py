@@ -1,4 +1,4 @@
-# PDF колоды 8 «Немецкие хиты»: карты 66 мм, лицо — почтовая карточка, оборот — открытка с видом Германии своей эпохи (7 видов).
+# PDF колоды 8 «Deutsch»: карты 66 мм, лицо — почтовая карточка, оборот — открытка с видом Германии своей эпохи (7 видов).
 # В одном файле сначала чёрно-белые листы, потом цветные. Шрифты Pacifico и Caveat — свободные (OFL), лежат в _tools/fonts.
 # Запуск: python3 _tools/cardsde.py  →  print/hitstar-rus-koloda-8.pdf
 # Карта нарисована в поле 660×660 (10 единиц = 1 мм) и уменьшается до 66 мм.
@@ -265,7 +265,7 @@ def dfront(s,col):
   h+=f'<div style="position:absolute;box-sizing:border-box;left:30px;top:112px;width:430px;height:430px;background:#fff;border:3px solid {k};padding:27px">{qr(s["code"],37).replace("37mm","370px")}</div>'
   for y,t,z in((376,'Кому: нам',38),(422,'Откуда: ГДР',33),(468,'с приветом',37)): h+=T(478,y,160,40,t,f'font-family:hand;font-size:{z}px;color:{ink};justify-content:flex-start;white-space:nowrap')
   h+=f'<div class="t" style="left:32px;top:574px;width:132px;height:54px;transform:rotate(-4deg);background:{"#2f7fa3" if col else "#fff"};border:3px solid {"#1d5a78" if col else KK};color:{"#fff" if col else KK};display:block;line-height:1"><div style="font-weight:700;font-size:25px;letter-spacing:4px;margin-top:4px">АВИА</div><div style="font-weight:500;font-size:14px;letter-spacing:1.6px;margin-top:3px">MIT LUFTPOST</div></div>'
-  h+=T(170,560,470,80,'Немецкие хиты',f'font-family:scr;font-size:58px;line-height:1.3;color:{rd}')
+  h+=T(180,556,450,84,'Deutsch',f'font-family:scr;font-size:72px;line-height:1.15;color:{rd}')
   return f'<div class="c" style="background:{bg}"><div class="p"><svg viewBox="0 0 660 660">{o}</svg>{h}</div></div>'
 CHKD="""()=>{const o=[];document.querySelectorAll('.p .t>span,.p .yf').forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const a=r.getBoundingClientRect(),t=e.closest('.t')||e,b=t.getBoundingClientRect(),c=e.closest('.c').getBoundingClientRect(),k=c.width/660;if(e.textContent&&(a.width>b.width+2*k||(!e.classList.contains('yf')&&a.height>b.height+30*k)||a.left<c.left+18*k||a.right>c.right-18*k))o.push(e.textContent+' '+(a.width/k|0)+'x'+(a.height/k|0)+' в '+(b.width/k|0)+'x'+(b.height/k|0))});return [...new Set(o)]}"""
 DP='@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c{border-radius:0}'
@@ -283,13 +283,13 @@ def sheet8(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Немецкие хиты · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Deutsch · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main8():
   P=[S8[i:i+12] for i in range(0,len(S8),12)]
   html=''.join(sheet8(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Немецкие хиты</title><style>{DF+CSS+DCSS+DP}</style><body>{html}</body></html>',timeout=120000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Deutsch</title><style>{DF+CSS+DCSS+DP}</style><body>{html}</body></html>',timeout=120000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(1500);print('не влезло:',await pg.evaluate(CHKD),'самое мелкое название, мм:',round(MINT[0]/10,1))
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-8.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()
 if __name__=='__main__': asyncio.run(main8())
