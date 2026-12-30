@@ -45,6 +45,39 @@
       });
     } catch (e) {}
   }
+  /* победа: фанфара (свои ноты, собрана из осцилляторов), кубок с лучами и конфетти. Видит и слышит только победитель */
+  function fanfare() {
+    if (navigator.vibrate) try { navigator.vibrate([80, 60, 80, 60, 80, 60, 500]); } catch (e) {}
+    if (!ac) return; if (ac.state !== 'running') { ac.resume(); }
+    try {
+      var out = ac.createGain(), lp = ac.createBiquadFilter(), t0 = ac.currentTime + 0.08; out.gain.value = 0.5; lp.type = 'lowpass'; lp.frequency.value = 3200; lp.connect(out); out.connect(ac.destination);
+      [[392, 0, .13], [392, .15, .13], [523.25, .3, .2], [659.25, .52, .2], [783.99, .74, .34], [659.25, 1.12, .14], [783.99, 1.28, 1.5], [523.25, 1.28, 1.5], [659.25, 1.28, 1.5], [1046.5, 1.28, 1.5], [261.63, 1.28, 1.5], [196, .3, .4], [261.63, .74, .4]].forEach(function (n) {
+        [0, 5].forEach(function (cent) {
+          var o = ac.createOscillator(), g = ac.createGain(), t = t0 + n[1]; o.type = 'sawtooth'; o.frequency.value = n[0]; o.detune.value = cent;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t + 0.025); g.gain.setValueAtTime(0.13, t + n[2] * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + n[2] + 0.12); o.connect(g); g.connect(lp); o.start(t); o.stop(t + n[2] + 0.15);
+        });
+      });
+      var len = Math.floor(ac.sampleRate * 1.6), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0), s = ac.createBufferSource(), hp = ac.createBiquadFilter(), cg = ac.createGain();
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22)); hp.type = 'highpass'; hp.frequency.value = 6000; cg.gain.value = 0.22; s.buffer = b; s.connect(hp); hp.connect(cg); cg.connect(out); s.start(t0 + 1.28);
+    } catch (e) {}
+  }
+  function confetti(box, ms) {
+    var c = document.createElement('canvas'), w = box.offsetWidth, h = box.offsetHeight, x = c.getContext('2d'), P = [], t0 = 0, last = 0, cl = ['#ffd34d', '#a6e36e', '#ff7a6b', '#6fc7ff', '#f3ecdc', '#c58cff']; if (!x) return;
+    c.className = 'pt-conf'; c.width = w * 2; c.height = h * 2; x.scale(2, 2); box.appendChild(c);
+    for (var i = 0; i < 130; i++) P.push({ x: Math.random() * w, y: -20 - Math.random() * h * 1.1, v: 150 + Math.random() * 170, s: 7 + Math.random() * 8, a: Math.random() * 7, r: (Math.random() - 0.5) * 9, k: Math.random() * 7, c: cl[i % cl.length] });
+    requestAnimationFrame(function f(t) {
+      if (!c.parentNode) return; if (!t0) t0 = last = t; var dt = Math.min(0.05, (t - last) / 1000), left = ms - (t - t0); last = t; x.clearRect(0, 0, w, h); if (left <= 0) { c.remove(); return; } x.globalAlpha = Math.min(1, left / 900);
+      P.forEach(function (p) { p.y += p.v * dt; p.a += p.r * dt; p.k += 5 * dt; if (p.y > h + 20 && left > 2200) { p.y = -20; p.x = Math.random() * w; } x.save(); x.translate(p.x + Math.sin(p.k) * 14, p.y); x.rotate(p.a); x.scale(1, Math.cos(p.k * 1.4)); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66); x.restore(); });
+      requestAnimationFrame(f);
+    });
+  }
+  function victory(box, name) {
+    fanfare(); var calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, el = document.createElement('div'); el.className = 'pt-vic'; el.setAttribute('role', 'status');
+    el.innerHTML = '<i aria-hidden="true"></i><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ptcg" x1="0" x2="1"><stop offset="0" stop-color="#b9780f"/><stop offset=".3" stop-color="#fff0a8"/><stop offset=".6" stop-color="#ffc02e"/><stop offset="1" stop-color="#a5650a"/></linearGradient></defs><path d="M32 22H14c0 22 8 34 25 37M88 22h18c0 22-8 34-25 37" fill="none" stroke="url(#ptcg)" stroke-width="7"/><path d="M30 12h60c0 34-8 56-30 56S30 46 30 12z" fill="url(#ptcg)"/><path d="M54 66h12v18H54z" fill="#c98410"/><path d="M42 84h36l6 14H36z" fill="url(#ptcg)"/><rect x="30" y="98" width="60" height="12" rx="3" fill="#5a3410"/><path d="M60 22l5 10.500 11.500 1.500-8.400 8 2.100 11.500L60 48l-10.200 5.500L51.900 42l-8.400-8L55 32.500z" fill="#8a5205"/></svg><b>Победа!</b><span>' + esc(name) + '</span>';
+    box.appendChild(el); if (!calm) confetti(box, 7500);
+    function close() { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(function () { el.remove(); }, 520); }
+    el.addEventListener('click', close); setTimeout(close, 4200);
+  }
   var PX = 13;
   /* полоса шкалы целиком; окно двигает её под неподвижной стрелкой */
   function strip(range, cards, hot) {
@@ -237,5 +270,5 @@
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
   /* первое касание страницы уже готовит звук */
   document.addEventListener('click', unlock, { once: true, passive: true });
-  window.HSView = { wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
+  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();

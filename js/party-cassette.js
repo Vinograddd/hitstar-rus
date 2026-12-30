@@ -5,12 +5,17 @@
   'use strict';
   var me = document.currentScript.src, root = new URL('../', me).href, ver = (me.match(/\?v=(\d+)/) || [])[1] || '', wait = null, parts = null;
   function get(p) { return fetch(root + p + '?v=' + ver).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  /* телевизоры 2020–2021 годов не знают свойства inset — раскладываем его на четыре */
+  function old(css) {
+    if (window.CSS && CSS.supports && CSS.supports('inset', '0')) return css;
+    return css.replace(/([;{\s])inset:([^;}]+)/g, function (m, b, v) { v = v.trim().split(/\s+/); return b + 'top:' + v[0] + ';right:' + (v[1] || v[0]) + ';bottom:' + (v[2] || v[0]) + ';left:' + (v[3] || v[1] || v[0]); });
+  }
   function load() {
     return wait || (wait = Promise.all([get('index.html'), get('css/style.css')]).then(function (a) {
       var el = new DOMParser().parseFromString(a[0], 'text/html').getElementById('cassette');
-      var css = a[1].replace(/url\((["']?)\.\.\//g, 'url($1' + root), fonts = css.match(/@font-face\s*\{[^}]*\}/g) || [];
+      var css = old(a[1]).replace(/url\((["']?)\.\.\//g, 'url($1' + root), fonts = css.match(/@font-face\s*\{[^}]*\}/g) || [];
       var st = document.createElement('style'); st.textContent = fonts.join('\n'); document.head.appendChild(st);   /* шрифты из теневого дерева браузер не читает */
-      parts = { html: el.outerHTML, css: css + '\n:host{display:block;width:286px;height:180px;perspective:900px}.deck{display:block;width:286px;height:180px;background:none;overflow:visible}.cassette{left:0;right:0;top:0}.flip{transition:transform 1s cubic-bezier(.45,.05,.25,1)}.deck.now .flip{transition:none}' };
+      parts = { html: el.outerHTML, css: css + '\n:host{display:block;width:286px;height:180px;perspective:900px}.deck{display:block;width:286px;height:180px;background:none;overflow:visible}.cassette{left:0;right:0;top:0}.flip{transition:transform 1s cubic-bezier(.45,.05,.25,1)}.deck.now .flip{transition:none}@keyframes hsSpin{to{transform:rotate(1turn)}}#reelL,#reelR{animation:hsSpin 2.6s linear infinite paused}.deck.run #reelL,.deck.run #reelR{animation-play-state:running}.deck.lite #reelL,.deck.lite #reelR{animation-timing-function:steps(26)}' };
       return parts;
     }, function (e) { wait = null; throw e; }));
   }
@@ -32,6 +37,7 @@
         var u = [].map.call(d.querySelectorAll('.label'), function (l) { return (getComputedStyle(l).backgroundImage.match(/url\("(https?:[^"]+)"\)/) || [])[1]; }).filter(Boolean);
         return Promise.race([new Promise(function (r) { setTimeout(r, ms); }), Promise.all(u.map(function (x) { return new Promise(function (r) { var i = new Image(); i.onload = i.onerror = r; i.src = x; }); }))]);
       },
+      run: function (on, lite) { d.classList.toggle('run', !!on); d.classList.toggle('lite', !!lite); },
       open: function (now) { d.classList.toggle('now', !!now); d.classList.add('revealed'); }
     };
   }

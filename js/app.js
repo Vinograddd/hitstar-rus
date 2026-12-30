@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612310045';
+  var BUILD = '202612310100';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -1096,7 +1096,7 @@
     };
     window.HSWave = function () { setTimeout(wave, 300); };
     /* самое первое открытие: видео про оба способа, под ним уже ждёт вопрос «Как играем?» */
-    window.HSAsk = first && !fromCard && !/[?&]nointro=1/.test(location.search);
+    window.HSAsk = first && !fromCard && !/[?&](nointro=1|zvuk=)/.test(location.search);
   })();
 
   /* ---------- карты для печати (PDF) ---------- */
@@ -1227,7 +1227,7 @@
   window.HSPlayer = {
     party: party, state: state, loaded: songsLoaded, sfx: sfx,
     songsOf: function (d) { var nm = [d.name, d.short]; return songs.filter(function (s) { return nm.indexOf(s.deck) >= 0 && s.sources && s.sources.length; }); },
-    play: function (s, auto) { deck.classList.remove('revealed'); showSong(s, auto); },
+    play: function (s, auto) { deck.classList.remove('revealed'); showSong(s, auto); }, find: findSong, pause: doPause, unlock: function () { RT.wake(); YTA.unlock(); },   /* find, pause, unlock — для js/party-sound.js */
     stop: function () { doStop(true); }, start: doPlay, alt: doAlt, render: render, awake: function (on) { keepAwake(on); },
     hasAlt: function () { return !!(song && song.sources && song.sources.length > 1); },
     reveal: function (on) { deck.classList.toggle('revealed', !!on); },
