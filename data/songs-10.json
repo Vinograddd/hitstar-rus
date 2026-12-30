@@ -1,0 +1,2142 @@
+{
+ "deck": "Мировые хиты",
+ "deck_no": 10,
+ "label": "Мировые хиты",
+ "look": "world",
+ "songs": [
+  {
+   "code": "91064955",
+   "card": 1,
+   "year": 1923,
+   "artist": "Arthur Gibbs and His Gang",
+   "title": "Charleston",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9ozuoKJvCO8"
+    },
+    {
+     "type": "youtube",
+     "id": "4pTscWvmIkw"
+    }
+   ]
+  },
+  {
+   "code": "43149260",
+   "card": 2,
+   "year": 1924,
+   "artist": "Carlos Gardel",
+   "title": "La cumparsita",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9GsP5z8SmKg"
+    },
+    {
+     "type": "youtube",
+     "id": "N91S51sNKdo"
+    }
+   ]
+  },
+  {
+   "code": "81715696",
+   "card": 3,
+   "year": 1924,
+   "artist": "Paul Whiteman & George Gershwin",
+   "title": "Rhapsody in Blue",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VxNbAtTMZXc"
+    },
+    {
+     "type": "youtube",
+     "id": "VGvuUOtHGkk"
+    }
+   ]
+  },
+  {
+   "code": "21163680",
+   "card": 4,
+   "year": 1925,
+   "artist": "Ben Bernie",
+   "title": "Sweet Georgia Brown",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "vrqUEUGRocg"
+    },
+    {
+     "type": "youtube",
+     "id": "DAExrFCVVT0"
+    }
+   ]
+  },
+  {
+   "code": "65125115",
+   "card": 5,
+   "year": 1928,
+   "artist": "Helen Kane",
+   "title": "I Wanna Be Loved by You",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "A9kL0LOJNkk"
+    },
+    {
+     "type": "youtube",
+     "id": "hclK-UKJNgk"
+    }
+   ]
+  },
+  {
+   "code": "68283854",
+   "card": 6,
+   "year": 1929,
+   "artist": "Cliff Edwards",
+   "title": "Singin' in the Rain",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "jiEGYUGNq5k"
+    },
+    {
+     "type": "youtube",
+     "id": "2Tx6CXxOoko"
+    }
+   ]
+  },
+  {
+   "code": "65321998",
+   "card": 7,
+   "year": 1930,
+   "artist": "Harry Richman",
+   "title": "Puttin' on the Ritz",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CEnm98dn4QY"
+    },
+    {
+     "type": "youtube",
+     "id": "XiaDM5GyquU"
+    }
+   ]
+  },
+  {
+   "code": "32057139",
+   "card": 8,
+   "year": 1931,
+   "artist": "Cab Calloway",
+   "title": "Minnie the Moocher",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "GAkFwgcW4Ug"
+    },
+    {
+     "type": "youtube",
+     "id": "hnPa69hbF7o"
+    }
+   ]
+  },
+  {
+   "code": "29129183",
+   "card": 9,
+   "year": 1931,
+   "artist": "Ozzie Nelson",
+   "title": "Dream a Little Dream of Me",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FOA2iQcu4qY"
+    },
+    {
+     "type": "youtube",
+     "id": "tIHjS1C_--E"
+    }
+   ]
+  },
+  {
+   "code": "68619728",
+   "card": 10,
+   "year": 1932,
+   "artist": "Duke Ellington",
+   "title": "It Don't Mean a Thing",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2wnrPqYWSBI"
+    },
+    {
+     "type": "youtube",
+     "id": "jM3DNpnNv5k"
+    }
+   ]
+  },
+  {
+   "code": "37423445",
+   "card": 11,
+   "year": 1935,
+   "artist": "Carlos Gardel",
+   "title": "Por una cabeza",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "EtWd5wito-M"
+    },
+    {
+     "type": "youtube",
+     "id": "hM8qB3l0Q7g"
+    }
+   ]
+  },
+  {
+   "code": "24344696",
+   "card": 12,
+   "year": 1935,
+   "artist": "Fred Astaire",
+   "title": "Cheek to Cheek",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "loQncCu67_A"
+    },
+    {
+     "type": "youtube",
+     "id": "SmAs3262L9c"
+    }
+   ]
+  },
+  {
+   "code": "78436460",
+   "card": 13,
+   "year": 1936,
+   "artist": "Billie Holiday",
+   "title": "Summertime",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "THflqYOqm3A"
+    },
+    {
+     "type": "youtube",
+     "id": "uYUqbnk7tCY"
+    }
+   ]
+  },
+  {
+   "code": "96379950",
+   "card": 14,
+   "year": 1937,
+   "artist": "Benny Goodman",
+   "title": "Sing, Sing, Sing",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "u_E0UVNtJ9Y"
+    },
+    {
+     "type": "youtube",
+     "id": "FS0JOTmiieo"
+    }
+   ]
+  },
+  {
+   "code": "77833693",
+   "card": 15,
+   "year": 1937,
+   "artist": "The Andrews Sisters",
+   "title": "Bei Mir Bist Du Schön",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "sd9vAOAjTjs"
+    },
+    {
+     "type": "youtube",
+     "id": "EGveTSQbH30"
+    }
+   ]
+  },
+  {
+   "code": "57801820",
+   "card": 16,
+   "year": 1939,
+   "artist": "Glenn Miller",
+   "title": "In the Mood",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dVh3ZzVDZik"
+    },
+    {
+     "type": "youtube",
+     "id": "7vMTZBVBkPU"
+    }
+   ]
+  },
+  {
+   "code": "46095056",
+   "card": 17,
+   "year": 1939,
+   "artist": "Judy Garland",
+   "title": "Over the Rainbow",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YdvV-uKef_A"
+    },
+    {
+     "type": "youtube",
+     "id": "C14m0mX717E"
+    }
+   ]
+  },
+  {
+   "code": "87249165",
+   "card": 18,
+   "year": 1941,
+   "artist": "Glenn Miller",
+   "title": "Chattanooga Choo Choo",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "QGZ6jigic_I"
+    },
+    {
+     "type": "youtube",
+     "id": "XRJmhONun_I"
+    }
+   ]
+  },
+  {
+   "code": "29614790",
+   "card": 19,
+   "year": 1941,
+   "artist": "The Andrews Sisters",
+   "title": "Boogie Woogie Bugle Boy",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ivCcPZPZMtU"
+    },
+    {
+     "type": "youtube",
+     "id": "TXDShIt6VzQ"
+    }
+   ]
+  },
+  {
+   "code": "62606065",
+   "card": 20,
+   "year": 1942,
+   "artist": "Bing Crosby",
+   "title": "White Christmas",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IEwwQkqJbN8"
+    },
+    {
+     "type": "youtube",
+     "id": "uYaqPD4ddqY"
+    }
+   ]
+  },
+  {
+   "code": "74096588",
+   "card": 21,
+   "year": 1943,
+   "artist": "Jimmy Dorsey",
+   "title": "Bésame mucho",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "wKJ9Rv8v1Yw"
+    },
+    {
+     "type": "youtube",
+     "id": "lemtaUo8csE"
+    }
+   ]
+  },
+  {
+   "code": "90753180",
+   "card": 22,
+   "year": 1945,
+   "artist": "Vaughn Monroe",
+   "title": "Let It Snow! Let It Snow! Let It Snow!",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "I3vernBfmpQ"
+    },
+    {
+     "type": "youtube",
+     "id": "RWTQqpYBHQ8"
+    }
+   ]
+  },
+  {
+   "code": "59438959",
+   "card": 23,
+   "year": 1946,
+   "artist": "Charles Trenet",
+   "title": "La mer",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0QUOR_KPf34"
+    },
+    {
+     "type": "youtube",
+     "id": "3E8NpkTRcVI"
+    }
+   ]
+  },
+  {
+   "code": "79606184",
+   "card": 24,
+   "year": 1946,
+   "artist": "Nat King Cole",
+   "title": "Route 66",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "uRX_NZ7kTt0"
+    },
+    {
+     "type": "youtube",
+     "id": "4ay_WGBHlBY"
+    }
+   ]
+  },
+  {
+   "code": "20252482",
+   "card": 25,
+   "year": 1947,
+   "artist": "Édith Piaf",
+   "title": "La vie en rose",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "TGIj_YUB9Pg"
+    },
+    {
+     "type": "youtube",
+     "id": "-0KvBnIvTFs"
+    }
+   ]
+  },
+  {
+   "code": "11929079",
+   "card": 26,
+   "year": 1949,
+   "artist": "Yves Montand",
+   "title": "Les feuilles mortes",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "TwDI5THq7m4"
+    },
+    {
+     "type": "youtube",
+     "id": "hQxQG1iQUNM"
+    }
+   ]
+  },
+  {
+   "code": "80805422",
+   "card": 27,
+   "year": 1953,
+   "artist": "Marilyn Monroe",
+   "title": "Diamonds Are a Girl's Best Friend",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KsRqhCWYfsQ"
+    },
+    {
+     "type": "youtube",
+     "id": "sQWqoWzc9cU"
+    }
+   ]
+  },
+  {
+   "code": "79575819",
+   "card": 28,
+   "year": 1954,
+   "artist": "Bill Haley & His Comets",
+   "title": "Rock Around the Clock",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2L7Ei47n108"
+    },
+    {
+     "type": "youtube",
+     "id": "-Hlbn3O7Rpo"
+    }
+   ]
+  },
+  {
+   "code": "84101972",
+   "card": 29,
+   "year": 1954,
+   "artist": "Dean Martin",
+   "title": "Sway",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "5mbLfZZgC-E"
+    },
+    {
+     "type": "youtube",
+     "id": "J76ExFgg0Vs"
+    }
+   ]
+  },
+  {
+   "code": "48312360",
+   "card": 30,
+   "year": 1955,
+   "artist": "Little Richard",
+   "title": "Tutti Frutti",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "NnIIvWnpaBU"
+    },
+    {
+     "type": "youtube",
+     "id": "hw-YucwsVEM"
+    }
+   ]
+  },
+  {
+   "code": "29899858",
+   "card": 31,
+   "year": 1956,
+   "artist": "Doris Day",
+   "title": "Que Sera, Sera",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "n7_BEM0hrTw"
+    },
+    {
+     "type": "youtube",
+     "id": "tV0CegHzums"
+    }
+   ]
+  },
+  {
+   "code": "29317573",
+   "card": 32,
+   "year": 1956,
+   "artist": "Harry Belafonte",
+   "title": "Banana Boat (Day-O)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YO7M0Hx_1D8"
+    },
+    {
+     "type": "youtube",
+     "id": "oKD_PfCQx9A"
+    }
+   ]
+  },
+  {
+   "code": "77825345",
+   "card": 33,
+   "year": 1956,
+   "artist": "Renato Carosone",
+   "title": "Tu vuò fà l'americano",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ARRKNB07Ixc"
+    },
+    {
+     "type": "youtube",
+     "id": "sUw6TSMBErc"
+    }
+   ]
+  },
+  {
+   "code": "33206230",
+   "card": 34,
+   "year": 1957,
+   "artist": "Elvis Presley",
+   "title": "Jailhouse Rock",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KfEbsZdTrfA"
+    },
+    {
+     "type": "youtube",
+     "id": "PpsUOOfb-vE"
+    }
+   ]
+  },
+  {
+   "code": "13414102",
+   "card": 35,
+   "year": 1957,
+   "artist": "Jerry Lee Lewis",
+   "title": "Great Balls of Fire",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "V_FAqr6rP4w"
+    },
+    {
+     "type": "youtube",
+     "id": "e9rJb-CZ_LA"
+    }
+   ]
+  },
+  {
+   "code": "35607412",
+   "card": 36,
+   "year": 1958,
+   "artist": "Chuck Berry",
+   "title": "Johnny B. Goode",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "TReqmJ7iX2M"
+    },
+    {
+     "type": "youtube",
+     "id": "Y-9Y4CCIWnM"
+    }
+   ]
+  },
+  {
+   "code": "68163013",
+   "card": 37,
+   "year": 1958,
+   "artist": "Domenico Modugno",
+   "title": "Volare",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6jWsIpAbo-8"
+    },
+    {
+     "type": "youtube",
+     "id": "ViJgTYju8Gg"
+    }
+   ]
+  },
+  {
+   "code": "24376077",
+   "card": 38,
+   "year": 1958,
+   "artist": "The Champs",
+   "title": "Tequila",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4hswHOEQfj8"
+    },
+    {
+     "type": "youtube",
+     "id": "U_JFLb1IItM"
+    }
+   ]
+  },
+  {
+   "code": "12252711",
+   "card": 39,
+   "year": 1960,
+   "artist": "Édith Piaf",
+   "title": "Non, je ne regrette rien",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "4r454dad7tc"
+    },
+    {
+     "type": "youtube",
+     "id": "GRHbKfen18U"
+    }
+   ]
+  },
+  {
+   "code": "94547080",
+   "card": 40,
+   "year": 1961,
+   "artist": "Chubby Checker",
+   "title": "Let's Twist Again",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "oDRxmwF_ElY"
+    },
+    {
+     "type": "youtube",
+     "id": "5qllmuBighs"
+    }
+   ]
+  },
+  {
+   "code": "13768111",
+   "card": 41,
+   "year": 1961,
+   "artist": "Ray Charles",
+   "title": "Hit the Road Jack",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "uSiHqxgE2d0"
+    },
+    {
+     "type": "youtube",
+     "id": "-aUMOgjX-nw"
+    }
+   ]
+  },
+  {
+   "code": "18471409",
+   "card": 42,
+   "year": 1961,
+   "artist": "Robertino Loreti",
+   "title": "'O sole mio",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "jDiWq_wjFlk"
+    },
+    {
+     "type": "youtube",
+     "id": "EHXfwANDk0Q"
+    }
+   ]
+  },
+  {
+   "code": "82655147",
+   "card": 43,
+   "year": 1963,
+   "artist": "Salvatore Adamo",
+   "title": "Tombe la neige",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FzGunoJyhxI"
+    },
+    {
+     "type": "youtube",
+     "id": "X8rqd_4LbE0"
+    }
+   ]
+  },
+  {
+   "code": "16888584",
+   "card": 44,
+   "year": 1964,
+   "artist": "Roy Orbison",
+   "title": "Oh, Pretty Woman",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "3KFvoDDs0XM"
+    },
+    {
+     "type": "youtube",
+     "id": "Ikweq0THs88"
+    }
+   ]
+  },
+  {
+   "code": "91109366",
+   "card": 45,
+   "year": 1964,
+   "artist": "The Animals",
+   "title": "The House of the Rising Sun",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "AEuFaRBGDcw"
+    },
+    {
+     "type": "youtube",
+     "id": "PqW4GCmQSt4"
+    }
+   ]
+  },
+  {
+   "code": "86354139",
+   "card": 46,
+   "year": 1965,
+   "artist": "The Beatles",
+   "title": "Yesterday",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "NrgmdOz227I"
+    },
+    {
+     "type": "youtube",
+     "id": "fCV9oqtwyVA"
+    }
+   ]
+  },
+  {
+   "code": "88049922",
+   "card": 47,
+   "year": 1965,
+   "artist": "The Rolling Stones",
+   "title": "(I Can't Get No) Satisfaction",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "nrIPxlFzDi0"
+    },
+    {
+     "type": "youtube",
+     "id": "MSSxnv1_J2g"
+    }
+   ]
+  },
+  {
+   "code": "17068627",
+   "card": 48,
+   "year": 1966,
+   "artist": "Frank Sinatra",
+   "title": "Strangers in the Night",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Sek1vLw3s20"
+    },
+    {
+     "type": "youtube",
+     "id": "CnPy7DmMHgQ"
+    }
+   ]
+  },
+  {
+   "code": "47817370",
+   "card": 49,
+   "year": 1967,
+   "artist": "Aretha Franklin",
+   "title": "Respect",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9iayJ8u4Qew"
+    },
+    {
+     "type": "youtube",
+     "id": "A134hShx_gw"
+    }
+   ]
+  },
+  {
+   "code": "36262904",
+   "card": 50,
+   "year": 1967,
+   "artist": "Louis Armstrong",
+   "title": "What a Wonderful World",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "rBrd_3VMC3c"
+    },
+    {
+     "type": "youtube",
+     "id": "CaCSuzR4DwM"
+    }
+   ]
+  },
+  {
+   "code": "40654197",
+   "card": 51,
+   "year": 1968,
+   "artist": "Mary Hopkin",
+   "title": "Those Were the Days",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Ry5GHJifMWY"
+    },
+    {
+     "type": "youtube",
+     "id": "ozCoq4osSwk"
+    }
+   ]
+  },
+  {
+   "code": "18447423",
+   "card": 52,
+   "year": 1969,
+   "artist": "Joe Dassin",
+   "title": "Les Champs-Élysées",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "tDWeLlvYyYU"
+    },
+    {
+     "type": "youtube",
+     "id": "1JhYYUWOBBs"
+    }
+   ]
+  },
+  {
+   "code": "40610235",
+   "card": 53,
+   "year": 1969,
+   "artist": "Shocking Blue",
+   "title": "Venus",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8LhkyyCvUHk"
+    },
+    {
+     "type": "youtube",
+     "id": "IPj2zCSrkoU"
+    }
+   ]
+  },
+  {
+   "code": "48487660",
+   "card": 54,
+   "year": 1970,
+   "artist": "Mungo Jerry",
+   "title": "In the Summertime",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "yNSZfEiwvcI"
+    },
+    {
+     "type": "youtube",
+     "id": "wvUQcnfwUUM"
+    }
+   ]
+  },
+  {
+   "code": "86363163",
+   "card": 55,
+   "year": 1971,
+   "artist": "John Lennon",
+   "title": "Imagine",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "rAn-AWXtHv0"
+    },
+    {
+     "type": "youtube",
+     "id": "YkgkThdzX-8"
+    }
+   ]
+  },
+  {
+   "code": "49857884",
+   "card": 56,
+   "year": 1972,
+   "artist": "Deep Purple",
+   "title": "Smoke on the Water",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Q2FzZSBD5LE"
+    },
+    {
+     "type": "youtube",
+     "id": "qK7j_EERgT4"
+    }
+   ]
+  },
+  {
+   "code": "41958590",
+   "card": 57,
+   "year": 1973,
+   "artist": "Demis Roussos",
+   "title": "Goodbye, My Love, Goodbye",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "VvqKjahzm6w"
+    },
+    {
+     "type": "youtube",
+     "id": "f4LKlOyC-To"
+    }
+   ]
+  },
+  {
+   "code": "81018291",
+   "card": 58,
+   "year": 1974,
+   "artist": "Carl Douglas",
+   "title": "Kung Fu Fighting",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "bjnFXgdyyLw"
+    },
+    {
+     "type": "youtube",
+     "id": "IUrBEMSCW0M"
+    }
+   ]
+  },
+  {
+   "code": "37389857",
+   "card": 59,
+   "year": 1975,
+   "artist": "Joe Dassin",
+   "title": "Et si tu n'existais pas",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fVCAFvIq_F8"
+    },
+    {
+     "type": "youtube",
+     "id": "abfQQ1hzN9M"
+    }
+   ]
+  },
+  {
+   "code": "55642381",
+   "card": 60,
+   "year": 1975,
+   "artist": "Queen",
+   "title": "Bohemian Rhapsody",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fJ9rUzIMcZQ"
+    },
+    {
+     "type": "youtube",
+     "id": "sBspSJWRT2E"
+    }
+   ]
+  },
+  {
+   "code": "28805125",
+   "card": 61,
+   "year": 1976,
+   "artist": "ABBA",
+   "title": "Dancing Queen",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "xFrGuyw1V8s"
+    },
+    {
+     "type": "youtube",
+     "id": "-sVB91NTa4A"
+    }
+   ]
+  },
+  {
+   "code": "53083922",
+   "card": 62,
+   "year": 1976,
+   "artist": "Boney M.",
+   "title": "Daddy Cool",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "TMKyhjuaAvU"
+    },
+    {
+     "type": "youtube",
+     "id": "aOKhjCM38QQ"
+    }
+   ]
+  },
+  {
+   "code": "97675415",
+   "card": 63,
+   "year": 1976,
+   "artist": "Eagles",
+   "title": "Hotel California",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "dLl4PZtxia8"
+    },
+    {
+     "type": "youtube",
+     "id": "x2yd-XZtkvk"
+    }
+   ]
+  },
+  {
+   "code": "21947803",
+   "card": 64,
+   "year": 1976,
+   "artist": "Smokie",
+   "title": "Living Next Door to Alice",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Z6qnRS36EgE"
+    },
+    {
+     "type": "youtube",
+     "id": "VUS27t8TOn4"
+    }
+   ]
+  },
+  {
+   "code": "74505119",
+   "card": 65,
+   "year": 1977,
+   "artist": "Baccara",
+   "title": "Yes Sir, I Can Boogie",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Ygb0F-VCTPI"
+    },
+    {
+     "type": "youtube",
+     "id": "o5FLDmPAr1s"
+    }
+   ]
+  },
+  {
+   "code": "73901767",
+   "card": 66,
+   "year": 1977,
+   "artist": "Bee Gees",
+   "title": "Stayin' Alive",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fNFzfwLM72c"
+    },
+    {
+     "type": "youtube",
+     "id": "WlgoUlOkyzU"
+    }
+   ]
+  },
+  {
+   "code": "61095649",
+   "card": 67,
+   "year": 1978,
+   "artist": "Gloria Gaynor",
+   "title": "I Will Survive",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FHhZPp08s74"
+    },
+    {
+     "type": "youtube",
+     "id": "6dYWe1c3OyU"
+    }
+   ]
+  },
+  {
+   "code": "15347580",
+   "card": 68,
+   "year": 1978,
+   "artist": "Village People",
+   "title": "Y.M.C.A.",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gj2LOqSugfw"
+    },
+    {
+     "type": "youtube",
+     "id": "CS9OO0S5w2k"
+    }
+   ]
+  },
+  {
+   "code": "60051506",
+   "card": 69,
+   "year": 1979,
+   "artist": "Pink Floyd",
+   "title": "Another Brick in the Wall",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "A6iqfDrQ0_o"
+    },
+    {
+     "type": "youtube",
+     "id": "HrxX9TBj2zY"
+    }
+   ]
+  },
+  {
+   "code": "34086847",
+   "card": 70,
+   "year": 1982,
+   "artist": "Ricchi e Poveri",
+   "title": "Mamma Maria",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "7tVEeTbzEJkHP0EqUu6rmf",
+     "dur": 175
+    },
+    {
+     "type": "youtube",
+     "id": "X3nqLQoewB0"
+    },
+    {
+     "type": "rutube",
+     "id": "447635a7043871c8250536a739700641"
+    }
+   ]
+  },
+  {
+   "code": "20099638",
+   "card": 71,
+   "year": 1983,
+   "artist": "Eurythmics",
+   "title": "Sweet Dreams (Are Made of This)",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "mZxwGnOz7ZQ"
+    },
+    {
+     "type": "youtube",
+     "id": "qeMFqkcPYcg"
+    }
+   ]
+  },
+  {
+   "code": "93843640",
+   "card": 72,
+   "year": 1983,
+   "artist": "Michael Jackson",
+   "title": "Billie Jean",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "5ChkMS8OtdzJeqyybCc9R5",
+     "dur": 293
+    },
+    {
+     "type": "youtube",
+     "id": "Zi_XLOBDo_Y"
+    },
+    {
+     "type": "rutube",
+     "id": "a8483700a3628a545ca16d5884557e28"
+    },
+    {
+     "type": "rutube",
+     "id": "1ba162d4619fff78f82be7a45477fa8e",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "39436333",
+   "card": 73,
+   "year": 1983,
+   "artist": "The Police",
+   "title": "Every Breath You Take",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "OMOGaugKpzs"
+    },
+    {
+     "type": "youtube",
+     "id": "6cucosmPj-A"
+    }
+   ]
+  },
+  {
+   "code": "98450610",
+   "card": 74,
+   "year": 1983,
+   "artist": "Toto Cutugno",
+   "title": "L'Italiano",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "2S7RApTsKT0CtYojYq2cKz",
+     "dur": 236
+    },
+    {
+     "type": "youtube",
+     "id": "Jx_VYLoJjlA"
+    },
+    {
+     "type": "rutube",
+     "id": "717c5810f953bcb51f783b802e3817c0"
+    },
+    {
+     "type": "rutube",
+     "id": "aff208e19903f724b4b15282ca739232"
+    }
+   ]
+  },
+  {
+   "code": "69259546",
+   "card": 75,
+   "year": 1984,
+   "artist": "a-ha",
+   "title": "Take On Me",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "2WfaOiMkCvy7F5fcp2zZ8L",
+     "dur": 225
+    },
+    {
+     "type": "youtube",
+     "id": "djV11Xbc914"
+    },
+    {
+     "type": "rutube",
+     "id": "c4273f646dba47f1b2dcc6d64898478d"
+    }
+   ]
+  },
+  {
+   "code": "47179923",
+   "card": 76,
+   "year": 1984,
+   "artist": "Modern Talking",
+   "title": "You're My Heart, You're My Soul",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "0Zn63G0XTiqXwr1KSmARWz",
+     "dur": 334
+    },
+    {
+     "type": "youtube",
+     "id": "4kHl4FoK1Ys"
+    },
+    {
+     "type": "rutube",
+     "id": "309e38b30e38c3ee022d86a547270d29"
+    }
+   ]
+  },
+  {
+   "code": "13354963",
+   "card": 77,
+   "year": 1984,
+   "artist": "Wham!",
+   "title": "Last Christmas",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ujYGqc_Z6RE"
+    },
+    {
+     "type": "youtube",
+     "id": "E8gmARGvPlI"
+    }
+   ]
+  },
+  {
+   "code": "24593558",
+   "card": 78,
+   "year": 1985,
+   "artist": "USA for Africa",
+   "title": "We Are the World",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9AjkUyX0rVw"
+    },
+    {
+     "type": "youtube",
+     "id": "_cDNhqNv2HY"
+    }
+   ]
+  },
+  {
+   "code": "16203322",
+   "card": 79,
+   "year": 1986,
+   "artist": "Europe",
+   "title": "The Final Countdown",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "3MrRksHupTVEQ7YbA0FsZK",
+     "dur": 310
+    },
+    {
+     "type": "youtube",
+     "id": "9jK-NcRmVcw"
+    },
+    {
+     "type": "rutube",
+     "id": "151cedd0e8ad8839685d3841570716fb"
+    }
+   ]
+  },
+  {
+   "code": "61500795",
+   "card": 80,
+   "year": 1987,
+   "artist": "Rick Astley",
+   "title": "Never Gonna Give You Up",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "4PTG3Z6ehGkBFwjybzWkR8",
+     "dur": 213
+    },
+    {
+     "type": "youtube",
+     "id": "dQw4w9WgXcQ"
+    },
+    {
+     "type": "rutube",
+     "id": "48d50092d68b91bde9a31cadefcf0ddb"
+    },
+    {
+     "type": "rutube",
+     "id": "b8678b10da22f7b03a836b1e06334902"
+    }
+   ]
+  },
+  {
+   "code": "93435357",
+   "card": 81,
+   "year": 1988,
+   "artist": "Bobby McFerrin",
+   "title": "Don't Worry, Be Happy",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JKZ92za6Dbo"
+    },
+    {
+     "type": "youtube",
+     "id": "d-diB65scQU"
+    }
+   ]
+  },
+  {
+   "code": "79976881",
+   "card": 82,
+   "year": 1989,
+   "artist": "Kaoma",
+   "title": "Lambada",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "6xepovPqjvrkEw9Y5AMmTm",
+     "dur": 207
+    },
+    {
+     "type": "youtube",
+     "id": "iyLdoQGBchQ"
+    },
+    {
+     "type": "rutube",
+     "id": "7246f836aefffc3fb27d6b934e461fcf"
+    },
+    {
+     "type": "rutube",
+     "id": "f76619f8649730027aa2804ce4b88d4c"
+    }
+   ]
+  },
+  {
+   "code": "25259868",
+   "card": 83,
+   "year": 1990,
+   "artist": "Scorpions",
+   "title": "Wind of Change",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "3ovjw5HZZv43SxTwApooCM",
+     "dur": 312
+    },
+    {
+     "type": "youtube",
+     "id": "n4RjJKxsamQ"
+    },
+    {
+     "type": "rutube",
+     "id": "6471009fca06b16d24e092c910736476"
+    },
+    {
+     "type": "rutube",
+     "id": "5c5e78bd8f96ce5c18cf929b1ebef8ac"
+    }
+   ]
+  },
+  {
+   "code": "54862985",
+   "card": 84,
+   "year": 1991,
+   "artist": "Metallica",
+   "title": "Nothing Else Matters",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "tAGnKpE4NCI"
+    },
+    {
+     "type": "youtube",
+     "id": "ozXZnwYTMbs"
+    }
+   ]
+  },
+  {
+   "code": "37853562",
+   "card": 85,
+   "year": 1991,
+   "artist": "Nirvana",
+   "title": "Smells Like Teen Spirit",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "hTWKbfoikeg"
+    },
+    {
+     "type": "youtube",
+     "id": "lVkUZh7Jj-0"
+    }
+   ]
+  },
+  {
+   "code": "43527550",
+   "card": 86,
+   "year": 1992,
+   "artist": "Whitney Houston",
+   "title": "I Will Always Love You",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "tP0zj220CbQ"
+    },
+    {
+     "type": "youtube",
+     "id": "3JWTaaS7LdU"
+    }
+   ]
+  },
+  {
+   "code": "16739136",
+   "card": 87,
+   "year": 1993,
+   "artist": "Haddaway",
+   "title": "What Is Love",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "7JkZ2hQdDonRURJjlMuh8q",
+     "dur": 270
+    },
+    {
+     "type": "youtube",
+     "id": "um1Nd7yzaZ8"
+    },
+    {
+     "type": "rutube",
+     "id": "762e8e8b7cf7c04ecad026cdb1674345"
+    },
+    {
+     "type": "rutube",
+     "id": "65d35a7895d06d3367655fc3d70df3f7"
+    },
+    {
+     "type": "rutube",
+     "id": "aa91be47af982d1be3efdabb3b1b4abe",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "23400803",
+   "card": 88,
+   "year": 1993,
+   "artist": "Los del Río",
+   "title": "Macarena",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Zc8r6cnNQao"
+    },
+    {
+     "type": "youtube",
+     "id": "9taH1AsZzUY"
+    }
+   ]
+  },
+  {
+   "code": "75146594",
+   "card": 89,
+   "year": 1994,
+   "artist": "The Cranberries",
+   "title": "Zombie",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "6Ejga4kJUts"
+    },
+    {
+     "type": "youtube",
+     "id": "lRrC_d6dRZw"
+    }
+   ]
+  },
+  {
+   "code": "69291440",
+   "card": 90,
+   "year": 1995,
+   "artist": "Fool's Garden",
+   "title": "Lemon Tree",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "wCQfkEkePx8"
+    },
+    {
+     "type": "youtube",
+     "id": "7m9ivNr-HLE"
+    }
+   ]
+  },
+  {
+   "code": "57191236",
+   "card": 91,
+   "year": 1996,
+   "artist": "Spice Girls",
+   "title": "Wannabe",
+   "sources": [
+    {
+     "type": "spotify",
+     "id": "7qpvLstF3L1UgyEDBV4pjx",
+     "dur": 176
+    },
+    {
+     "type": "youtube",
+     "id": "gJLIiF15wjQ"
+    },
+    {
+     "type": "rutube",
+     "id": "7e31c947ee926f2cd16f965c96df6499"
+    },
+    {
+     "type": "rutube",
+     "id": "9e7614854eacd2b4e0aca441ef346912"
+    },
+    {
+     "type": "rutube",
+     "id": "0cc6a9d8e6dfb1b9889d54c1906017b1",
+     "last": true
+    }
+   ]
+  },
+  {
+   "code": "14832275",
+   "card": 92,
+   "year": 1997,
+   "artist": "Céline Dion",
+   "title": "My Heart Will Go On",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "cJnSrovvM74"
+    },
+    {
+     "type": "youtube",
+     "id": "9bFHsd3o1w0"
+    }
+   ]
+  },
+  {
+   "code": "50764998",
+   "card": 93,
+   "year": 1998,
+   "artist": "Britney Spears",
+   "title": "...Baby One More Time",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fEfvTTJNeAY"
+    },
+    {
+     "type": "youtube",
+     "id": "C-u5WLJ9Yk4"
+    }
+   ]
+  },
+  {
+   "code": "24382529",
+   "card": 94,
+   "year": 2000,
+   "artist": "Daft Punk",
+   "title": "One More Time",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "FGBhQbmPwH8"
+    },
+    {
+     "type": "youtube",
+     "id": "WYhv-hR6Q2U"
+    }
+   ]
+  },
+  {
+   "code": "77470011",
+   "card": 95,
+   "year": 2000,
+   "artist": "Linkin Park",
+   "title": "In the End",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "gB9P0kpc1O4"
+    },
+    {
+     "type": "youtube",
+     "id": "eVTXPUF4Oz4"
+    }
+   ]
+  },
+  {
+   "code": "10000982",
+   "card": 96,
+   "year": 2001,
+   "artist": "Kylie Minogue",
+   "title": "Can't Get You Out of My Head",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "c18441Eh_WE"
+    },
+    {
+     "type": "youtube",
+     "id": "pKB9JqLAHNY"
+    }
+   ]
+  },
+  {
+   "code": "34648542",
+   "card": 97,
+   "year": 2002,
+   "artist": "Las Ketchup",
+   "title": "Aserejé",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "hLeUL4i9PNw"
+    },
+    {
+     "type": "youtube",
+     "id": "arZZw8NyPq8"
+    }
+   ]
+  },
+  {
+   "code": "21744299",
+   "card": 98,
+   "year": 2003,
+   "artist": "O-Zone",
+   "title": "Dragostea din tei",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "3xx0s147Xj4"
+    },
+    {
+     "type": "youtube",
+     "id": "YnopHCL1Jk8"
+    }
+   ]
+  },
+  {
+   "code": "93124433",
+   "card": 99,
+   "year": 2003,
+   "artist": "The White Stripes",
+   "title": "Seven Nation Army",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "0J2QdDbelmY"
+    },
+    {
+     "type": "youtube",
+     "id": "KcZ73FRFLzY"
+    }
+   ]
+  },
+  {
+   "code": "80498034",
+   "card": 100,
+   "year": 2006,
+   "artist": "Amy Winehouse",
+   "title": "Rehab",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "KUmZp8pR1uc"
+    },
+    {
+     "type": "youtube",
+     "id": "PdxH9DkUIjM"
+    }
+   ]
+  },
+  {
+   "code": "82714186",
+   "card": 101,
+   "year": 2006,
+   "artist": "Shakira",
+   "title": "Hips Don't Lie",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DUT5rEU6pqM"
+    },
+    {
+     "type": "youtube",
+     "id": "p3pEe6aAJ4k"
+    }
+   ]
+  },
+  {
+   "code": "85745394",
+   "card": 102,
+   "year": 2007,
+   "artist": "Rihanna",
+   "title": "Umbrella",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CvBfHwUxHIk"
+    },
+    {
+     "type": "youtube",
+     "id": "EPtrQpx9VDw"
+    }
+   ]
+  },
+  {
+   "code": "95423855",
+   "card": 103,
+   "year": 2008,
+   "artist": "Lady Gaga",
+   "title": "Poker Face",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "bESGLojNYSo"
+    },
+    {
+     "type": "youtube",
+     "id": "u9ARYzXyp08"
+    }
+   ]
+  },
+  {
+   "code": "12516980",
+   "card": 104,
+   "year": 2010,
+   "artist": "Adele",
+   "title": "Rolling in the Deep",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "bDtjO-R0QSo"
+    },
+    {
+     "type": "youtube",
+     "id": "rYEDA3JcQqw"
+    }
+   ]
+  },
+  {
+   "code": "70520751",
+   "card": 105,
+   "year": 2011,
+   "artist": "Gotye",
+   "title": "Somebody That I Used to Know",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8UVNT4wvIGY"
+    },
+    {
+     "type": "youtube",
+     "id": "jYlyFIRGaIE"
+    }
+   ]
+  },
+  {
+   "code": "41792826",
+   "card": 106,
+   "year": 2011,
+   "artist": "Michel Teló",
+   "title": "Ai se eu te pego",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WC7tzEi7D3o"
+    },
+    {
+     "type": "youtube",
+     "id": "hcm55lU9knw"
+    }
+   ]
+  },
+  {
+   "code": "13018269",
+   "card": 107,
+   "year": 2012,
+   "artist": "PSY",
+   "title": "Gangnam Style",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CVxMTl6cUSE"
+    },
+    {
+     "type": "youtube",
+     "id": "9bZkp7q19f0"
+    }
+   ]
+  },
+  {
+   "code": "14684665",
+   "card": 108,
+   "year": 2013,
+   "artist": "Pharrell Williams",
+   "title": "Happy",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "C7dPqrmDWxs"
+    },
+    {
+     "type": "youtube",
+     "id": "y6Sxv-sUYtM"
+    }
+   ]
+  },
+  {
+   "code": "42319442",
+   "card": 109,
+   "year": 2013,
+   "artist": "Stromae",
+   "title": "Papaoutai",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WNa60w5HOB4"
+    },
+    {
+     "type": "youtube",
+     "id": "oiKj0Z_Xnjc"
+    }
+   ]
+  },
+  {
+   "code": "38574041",
+   "card": 110,
+   "year": 2014,
+   "artist": "Mark Ronson & Bruno Mars",
+   "title": "Uptown Funk",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "OPf0YbXqDm0"
+    },
+    {
+     "type": "youtube",
+     "id": "7Ya2U8XN_Zw"
+    }
+   ]
+  },
+  {
+   "code": "44439685",
+   "card": 111,
+   "year": 2017,
+   "artist": "Ed Sheeran",
+   "title": "Shape of You",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "_dK2tDK9grQ"
+    },
+    {
+     "type": "youtube",
+     "id": "JGwWNGJdvx8"
+    }
+   ]
+  },
+  {
+   "code": "94989181",
+   "card": 112,
+   "year": 2017,
+   "artist": "Imagine Dragons",
+   "title": "Believer",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IhP3J0j9JmY"
+    },
+    {
+     "type": "youtube",
+     "id": "7wtfhZwyrcc"
+    }
+   ]
+  },
+  {
+   "code": "63745058",
+   "card": 113,
+   "year": 2017,
+   "artist": "Luis Fonsi",
+   "title": "Despacito",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "t3IyUATcAbE"
+    },
+    {
+     "type": "youtube",
+     "id": "kJQP7kiw5Fk"
+    }
+   ]
+  },
+  {
+   "code": "52641491",
+   "card": 114,
+   "year": 2019,
+   "artist": "The Weeknd",
+   "title": "Blinding Lights",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "fHI8X4OXluQ"
+    },
+    {
+     "type": "youtube",
+     "id": "XwxLwG2_Sxk"
+    }
+   ]
+  },
+  {
+   "code": "93449194",
+   "card": 115,
+   "year": 2019,
+   "artist": "Tones and I",
+   "title": "Dance Monkey",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "1__CAdTJ5JU"
+    },
+    {
+     "type": "youtube",
+     "id": "q0hyYWKXF0Q"
+    }
+   ]
+  },
+  {
+   "code": "82496034",
+   "card": 116,
+   "year": 2020,
+   "artist": "BTS",
+   "title": "Dynamite",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "BflFNMl_UWY"
+    },
+    {
+     "type": "youtube",
+     "id": "gdZLi9oWNZg"
+    }
+   ]
+  },
+  {
+   "code": "38793648",
+   "card": 117,
+   "year": 2021,
+   "artist": "Elton John & Dua Lipa",
+   "title": "Cold Heart",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "YjEqEHTgXLk"
+    },
+    {
+     "type": "youtube",
+     "id": "IoXMusXrik8"
+    }
+   ]
+  },
+  {
+   "code": "45780279",
+   "card": 118,
+   "year": 2022,
+   "artist": "Harry Styles",
+   "title": "As It Was",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "V1Z586zoeeE"
+    },
+    {
+     "type": "youtube",
+     "id": "H5v3kku4y6Q"
+    }
+   ]
+  },
+  {
+   "code": "45584696",
+   "card": 119,
+   "year": 2023,
+   "artist": "Miley Cyrus",
+   "title": "Flowers",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "G7KNmW9a75Y"
+    },
+    {
+     "type": "youtube",
+     "id": "7V3jqsIe8c0"
+    }
+   ]
+  },
+  {
+   "code": "76067800",
+   "card": 120,
+   "year": 2024,
+   "artist": "ROSÉ & Bruno Mars",
+   "title": "APT.",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "8Ebqe2Dbzls"
+    },
+    {
+     "type": "youtube",
+     "id": "ekr2nIex040"
+    }
+   ]
+  }
+ ]
+}

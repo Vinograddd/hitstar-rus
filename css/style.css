@@ -509,8 +509,32 @@ button{-webkit-user-select:none;user-select:none}
 .deck.joke .who,.deck.joke .who.long{left:11px;right:auto;width:181px;top:66px;height:48px;gap:0;justify-content:center;color:#17191c}
 .deck.joke .who .ar{color:#a8161d;font-size:15px;letter-spacing:.3px;line-height:1}.deck.joke .who .ti{font-size:17.5px;line-height:1;font-weight:700}
 .deck.joke .who.long .ar{font-size:13px;letter-spacing:.2px}.deck.joke .who.long .ti{font-size:16px;line-height:1}
-/* девять колод: строки меню плотнее, чтобы помещались на низком экране */
-.pdfmenu .pm-item{padding-top:2px;padding-bottom:2px}.pdfmenu .pm-item .th{width:62px;height:39px}
+/* «Мировые хиты»: тёмно-синий корпус с золотом. Этикетки — картинки (python3 _tools/cardsworld.py cassette); на обороте город своего десятилетия (data-dec) */
+@font-face{font-family:'yPlay';font-weight:900;src:url(../assets/fonts/y-play.woff2) format('woff2')}
+.deck.world .front .stripe,.deck.world .front .label>div[style],.deck.world .front .band,.deck.world .back .stripe,.deck.world .back .label>div[style]{display:none}
+.deck.world .side{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.13) 42%,rgba(255,255,255,0) 55%),linear-gradient(#1f3566,#080f24);box-shadow:inset 0 0 0 1.5px #d9a84a,inset 0 0 0 3px rgba(0,0,0,.35)}
+.deck.world .trap{background:linear-gradient(#162850,#050a18)}
+.deck.world .screw{background:linear-gradient(45deg,rgba(0,0,0,0) 42%,#4a3108 42% 58%,rgba(0,0,0,0) 58%),radial-gradient(circle at 35% 35%,#ffeeb8,#a8751f)}
+.deck.world .window{box-shadow:inset 0 2px 6px rgba(0,0,0,.9),0 0 0 2px #e6c06c,0 0 0 3.5px #3a2608}
+.deck.world.lit .window{box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 0 0 2px #e6c06c,0 0 0 3.5px #3a2608,0 0 16px 4px rgba(var(--lamp),.55)}
+.deck.world .front .label{background:#0d1530 url(../assets/cassette/world-front.webp) center/100% 100% no-repeat;clip-path:none}
+.deck.world[data-dec="0"] .back .label{background:#2a060f url(../assets/cassette/world-b0.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="1"] .back .label{background:#041a20 url(../assets/cassette/world-b1.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="2"] .back .label{background:#04211a url(../assets/cassette/world-b2.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="3"] .back .label{background:#2d1109 url(../assets/cassette/world-b3.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="4"] .back .label{background:#0a1230 url(../assets/cassette/world-b4.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="5"] .back .label{background:#28120a url(../assets/cassette/world-b5.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="6"] .back .label{background:#230520 url(../assets/cassette/world-b6.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="7"] .back .label{background:#0e1016 url(../assets/cassette/world-b7.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="8"] .back .label{background:#04203f url(../assets/cassette/world-b8.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="9"] .back .label{background:#100a3a url(../assets/cassette/world-b9.webp) center/100% 100% no-repeat}
+.deck.world[data-dec="10"] .back .label{background:#06211f url(../assets/cassette/world-b10.webp) center/100% 100% no-repeat}
+.deck.world .year{left:8px;right:auto;width:190px;top:3px;height:52px;font-family:'yPlay',serif;font-weight:900;font-size:52px;line-height:50px;letter-spacing:.5px;font-feature-settings:'lnum';background:linear-gradient(100deg,#fff1c2,#d9a84a 18%,#fff6d6 34%,#c08a33 50%,#f9e2a0 64%,#b27b29 80%,#fbe9b4);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1.5px 0 rgba(20,10,0,.75)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.deck.world .who,.deck.world .who.long{left:13px;right:auto;width:180px;top:61px;height:52px;gap:2px;justify-content:center;color:#fbf3df}
+.deck.world .who .ar{color:#f1cf7c;font-size:13.5px;letter-spacing:.8px;line-height:1}.deck.world .who .ti{text-wrap:balance;font-family:'yPlay',serif;font-size:16.5px;line-height:1;font-weight:900;font-feature-settings:'lnum'}
+.deck.world .who.long .ar{font-size:12px;letter-spacing:.3px}.deck.world .who.long .ti{font-size:15px;line-height:1}
+/* десять колод: строки меню плотнее, чтобы помещались на низком экране */
+.pdfmenu .pm-item{padding-top:1px;padding-bottom:1px}.pdfmenu .pm-item .th{width:58px;height:36px}
 
 /* полоска «Радио» с лампочкой на табличке в шапке: видно, что это кнопка */
 .head #badge{padding:4px 9px 0;gap:0}

@@ -1,6 +1,15 @@
 {
  "decks": [
   {
+   "id": "10",
+   "name": "Мировые хиты",
+   "info": "120 карт · 1923–2024",
+   "pdf": "print/hitstar-rus-koloda-10.pdf",
+   "pages": 40,
+   "ready": true,
+   "look": "world"
+  },
+  {
    "id": "4",
    "name": "Зарубежные 80-е",
    "info": "120 карт · 1980–2000",
