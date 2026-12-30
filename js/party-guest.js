@@ -19,7 +19,7 @@
   document.addEventListener('focusout', function () { typing = false; setTimeout(function () { window.scrollTo(0, 0); fit(); }, 60); });
 
   var BADGE = '<div class="badge"><b>HITSTAR RUS</b><span>by Igor Ales</span></div>', DOTS = '<div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>';
-  function cover() { return '<img class="cas" src="../assets/covers/' + esc((view && view.look) || 'classic') + '.webp" alt="" width="300" height="188">'; }
+  function cover() { return '<img class="cas" src="../assets/covers/' + esc((view && view.look) || 'classic') + '.webp?v=2" alt="" width="300" height="188">'; }
   function $(s) { return app.querySelector(s); }
   function put(k, html) { if (shown === k) return false; shown = k; dial = null; app.innerHTML = html; return true; }
 

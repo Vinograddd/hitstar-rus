@@ -497,7 +497,7 @@ button{-webkit-user-select:none;user-select:none}
 .deck.joke .front .stripe,.deck.joke .front .label>div[style],.deck.joke .front .band,.deck.joke .back .stripe,.deck.joke .back .label>div[style]{display:none}
 .deck.joke .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#c3303a,#7d1019)}
 .deck.joke .trap{background:linear-gradient(#a8222c,#640b13)}
-.deck.joke .front .label{background:#6b3022 url(../assets/cassette/joke-front.webp) center/100% 100% no-repeat;clip-path:none}
+.deck.joke .front .label{background:#6b3022 url(../assets/cassette/joke-front.webp?v=2) center/100% 100% no-repeat;clip-path:none}
 .deck.joke[data-era="0"] .back .label{background:#533624 url(../assets/cassette/joke-b0.webp) center/100% 100% no-repeat;--dk:#4c0f11}
 .deck.joke[data-era="1"] .back .label{background:#5e2c1f url(../assets/cassette/joke-b1.webp) center/100% 100% no-repeat;--dk:#07332e}
 .deck.joke[data-era="2"] .back .label{background:#564023 url(../assets/cassette/joke-b2.webp) center/100% 100% no-repeat;--dk:#522c0a}

@@ -65,7 +65,7 @@ a:focus-visible{outline:3px solid #ffd34d;outline-offset:3px}
     j.decks.forEach(function(d){
       if(!d.pdf||!d.ready)return;
       var h=d.pages/2,c=el('section','d'),m=new Image(),p=el('p','p');
-      m.src='../assets/cards/'+d.id+'.webp';m.width=620;m.height=330;m.alt='Карты колоды «'+d.name+'»';
+      m.src='../assets/cards/'+d.id+'.webp?v=2';m.width=620;m.height=330;m.alt='Карты колоды «'+d.name+'»';
       p.innerHTML='Чёрно-белые: <b>стр. 1–'+h+'</b> · Цветные: <b>стр. '+(h+1)+'–'+d.pages+'</b>';
       var a=el('a','btn','Скачать PDF');a.href='../'+d.pdf;a.setAttribute('download','');
       a.setAttribute('aria-label','Скачать PDF: '+d.name);

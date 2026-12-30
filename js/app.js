@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612302230';
+  var BUILD = '202612302245';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -1127,7 +1127,7 @@
         b.type = 'button'; b.className = 'pm-item'; b.setAttribute('role', 'radio');
         b.setAttribute('aria-checked', d === pick ? 'true' : 'false');
         if (!d.ready) b.disabled = true;
-        var rd = new Image(); rd.className = 'th'; rd.alt = ''; rd.width = 78; rd.height = 49; rd.src = 'assets/covers/' + (d.look || 'classic') + '.webp';
+        var rd = new Image(); rd.className = 'th'; rd.alt = ''; rd.width = 78; rd.height = 49; rd.src = 'assets/covers/' + (d.look || 'classic') + '.webp?v=' + BUILD;
         var tx = document.createElement('span');
         var nm = document.createElement('b'); nm.textContent = d.name;
         var inf = document.createElement('small'); inf.textContent = d.ready ? (d.info || '') : 'в работе';
