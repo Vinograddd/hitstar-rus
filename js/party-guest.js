@@ -116,7 +116,7 @@
     put(key, '<div class="pt-top">' + (before || now) + '</div>' +
       '<h1 class="pt-big fd ' + (m.res || 'none') + '">' + (T[m.res] || 'Ответ') + '</h1><p class="pt-sub fd">' + (m.ans == null ? 'Песня вышла в ' + s.y : m.res === 'gold' ? 'Золотая карта, считается за две' : 'Твой ответ ' + m.ans + ', разница ' + off + ' ' + C.plural(off, 'год', 'года', 'лет')) + '</p>' +
       '<div class="pt-ax' + (m.res === 'gold' ? ' gold' : '') + '"><div class="bay fd"><i></i></div><b class="pt-its" aria-hidden="true">Это же…</b><div class="cs"></div></div>' +
-      '<section class="pt-wa fd"><h2>Кто что ответил</h2><div class="pt-wg">' + v.players.slice().sort(function (a, b) { return far(a) - far(b); }).map(function (p) { return '<div class="' + (p.res || 'none') + (p.me ? ' me' : '') + '"><em>' + esc(p.name) + '</em><b>' + (p.ans == null ? '—' : p.ans) + '</b></div>'; }).join('') + '</div></section>' +
+      '<section class="pt-wa fd"><h2>Кто что ответил</h2><div class="pt-wg">' + v.players.slice().sort(function (a, b) { return far(a) - far(b); }).map(function (p) { return '<div class="' + (p.res || 'none') + (p.me ? ' me' : '') + '"><em>' + esc(p.name) + '</em><b>' + (p.ans == null ? '—' : p.ans) + '</b></div>'; }).join('') + '</div><p class="pt-why">Карта даётся за верное место между твоими картами</p></section>' +
       '<section class="pt-wa fd"><h2>Твои карты</h2>' + V.wall(m.cards, won ? s.c : null) + '</section><div class="sp"></div>' +
       '<p class="pt-sub fd" style="font-weight:700">' + (m.win ? 'У тебя ' + m.pts + '!' : need > 0 ? 'До победы ещё ' + need + ' ' + C.plural(need, 'карта', 'карты', 'карт') : '') + '</p>');
     var ax = $('.pt-ax'), cs = $('.cs'), z = 1.13, wall = $('.pt-wall');

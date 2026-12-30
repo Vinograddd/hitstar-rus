@@ -186,6 +186,7 @@ button.pt-lamp{cursor:pointer}
 .pt-wg em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pt-wg b{flex:none;min-width:49px;padding:3px 6px;border-radius:5px;font-size:17px;text-align:center;color:#2a1d08;background:#ff9c8a}
 .pt-wg .card b{background:#a6e36e}.pt-wg .gold b{background:#ffd34d}.pt-wg .none b{background:#46423b;color:#d8cfbd}
+.pt-why{margin:8px 0 0;font-size:16px;line-height:1.2;text-align:center;color:#c3b596}#app.tight .pt-why{margin-top:5px;font-size:15px}
 .pt-wg .me{box-shadow:inset 0 0 0 2px #c9a24a}
 #app.tight{gap:8px}#app.tight .pt-big{font-size:37px}#app.tight .pt-wg{gap:5px}#app.tight .pt-wg div{height:34px;font-size:17px}#app.tight .pt-wg b{padding:1px 6px;font-size:16px}#app.tight .pt-wa h2{font-size:16px;margin-bottom:4px}#app.tight .pt-wall{padding:7px 8px}
 #app.s1 .pt-wall{gap:3px 4px;padding:6px}#app.s1 .pt-wall svg{width:35px;height:30px}#app.s2 .pt-wall{gap:2px 3px}#app.s2 .pt-wall svg{width:30px;height:26px}
