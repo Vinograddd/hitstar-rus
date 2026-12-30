@@ -83,7 +83,7 @@
   function leave(quiet) {
     shut(); closeDial(); clearTimeout(lost); bar.hidden = true;
     if (conn) { if (!quiet) conn.send({ t: 'close' }); var c = conn; conn = null; setTimeout(function () { c.stop(); }, 150); }
-    drop(); P = null; scr = null; shown = ''; H.party.fail = H.party.change = null;
+    count(null); drop(); P = null; scr = null; shown = ''; H.party.fail = H.party.change = null;
     deck.classList.remove('party', 'pt-nobay', 'pt-new'); deck.removeAttribute('data-scr'); main.hidden = go.hidden = alt.hidden = true; main.innerHTML = ''; H.leave(); menuSync();
   }
   function askLeave() {
@@ -104,7 +104,7 @@
   }
   function resume(s) {
     H.enter(); deck.classList.add('party'); loadQr(); go.hidden = false; main.hidden = false; H.awake(true); H.party.fail = fail; H.party.change = tick;
-    P = s; target = s.g.target; timer = s.g.timer || 0;
+    P = s; s.g.cd = null; target = s.g.target; timer = s.g.timer || 0;
     var d = HSDeckMenu.list().filter(function (x) { return x.id === s.g.deck; })[0]; if (!d) { leave(); return; }
     HSDeckMenu.choose(d, true); useDeck(d);
     var g = P.g, lostSong = g.players.some(function (p) { return p.cards.some(function (c) { return !by[c.c]; }); }) || (g.cur && !by[g.cur]);
@@ -155,7 +155,7 @@
     shut(); C.start(g, songs()); playNow();
   }
   function playNow() {
-    var g = P.g; failed = false; closeDial(); shut();
+    var g = P.g; failed = false; closeDial(); shut(); count(null);
     if (g.phase === 'win') { H.stop(); H.reveal(false); scr = 'win'; changed(); return; }
     scr = 'song'; H.party.n = g.n; H.play(by[g.cur], true); changed();
   }
@@ -164,7 +164,7 @@
     if (w.length && !(P.g.end && Date.now() > P.g.end + 2000)) { dialog('<h2>Показать ответ?</h2><p>Ещё думают: ' + esc(w.map(function (p) { return p.name; }).join(', ')) + '.</p><div class="bt"><button type="button" data-a="no">Подождать</button><button type="button" class="w" data-a="yes">Показать</button></div>', { yes: open }); return; }
     open();
   }
-  function open() { if (P.g.phase !== 'song') return; C.reveal(P.g, by); closeDial(); H.reveal(true); H.sfx('stop'); scr = 'answer'; changed(); }
+  function open() { if (P.g.phase !== 'song') return; count(null); C.reveal(P.g, by); closeDial(); H.reveal(true); H.sfx('stop'); scr = 'answer'; changed(); }
   function fail() { failed = true; if (scr === 'song') trouble(); }
   function trouble() {
     dialog('<h2>' + (failed ? 'Песня не играет' : 'Песня не играет?') + '</h2><p>Можно включить другую запись или взять другую песню.</p><div class="bt v">' + (H.hasAlt() ? '<button type="button" data-a="alt">Другая запись</button>' : '') + '<button type="button" data-a="skip">Другая песня</button><button type="button" class="w" data-a="no">Назад</button></div>',
@@ -196,6 +196,20 @@
     h = C.find(g, ME); if (now >= g.end && h && h.ans == null) { C.answer(g, ME, mine ? mine.get() : myYear(g), g.r); closeDial(); changed(); return; }
     line();
   }, 250);
+
+  /* ответили все (или вышло время) — отсчёт 3, 2, 1, и ответ открывается сам на всех телефонах */
+  var CD = 3000, cdBox = null;
+  function count(n) {
+    if (n == null) { if (cdBox) { cdBox.remove(); cdBox = null; } return; }
+    if (!cdBox) cdBox = add('<div class="pt-cd host" role="status"><b></b></div>', 'beforeend', bay);
+    var b = cdBox.firstChild; if (b.textContent !== String(n)) { b.textContent = n; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+  }
+  setInterval(function () {
+    if (scr !== 'song' || !P) return; var g = P.g, now = Date.now(), late = !!g.end && now > g.end + 2000;
+    var ready = !box && (late || (!C.waiting(g).length && g.players.some(function (p) { return p.ans != null; })));
+    if (ready !== !!g.cd) { g.cd = ready ? now + CD : null; if (!ready) count(null); changed(); }
+    if (g.cd) { if (now >= g.cd) open(); else count(Math.max(1, Math.ceil((g.cd - now) / 1000))); }
+  }, 100);
 
   /* ---------- экраны ---------- */
   function put(k, html) { if (shown === k) return false; shown = k; main.innerHTML = html; return true; }
@@ -248,7 +262,7 @@ line(); q('.pt-lamps').innerHTML = lamps(true); q('.pt-link').onclick = function
   function line() {
     var e = q('.pt-line span'), g = P.g; if (scr !== 'song' || !e) return;
     var left = C.waiting(g).length, got = g.players.filter(function (p) { return p.ans != null; }).length, ms = g.end ? g.end - Date.now() : null;
-    e.textContent = (left ? 'ответили ' + got + ' из ' + (got + left) : 'ответили все') + (ms != null && left ? ' · ' + V.clock(ms) : ''); e.classList.toggle('hurry', !!left && ms != null && ms < 6000);
+    e.textContent = (g.cd ? 'открываем ответ' : left ? 'ответили ' + got + ' из ' + (got + left) : 'ответили все') + (ms != null && left && !g.cd ? ' · ' + V.clock(ms) : ''); e.classList.toggle('hurry', !!left && ms != null && ms < 6000);
   }
   function lamps(song) {
     var g = P.g, bars = song && g.players.length <= 8;

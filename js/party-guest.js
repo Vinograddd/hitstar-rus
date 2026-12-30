@@ -3,7 +3,7 @@
   'use strict';
   var C = window.HSParty, V = window.HSView, N = window.HSNet, esc = V.esc;
   var app = document.getElementById('app'), bar = document.getElementById('net'), stage = document.getElementById('stage');
-  var KEY = 'hs-guest', MIN_H = 730, me = {}, conn = null, view = null, shown = '', hostOn = true, noroom = 0, lastYear = null, dial = null, sent = null, end = null, wake = null;
+  var KEY = 'hs-guest', MIN_H = 730, me = {}, conn = null, view = null, shown = '', hostOn = true, noroom = 0, lastYear = null, dial = null, sent = null, end = null, cd = null, wake = null;
   try { me = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   if (!me.id) me.id = N.id();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(me)); } catch (e) {} }
@@ -21,7 +21,7 @@
   var BADGE = '<div class="badge"><b>HITSTAR RUS</b><span>by Igor Ales</span></div>', DOTS = '<div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>';
   function cover() { return '<img class="cas" src="../assets/covers/' + esc((view && view.look) || 'classic') + '.webp?v=2" alt="" width="300" height="188">'; }
   function $(s) { return app.querySelector(s); }
-  function put(k, html) { if (shown === k) return false; shown = k; dial = null; app.innerHTML = html; return true; }
+  function put(k, html) { if (shown === k) return false; shown = k; dial = null; cd = null; app.className = ''; app.innerHTML = html; return true; }
 
   var room = (location.search.match(/^\?(\d{4})\b/) || location.search.match(/[?&]g=(\d{4})\b/) || [])[1] || null;
 
@@ -99,10 +99,46 @@
     if (ms <= 0 && view.timer) answer(dial.get());
   }
   setInterval(clockTick, 250);
+  /* все ответили: ведущий прислал отсчёт до ответа */
+  function countTick() { if (dial) dial.count(cd == null ? null : Math.max(1, Math.min(3, Math.ceil((cd - performance.now()) / 1000)))); }
+  setInterval(countTick, 100);
   function headline() { return '<div class="pt-head"><b class="nm">' + esc(view.me.name) + '</b><span class="cnt">' + Math.min(view.me.pts, view.target) + ' из ' + view.target + ' карт</span></div>' + V.bar({ pts: view.me.pts, target: view.target }); }
+
+  /* Ответ. Кассета колоды крупно переворачивается посередине, потом уезжает наверх, и появляется результат.
+     Счёт до переворота старый, чтобы не выдать результат раньше времени. */
+  var CALM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function result(v, live) {
+    var s = v.song, m = v.me, T = { gold: 'Точно в год!', card: 'Карта твоя!', miss: 'Мимо', none: 'Нет ответа' }, won = m.res === 'gold' || m.res === 'card', need = v.target - m.pts, key = 'ans' + v.r;
+    var off = m.ans == null ? 0 : Math.abs(m.ans - s.y), far = function (p) { return p.ans == null ? 9999 : Math.abs(p.ans - s.y); };
+    var tape = HSCassette.make({ look: v.look, y: s.y, a: s.a, t: s.t, p: s.p });
+    live = live && !CALM && !!tape;
+    var now = headline(); if (live && won) { m.pts -= m.res === 'gold' ? 2 : 1; var before = headline(); m.pts += m.res === 'gold' ? 2 : 1; }
+    put(key, '<div class="pt-top">' + (before || now) + '</div>' +
+      '<h1 class="pt-big fd ' + (m.res || 'none') + '">' + (T[m.res] || 'Ответ') + '</h1><p class="pt-sub fd">' + (m.ans == null ? 'Песня вышла в ' + s.y : m.res === 'gold' ? 'Золотая карта, считается за две' : 'Твой ответ ' + m.ans + ', разница ' + off + ' ' + C.plural(off, 'год', 'года', 'лет')) + '</p>' +
+      '<div class="pt-ax' + (m.res === 'gold' ? ' gold' : '') + '"><div class="bay fd"><i></i></div><b class="pt-its" aria-hidden="true">Это же…</b><div class="cs"></div></div>' +
+      '<section class="pt-wa fd"><h2>Кто что ответил</h2><div class="pt-wg">' + v.players.slice().sort(function (a, b) { return far(a) - far(b); }).map(function (p) { return '<div class="' + (p.res || 'none') + (p.me ? ' me' : '') + '"><em>' + esc(p.name) + '</em><b>' + (p.ans == null ? '—' : p.ans) + '</b></div>'; }).join('') + '</div></section>' +
+      '<section class="pt-wa fd"><h2>Твои карты</h2>' + V.wall(m.cards, won ? s.c : null) + '</section><div class="sp"></div>' +
+      '<p class="pt-sub fd" style="font-weight:700">' + (m.win ? 'У тебя ' + m.pts + '!' : need > 0 ? 'До победы ещё ' + need + ' ' + C.plural(need, 'карта', 'карты', 'карт') : '') + '</p>');
+    var ax = $('.pt-ax'), cs = $('.cs'), z = 1.13, wall = $('.pt-wall');
+    if (tape) cs.appendChild(tape.el); else { ax.classList.add('txt'); cs.innerHTML = V.row(s, false); HSCassette.load().then(function () { if (shown === key) { shown = ''; result(v, false); } }, function () {}); }
+    /* много игроков или карт, низкий экран: сначала ужимаем кассету, потом строки */
+    function over() { return app.scrollHeight > app.clientHeight + 1; }
+    function size() { ax.style.setProperty('--z', z.toFixed(3)); }
+    size(); if (over()) app.classList.add('tight'); while (tape && over() && z > 0.62) { z -= 0.04; size(); if (z < 0.95) app.classList.add('s1'); if (z < 0.85) app.classList.add('s2'); } if (over()) { wall.style.maxHeight = '52px'; wall.style.overflow = 'auto'; wall.scrollTop = 9999; }
+    if (!live) { if (tape) tape.open(true); return; }
+    /* кассета ждёт посередине экрана */
+    var a = app.getBoundingClientRect(), c = ax.getBoundingClientRect(), k = a.height / app.offsetHeight;
+    ax.style.setProperty('--dy', ((a.top + a.height * 0.5 - c.top - c.height / 2) / k).toFixed(1) + 'px'); app.classList.add('pre');
+    function later(f, ms) { setTimeout(function () { if (shown === key) f(); }, ms); }
+    tape.ready(700).then(function () { later(function () { tape.open(); }, 500); later(function () {
+      app.classList.add('go'); app.classList.remove('pre'); $('.pt-top').innerHTML = now;
+      if (navigator.vibrate) try { navigator.vibrate(m.res === 'gold' ? [60, 50, 60, 50, 160] : won ? [60, 50, 110] : 40); } catch (e) {}
+    }, 1650); });
+  }
 
   function render() {
     var v = view, m = v.me;
+    HSCassette.load().catch(function () {});
     if (v.phase === 'out') { ended('Ты вне игры', 'Ведущий убрал тебя из списка. Можно войти снова.', 'Войти снова'); return; }
     if (v.phase === 'lobby') {
       put('lobby', BADGE + cover() + '<h1 class="pt-h c">Ты в игре!</h1><p class="pt-sub">Колода «' + esc(v.deck) + '», победа на ' + v.target + ' картах</p><div class="pt-lamps"></div><div class="sp"></div><p class="pt-sub">Ждём, когда ведущий начнёт</p>' + DOTS);
@@ -117,17 +153,10 @@
       }
       end = v.left == null ? null : performance.now() + v.left;
       if (a != null) dial.lock(a, v.players); else clockTick();
+      cd = v.cd == null ? null : performance.now() + v.cd; countTick();
       return;
     }
-    if (v.phase === 'answer') {
-      var s = v.song, T = { gold: 'Точно в год!', card: 'Карта твоя!', miss: 'Мимо', none: 'Нет ответа' }, won = m.res === 'gold' || m.res === 'card', need = v.target - m.pts;
-      if (!put('ans' + v.n, headline() + '<h1 class="pt-big ' + m.res + '">' + T[m.res] + '</h1><p class="pt-sub">' + (m.ans == null ? 'Песня вышла в ' + s.y : m.res === 'gold' ? 'Золотая карта, считается за две' : 'Твой ответ ' + m.ans + ', песня вышла в ' + s.y) + '</p>' +
-        (won ? '' : V.row(s, false)) + '<div class="pt-sc"></div><div class="pt-songs"></div><p class="pt-sub" style="font-weight:700">' + (m.win ? 'У тебя ' + m.pts + '!' : need > 0 ? 'До победы ещё ' + need + ' ' + C.plural(need, 'карта', 'карты', 'карт') : '') + '</p>')) return;
-      V.scale($('.pt-sc'), { range: v.range, cards: m.cards, year: s.y, hot: won ? s.c : null, still: true });
-      var box = $('.pt-songs'); box.innerHTML = m.cards.map(function (c) { return V.row(c, won && c.c === s.c); }).join('');
-      var hot = box.querySelector('.hot'); if (hot) box.scrollTop = Math.max(0, hot.offsetTop - box.offsetTop - box.clientHeight / 2 + 30);
-      return;
-    }
+    if (v.phase === 'answer') { if (shown !== 'ans' + v.r) result(v, /^dial/.test(shown)); return; }
     if (v.phase === 'win') {
       var w = v.players.filter(function (p) { return p.win; }).map(function (p) { return p.name; });
       put('win' + v.n, headline() + '<h1 class="pt-big gold">' + (m.win ? 'Победа!' : esc((w.length > 1 ? 'Побеждают ' : 'Побеждает ') + w.join(' и ') + '!')) + '</h1><p class="pt-sub">Твои карты</p>' + V.wall(m.cards) + V.awards(v.awards) + '<div class="pt-board">' + board(v.players, v.target) + '</div><div class="sp"></div><p class="pt-sub">Ведущий может начать ещё одну игру</p>');

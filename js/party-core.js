@@ -61,7 +61,7 @@
   /* следующая песня; если песни кончились — игра закончена */
   function next(g) {
     if (!g.queue.length) { finish(g); return null; }
-    g.cur = g.queue.pop(); g.used.push(g.cur); g.n++; g.r = (g.r || 0) + 1; g.end = null; g.phase = 'song';
+    g.cur = g.queue.pop(); g.used.push(g.cur); g.n++; g.r = (g.r || 0) + 1; g.end = g.cd = null; g.phase = 'song';
     g.players.forEach(function (p) { p.ans = null; p.res = null; });
     return g.cur;
   }
@@ -95,7 +95,7 @@
       if (p.ans != null) { p.tries = (p.tries || 0) + 1; p.err = (p.err || 0) + Math.abs(p.ans - y); } if (p.res === 'gold') p.gold = (p.gold || 0) + 1;
       if (p.res === 'gold') p.cards.push({ c: g.cur, g: 1 }); else if (p.res === 'card') p.cards.push({ c: g.cur });
     });
-    g.phase = 'answer';
+    g.phase = 'answer'; g.cd = null;
     if (g.players.some(function (p) { return points(p) >= g.target; })) pickWinners(g);
   }
   function pickWinners(g) {
@@ -130,9 +130,10 @@
     var me = find(g, id); if (!me) return { phase: 'out' };
     var open = g.phase === 'answer', s = open ? by[g.cur] : null;
     return {
-      phase: g.phase, n: g.n, r: g.r, target: g.target, timer: g.timer || 0, left: g.end ? Math.max(0, g.end - Date.now()) : null, awards: g.phase === 'win' ? awards(g) : null, deck: g.deckName, look: g.look, range: g.range,
+      phase: g.phase, n: g.n, r: g.r, target: g.target, timer: g.timer || 0, left: g.end ? Math.max(0, g.end - Date.now()) : null, cd: g.phase === 'song' && g.cd ? Math.max(0, g.cd - Date.now()) : null,   /* cd — отсчёт перед ответом */
+      awards: g.phase === 'win' ? awards(g) : null, deck: g.deckName, look: g.look, range: g.range,
       me: { name: me.name, pts: points(me), seen: me.seen || 0, hit: me.hit || 0, ans: me.ans, res: me.res, cards: tape(me, by), win: g.winners.indexOf(id) >= 0 },
-      song: s ? { c: g.cur, y: s.year, a: s.artist, t: s.title } : null,
+      song: s ? { c: g.cur, y: s.year, a: s.artist, t: s.title, p: s.title_plain ? 1 : 0 } : null,
       players: (g.phase === 'lobby' ? g.players : board(g)).map(function (p) {
         return { name: p.name, pts: points(p), done: p.ans != null, on: p.on, me: p.id === id, res: open ? p.res : null, ans: open ? p.ans : null, win: g.winners.indexOf(p.id) >= 0 };
       })

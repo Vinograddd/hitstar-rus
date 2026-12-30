@@ -161,6 +161,35 @@ button.pt-lamp{cursor:pointer}
 .pt-who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-who i{flex:none;width:12px;height:12px;border-radius:50%;background:#4a463f}
 .pt-who .on{color:#fff}.pt-who .on i{background:#8dea55;box-shadow:0 0 9px 2px rgba(141,234,85,.6)}
 @media (prefers-reduced-motion:reduce){.pt-glass .pt-scale::after,.pt-face.fresh .pt-scale::after,.pt-face.hurry .pt-lcd{animation:none}.pt-face.fresh .pt-scale::after{opacity:.5}}
+/* отсчёт перед ответом */
+.pt-cd{position:absolute;left:0;right:0;bottom:14px;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#e9dcc0;font-size:23px;pointer-events:none}
+.pt-cd b{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:108px;line-height:1;color:#3a2300;background:radial-gradient(circle at 40% 30%,#fff0a8,#ffc02e 60%,#d98a10);box-shadow:0 0 0 6px #14110d,0 0 0 8px #a67d33,0 0 44px rgba(255,190,60,.55);animation:ptBeat .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ptBeat{from{transform:scale(.72);opacity:.4}}
+.pt-face.cd .pt-kn{visibility:hidden}
+.pt-cd.host{inset:0;z-index:7;background:rgba(0,0,0,.5)}.pt-cd.host b{width:128px;height:128px;font-size:92px}
+/* ответ у гостя: кассета, кто что ответил, свои карты */
+.pt-top{flex:none;display:flex;flex-direction:column;gap:12px}
+.pt-top~.pt-big{margin-top:-2px}.pt-top~.pt-sub{margin-top:-8px}
+.pt-ax{--z:1.13;--dy:0px;position:relative;flex:none;height:calc(180px*var(--z) + 26px);margin:0 -4px;display:flex;align-items:center;justify-content:center}
+.pt-ax .bay{position:absolute;inset:0;border-radius:10px;background:radial-gradient(ellipse at 50% 45%,#2a2622,#0b0a09 75%);box-shadow:inset 0 4px 14px #000,0 1px 0 #3a3835;overflow:hidden}
+.pt-ax.gold .bay{background:radial-gradient(ellipse at 50% 50%,#9a6812,#2f1d05 66%,#0b0a09)}
+.pt-ax.gold .bay i{position:absolute;left:50%;top:50%;width:460px;height:460px;margin:-230px;background:repeating-conic-gradient(rgba(255,214,90,.5) 0 7deg,rgba(255,214,90,0) 7deg 15deg);animation:ptRays 26s linear infinite}
+@keyframes ptRays{to{transform:rotate(1turn)}}
+.pt-ax .cs{position:relative;z-index:2;width:286px;height:180px;transform:scale(var(--z));flex:none}
+.pt-ax.txt{height:auto;padding:14px}.pt-ax.txt .cs{width:100%;height:auto;transform:none}
+.pt-its{position:absolute;z-index:3;left:0;right:0;top:0;text-align:center;font-size:44px;line-height:1.1;color:#fff;opacity:0;transform:translateY(calc(var(--dy) - 84px));pointer-events:none}
+#app.pre .fd{opacity:0}#app.pre .cs{transform:translateY(var(--dy)) scale(1.17)}#app.pre .pt-its{opacity:1}
+#app.go .fd{transition:opacity .45s ease .22s}#app.go .cs{transition:transform .55s cubic-bezier(.3,0,.2,1)}#app.go .pt-its{transition:opacity .2s}
+.pt-wa{flex:none}.pt-wa h2{margin:0 0 6px;font-size:18px;line-height:1.2;font-weight:700;color:#c3b596}
+.pt-wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pt-wg div{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 5px 0 11px;border-radius:6px;background:#141312;color:#fff;font-size:18px;font-weight:700;min-width:0}
+.pt-wg em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-wg b{flex:none;min-width:49px;padding:3px 6px;border-radius:5px;font-size:17px;text-align:center;color:#2a1d08;background:#ff9c8a}
+.pt-wg .card b{background:#a6e36e}.pt-wg .gold b{background:#ffd34d}.pt-wg .none b{background:#46423b;color:#d8cfbd}
+.pt-wg .me{box-shadow:inset 0 0 0 2px #c9a24a}
+#app.tight{gap:8px}#app.tight .pt-big{font-size:37px}#app.tight .pt-wg{gap:5px}#app.tight .pt-wg div{height:34px;font-size:17px}#app.tight .pt-wg b{padding:1px 6px;font-size:16px}#app.tight .pt-wa h2{font-size:16px;margin-bottom:4px}#app.tight .pt-wall{padding:7px 8px}
+#app.s1 .pt-wall{gap:3px 4px;padding:6px}#app.s1 .pt-wall svg{width:35px;height:30px}#app.s2 .pt-wall{gap:2px 3px}#app.s2 .pt-wall svg{width:30px;height:26px}
+@media (prefers-reduced-motion:reduce){.pt-ax.gold .bay i,.pt-cd b{animation:none}}
 /* итоги */
 .pt-aw{display:grid;gap:5px;flex:none}
 .pt-aw div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 12px;border-radius:7px;background:#141312;line-height:1.2}

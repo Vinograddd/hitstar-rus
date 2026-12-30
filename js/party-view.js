@@ -209,6 +209,13 @@
         foot.innerHTML = '<div class="pt-who">' + list.map(function (p) { return '<div class="' + (p.done || p.me ? 'on' : '') + '"><i></i><span>' + esc(p.name) + '</span></div>'; }).join('') + '</div>';
       },
       time: function (ms, all) { if (locked) return; left = ms; tm.hidden = ms == null; if (ms != null) { tm.style.transform = 'scaleX(' + Math.max(0, Math.min(1, ms / all)).toFixed(3) + ')'; face.classList.toggle('hurry', ms < 6000); } head(); },
+      /* отсчёт перед ответом: цифра на месте колеса */
+      count: function (n) {
+        var c = q('.pt-cd'); if (n == null) { if (c) c.remove(); face.classList.remove('cd'); return; }
+        if (!c) { c = document.createElement('div'); c.className = 'pt-cd'; c.setAttribute('role', 'status'); c.innerHTML = '<b></b><span>Открываем ответ</span>'; c.style.top = q('.pt-kn').offsetTop + 'px'; face.appendChild(c); face.classList.add('cd'); go.disabled = true; }
+        var b = c.firstChild; if (b.textContent === String(n)) return;
+        b.textContent = n; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+      },
       flash: function () { face.classList.add('fresh'); setTimeout(function () { face.classList.remove('fresh'); }, 1300); }
     };
   }
@@ -223,8 +230,8 @@
     return '<div class="pt-song' + (hot ? ' hot' : '') + (c.g ? ' gold' : '') + '"><b style="background:' + color(c.c) + '">' + c.y + '</b><span><strong>' + esc(c.a) + '</strong> «' + esc(c.t) + '»</span></div>';
   }
   /* собранные карты победителя: ряды мини-кассет */
-  function wall(cards) {
-    return '<div class="pt-wall">' + cards.map(function (c) { return '<svg width="42" height="36" viewBox="-4 -4 42 36" role="img" aria-label="' + c.y + (c.g ? ', золотая' : '') + '">' + mini(c.y, color(c.c), c.g ? 'gold' : '') + '</svg>'; }).join('') + '</div>';
+  function wall(cards, hot) {
+    return '<div class="pt-wall">' + cards.map(function (c) { return '<svg width="42" height="36" viewBox="-4 -4 42 36" role="img" aria-label="' + c.y + (c.g ? ', золотая' : '') + '">' + mini(c.y, color(c.c), c.g ? 'gold' : c.c === hot ? 'new' : '') + '</svg>'; }).join('') + '</div>';
   }
   var RES = { gold: 'золотая', card: 'карта', miss: 'мимо', none: 'нет ответа' };
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }

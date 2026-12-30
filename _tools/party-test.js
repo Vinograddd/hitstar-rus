@@ -28,7 +28,8 @@ const v = C.viewFor(g, 'p0', by); A.ok(v.song === null && !v.me.cards.some((c) =
       if (k === 4 && guard === 3 && np < 12) { const p = C.join(g, 'late', 'Маша'); A.ok(p.cards.length >= 1); }
       g.players.forEach((p) => { if (rnd() > 0.05) C.answer(g, p.id, by[g.cur].year + gauss() * 5, g.r); });
       A.equal(C.answer(g, 'p0', 1999, g.r + 1), false);
-      C.reveal(g, by); A.equal(g.phase, 'answer'); C.reveal(g, by);
+      g.cd = Date.now() + 3000; A.ok(C.viewFor(g, 'p0', by).cd > 0);   /* отсчёт уходит гостям и гаснет вместе с ответом */
+      C.reveal(g, by); A.equal(g.phase, 'answer'); A.equal(g.cd, null); A.equal(C.viewFor(g, 'p0', by).cd, null); C.reveal(g, by);
       g.players.forEach((p) => { A.ok(p.hit <= p.seen && p.seen <= g.n); if (p.id !== 'late') A.equal(p.cards.length, 1 + p.hit); });
       C.advance(g);
     }
