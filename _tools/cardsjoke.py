@@ -1,4 +1,4 @@
-# PDF колоды 9 «Хохма»: карты 66 мм в стиле стендап-клуба. Лицо — QR-код на светлом табло и микрофон-комик,
+# PDF колоды 9 «Хихиты»: карты 66 мм в стиле стендап-клуба. Лицо — QR-код на светлом табло и микрофон-комик,
 # оборот — год на вывеске с лампочками; микрофон одет по моде своей эпохи (7 костюмов). Все рисунки свои.
 # Сначала чёрно-белые листы (светлые, без кирпичной стены), потом цветные. Фон каждой эпохи готовится картинкой
 # один раз, буквы остаются векторными. Шрифты Dela Gothic One, Playfair Display, Marck Script — свободные (OFL), _tools/fonts.
@@ -141,7 +141,7 @@ def bgback(e,v):
   c,l=E9[e];i=f'u{e}{v}'
   return wall(i,c,7+e)+beam(i)+stage(i)+f'<ellipse cx="556" cy="592" rx="140" ry="24" fill="url(#sp{i})"/>'+sign('',330,24,572,196,10,l,i,0)+board(36,322,416,190,i)+star9(560,506,.81,i,e)+crowd(i,e*5+v)+plate9()
 def bgfront(v):
-  i=f'uq{v}';return wall(i,'#9c4a34',5)+beam(i)+stage(i)+sign('ХОХМА',310,12,470,120,66,'#c8272d',i,96,4,(15,2))+board(111,162,398,398,i)+star9(590,506,.62,i,None)+crowd(i,3+v)
+  i=f'uq{v}';return wall(i,'#9c4a34',5)+beam(i)+stage(i)+sign('ХИХИТЫ',310,12,470,120,56,'#c8272d',i,92,3,(15,2))+board(111,162,398,398,i)+star9(590,506,.62,i,None)+crowd(i,3+v)
 def gmic(e): i=f'g{e}';return f'<defs><filter id="ls{i}"><feGaussianBlur stdDeviation="1"/></filter></defs>'+star9(560,506,.81,i,e).replace('opacity=".28" filter','opacity="0" filter')
 def gface(): i='gq';return f'<defs><filter id="ls{i}"><feGaussianBlur stdDeviation="1"/></filter></defs>'+star9(590,506,.62,i,None).replace('opacity=".28" filter','opacity="0" filter')
 B9={}
@@ -184,7 +184,7 @@ def jback(s,col=1):
 def jfront(s,col=1):
   q=lambda x,y:f'<div style="position:absolute;left:{x}px;top:{y}px;width:354px;height:354px">{qr(s["code"],37).replace("37mm","354px")}</div>'
   if col: return card9(f'f{s["card"]%NV}','',q(133,184),'#120a07')
-  sv=lsign(310,12,470,120,(15,2))+'<text x="312" y="95" text-anchor="middle" font-family="dela" font-size="64" letter-spacing="4">ХОХМА</text><rect x="105" y="156" width="410" height="410" rx="12" fill="#fff" stroke="#000" stroke-width="7"/>'+lcrowd(3+s['card']%NV)
+  sv=lsign(310,12,470,120,(15,2))+'<text x="312" y="95" text-anchor="middle" font-family="dela" font-size="54" letter-spacing="3">ХИХИТЫ</text><rect x="105" y="156" width="410" height="410" rx="12" fill="#fff" stroke="#000" stroke-width="7"/>'+lcrowd(3+s['card']%NV)
   return card9('gq',sv,q(133,184),'#fff')
 JCSS='.j{position:absolute;left:0;top:0;width:660px;height:660px;zoom:.3779528;font-family:Oswald;color:#000;overflow:hidden}.j .bg,.j>svg{position:absolute;inset:0;width:660px;height:660px;background-size:660px 660px}.j .t{position:absolute;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap}'
 CHKJ="""()=>{const o=[];document.querySelectorAll('.j .t>span').forEach(e=>{const r=document.createRange();r.selectNodeContents(e);const a=r.getBoundingClientRect(),b=e.closest('.t').getBoundingClientRect(),k=e.closest('.c').getBoundingClientRect().width/660;if(a.width>b.width+2*k||a.height>b.height+30*k)o.push(e.textContent+' '+(a.width/k|0)+'x'+(a.height/k|0)+' в '+(b.width/k|0)+'x'+(b.height/k|0))});return [...new Set(o)]}"""
@@ -203,13 +203,13 @@ def sheet9(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Хохма · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Хихиты · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main9():
   P=[S9[i:i+12] for i in range(0,len(S9),12)];await paint(jobs9())
   h=''.join(sheet9(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Хохма</title><style>{JF+CSS+JCSS+DP+bcss()}</style><body>{h}</body></html>',timeout=180000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Хихиты</title><style>{JF+CSS+JCSS+DP+bcss()}</style><body>{h}</body></html>',timeout=180000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(2500);print('не влезло:',await pg.evaluate(CHKJ),'самые мелкие, мм: название',MZ[0]/10,'исполнитель',MZ[1]/10)
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-9.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()
 # ---------- этикетки кассеты: лицо 254×112, оборот 254×124 (в четыре раза крупнее)
@@ -218,7 +218,7 @@ def label9(e=None):
   i=f'k{e}';H=448 if e is None else 496;c,l=('#9c4a34','#c8272d') if e is None else E9[e]
   s=f'<g transform="scale(1.54)">{wall(i,c,5 if e is None else 7+e)}</g>'+floor9(i,392 if e is None else 452,H)+f'<path d="M870 -20H945L1050 {H-40}H750z" fill="#fff4cf" opacity=".19"/>'
   if e is None:
-    s+=sign('ХОХМА',424,12,712,140,86,l,i,112,12,(23,2))+''.join(f'<text x="{x}" y="{y}" transform="rotate({r} {x} {y})" text-anchor="middle" font-family="hand2" font-size="{z}" fill="#fff6e2" opacity=".85">{t}</text>' for x,y,t,z,r in((74,236,'ха!',58,-14),(66,318,'ха-ха',50,8)))
+    s+=sign('ХИХИТЫ',424,12,712,140,80,l,i,112,12,(23,2))+''.join(f'<text x="{x}" y="{y}" transform="rotate({r} {x} {y})" text-anchor="middle" font-family="hand2" font-size="{z}" fill="#fff6e2" opacity=".85">{t}</text>' for x,y,t,z,r in((74,236,'ха!',58,-14),(66,318,'ха-ха',50,8)))
     return s+star9(938,318,.93,i,None),H
   return s+sign('',392,14,700,206,10,l,i,0,0,(22,5))+board(34,258,744,204,i)+star9(898,342,.95,i,e),H
 async def cassette():

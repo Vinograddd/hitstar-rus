@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612302210';
+  var BUILD = '202612302230';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -599,7 +599,7 @@
     els.cardInfo.children[1].textContent = party.on ? '' : 'Карта ' + s.card;
     els.cardInfo.children[0].style.fontSize = els.cardInfo.children[0].textContent.length > 11 ? '8.5px' : '';
     els.year.textContent = s.year;
-    deck.setAttribute('data-era', s.year < 1950 ? 0 : s.year < 1970 ? 1 : s.year < 1980 ? 2 : s.year < 1990 ? 3 : s.year <= 2000 ? 4 : s.year <= 2010 ? 5 : 6);  /* костюм микрофона на обороте «Хохмы» */
+    deck.setAttribute('data-era', s.year < 1950 ? 0 : s.year < 1970 ? 1 : s.year < 1980 ? 2 : s.year < 1990 ? 3 : s.year <= 2000 ? 4 : s.year <= 2010 ? 5 : 6);  /* костюм микрофона на обороте «Хихитов» */
     els.artist.textContent = s.artist;
     els.title.textContent = s.title_plain ? s.title : '«' + s.title + '»';
     els.who.classList.toggle('long', (s.artist + s.title).length > 34);
