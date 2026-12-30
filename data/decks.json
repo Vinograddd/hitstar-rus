@@ -64,6 +64,15 @@
    "ready": true,
    "look": "bazar",
    "short": "Вост. базар"
+  },
+  {
+   "id": "8",
+   "name": "Немецкие хиты",
+   "info": "120 карт · 1928–2023",
+   "pdf": "print/hitstar-rus-koloda-8.pdf",
+   "pages": 40,
+   "ready": true,
+   "look": "post"
   }
  ]
 }
