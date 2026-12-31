@@ -259,6 +259,7 @@
     if (scr === 'lobby') {
       if (!P.room) { put('wait', top('') + '<div class="wait"><h1>Создаём игру…</h1><p>Сервер просыпается, это может занять до минуты</p></div>'); return; }
       put('lobby' + P.room + g.deck, top('') + '<div class="row"><div class="L"><h1>Кто играет</h1><div class="who"></div><p class="none"></p><div class="bot">' + set('target', 'Карт для победы', '') + set('timer', 'Время на ответ', '') + set('snd', 'Музыка играет', '') + '<div class="ks">' + btn('begin', 'Начать игру', 1) + '</div></div></div><div class="R join"><h1>Наведите камеру</h1>' + qr(guestUrl()) + '<div class="code">или введите код<b>' + P.room + '</b></div></div></div>');
+      if (opt.snd === 'tv') music.prepare();
       var w = $('.who'), n = ps.length, bt = $('[data-a=begin]'); w.className = 'who' + (n > 9 ? ' many' : ''); html(w, ps.map(function (p) { return '<div class="' + (p.on ? '' : 'off') + '"><i class="' + (p.on ? 'on' : '') + '"></i><em>' + esc(p.name) + '</em></div>'; }).join(''));
       text($('.none'), n ? '' : 'Ждём игроков: они входят со своих телефонов'); text(bt, n ? 'Начать игру' : 'Ждём игроков…');
       text($('[data-set=target] b'), String(opt.target)); text($('[data-set=timer] b'), opt.timer ? opt.timer + ' с' : 'любое'); text($('[data-set=snd] b'), opt.snd === 'tv' ? 'телевизор' : sound.on ? 'телефон ✓' : 'телефон');

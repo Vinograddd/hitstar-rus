@@ -5,8 +5,8 @@
   'use strict';
   var MAX = 120, READY_MS = 15000, START_MS = 9000, AD_MS = 45000;
   window.HSMusic = function (box, on) {
-    var S = { playing: false, prog: false, ended: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0;
-    var yt = null, ytWant = null, ytAsked = false, pending = null, rtId = null;
+    var S = { playing: false, prog: false, ended: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0;
+    var warm = false, yt = null, ytWant = null, ytAsked = false, pending = null, rtId = null;
 
     function rank(x) { return x.last ? 9 : x.type === 'rutube' ? 0 : 1; }
     function src() { return list[idx]; }
@@ -21,6 +21,8 @@
       if (!s) { want = false; on.fail(); return; }
       if (kind !== s.type) { clear(); kind = s.type; }
       if (kind === 'rutube') {
+        if (frame && !ready && warm) { warm = false; rtId = s.id; pending = s.id; return; }   /* плеер ещё открывается: сменим песню, как только он ответит */
+        warm = false;
         if (frame && ready) { if (rtId === s.id) { rt('setCurrentTime', { time: start() }); go(); } else { rtId = s.id; pending = s.id; rt('changeVideo', { id: s.id }); } return; }
         openRt(s);
       } else openYt(s);
@@ -30,6 +32,8 @@
       frame = document.createElement('iframe'); frame.src = 'https://rutube.ru/play/embed/' + s.id + '/?t=' + start() + '&skinColor=b14c57';
       frame.allow = 'autoplay; encrypted-media'; frame.setAttribute('tabindex', '-1'); box.appendChild(frame);
     }
+    /* плеер открываем заранее, пока игроки входят. Ролик начинается с тишины и сам не играет */
+    function prepare() { if (frame || yt || song) return; openRt({ id: 'e8c112c3276c7c368fd8cec6069f7997' }); warm = true; }
     function openYt(s) {
       ytWant = s;
       if (!window.YT || !window.YT.Player) {
@@ -59,8 +63,8 @@
     window.addEventListener('message', function (e) {
       if (kind !== 'rutube' || !frame || e.source !== frame.contentWindow) return;
       var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; } if (!m || !m.type) return;
-      var d = m.data || {}, k = String(m.type).replace('player:', '');
-      if (k === 'ready') { ready = true; go(); }
+      var d = m.data || {}, k = String(m.type).replace('player:', ''); if (k === 'changeState' || k === 'adError') heard = Date.now();
+      if (k === 'ready') { ready = true; if (pending) { since = Date.now(); rt('changeVideo', { id: pending }); } else go(); }
       else if ((k === 'durationChange' || k === 'canPlay') && pending) { setTimeout(function () { if (!pending) return; pending = null; if (start()) rt('setCurrentTime', { time: start() }); go(); }, k === 'canPlay' ? 0 : 350); }
       else if (pending) return;                                   /* это ещё прошлая песня */
       else if (k === 'changeState') {
@@ -82,13 +86,13 @@
       if (S.prog) { if (t - start() >= MAX) finish(); return; }
       /* ещё не звучит: напоминаем плееру, а через несколько секунд берём следующую запись */
       var now = Date.now();
-      if (readyAt && now - poked > 2500) poke();
-      if (pending && now - since > 5000) { openRt(src()); pending = null; since = now; return; }
+      if (readyAt && now - poked > 2500 && now - heard > 3500) poke();   /* пока RUTUBE что-то делает (ищет рекламу), не торопим: каждое «играй» начинает поиск заново */
+      if (pending && ready && now - since > 5000) { openRt(src()); pending = null; since = now; return; }
       if (!readyAt ? now - since > READY_MS : now - readyAt > (adAt ? AD_MS : START_MS)) next();
     }, 250);
 
     return {
-      state: S,
+      state: S, prepare: prepare,
       load: function (s) { song = s; want = true; list = (s.sources || []).filter(function (x) { return x.type === 'rutube' || x.type === 'youtube'; }).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); idx = 0; activate(); },
       pause: function () { want = false; halt(); set('playing', false); },
       play: function () { if (!song) return; want = true; if (!src()) { idx = 0; activate(); return; } if (S.ended) { S.ended = false; if (kind === 'rutube') rt('setCurrentTime', { time: start() }); else try { yt.seekTo(start(), true); } catch (e) {} lastT = null; } if (!S.prog) readyAt = readyAt && Date.now(); S.playing = true; poke(); on.change(); },
