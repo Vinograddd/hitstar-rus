@@ -164,7 +164,7 @@
     }
     function draw() {
       if (!W) return; x.clearRect(0, 0, W, HH);
-      var lab = HH > 128 ? 24 : 0, m = 11, a = m, b = m, w = W - 2 * m, h = HH - 2 * m - lab, R = w * 0.535, c = a + w / 2, rot = p * GO / R, rim = h * 0.15, k, t;
+      var lab = HH > 128 ? 24 : 0, m = 11, a = m, b = m, w = W - 2 * m, h = HH - 2 * m - lab, R = w * 0.535, c = a + w / 2, rot = -p * GO / R, rim = h * 0.15, k, t;
       /* латунная рамка, как табличка HITSTAR RUS */
       rr(a - 9, b - 9, w + 18, h + 18, 13); x.fillStyle = lin(0, b - 9, W, b + h, [[0, '#e7c77e'], [0.3, '#a67d33'], [0.48, '#f0d793'], [0.66, '#9c7430'], [1, '#d9b868']]); x.fill();
       rr(a - 5, b - 5, w + 10, h + 10, 10); x.fillStyle = '#080605'; x.fill();
@@ -186,7 +186,7 @@
       x.restore();
       if (lab) {
         x.font = "700 16px 'PT Sans Narrow',sans-serif"; x.textBaseline = 'middle'; x.fillStyle = '#d2b06a'; var y = HH - 9;
-        x.textAlign = 'left'; x.fillText('‹  раньше', 6, y); x.textAlign = 'right'; x.fillText('позже  ›', W - 6, y);
+        x.textAlign = 'left'; x.fillText('раньше', 6, y); x.textAlign = 'right'; x.fillText('позже', W - 6, y);
       }
     }
     function loop(n) {
@@ -197,7 +197,7 @@
     function at(e) { var r = cv.getBoundingClientRect(); return (e.clientX - r.left) * W / (r.width || 1); }
     cv.addEventListener('pointerdown', function (e) { cancelAnimationFrame(raf); raf = 0; v = 0; var a = at(e); d = { x0: a, x: a, m: 0, h: [], p: sc.pos() }; try { cv.setPointerCapture(e.pointerId); } catch (z) {} });
     cv.addEventListener('pointermove', function (e) {
-      if (!d) return; var a = at(e); d.m = Math.max(d.m, Math.abs(a - d.x0)); if (d.m < 4) return; d.p += (a - d.x) / GO; d.x = a; d.p = Math.max(sc.range[0] - 0.6, Math.min(sc.range[1] + 0.6, d.p));
+      if (!d) return; var a = at(e); d.m = Math.max(d.m, Math.abs(a - d.x0)); if (d.m < 4) return; d.p -= (a - d.x) / GO;   /* колесо и шкала едут в одну сторону, за пальцем */ d.x = a; d.p = Math.max(sc.range[0] - 0.6, Math.min(sc.range[1] + 0.6, d.p));
       sc.roll(d.p); d.h.push([e.timeStamp, d.p]); while (d.h.length > 2 && e.timeStamp - d.h[0][0] > 90) d.h.shift();
     });
     function up(e) {

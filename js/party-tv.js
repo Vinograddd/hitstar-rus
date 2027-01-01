@@ -67,6 +67,7 @@
   function press(el) { el = el || cur; if (!el || el.disabled) return; el.click(); }
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, n = e.key; wakeAudio();
+    if (skip) { e.preventDefault(); if (!e.repeat) skip(); return; }
     if (n === 'ArrowLeft' || k === 37) move(-1, 0); else if (n === 'ArrowRight' || k === 39) move(1, 0);
     else if (n === 'ArrowUp' || k === 38) move(0, -1); else if (n === 'ArrowDown' || k === 40) move(0, 1);
     else if (n === 'Enter' || k === 13 || k === 23 || n === ' ') { if (e.repeat) { e.preventDefault(); return; } if (alive()) press(); else start(scope()); }
@@ -264,7 +265,7 @@
   function render() {
     if (scr === 'decks') {
       var s = P ? null : saved();
-      if (put('decks' + decks.length + !!s, top('') + '<h1>Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=2" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
+      if (put('decks' + decks.length + !!s, '<div class="hello"><div class="bd"><b>HITSTAR RUS</b><span>by Igor Ales</span></div><p>Угадайте, в каком году вышла песня. Музыка здесь, ответы на телефонах</p></div><h1 class="pick">Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=2" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
       return;
     }
     var g = P.g, ps = g.players;
@@ -317,5 +318,7 @@
 
   /* ---------- старт ---------- */
   N.wake(); HSCassette.load().catch(function () {});
+  var skip = null, was = false; try { was = !!sessionStorage.getItem('hs-tv-intro'); sessionStorage.setItem('hs-tv-intro', '1'); } catch (e) {}
+  if (!was && !saved() && !/[?&]nointro=1/.test(location.search)) skip = window.HSIntroTv(stage, function () { skip = null; });   /* один раз за посещение */
   fetch('../data/decks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { decks = d.decks.filter(function (x) { return x.ready; }); if (!deckOf(opt.deck)) opt.deck = null; render(); }).catch(function () { note('Не удалось загрузить колоды. Проверьте интернет и обновите страницу.'); });
 })();
