@@ -2,6 +2,8 @@
    Рассчитано на браузеры телевизоров с 2020 года: без inset, без gap во flex, без conic-gradient. */
 @font-face{font-family:'DSEG7';src:url(../assets/fonts/DSEG7Classic-Bold.woff2) format('woff2');font-display:block}
 html,body{margin:0;height:100%;overflow:hidden;background:#1a1410}
+/* обёртка обрезает полотно: иначе мобильные браузеры (Silk на Fire TV) считают страницу шириной 1920 и показывают её кусок */
+#screen{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:'PT Sans Narrow','Arial Narrow',sans-serif;color:#e9dcc0;background:#1f1e1c}
 #stage *{box-sizing:border-box}
 button{font:inherit;color:inherit;border:0;margin:0;padding:0;background:none;text-align:left;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}

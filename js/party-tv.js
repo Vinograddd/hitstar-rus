@@ -13,8 +13,20 @@
   function keep() { try { localStorage.setItem(OPT, JSON.stringify(opt)); } catch (e) {} }
 
   /* ---------- размер экрана ---------- */
-  function fit() { var w = window.innerWidth, h = window.innerHeight, s = Math.min(w / 1920, h / 1080); stage.style.transform = 'translate(' + Math.round((w - 1920 * s) / 2) + 'px,' + Math.round((h - 1080 * s) / 2) + 'px) scale(' + s + ')'; }
-  window.addEventListener('resize', fit); fit();
+  /* меряем то, что видно на самом деле: innerWidth в браузере Fire TV бывает вдвое больше экрана */
+  var seen = '';
+  function fit() {
+    var d = document.documentElement, v = window.visualViewport, w = Math.min(window.innerWidth, d.clientWidth || 1e5), h = Math.min(window.innerHeight, d.clientHeight || 1e5);
+    if (v && v.width > 100 && v.height > 100) { w = Math.min(w, v.width * v.scale); h = Math.min(h, v.height * v.scale); }
+    var s = Math.min(w / 1920, h / 1080), k = w + 'x' + h; if (k === seen || !(s > 0)) return; seen = k;
+    stage.style.transform = 'translate(' + Math.round((w - 1920 * s) / 2) + 'px,' + Math.round((h - 1080 * s) / 2) + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit); setInterval(fit, 1000); fit();   /* панель браузера прячется без предупреждения */
+  /* во весь экран, без адресной строки: можно только по нажатию */
+  function full() {
+    var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return;
+    try { var p = f.call(d); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
   function $(s, r) { return (r || m).querySelector(s); }
   function all(s, r) { return [].slice.call((r || m).querySelectorAll(s)); }
   function shrink(el, max, min) { var f = max; el.style.fontSize = f + 'px'; while (el.scrollWidth > el.clientWidth + 1 && f > min) { f -= 4; el.style.fontSize = f + 'px'; } }
@@ -213,7 +225,7 @@
     changed();
   }
   var acts = {
-    deck: function (b) { choose(deckOf(b.dataset.id)); }, cont: function () { var s = saved(); if (s) resume(s); },
+    deck: function (b) { full(); choose(deckOf(b.dataset.id)); }, cont: function () { full(); var s = saved(); if (s) resume(s); },
     decks: function () { scr = 'decks'; changed(); }, begin: begin, no: shut,
     qr: function () { dialog('qr', '<h2>Вход для игроков</h2><p>Код игры: <b>' + esc(P.room) + '</b></p>' + qr(guestUrl()) + '<div class="ks">' + btn('no', 'Готово', 1) + '</div>'); },
     pause: pause,
