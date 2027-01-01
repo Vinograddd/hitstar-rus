@@ -69,11 +69,19 @@ h1{margin:0;font-size:78px;line-height:92px;font-weight:700;color:#fff;white-spa
 .p.off{opacity:.5}
 .many .br{display:none}.ls.many{grid-gap:9px}.many .p{font-size:38px}.many .p em{line-height:46px}.many .p s{font-size:38px;line-height:48px}
 /* победа */
-.win{text-align:center}.win h1{margin-top:70px;font-size:140px;line-height:160px;color:#ffd34d}.win p{margin:18px 0 0;font-size:46px;line-height:56px}.win p.a{white-space:nowrap;color:#c3b596;font-size:42px;margin-top:12px}
-.pt-wall{margin:34px 0 16px;padding:26px 20px 18px;border-radius:20px;background:linear-gradient(#4a3410,#2b1d08);box-shadow:inset 0 5px 18px rgba(0,0,0,.8);line-height:0}
-.pt-wall svg{width:105px;height:90px;margin:0 9px 10px;overflow:visible;font-family:'PT Sans Narrow',sans-serif}
-.win.lot h1{margin-top:0}.win.lot .pt-wall svg{width:88px;height:75px;margin:0 7px 6px}
+.win h1{margin:-26px 0 12px;line-height:132px;text-align:center;color:#ffd34d}
+.pt-wall{margin:0 auto 24px;padding:18px 16px 10px;border-radius:20px;background:linear-gradient(#4a3410,#2b1d08);box-shadow:inset 0 5px 18px rgba(0,0,0,.8);line-height:0;text-align:center}
+.pt-wall svg{width:98px;height:84px;margin:0 8px 8px;overflow:visible;font-family:'PT Sans Narrow',sans-serif}.win.lot .pt-wall svg{width:72px;height:62px;margin:0 5px 8px}
+.fx{display:grid;grid-gap:18px}
+.fc{min-width:0;padding:16px 26px 18px;border-radius:16px;background:#141312;animation:fcIn .45s ease-out both}.fc.w{background:#3f2d0e}
+.fc:nth-child(2){animation-delay:.12s}.fc:nth-child(3){animation-delay:.24s}.fc:nth-child(4){animation-delay:.36s}.fc:nth-child(5){animation-delay:.48s}.fc:nth-child(n+6){animation-delay:.6s}
+@keyframes fcIn{from{transform:translateY(30px);opacity:0}}
+.fc .nm{display:flex;align-items:center;font-size:42px;line-height:52px;font-weight:700;color:#fff}.fc i{flex:none;min-width:40px;font-style:normal;color:#8a8171}.fc em{flex:1;min-width:0;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fc .nm span{color:#ffd34d;margin-left:12px}
+.fc b{display:block;margin-top:4px;font-size:36px;line-height:44px;color:#ffd34d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc p{margin:0;font-size:32px;line-height:38px;max-height:76px;overflow:hidden;color:#fff}.fc small{display:block;margin-top:6px;font-size:27px;line-height:32px;color:#a2967d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .ks{width:1000px;margin:0 auto}
+.r3 .fx{grid-gap:12px}.r3 h1{line-height:104px}.r3 .fc{padding:10px 22px 10px}.r3 .fc .nm{font-size:36px;line-height:42px}.r3 .fc b{font-size:31px;line-height:36px;margin-top:0}.r3 .fc p{font-size:28px;line-height:33px;max-height:66px}.r3 .fc small{margin-top:2px;font-size:24px;line-height:28px}.r3 h1{margin-bottom:4px}
 /* окошко */
+.c4 .fc small{font-size:24px}.c4 .fc{padding:12px 22px 14px}.c4 .fc p{font-size:30px;line-height:35px}.c4 .fx{grid-gap:14px}
 #dim{position:absolute;left:-900px;top:-600px;right:-900px;bottom:-600px;z-index:20;background:rgba(0,0,0,.72)}
 .dlg{position:absolute;left:50%;top:50%;width:1040px;transform:translate(-50%,-50%);padding:50px 60px 60px;border-radius:24px;background:#f3ecdc;color:#2a2622;text-align:center;box-shadow:0 30px 90px #000}
 .dlg h2{margin:0 0 14px;font-size:66px;line-height:74px}.dlg p{margin:0 0 34px;font-size:42px;line-height:52px;color:#4d4438}

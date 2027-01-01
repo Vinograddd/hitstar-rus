@@ -109,7 +109,7 @@
     function drawOver() {
       if (!ov) return; var w = width(), p = 10, k = (w - p * 2) / (b - a), half = w / 2 / PX, s = '<rect x="' + p + '" y="12" width="' + (w - 2 * p) + '" height="2" fill="#7a6236"/>';
       var x0 = Math.max(p, p + (pos - half - a) * k), x1 = Math.min(w - p, p + (pos + half - a) * k);
-      s += '<rect x="' + x0 + '" y="3" width="' + (x1 - x0) + '" height="20" rx="4" fill="#ffe9b8" fill-opacity=".16" stroke="#b89a5c" stroke-width="1"/>';
+      s += '<rect x="' + x0 + '" y="3" width="' + Math.max(0, x1 - x0) + '" height="20" rx="4" fill="#ffe9b8" fill-opacity=".16" stroke="#b89a5c" stroke-width="1"/>';
       stacks(o.cards).forEach(function (c) { s += '<circle cx="' + (p + (c.y - a) * k) + '" cy="13" r="4" fill="' + (c.g ? '#ffd34d' : '#f3ecdc') + '"/>'; });
       ov.innerHTML = s + '<rect x="' + (p + (pos - a) * k - 1.5) + '" y="1" width="3" height="24" rx="1.500" fill="#ff4a36"/>';
     }
@@ -123,7 +123,7 @@
     function report(y) { if (y === year) return; year = y; el.setAttribute('aria-valuenow', y); light(); tick(); if (navigator.vibrate) try { navigator.vibrate(4); } catch (e) {} if (o.onyear) o.onyear(y); }
     function glide(to, ms) {
       cancelAnimationFrame(anim); var from = pos, t0 = performance.now(); ms = ms || 160;
-      (function step(n) { var k = Math.min(1, (n - t0) / ms); pos = from + (to - from) * (1 - Math.pow(1 - k, 3)); put(true); if (k < 1) anim = requestAnimationFrame(step); })(t0);
+      (function step(n) { var k = Math.max(0, Math.min(1, (n - t0) / ms)); pos = from + (to - from) * (1 - Math.pow(1 - k, 3)); put(true); if (k < 1) anim = requestAnimationFrame(step); })(t0);
     }
     function set(y, ms) { y = clamp(Math.round(y)); report(y); glide(y, ms); }
     if (!o.still) {
@@ -252,8 +252,12 @@
       flash: function () { face.classList.add('fresh'); setTimeout(function () { face.classList.remove('fresh'); }, 1300); }
     };
   }
-  /* итоги в конце игры */
-  function awards(a) { return !a || !a.length ? '' : '<div class="pt-aw">' + a.map(function (x) { return '<div><span>' + esc(x.t) + '</span><b>' + esc(x.w) + '</b><em>' + esc(x.v) + '</em></div>'; }).join('') + '</div>'; }
+  /* итоги в конце игры: место, имя, карты и факт о каждом. ps: [{name, pts, win, me, f:{t,v}}] */
+  function board(ps, target) {
+    var full = ps.length <= 7;
+    var my = full ? null : ps.filter(function (p) { return p.me && p.f; })[0];
+    return (my ? '<p class="pt-fact"><b>' + esc(my.f.t) + '.</b> ' + esc(my.f.v) + '</p>' : '') + '<div class="pt-board' + (full ? ' f' : '') + '">' + ps.map(function (p, i) { return '<div class="pt-b' + (p.win ? ' w' : '') + (p.me ? ' me' : '') + '"><span>' + (i + 1) + '</span><em>' + esc(p.name) + '</em>' + cells(p.pts, target) + '<span class="p">' + p.pts + '</span>' + (p.f && full ? '<small><b>' + esc(p.f.t) + '.</b> ' + esc(p.f.v) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+  }
   function cells(pts, target, add, gold) {
     var s = ''; pts = Math.min(pts, target);
     for (var i = 0; i < target; i++) s += '<i class="' + (i < pts ? (add && i >= pts - add ? (gold ? 'g' : 'n') : 'f') : '') + '"></i>';
@@ -270,5 +274,5 @@
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
   /* первое касание страницы уже готовит звук */
   document.addEventListener('click', unlock, { once: true, passive: true });
-  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, awards: awards, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
+  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, board: board, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();

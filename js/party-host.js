@@ -272,9 +272,9 @@ line(); q('.pt-lamps').innerHTML = lamps(true); q('.pt-link').onclick = function
       return;
     }
     if (scr === 'win') {
-      var win = g.players.filter(function (p) { return g.winners.indexOf(p.id) >= 0; });
-      put('win' + g.n + g.players.length, '<div class="pt-sub">Сыграно песен: ' + g.n + '</div><h1 class="pt-big gold">' + esc((win.length > 1 ? 'Побеждают ' : 'Побеждает ') + win.map(function (p) { return p.name; }).join(' и ') + '!') + '</h1>' + (win.length === 1 ? V.wall(C.tape(win[0], by)) : '') + V.awards(C.awards(g)) +
-        '<div class="pt-board">' + C.board(g).map(function (p, i) { var n = C.points(p); return '<div class="pt-b' + (g.winners.indexOf(p.id) >= 0 ? ' w' : '') + '"><span>' + (i + 1) + '</span><em>' + esc(p.name) + '</em>' + V.cells(n, g.target) + '<span class="p">' + n + '</span></div>'; }).join('') + '</div>');
+      var F = C.facts(g, by), win = g.players.filter(function (p) { return g.winners.indexOf(p.id) >= 0; });
+      put('win' + g.n + g.players.length, '<div class="pt-sub">Сыграно песен: ' + g.n + '</div><h1 class="pt-big gold">' + esc((win.length > 1 ? 'Побеждают ' : 'Побеждает ') + win.map(function (p) { return p.name; }).join(' и ') + '!') + '</h1>' + (win.length === 1 ? V.wall(C.tape(win[0], by)) : '') +
+        V.board(C.board(g).map(function (p) { return { name: p.name, pts: C.points(p), win: g.winners.indexOf(p.id) >= 0, me: p.id === ME, f: F[p.id] }; }), g.target));
       key(alt, 'Другая колода'); key(go, 'Ещё раз');
       if (g.winners.indexOf(ME) >= 0 && fest !== g.r) V.victory(panel, C.find(g, ME).name); fest = g.r;
     }

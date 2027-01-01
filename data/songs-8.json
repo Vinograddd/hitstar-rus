@@ -1365,23 +1365,6 @@
    ]
   },
   {
-   "code": "79566494",
-   "card": 81,
-   "year": 1999,
-   "artist": "E Nomine",
-   "title": "Vater unser",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "JaC4XwMuHSw"
-    },
-    {
-     "type": "youtube",
-     "id": "xJ8i4YHQKII"
-    }
-   ]
-  },
-  {
    "code": "19955065",
    "card": 82,
    "year": 1999,
@@ -1463,23 +1446,6 @@
     {
      "type": "youtube",
      "id": "gNdnVVHfseA"
-    }
-   ]
-  },
-  {
-   "code": "51263819",
-   "card": 87,
-   "year": 2001,
-   "artist": "E Nomine",
-   "title": "Mitternacht",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "6vOqAMQYRk8"
-    },
-    {
-     "type": "youtube",
-     "id": "xA7AO-9Y_RI"
     }
    ]
   },

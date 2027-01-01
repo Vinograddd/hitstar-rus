@@ -200,10 +200,9 @@ button.pt-lamp{cursor:pointer}
 #app.tight{gap:8px}#app.tight .pt-big{font-size:37px}#app.tight .pt-wg{gap:5px}#app.tight .pt-wg div{height:34px;font-size:17px}#app.tight .pt-wg b{padding:1px 6px;font-size:16px}#app.tight .pt-wa h2{font-size:16px;margin-bottom:4px}#app.tight .pt-wall{padding:7px 8px}
 #app.s1 .pt-wall{gap:3px 4px;padding:6px}#app.s1 .pt-wall svg{width:35px;height:30px}#app.s2 .pt-wall{gap:2px 3px}#app.s2 .pt-wall svg{width:30px;height:26px}
 @media (prefers-reduced-motion:reduce){.pt-ax.gold .bay i,.pt-cd b{animation:none}}
-/* итоги */
-.pt-aw{display:grid;gap:5px;flex:none}
-.pt-aw div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:6px 12px;border-radius:7px;background:#141312;line-height:1.2}
-.pt-aw span{grid-column:1/-1;font-size:16px;color:#c3b596}.pt-aw b{font-size:19px;color:#ffd34d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-aw em{font-style:normal;font-size:17px;color:#fff;align-self:center}
+.pt-board.f{grid-auto-rows:auto}.pt-board.f .pt-b{padding:6px 12px}
+.pt-b small{grid-column:2/-1;margin-top:1px;font-size:16px;line-height:1.2;font-weight:400;color:#d8cfbd}.pt-b small b{color:#ffd34d}
+.pt-b.me{box-shadow:inset 0 0 0 2px #c9a24a}.pt-fact{margin:0;padding:8px 12px;border-radius:7px;background:#141312;font-size:18px;line-height:1.25;color:#fff}.pt-fact b{color:#ffd34d}
 /* время на ответ */
 .pt-seg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;font-weight:700;color:#fff}
 .pt-seg>div{display:flex;gap:3px;padding:3px;border-radius:8px;background:#0d0c0b;box-shadow:inset 0 2px 5px #000}

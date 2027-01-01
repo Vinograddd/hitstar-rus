@@ -160,11 +160,11 @@
     if (v.phase === 'win') {
       var w = v.players.filter(function (p) { return p.win; }).map(function (p) { return p.name; });
       var fresh = /^ans/.test(shown);   /* после перезагрузки праздник не повторяем */
-      put('win' + v.n, headline() + '<h1 class="pt-big gold">' + (m.win ? 'Победа!' : esc((w.length > 1 ? 'Побеждают ' : 'Побеждает ') + w.join(' и ') + '!')) + '</h1><p class="pt-sub">Твои карты</p>' + V.wall(m.cards) + V.awards(v.awards) + '<div class="pt-board">' + board(v.players, v.target) + '</div><div class="sp"></div><p class="pt-sub">Ведущий может начать ещё одну игру</p>');
+      put('win' + v.n, headline() + '<h1 class="pt-big gold">' + (m.win ? 'Победа!' : esc((w.length > 1 ? 'Побеждают ' : 'Побеждает ') + w.join(' и ') + '!')) + '</h1><p class="pt-sub">Твои карты</p>' + V.wall(m.cards) + V.board(v.players, v.target) + '<div class="sp"></div><p class="pt-sub">Ведущий может начать ещё одну игру</p>');
+      app.className = 's1';   /* карты помельче: место нужно для фактов об игроках */
       if (fresh && m.win) V.victory(app.parentNode, m.name);
     }
   }
-  function board(ps, target) { return ps.map(function (p, i) { return '<div class="pt-b' + (p.win ? ' w' : '') + '"><span>' + (i + 1) + '</span><em>' + esc(p.name) + '</em>' + V.cells(p.pts, target) + '<span class="p">' + p.pts + '</span></div>'; }).join(''); }
 
   /* вернулся в ту же игру — заходим сразу, имя не спрашиваем */
   if (!room) askCode(); else if (me.name && me.room === room) { join(); awake(); } else askName();

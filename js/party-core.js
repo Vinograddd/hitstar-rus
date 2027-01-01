@@ -36,7 +36,7 @@
     var p = find(g, id);
     if (p) { p.on = true; if (name && cleanName(name)) p.name = uniqueName(g, name, id); return p; }
     if (g.players.length >= MAX_PLAYERS) return null;
-    p = { id: id, name: uniqueName(g, name, id), cards: [], ans: null, res: null, on: true, seen: 0, hit: 0, gold: 0, err: 0, tries: 0 };
+    p = { id: id, name: uniqueName(g, name, id), cards: [], ans: null, res: null, on: true, seen: 0, hit: 0, log: [] };
     if (g.phase === 'song' || g.phase === 'answer') {   /* пришёл позже: получает столько карт, сколько у отстающего */
       var low = g.players.length ? Math.min.apply(null, g.players.map(points)) : 1;
       deal(g, p, Math.max(1, Math.min(low, g.target - 1)));
@@ -54,7 +54,7 @@
     var fresh = codes.filter(function (c) { return g.used.indexOf(c) < 0; });
     if (fresh.length < need) { g.used = []; fresh = codes; }   /* колода почти сыграна — берём её заново */
     g.queue = shuffle(fresh, rnd); g.n = 0; g.cur = null; g.winners = [];
-    g.players.forEach(function (p) { p.cards = []; p.ans = null; p.res = null; p.seen = p.hit = p.gold = p.err = p.tries = 0; deal(g, p, 1); });
+    g.players.forEach(function (p) { p.cards = []; p.ans = null; p.res = null; p.seen = p.hit = 0; p.log = []; deal(g, p, 1); });
     g.phase = 'ready';
     return next(g);
   }
@@ -71,6 +71,7 @@
   function answer(g, id, year, r) {
     var p = find(g, id); year = Math.round(Number(year));
     if (!p || p.ans != null || g.phase !== 'song' || !isFinite(year) || (r != null && r !== g.r)) return false;
+    p.ord = g.players.filter(function (x) { return x.ans != null; }).length + 1;   /* каким по счёту ответил */
     p.ans = Math.max(g.range[0], Math.min(g.range[1], year));
     return true;
   }
@@ -92,7 +93,7 @@
     g.players.forEach(function (p) {
       p.res = judge(p.cards.map(function (c) { return by[c.c].year; }), p.ans, y);
       p.seen = (p.seen || 0) + 1; if (p.res === 'gold' || p.res === 'card') p.hit = (p.hit || 0) + 1;   /* статистика: сколько песен было и сколько угадано */
-      if (p.ans != null) { p.tries = (p.tries || 0) + 1; p.err = (p.err || 0) + Math.abs(p.ans - y); } if (p.res === 'gold') p.gold = (p.gold || 0) + 1;
+      (p.log = p.log || []).push([g.cur, p.ans, p.res, p.ans == null ? 0 : p.ord || 0]);
       if (p.res === 'gold') p.cards.push({ c: g.cur, g: 1 }); else if (p.res === 'card') p.cards.push({ c: g.cur });
     });
     g.phase = 'answer'; g.cd = null;
@@ -109,14 +110,48 @@
     if (g.winners.length) { g.phase = 'win'; return null; }
     return next(g);
   }
-  /* итоги в конце: кто чаще попадал точно в год и кто в среднем ошибался меньше */
-  function awards(g) {
-    var o = [], top = Math.max.apply(null, g.players.map(function (p) { return p.gold || 0; }).concat(0));
-    function names(l) { return l.map(function (p) { return p.name; }).join(', '); }
-    if (top > 0) o.push({ t: 'Чаще всех точно в год', w: names(g.players.filter(function (p) { return p.gold === top; })), v: top + ' ' + plural(top, 'раз', 'раза', 'раз') });
-    var l = g.players.filter(function (p) { return p.tries >= 2 && p.tries * 2 >= g.n; }), avg = function (p) { return Math.round(p.err / p.tries * 10) / 10; };
-    if (l.length > 1) { var low = Math.min.apply(null, l.map(avg)); o.push({ t: 'Самая маленькая ошибка', w: names(l.filter(function (p) { return avg(p) === low; })), v: 'в среднем ' + String(low).replace('.', ',') + ' ' + (low % 1 ? 'года' : plural(low, 'год', 'года', 'лет')) }); }
-    return o;
+  /* Итоги: про каждого игрока один интересный факт из его ответов.
+     p.log — ответы по порядку: [код песни, год или null, что получил, каким по счёту ответил]. */
+  var NUM = function (n) { return String(n).replace('.', ','); };
+  function yrs(n) { return NUM(n) + ' ' + (n % 1 ? 'года' : plural(n, 'год', 'года', 'лет')); }
+  function times(n) { return n + ' ' + plural(n, 'раз', 'раза', 'раз'); }
+  function facts(g, by) {
+    var all = [], out = {}, kinds = {};
+    var P = g.players.map(function (p) {
+      var L = (p.log || []).filter(function (x) { return x[1] != null && by[x[0]]; }).map(function (x) { var s = by[x[0]]; return { y: s.year, a: x[1], d: x[1] - s.year, e: Math.abs(x[1] - s.year), s: '«' + s.title + '»', r: x[2], o: x[3] }; });
+      return { id: p.id, L: L, avg: L.length ? Math.round(L.reduce(function (n, x) { return n + x.e; }, 0) / L.length * 10) / 10 : null };
+    });
+    var avgs = P.filter(function (p) { return p.L.length >= 2 && p.L.length * 2 >= g.n; }), low = avgs.length > 1 ? Math.min.apply(null, avgs.map(function (p) { return p.avg; })) : null;
+    var hits = []; P.forEach(function (p) { p.L.forEach(function (x) { if (x.r !== 'miss') hits.push(x.y); }); }); var oldest = Math.min.apply(null, hits), newest = Math.max.apply(null, hits);
+    P.forEach(function (p) {
+      var L = p.L, n = L.length, by2 = function (f) { return L.slice().sort(f)[0]; }; function add(k, score, t, v) { all.push({ id: p.id, k: k, s: score, t: t, v: v }); }
+      var hit = L.filter(function (x) { return x.r === 'gold' || x.r === 'card'; }), gold = L.filter(function (x) { return x.r === 'gold'; }), miss = L.filter(function (x) { return x.r === 'miss'; });
+      if (!n) { add('base', 0, 'Тихий слушатель', 'В этот раз без ответов'); return; }
+      if (gold.length > 1) add('gold', 70 + gold.length * 8, 'Снайпер', 'Точно в год ' + times(gold.length)); else if (gold.length) add('gold', 72, 'В яблочко', gold[0].s + ': точно ' + gold[0].y);
+      if (p.avg === low && avgs.indexOf(p) >= 0) add('avg', 84, 'Самый точный слух', 'Ошибка в среднем ' + yrs(p.avg));
+      var run = 0, best = 0; (g.players.filter(function (x) { return x.id === p.id; })[0].log || []).forEach(function (x) { run = x[2] === 'gold' || x[2] === 'card' ? run + 1 : 0; best = Math.max(best, run); });
+      if (best >= 3) add('run', 52 + best * 6, 'Серия побед', best + ' ' + plural(best, 'карта', 'карты', 'карт') + ' подряд без промаха');
+      var mean = Math.round(L.reduce(function (s, x) { return s + x.d; }, 0) / n), early = L.filter(function (x) { return x.d < 0; }).length, late = L.filter(function (x) { return x.d > 0; }).length;
+      if (n >= 3 && mean <= -4 && early / n >= 0.65) add('past', 60 + Math.min(20, -mean), 'Душой в прошлом', 'Песни кажутся старше на ' + yrs(-mean));
+      if (n >= 3 && mean >= 4 && late / n >= 0.65) add('future', 60 + Math.min(20, mean), 'Гость из будущего', 'Песни кажутся новее на ' + yrs(mean));
+      var far = by2(function (a, b) { return b.e - a.e; }); if (far.r === 'miss' && far.e >= 12) add('far', 56 + Math.min(26, far.e / 2), 'Самый смелый ответ', far.s + ': ' + far.a + ' вместо ' + far.y);
+      var luck = hit.filter(function (x) { return x.e >= 10; }).sort(function (a, b) { return b.e - a.e; })[0]; if (luck) add('luck', 54 + Math.min(22, luck.e / 2), 'Везение', luck.s + ': ошибка ' + yrs(luck.e) + ', а карта есть');
+      var near = miss.slice().sort(function (a, b) { return a.e - b.e; })[0]; if (near && near.e <= 4) add('near', 62 - near.e, 'Чуть-чуть не хватило', near.s + ': мимо на ' + yrs(near.e));
+      var D = {}; L.forEach(function (x) { var d = Math.floor(x.y / 10) * 10; (D[d] = D[d] || [0, 0])[0]++; if (x.r !== 'miss') D[d][1]++; });
+      Object.keys(D).forEach(function (d) { if (D[d][0] >= 2 && D[d][0] === D[d][1]) add('dec' + d, 50 + D[d][0] * 9, 'Знаток ' + (d < 2000 ? String(d).slice(2) : d) + '-х', 'Песни ' + (d < 2000 ? String(d).slice(2) : d) + '-х: ' + D[d][0] + ' из ' + D[d][0]); });
+      if (g.players.length > 1) {
+        var first = L.filter(function (x) { return x.o === 1; }).length, last = L.filter(function (x) { return x.o === g.players.length; }).length;
+        if (first >= 2 && first * 5 >= n * 2) add('fast', 50 + first * 5, 'Молния', 'Самый быстрый ответ ' + times(first));
+        if (last >= 2 && last * 5 >= n * 2) add('slow', 46 + last * 4, 'Без спешки', 'Ответ последним ' + times(last));
+      }
+      hit.forEach(function (x) { if (x.y === oldest) add('old', 42, 'Хранитель старины', 'Самая старая карта игры: ' + x.y + ', ' + x.s); if (x.y === newest && newest > oldest) add('new', 41, 'На свежей волне', 'Самая новая карта игры: ' + x.y + ', ' + x.s); });
+      var top = by2(function (a, b) { return a.e - b.e; }); if (top.e > 0 && top.e <= 5) add('base', 20 - top.e, 'Лучший ответ', top.s + ': ошибка всего ' + yrs(top.e));
+      add('base', 1, hit.length * 2 >= n ? 'Крепкий слух' : 'Ещё всё впереди', hit.length ? 'Карты: ' + hit.length + ' за игру' : 'В следующий раз точно повезёт');
+      p.num = 'Угадано ' + hit.length + ' из ' + n + ', средняя ошибка ' + yrs(p.avg >= 10 ? Math.round(p.avg) : p.avg);
+    });
+    /* у каждого свой факт: сначала самые яркие */
+    all.sort(function (a, b) { return b.s - a.s; }).forEach(function (f) { if (out[f.id] || (f.k !== 'base' && kinds[f.k])) return; kinds[f.k] = 1; out[f.id] = { t: f.t, v: f.v, n: P.filter(function (p) { return p.id === f.id; })[0].num || '' }; });
+    return out;
   }
   function board(g) {
     return g.players.map(function (p, i) { return [p, i]; }).sort(function (a, b) { return points(b[0]) - points(a[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
@@ -128,14 +163,14 @@
   /* что видит гость. Год и название песни уходят на телефоны только после ответа. */
   function viewFor(g, id, by) {
     var me = find(g, id); if (!me) return { phase: 'out' };
-    var open = g.phase === 'answer', s = open ? by[g.cur] : null;
+    var open = g.phase === 'answer', F = g.phase === 'win' ? facts(g, by) : {}, s = open ? by[g.cur] : null;
     return {
       phase: g.phase, n: g.n, r: g.r, target: g.target, timer: g.timer || 0, left: g.end ? Math.max(0, g.end - Date.now()) : null, cd: g.phase === 'song' && g.cd ? Math.max(0, g.cd - Date.now()) : null,   /* cd — отсчёт перед ответом */
-      awards: g.phase === 'win' ? awards(g) : null, deck: g.deckName, look: g.look, range: g.range,
+      deck: g.deckName, look: g.look, range: g.range,
       me: { name: me.name, pts: points(me), seen: me.seen || 0, hit: me.hit || 0, ans: me.ans, res: me.res, cards: tape(me, by), win: g.winners.indexOf(id) >= 0 },
       song: s ? { c: g.cur, y: s.year, a: s.artist, t: s.title, p: s.title_plain ? 1 : 0 } : null,
       players: (g.phase === 'lobby' ? g.players : board(g)).map(function (p) {
-        return { name: p.name, pts: points(p), done: p.ans != null, on: p.on, me: p.id === id, res: open ? p.res : null, ans: open ? p.ans : null, win: g.winners.indexOf(p.id) >= 0 };
+        return { name: p.name, pts: points(p), done: p.ans != null, on: p.on, me: p.id === id, res: open ? p.res : null, ans: open ? p.ans : null, win: g.winners.indexOf(p.id) >= 0, f: F[p.id] };
       })
     };
   }
@@ -153,7 +188,7 @@
     var a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   }
-  return { TARGETS: TARGETS, TIMERS: TIMERS, awards: awards, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX, create: create, join: join, leave: leave, find: find, start: start, next: next, skip: skip,
+  return { TARGETS: TARGETS, TIMERS: TIMERS, facts: facts, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX, create: create, join: join, leave: leave, find: find, start: start, next: next, skip: skip,
     answer: answer, waiting: waiting, judge: judge, reveal: reveal, advance: advance, board: board, points: points, tape: tape,
     viewFor: viewFor, place: place, plural: plural, cleanName: cleanName };
 });

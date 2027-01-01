@@ -36,6 +36,9 @@ const v = C.viewFor(g, 'p0', by); A.ok(v.song === null && !v.me.cards.some((c) =
     A.ok(g.winners.length >= 1); const top = Math.max(...g.players.map(C.points)); g.winners.forEach((w) => A.equal(C.points(C.find(g, w)), top));
     A.ok(top >= target || !g.queue.length); games++; used = g.used;
     A.ok(JSON.stringify(C.viewFor(g, 'p0', by)).length < 20000);
+    { const F = C.facts(g, by), t = g.players.map((p) => F[p.id]); A.ok(t.every((f) => f && f.t && f.v && f.v.length < 110 && !/NaN|undefined|null/.test(f.t + f.v)), JSON.stringify(t)); const own = t.map((f) => f.t).filter((x) => !/^Крепкий|впереди|слушатель|Лучший/.test(x)); A.equal(new Set(own).size, own.length, 'факты не должны повторяться'); (globalThis.T = globalThis.T || {}); t.forEach((f) => { T[f.t] = f.v; }); }
   }
 }
 console.log('Правила: всё верно, сыграно партий: ' + games);
+
+if (process.argv[2] === 'facts') console.log(globalThis.T);
