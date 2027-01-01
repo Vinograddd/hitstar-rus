@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202612310125';
+  var BUILD = '202701011420';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -1157,6 +1157,10 @@
     function open(v) {
       if (v && pick && pick.ready) getBlob(pick).catch(function () {});
       menu.hidden = !v; key.classList.toggle('down', v);
+      if (v) {   /* на невысоком экране меню не помещается целиком: прокручиваем его */
+        menu.classList.remove('long'); menu.style.maxHeight = ''; var r = menu.getBoundingClientRect(), room = window.innerHeight - 8 - r.top;
+        if (r.height > room) { menu.style.maxHeight = Math.floor(room * menu.offsetHeight / r.height) + 'px'; menu.classList.add('long'); menu.scrollTop = 0; }
+      }
       key.setAttribute('aria-expanded', v ? 'true' : 'false');
     }
     key.addEventListener('click', function (e) { e.stopPropagation(); if (!key.classList.contains('done')) open(menu.hidden); });

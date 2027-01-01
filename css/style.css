@@ -226,6 +226,8 @@ button{-webkit-user-select:none;user-select:none}
 .pdfmenu{top:62px}
 .pm-sep{height:1px;background:#bfb294;margin:14px -12px 12px}
 .pm-maker{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:4px;background:#b8323a;color:#f3ecdc;text-align:left;box-shadow:0 3px 0 #6e1d22;text-decoration:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.pdfmenu.long{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}.pdfmenu.long::before{display:none}
+.pdfmenu>.pm-maker{padding:5px 10px}.pdfmenu>.pm-help{margin-bottom:7px}
 .pm-maker:active{transform:translateY(2px);box-shadow:0 1px 0 #6e1d22}
 .pm-maker .mi{flex:none;width:32px;height:32px;border-radius:4px;background:#f3ecdc;display:flex;align-items:center;justify-content:center}
 .pm-maker b{display:block;font-size:13px;letter-spacing:1px;text-transform:uppercase}

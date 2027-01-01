@@ -114,7 +114,7 @@ button.pt-lamp{cursor:pointer}
 .pt-sw{display:grid;grid-template-columns:1fr 1.2fr 1.25fr;gap:4px;padding:4px;margin-bottom:10px;border-radius:8px;background:#2a2824;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
 .pt-sw button{height:42px;padding:0;border:0;border-radius:6px;background:none;color:#d8cfbd;font:700 17px 'PT Sans Narrow',sans-serif;letter-spacing:.3px;cursor:pointer}
 .pt-sw button.on{background:linear-gradient(#ffe066,#ffae1a);color:#3a2300;box-shadow:0 2px 4px rgba(0,0,0,.5)}
-.pt-menu{display:none}.pt-menu button{border:0;font-family:inherit;color:#f3ecdc}.pt-menu button[hidden]{display:none}.pt-menu button:last-child{margin-bottom:0}
+.pt-menu{display:none}.pt-menu .pm-maker:last-child{margin-bottom:0}.pt-menu button{border:0;font-family:inherit;color:#f3ecdc}.pt-menu button[hidden]{display:none}
 .deck.party .pt-menu{display:block}
 .deck.party .pdfmenu>:not(.pt-sw):not(.pt-menu){display:none}
 /* вопрос «Как играем?» */
