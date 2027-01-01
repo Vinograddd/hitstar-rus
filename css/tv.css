@@ -40,8 +40,12 @@ h1{margin:0;font-size:78px;line-height:92px;font-weight:700;color:#fff;white-spa
 .ks{display:flex;height:112px;padding-bottom:8px}.set+.ks{margin-top:26px}
 .k{flex:1 1 0;display:block;height:104px;margin-left:28px;border-radius:12px 12px 18px 18px;font-size:44px;font-weight:700;line-height:100px;text-align:center;white-space:nowrap;color:#2a2622;background:linear-gradient(#e2dfd8,#c2beb6 50%,#a29d94);box-shadow:0 8px 0 #6b665d,0 14px 20px rgba(0,0,0,.6)}
 .k:first-child{margin-left:0}.k.y{flex-grow:1.35;color:#3a2300;background:linear-gradient(#ffe07a,#ffc331 55%,#eda51c);box-shadow:0 8px 0 #9a6a10,0 14px 20px rgba(0,0,0,.6)}
-.k.fo,.cont.fo{box-shadow:0 0 0 7px #1b1a18,0 0 0 15px #ffd34d,0 0 50px rgba(255,200,60,.45)}
+.k.fo,.k.ad.fo,.cont.fo{box-shadow:0 0 0 7px #1b1a18,0 0 0 15px #ffd34d,0 0 50px rgba(255,200,60,.45)}
 .k[disabled]{opacity:.45}
+/* реклама: свет поднимается по кнопке снизу вверх */
+.k span{position:relative}.k .adf{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:0 0 18px 18px;background:linear-gradient(#ffe066,#ffae1a)}
+.k.ad{position:relative;overflow:hidden;color:#3a2300;box-shadow:0 8px 0 #9a6a10,0 0 46px 8px rgba(255,178,40,.55)}
+.k.ad .adf{transition:height .12s linear}.k.ad.full .adf{transition:height .3s ease-out;border-radius:inherit}.k.ad.full{animation:adf .8s ease-out}@keyframes adf{35%{box-shadow:0 8px 0 #9a6a10,0 0 70px 24px rgba(255,214,90,.95)}}
 .join{text-align:center}.join h1{font-size:60px;line-height:80px}
 .qr{width:500px;height:500px;margin:6px auto 22px;padding:34px;border-radius:24px;background:#f6efdf}.qr svg{display:block;width:100%;height:100%}
 .code{font-size:42px;line-height:50px}.code b{display:block;font-size:124px;line-height:124px;letter-spacing:18px;margin-right:-18px;color:#ffd34d}

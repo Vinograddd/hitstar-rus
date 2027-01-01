@@ -291,7 +291,7 @@
     }
     if (!tape) { var sg = by[g.cur]; tape = HSCassette.make({ look: g.look, y: sg.year, a: sg.artist, t: sg.title, p: sg.title_plain }); if (tape) { $('.cs').appendChild(tape.el); if (scr === 'answer') tape.open(true); } else HSCassette.load().then(function () { if (scr === 'song' || scr === 'answer') render(); }, function () {}); }
     var done = scr === 'answer' && flipped, ks = $('.ks'), kk = scr + (g.winners.length ? 'w' : '');
-    if (ks._k !== kk) { ks._k = kk; ks.innerHTML = btn('pause', 'Пауза') + (scr === 'song' ? btn('other', 'Другая песня') + btn('show', 'Показать ответ', 1) : btn('next', g.winners.length ? 'Кто победил?' : 'Следующая песня', 1)); if (dim.hidden) start(m); }
+    if (ks._k !== kk) { ks._k = kk; ks.innerHTML = btn('pause', '<i class="adf"></i><span>Пауза</span>') + (scr === 'song' ? btn('other', 'Другая песня') + btn('show', 'Показать ответ', 1) : btn('next', g.winners.length ? 'Кто победил?' : 'Следующая песня', 1)); if (dim.hidden) start(m); }
     var ls = $('.ls'); ls.className = 'ls' + (ps.length > 7 ? ' many' : '');
     html(ls, ps.map(function (p) {
       var n = C.points(p), w = p.res === 'gold' ? 2 : p.res === 'card' ? 1 : 0; if (scr === 'answer' && !done) n -= w;
@@ -302,6 +302,7 @@
     if (h.textContent !== t) { h.textContent = t; h.style.color = gold.length ? '#ffd34d' : ''; shrink(h, 78, 44); } $('.bay').classList.toggle('gold', !!gold.length);
     tick();
   }
+  var adT = 0;   /* когда началась реклама */
   /* то, что меняется каждую секунду */
   function tick() {
     if (!P || (scr !== 'song' && scr !== 'answer') || !$('.bay')) return; var g = P.g, s = st(), now = Date.now(), tm = $('.tm'), b = $('.big'), n = g.cd ? Math.max(1, Math.ceil((g.cd - now) / 1000)) : null;
@@ -309,7 +310,12 @@
     if (n == null) { if (b) b.remove(); } else { if (!b) { b = document.createElement('div'); b.className = 'big'; $('.bay').appendChild(b); } if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); } }
     $('.cs').classList.toggle('dim', n != null);
     var on = !paused && s.playing && s.prog; if (tape) tape.run(on && scr === 'song', lite); if (on) measure();
-    text($('[data-a=pause]'), paused || (failed && dim.hidden) ? (opt.snd === 'tv' && music.state.ended ? 'Ещё раз' : 'Играть') : 'Пауза');
+    /* реклама: кнопка «Пауза» заполняется светом, как «Пуск» на телефоне. Точной длины рекламы плееры не говорят,
+       поэтому вначале быстро, потом медленнее; песня пошла — кнопка заполнена, вспышка и снова «Пауза» */
+    var pb = $('[data-a=pause]'), ad = scr === 'song' && !paused && !!s.ad && !s.prog && !(failed && dim.hidden);
+    if (ad) { if (!adT) adT = now; pb.classList.remove('full'); pb.classList.add('ad'); pb.firstChild.style.height = (6 + 88 * (1 - Math.exp((adT - now) / 7000))).toFixed(1) + '%'; }
+    else if (adT) { adT = 0; if (s.prog && pb.classList.contains('ad')) { pb.firstChild.style.height = '100%'; pb.classList.add('full'); setTimeout(function () { if (!adT) { pb.classList.remove('ad', 'full'); pb.firstChild.style.height = '0'; } }, 900); } else { pb.classList.remove('ad', 'full'); pb.firstChild.style.height = '0'; } }
+    text(pb.lastChild, ad ? 'Реклама' : paused || (failed && dim.hidden) ? (opt.snd === 'tv' && music.state.ended ? 'Ещё раз' : 'Играть') : 'Пауза');
     var l = $('.load'), t = scr !== 'song' || paused || s.prog || n != null ? '' : opt.snd === 'phone' && !sound.on ? 'Ждём телефон со звуком' : opt.snd === 'phone' && s.call ? 'Нажмите «Включить» на телефоне со звуком' : s.ad ? 'Сначала реклама, песня сейчас начнётся' : now - loadAt > 3000 && !failed ? 'Песня загружается…' : ''; l.hidden = !t; text(l, t);
   }
   /* лучи: обычный SVG вместо conic-gradient, его знают и старые телевизоры */

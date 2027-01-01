@@ -14,7 +14,7 @@
   function call() { return !tapped || (!!song && !held && !failed && !ended && S.callme); }
   function report() {
     if (!conn || !conn.isOpen()) return; if (S.progress) wasOn = true;
-    var d = { a: 'st', r: r, playing: !!S.playing, prog: !!S.progress, call: call(), fail: failed, end: ended }, s = JSON.stringify(d); if (s === last || r == null) return; last = s; conn.send({ t: 'msg', d: d });
+    var d = { a: 'st', r: r, playing: !!S.playing, prog: !!S.progress, ad: !!S.ad && !S.progress, call: call(), fail: failed, end: ended }, s = JSON.stringify(d); if (s === last || r == null) return; last = s; conn.send({ t: 'msg', d: d });
   }
   function draw() {
     var c = call(), t = gone || (!host ? 'Ждём телевизор…' : !tapped ? 'Нажмите кнопку, и музыка пойдёт с этого телефона' : c ? 'Нажмите «Включить», чтобы песня зазвучала' : failed ? 'Эта песня не играет, выберите другую на телевизоре' : S.playing && S.progress ? 'Играет. Не закрывайте страницу и сделайте погромче' : held ? 'Пауза' : song ? 'Песня загружается…' : 'Готово! Ждём песню. Сделайте погромче');
