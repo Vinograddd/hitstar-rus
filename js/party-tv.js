@@ -308,7 +308,7 @@
     $('.cs').classList.toggle('dim', n != null);
     var on = !paused && s.playing && s.prog; if (tape) tape.run(on && scr === 'song', lite); if (on) measure();
     text($('[data-a=pause]'), paused || (failed && dim.hidden) ? (opt.snd === 'tv' && music.state.ended ? 'Ещё раз' : 'Играть') : 'Пауза');
-    var l = $('.load'), t = scr !== 'song' || paused || s.prog || n != null ? '' : opt.snd === 'phone' && !sound.on ? 'Ждём телефон со звуком' : opt.snd === 'phone' && s.call ? 'Нажмите «Включить» на телефоне со звуком' : now - loadAt > 3000 && !failed ? 'Песня загружается…' : ''; l.hidden = !t; text(l, t);
+    var l = $('.load'), t = scr !== 'song' || paused || s.prog || n != null ? '' : opt.snd === 'phone' && !sound.on ? 'Ждём телефон со звуком' : opt.snd === 'phone' && s.call ? 'Нажмите «Включить» на телефоне со звуком' : s.ad ? 'Сначала реклама, песня сейчас начнётся' : now - loadAt > 3000 && !failed ? 'Песня загружается…' : ''; l.hidden = !t; text(l, t);
   }
   /* лучи: обычный SVG вместо conic-gradient, его знают и старые телевизоры */
   var RAYS = (function () { var d = ''; for (var i = 0; i < 24; i++) { var a = i * Math.PI / 12, b = a + 0.123; d += 'M534 304L' + (534 + 900 * Math.cos(a)).toFixed(0) + ' ' + (304 + 900 * Math.sin(a)).toFixed(0) + 'L' + (534 + 900 * Math.cos(b)).toFixed(0) + ' ' + (304 + 900 * Math.sin(b)).toFixed(0) + 'z'; } return '<svg viewBox="0 0 1068 608" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="' + d + '" fill="#ffd65a" fill-opacity=".42"/></svg>'; })();

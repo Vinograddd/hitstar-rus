@@ -3,9 +3,9 @@
    on.change() — что-то изменилось; on.fail() — ни одна запись не заиграла; on.end() — песня кончилась. */
 (function () {
   'use strict';
-  var MAX = 120, READY_MS = 15000, START_MS = 9000, AD_MS = 45000;
+  var MAX = 120, READY_MS = 15000, START_MS = 9000, YT_MS = 20000, AD_MS = 60000;
   window.HSMusic = function (box, on) {
-    var S = { playing: false, prog: false, ended: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0;
+    var S = { playing: false, prog: false, ended: false, ad: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0;
     var warm = false, yt = null, ytWant = null, ytAsked = false, pending = null, rtId = null;
 
     function rank(x) { return x.last ? 9 : x.type === 'rutube' ? 0 : 1; }
@@ -17,7 +17,7 @@
 
     function activate() {
       var s = src(); t = start(); lastT = null; moves = 0; since = Date.now(); readyAt = 0; adAt = 0; poked = 0; pending = null;
-      S.playing = S.prog = S.ended = false; on.change();
+      S.playing = S.prog = S.ended = S.ad = false; on.change();
       if (!s) { want = false; on.fail(); return; }
       if (kind !== s.type) { clear(); kind = s.type; }
       if (kind === 'rutube') {
@@ -45,7 +45,8 @@
       var h = document.createElement('div'); box.innerHTML = ''; box.appendChild(h);
       var me = yt = new YT.Player(h, { videoId: s.id, width: '100%', height: '100%', playerVars: { playsinline: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, start: start() }, events: {
         onReady: function () { if (yt !== me) return; ready = true; if (ytWant && ytWant.id !== s.id) { me.loadVideoById({ videoId: ytWant.id, startSeconds: start() }); } go(); },
-        onStateChange: function (e) { if (yt !== me) return; if (e.data === 1) set('playing', true); else if (e.data === 2) set('playing', false); else if (e.data === 0) finish(); },
+        onStateChange: function (e) { if (yt !== me) return; if ((e.data === 1 || e.data === 3) && want && !S.prog && !adAt && readyAt) adAt = Date.now();   /* плеер ожил, а песня ещё не пошла: скорее всего, реклама — ждём её, а не меняем запись */
+          if (e.data === 1) set('playing', true); else if (e.data === 2) set('playing', false); else if (e.data === 0) finish(); },
         onError: function () { if (yt === me && want) next(); }
       } });
     }
@@ -82,13 +83,14 @@
       if (!song || S.ended) return;
       if (kind === 'youtube' && yt && ready) try { t = yt.getCurrentTime() || 0; } catch (e) {}
       if (!want) return;
-      if (lastT != null && t > lastT + 0.1) { if (++moves >= 2 && !S.prog) { S.playing = true; S.prog = true; on.change(); } } lastT = t;
+      if (lastT != null && t > lastT + 0.1) { if (++moves >= 2 && !S.prog) { S.playing = true; S.prog = true; S.ad = false; on.change(); } } lastT = t;
       if (S.prog) { if (t - start() >= MAX) finish(); return; }
       /* ещё не звучит: напоминаем плееру, а через несколько секунд берём следующую запись */
       var now = Date.now();
-      if (readyAt && now - poked > 2500 && now - heard > 3500) poke();   /* пока RUTUBE что-то делает (ищет рекламу), не торопим: каждое «играй» начинает поиск заново */
+      if (adAt && !S.ad && now - adAt > 2000) { S.ad = true; on.change(); }
+      if (readyAt && now - poked > 2500 && now - heard > 3500 && !(kind === 'youtube' && adAt)) poke();   /* пока RUTUBE что-то делает (ищет рекламу), не торопим: каждое «играй» начинает поиск заново */
       if (pending && ready && now - since > 5000) { openRt(src()); pending = null; since = now; return; }
-      if (!readyAt ? now - since > READY_MS : now - readyAt > (adAt ? AD_MS : START_MS)) next();
+      if (!readyAt ? now - since > READY_MS : now - readyAt > (adAt ? AD_MS : kind === 'youtube' ? YT_MS : START_MS)) next();
     }, 250);
 
     return {
