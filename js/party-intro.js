@@ -10,7 +10,7 @@
     function step(n) { if (over) return; el.className = 's' + n; p.style.animation = 'none'; p.textContent = TEXT[n]; void p.offsetWidth; p.style.animation = ''; if (tape) { tape.run(n === 1 || n === 2, false); if (n === 3) tape.open(); } }
     function end() { if (over) return; over = true; T.forEach(clearTimeout); el.classList.add('out'); done(); setTimeout(function () { el.remove(); }, 480); }
     function go() { for (var i = 1; i < 4; i++) T.push(setTimeout(step, AT[i], i)); T.push(setTimeout(end, END)); }
-    step(0); el.addEventListener('click', end);
+    step(0); setTimeout(function () { el.addEventListener('click', end); }, 900);
     /* кассету готовим, пока видна табличка; если сеть медленная, дольше трёх секунд не ждём */
     var went = false; function once() { if (went || over) return; went = true; go(); }
     T.push(setTimeout(once, 3000));

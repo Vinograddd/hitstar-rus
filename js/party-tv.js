@@ -67,7 +67,7 @@
   function press(el) { el = el || cur; if (!el || el.disabled) return; el.click(); }
   document.addEventListener('keydown', function (e) {
     var k = e.keyCode, n = e.key; wakeAudio();
-    if (skip) { e.preventDefault(); if (!e.repeat) skip(); return; }
+    if (skip) { e.preventDefault(); if (!e.repeat && Date.now() - born > 900) skip(); return; }   /* первое нажатие могло остаться от набора адреса */
     if (n === 'ArrowLeft' || k === 37) move(-1, 0); else if (n === 'ArrowRight' || k === 39) move(1, 0);
     else if (n === 'ArrowUp' || k === 38) move(0, -1); else if (n === 'ArrowDown' || k === 40) move(0, 1);
     else if (n === 'Enter' || k === 13 || k === 23 || n === ' ') { if (e.repeat) { e.preventDefault(); return; } if (alive()) press(); else start(scope()); }
@@ -326,7 +326,7 @@
 
   /* ---------- старт ---------- */
   N.wake(); HSCassette.load().catch(function () {});
-  var skip = null, was = false; try { was = !!sessionStorage.getItem('hs-tv-intro'); sessionStorage.setItem('hs-tv-intro', '1'); } catch (e) {}
-  if (!was && !saved() && !/[?&]nointro=1/.test(location.search)) skip = window.HSIntroTv(stage, function () { skip = null; });   /* один раз за посещение */
+  var skip = null, born = Date.now();
+  if (!/[?&]nointro=1/.test(location.search)) skip = window.HSIntroTv(stage, function () { skip = null; });   /* при каждом открытии; любая кнопка пропускает */
   fetch('../data/decks.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { decks = d.decks.filter(function (x) { return x.ready; }); if (!deckOf(opt.deck)) opt.deck = null; render(); }).catch(function () { note('Не удалось загрузить колоды. Проверьте интернет и обновите страницу.'); });
 })();
