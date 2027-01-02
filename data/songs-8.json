@@ -56,23 +56,6 @@
    ]
   },
   {
-   "code": "69740746",
-   "card": 4,
-   "year": 1931,
-   "artist": "Lilian Harvey",
-   "title": "Das gibt's nur einmal",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "hTwtK-bnTN4"
-    },
-    {
-     "type": "youtube",
-     "id": "VZ74OWoOnX0"
-    }
-   ]
-  },
-  {
    "code": "76650982",
    "card": 5,
    "year": 1934,
@@ -124,23 +107,6 @@
    ]
   },
   {
-   "code": "60294584",
-   "card": 8,
-   "year": 1944,
-   "artist": "Marika Rökk",
-   "title": "In der Nacht ist der Mensch nicht gern alleine",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ObEslOEYuHg"
-    },
-    {
-     "type": "youtube",
-     "id": "u7mGtmKaa8U"
-    }
-   ]
-  },
-  {
    "code": "82668790",
    "card": 9,
    "year": 1950,
@@ -154,23 +120,6 @@
     {
      "type": "youtube",
      "id": "DVmab3IxC_4"
-    }
-   ]
-  },
-  {
-   "code": "66142883",
-   "card": 10,
-   "year": 1954,
-   "artist": "Caterina Valente",
-   "title": "Ganz Paris träumt von der Liebe",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "fNeIwFjM86E"
-    },
-    {
-     "type": "youtube",
-     "id": "kjRV7bcL0MU"
     }
    ]
   },
@@ -277,23 +226,6 @@
    ]
   },
   {
-   "code": "60512155",
-   "card": 17,
-   "year": 1969,
-   "artist": "Mireille Mathieu",
-   "title": "Hinter den Kulissen von Paris",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "5lNMP9gUchQ"
-    },
-    {
-     "type": "youtube",
-     "id": "3mY-2acmKr0"
-    }
-   ]
-  },
-  {
    "code": "82453493",
    "card": 18,
    "year": 1971,
@@ -307,40 +239,6 @@
     {
      "type": "youtube",
      "id": "KL55_calxHc"
-    }
-   ]
-  },
-  {
-   "code": "11441066",
-   "card": 19,
-   "year": 1971,
-   "artist": "Frank Schöbel",
-   "title": "Wie ein Stern",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "4nD990qW1HA"
-    },
-    {
-     "type": "youtube",
-     "id": "2eExot4dxgw"
-    }
-   ]
-  },
-  {
-   "code": "87897195",
-   "card": 20,
-   "year": 1973,
-   "artist": "Puhdys",
-   "title": "Geh zu ihr",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Jv1mSrm327g"
-    },
-    {
-     "type": "youtube",
-     "id": "1hGYnwpKz9A"
     }
    ]
   },
@@ -651,23 +549,6 @@
    ]
   },
   {
-   "code": "40694557",
-   "card": 39,
-   "year": 1980,
-   "artist": "Joachim Witt",
-   "title": "Goldener Reiter",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "sZhzgK5BOx4"
-    },
-    {
-     "type": "youtube",
-     "id": "G5ZHyGBfPX8"
-    }
-   ]
-  },
-  {
    "code": "15601677",
    "card": 40,
    "year": 1980,
@@ -838,23 +719,6 @@
    ]
   },
   {
-   "code": "79016132",
-   "card": 50,
-   "year": 1982,
-   "artist": "Spliff",
-   "title": "Carbonara",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "5ONPa1r9sdY"
-    },
-    {
-     "type": "youtube",
-     "id": "fl8SIfwN0n8"
-    }
-   ]
-  },
-  {
    "code": "52265269",
    "card": 51,
    "year": 1983,
@@ -885,23 +749,6 @@
     {
      "type": "youtube",
      "id": "tvsnQswy2MA"
-    }
-   ]
-  },
-  {
-   "code": "47391330",
-   "card": 53,
-   "year": 1983,
-   "artist": "DÖF",
-   "title": "Codo (Ich düse im Sauseschritt)",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "B6oRHCDPCCg"
-    },
-    {
-     "type": "youtube",
-     "id": "KsQPARH_6E8"
     }
    ]
   },
@@ -1229,23 +1076,6 @@
    ]
   },
   {
-   "code": "76884766",
-   "card": 73,
-   "year": 1996,
-   "artist": "Lacrimosa",
-   "title": "Stolzes Herz",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "XxxkoYFj7AM"
-    },
-    {
-     "type": "youtube",
-     "id": "F2tyEjsWjeA"
-    }
-   ]
-  },
-  {
    "code": "88917436",
    "card": 74,
    "year": 1997,
@@ -1395,23 +1225,6 @@
     {
      "type": "youtube",
      "id": "HcsFIFACkvU"
-    }
-   ]
-  },
-  {
-   "code": "17324823",
-   "card": 84,
-   "year": 2000,
-   "artist": "In Extremo",
-   "title": "Vollmond",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "BGuZgOh9Pk4"
-    },
-    {
-     "type": "youtube",
-     "id": "YaS9kDZddfQ"
     }
    ]
   },
@@ -1620,23 +1433,6 @@
    ]
   },
   {
-   "code": "55436345",
-   "card": 98,
-   "year": 2006,
-   "artist": "LaFee",
-   "title": "Virus",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Om8hPCVF9LM"
-    },
-    {
-     "type": "youtube",
-     "id": "X8knTEDj4mk"
-    }
-   ]
-  },
-  {
    "code": "25054898",
    "card": 99,
    "year": 2006,
@@ -1735,23 +1531,6 @@
     {
      "type": "youtube",
      "id": "PQb7xTsOV9I"
-    }
-   ]
-  },
-  {
-   "code": "22053072",
-   "card": 105,
-   "year": 2008,
-   "artist": "Unheilig",
-   "title": "An deiner Seite",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "rR6r7d0lIX4"
-    },
-    {
-     "type": "youtube",
-     "id": "c-Q1QMV-O8A"
     }
    ]
   },

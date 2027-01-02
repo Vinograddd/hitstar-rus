@@ -56,23 +56,6 @@
    ]
   },
   {
-   "code": "21163680",
-   "card": 4,
-   "year": 1925,
-   "artist": "Ben Bernie",
-   "title": "Sweet Georgia Brown",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "vrqUEUGRocg"
-    },
-    {
-     "type": "youtube",
-     "id": "DAExrFCVVT0"
-    }
-   ]
-  },
-  {
    "code": "65125115",
    "card": 5,
    "year": 1928,
@@ -120,57 +103,6 @@
     {
      "type": "youtube",
      "id": "XiaDM5GyquU"
-    }
-   ]
-  },
-  {
-   "code": "32057139",
-   "card": 8,
-   "year": 1931,
-   "artist": "Cab Calloway",
-   "title": "Minnie the Moocher",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "GAkFwgcW4Ug"
-    },
-    {
-     "type": "youtube",
-     "id": "hnPa69hbF7o"
-    }
-   ]
-  },
-  {
-   "code": "29129183",
-   "card": 9,
-   "year": 1931,
-   "artist": "Ozzie Nelson",
-   "title": "Dream a Little Dream of Me",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "FOA2iQcu4qY"
-    },
-    {
-     "type": "youtube",
-     "id": "tIHjS1C_--E"
-    }
-   ]
-  },
-  {
-   "code": "68619728",
-   "card": 10,
-   "year": 1932,
-   "artist": "Duke Ellington",
-   "title": "It Don't Mean a Thing",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "2wnrPqYWSBI"
-    },
-    {
-     "type": "youtube",
-     "id": "jM3DNpnNv5k"
     }
    ]
   },
@@ -311,23 +243,6 @@
    ]
   },
   {
-   "code": "29614790",
-   "card": 19,
-   "year": 1941,
-   "artist": "The Andrews Sisters",
-   "title": "Boogie Woogie Bugle Boy",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ivCcPZPZMtU"
-    },
-    {
-     "type": "youtube",
-     "id": "TXDShIt6VzQ"
-    }
-   ]
-  },
-  {
    "code": "62606065",
    "card": 20,
    "year": 1942,
@@ -392,23 +307,6 @@
     {
      "type": "youtube",
      "id": "3E8NpkTRcVI"
-    }
-   ]
-  },
-  {
-   "code": "79606184",
-   "card": 24,
-   "year": 1946,
-   "artist": "Nat King Cole",
-   "title": "Route 66",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "uRX_NZ7kTt0"
-    },
-    {
-     "type": "youtube",
-     "id": "4ay_WGBHlBY"
     }
    ]
   },

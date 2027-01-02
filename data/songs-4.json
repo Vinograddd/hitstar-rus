@@ -1281,23 +1281,6 @@
    ]
   },
   {
-   "code": "12299345",
-   "card": 55,
-   "year": 1985,
-   "artist": "Radiorama",
-   "title": "Desire",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "KW4UBca2u1Q"
-    },
-    {
-     "type": "youtube",
-     "id": "wauLlA9Dh98"
-    }
-   ]
-  },
-  {
    "code": "81233827",
    "card": 56,
    "year": 1981,
@@ -1311,24 +1294,6 @@
     {
      "type": "youtube",
      "id": "rEbqDp_HUDA"
-    }
-   ]
-  },
-  {
-   "code": "35642244",
-   "card": 57,
-   "year": 1984,
-   "artist": "Ken Laszlo",
-   "title": "Hey Hey Guy",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "XHBRD-8dV4k"
-    },
-    {
-     "type": "rutube",
-     "id": "7f4a49d44e8dc837558417bf24f8609a",
-     "last": true
     }
    ]
   },
@@ -1436,23 +1401,6 @@
     {
      "type": "youtube",
      "id": "79fzeNUqQbQ"
-    }
-   ]
-  },
-  {
-   "code": "66627721",
-   "card": 64,
-   "year": 1984,
-   "artist": "Sandy Marton",
-   "title": "People from Ibiza",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "AqJl6zhd_90"
-    },
-    {
-     "type": "youtube",
-     "id": "6-eiwMV8c6U"
     }
    ]
   },
@@ -1691,23 +1639,6 @@
     {
      "type": "youtube",
      "id": "IJk66tLOTL4"
-    }
-   ]
-  },
-  {
-   "code": "67181660",
-   "card": 79,
-   "year": 1987,
-   "artist": "Spagna",
-   "title": "Call Me",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "O8w4YenX1aM"
-    },
-    {
-     "type": "youtube",
-     "id": "0pTAgSe4_Fo"
     }
    ]
   },
@@ -2018,40 +1949,6 @@
    ]
   },
   {
-   "code": "87920502",
-   "card": 98,
-   "year": 1992,
-   "artist": "Captain Hollywood Project",
-   "title": "More and More",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "a-ZFaa23lPw"
-    },
-    {
-     "type": "youtube",
-     "id": "V-rS174AUT0"
-    }
-   ]
-  },
-  {
-   "code": "16633818",
-   "card": 99,
-   "year": 1985,
-   "artist": "Lian Ross",
-   "title": "Say You'll Never",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "tm3kVNGa1R4"
-    },
-    {
-     "type": "youtube",
-     "id": "O0n41oRwrSI"
-    }
-   ]
-  },
-  {
    "code": "70071127",
    "card": 100,
    "year": 1982,
@@ -2256,23 +2153,6 @@
    ]
   },
   {
-   "code": "92645441",
-   "card": 112,
-   "year": 1985,
-   "artist": "Den Harrow",
-   "title": "Future Brain",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "lDrLsNFzBtQ"
-    },
-    {
-     "type": "youtube",
-     "id": "_1jfiqV9YyQ"
-    }
-   ]
-  },
-  {
    "code": "36548914",
    "card": 113,
    "year": 1995,
@@ -2320,23 +2200,6 @@
     {
      "type": "youtube",
      "id": "izGwDsrQ1eQ"
-    }
-   ]
-  },
-  {
-   "code": "21775609",
-   "card": 116,
-   "year": 1986,
-   "artist": "Joy",
-   "title": "Valerie",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Vx_Yd9ScXqY"
-    },
-    {
-     "type": "youtube",
-     "id": "Cr7yyCeLh3I"
     }
    ]
   },

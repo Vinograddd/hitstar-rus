@@ -239,27 +239,6 @@
    ]
   },
   {
-   "code": "80040150",
-   "card": 15,
-   "year": 1988,
-   "artist": "Ялла",
-   "title": "Музыкальная чайхана",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "DuZlkwN8F-g"
-    },
-    {
-     "type": "youtube",
-     "id": "zaYVEhGbFQw"
-    },
-    {
-     "type": "youtube",
-     "id": "kJLFBrcZFPc"
-    }
-   ]
-  },
-  {
    "code": "74857049",
    "card": 16,
    "year": 1967,
@@ -290,23 +269,6 @@
     {
      "type": "youtube",
      "id": "7HhFaPgFwj0"
-    }
-   ]
-  },
-  {
-   "code": "53691976",
-   "card": 18,
-   "year": 1984,
-   "artist": "Ялла",
-   "title": "Шахрисабз",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "1BDW3d9D-XA"
-    },
-    {
-     "type": "youtube",
-     "id": "kq-cMekWyDQ"
     }
    ]
   },
@@ -464,40 +426,6 @@
    ]
   },
   {
-   "code": "11359673",
-   "card": 28,
-   "year": 1992,
-   "artist": "А'Студио",
-   "title": "Солдат любви",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "3hciBWfByZM"
-    },
-    {
-     "type": "youtube",
-     "id": "G-CX6ZxOocA"
-    }
-   ]
-  },
-  {
-   "code": "28972976",
-   "card": 29,
-   "year": 1965,
-   "artist": "Полад Бюль-Бюль оглы",
-   "title": "Шейк",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ozeeZxHFXMQ"
-    },
-    {
-     "type": "youtube",
-     "id": "4RszOXZpQWc"
-    }
-   ]
-  },
-  {
    "code": "76434958",
    "card": 30,
    "year": 2019,
@@ -626,23 +554,6 @@
     {
      "type": "youtube",
      "id": "F0_ou4Vm39A"
-    }
-   ]
-  },
-  {
-   "code": "84681202",
-   "card": 38,
-   "year": 2007,
-   "artist": "Согдиана",
-   "title": "Синее небо",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "qLVPcDqtkeU"
-    },
-    {
-     "type": "youtube",
-     "id": "Wqufue2YrTI"
     }
    ]
   },

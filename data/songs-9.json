@@ -141,23 +141,6 @@
    ]
   },
   {
-   "code": "52697029",
-   "card": 9,
-   "year": 1967,
-   "artist": "Михаил Водяной",
-   "title": "На морском песочке",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "R80K3G3LTPA"
-    },
-    {
-     "type": "youtube",
-     "id": "RrSx1eQfUvg"
-    }
-   ]
-  },
-  {
    "code": "96397386",
    "card": 10,
    "year": 1967,
@@ -600,23 +583,6 @@
    ]
   },
   {
-   "code": "89885817",
-   "card": 36,
-   "year": 1987,
-   "artist": "Браво",
-   "title": "Кошки",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ubuaUzxabmE"
-    },
-    {
-     "type": "youtube",
-     "id": "jTg4TT5oahs"
-    }
-   ]
-  },
-  {
    "code": "72577744",
    "card": 37,
    "year": 1987,
@@ -647,23 +613,6 @@
     {
      "type": "youtube",
      "id": "dBk0zbS4x5s"
-    }
-   ]
-  },
-  {
-   "code": "27408842",
-   "card": 39,
-   "year": 1988,
-   "artist": "Звуки Му",
-   "title": "Источник заразы",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "YcaxAhWT4_8"
-    },
-    {
-     "type": "youtube",
-     "id": "YsNkKUPkF-Q"
     }
    ]
   },
@@ -804,23 +753,6 @@
    ]
   },
   {
-   "code": "97799138",
-   "card": 48,
-   "year": 1993,
-   "artist": "Дюна",
-   "title": "Женька",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "6jVZvsgSnFs"
-    },
-    {
-     "type": "youtube",
-     "id": "hQqJgCqX8zc"
-    }
-   ]
-  },
-  {
    "code": "41016403",
    "card": 49,
    "year": 1993,
@@ -834,23 +766,6 @@
     {
      "type": "youtube",
      "id": "xutpxia3Qkc"
-    }
-   ]
-  },
-  {
-   "code": "64224884",
-   "card": 50,
-   "year": 1994,
-   "artist": "Дюна",
-   "title": "Борька-бабник",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "n7HLlj1tH1Q"
-    },
-    {
-     "type": "youtube",
-     "id": "Y1YQ9EJFpfw"
     }
    ]
   },
@@ -987,57 +902,6 @@
     {
      "type": "youtube",
      "id": "Q3hZ5_uzb9A"
-    }
-   ]
-  },
-  {
-   "code": "92166949",
-   "card": 59,
-   "year": 1996,
-   "artist": "Манго-Манго",
-   "title": "Пули летят",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "qm3imJqqduc"
-    },
-    {
-     "type": "youtube",
-     "id": "ROrU_0v7G8w"
-    }
-   ]
-  },
-  {
-   "code": "84258171",
-   "card": 60,
-   "year": 1996,
-   "artist": "Несчастный случай",
-   "title": "Овощное танго",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "OuJQmPYrdTk"
-    },
-    {
-     "type": "youtube",
-     "id": "vw6Kvjabn-Y"
-    }
-   ]
-  },
-  {
-   "code": "33031629",
-   "card": 61,
-   "year": 1996,
-   "artist": "Ногу свело!",
-   "title": "Московский романс",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "mQ4xA8Uj7pw"
-    },
-    {
-     "type": "youtube",
-     "id": "pUCPl_lt2K8"
     }
    ]
   },

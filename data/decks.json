@@ -3,7 +3,7 @@
   {
    "id": "10",
    "name": "Мировые хиты",
-   "info": "120 карт · 1923–2024",
+   "info": "114 карт · 1923–2024",
    "pdf": "print/hitstar-rus-koloda-10.pdf",
    "pages": 40,
    "ready": true,
@@ -12,7 +12,7 @@
   {
    "id": "4",
    "name": "Зарубежные 80-е",
-   "info": "120 карт · 1980–2000",
+   "info": "112 карт · 1980–2000",
    "pdf": "print/hitstar-rus-koloda-4.pdf",
    "pages": 40,
    "ready": true,
@@ -22,7 +22,7 @@
   {
    "id": "5",
    "name": "Рок",
-   "info": "60 карт · 1976–2011",
+   "info": "56 карт · 1976–2011",
    "pdf": "print/hitstar-rus-koloda-5.pdf",
    "pages": 20,
    "ready": true,
@@ -40,7 +40,7 @@
   {
    "id": "1",
    "name": "100 лет хитов",
-   "info": "129 карт · 1922–2022",
+   "info": "124 карты · 1922–2022",
    "pdf": "print/hitstar-rus-koloda-1.pdf",
    "pages": 44,
    "ready": true,
@@ -49,9 +49,9 @@
   {
    "id": "8",
    "name": "Deutsch",
-   "info": "118 карт · 1928–2023",
+   "info": "105 карт · 1928–2023",
    "pdf": "print/hitstar-rus-koloda-8.pdf",
-   "pages": 40,
+   "pages": 36,
    "ready": true,
    "look": "post"
   },
@@ -67,7 +67,7 @@
   {
    "id": "3",
    "name": "Телехиты",
-   "info": "41 карта · 1960–2012",
+   "info": "39 карт · 1960–2012",
    "pdf": "print/hitstar-rus-koloda-3.pdf",
    "pages": 16,
    "ready": true,
@@ -76,7 +76,7 @@
   {
    "id": "7",
    "name": "Восточный базар",
-   "info": "48 карт · 1957–2021",
+   "info": "43 карты · 1957–2021",
    "pdf": "print/hitstar-rus-koloda-7.pdf",
    "pages": 16,
    "ready": true,
@@ -86,7 +86,7 @@
   {
    "id": "9",
    "name": "Хихиты",
-   "info": "96 карт · 1932–2024",
+   "info": "88 карт · 1932–2024",
    "pdf": "print/hitstar-rus-koloda-9.pdf",
    "pages": 32,
    "ready": true,

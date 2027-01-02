@@ -511,20 +511,6 @@
    "title_plain": true
   },
   {
-   "code": "62989235",
-   "card": 32,
-   "year": 1966,
-   "artist": "Кабачок «13 стульев»",
-   "title": "телезаставка",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "7cuHjB0FQHU"
-    }
-   ],
-   "title_plain": true
-  },
-  {
    "code": "31614201",
    "card": 33,
    "year": 1989,
@@ -620,24 +606,6 @@
     {
      "type": "youtube",
      "id": "S_l17Yl0J98"
-    }
-   ],
-   "title_plain": true
-  },
-  {
-   "code": "58567832",
-   "card": 39,
-   "year": 1965,
-   "artist": "Будильник",
-   "title": "телезаставка",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ChpEKfRD0kU"
-    },
-    {
-     "type": "rutube",
-     "id": "fd7febc1d1570d191222b49890c3611b"
     }
    ],
    "title_plain": true

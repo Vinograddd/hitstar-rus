@@ -47,24 +47,6 @@
    ]
   },
   {
-   "code": "57245580",
-   "card": 3,
-   "year": 1924,
-   "artist": "Юрий Морфесси",
-   "title": "Кирпичики",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "4XNvK1G02TcoK5pK5TckuG",
-     "dur": 162
-    },
-    {
-     "type": "youtube",
-     "id": "o9WjtGUtXlc"
-    }
-   ]
-  },
-  {
    "code": "50481742",
    "card": 4,
    "year": 1929,
@@ -223,28 +205,6 @@
     {
      "type": "rutube",
      "id": "d06b46080e79d66a6030ec0ad4a94272"
-    }
-   ]
-  },
-  {
-   "code": "62295435",
-   "card": 12,
-   "year": 1939,
-   "artist": "Вадим Козин",
-   "title": "Осень",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "1Z07GFHtM2SS3YNZ1tqcnK",
-     "dur": 148
-    },
-    {
-     "type": "youtube",
-     "id": "OcgyL3WTry4"
-    },
-    {
-     "type": "rutube",
-     "id": "15a5aa83e37136027183e10c3d35fc65"
     }
    ]
   },
@@ -973,28 +933,6 @@
    ]
   },
   {
-   "code": "70723015",
-   "card": 47,
-   "year": 1979,
-   "artist": "Юрий Антонов",
-   "title": "Анастасия",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "2KjauStITN1HKKMZ84XdpE",
-     "dur": 184
-    },
-    {
-     "type": "youtube",
-     "id": "sA-y8YnH2JQ"
-    },
-    {
-     "type": "rutube",
-     "id": "5dc873929b090743b3bd70a244659a9a"
-    }
-   ]
-  },
-  {
    "code": "59588308",
    "card": 48,
    "year": 1979,
@@ -1398,23 +1336,6 @@
     {
      "type": "rutube",
      "id": "7825e91b82413ebf34977ba8ce6ad14b"
-    }
-   ]
-  },
-  {
-   "code": "11447640",
-   "card": 66,
-   "year": 1981,
-   "artist": "Юрий Антонов",
-   "title": "Двадцать лет спустя",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "XQbC19ugROo"
-    },
-    {
-     "type": "rutube",
-     "id": "c342c01aef68a3a08c3a4bd4190a24c0"
     }
    ]
   },
@@ -2170,28 +2091,6 @@
     {
      "type": "rutube",
      "id": "cc5e387db1738d3d7f91d1fea7ea58f3"
-    }
-   ]
-  },
-  {
-   "code": "27356425",
-   "card": 102,
-   "year": 2001,
-   "artist": "Сплин",
-   "title": "Моё сердце",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "5M3OJokRysqWyo1ewy8Yox",
-     "dur": 249
-    },
-    {
-     "type": "youtube",
-     "id": "8sz2kxRxfzM"
-    },
-    {
-     "type": "rutube",
-     "id": "0042c7342b62a38b1564d31348e97011"
     }
    ]
   },

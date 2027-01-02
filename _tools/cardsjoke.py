@@ -191,11 +191,9 @@ CHKJ="""()=>{const o=[];document.querySelectorAll('.j .t>span').forEach(e=>{cons
 DP='@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c{border-radius:0}.bw .c{outline:.3mm solid #000;outline-offset:-.3mm}'
 def sheet9(cards,front_,col,n,tot):
   cells=bg=m=''
-  if col:
-    rows=(len(cards)+2)//3
-    bg=f'<div style="position:absolute;left:{GX-BL}mm;top:{GY-BL}mm;width:{3*CARD+2*BL}mm;height:{rows*CARD+2*BL}mm;background:#1a0e09"></div>'
   for i,s in enumerate(cards):
     r,c=divmod(i,3); c=c if front_ else 2-c   # оборот зеркально: переворот по длинному краю
+    if col: bg+=f'<div style="position:absolute;left:{GX+c*CARD-BL}mm;top:{GY+r*CARD-BL}mm;width:{CARD+2*BL}mm;height:{CARD+2*BL}mm;background:#1a0e09"></div>'
     cells+=f'<div style="position:absolute;left:{GX+c*CARD}mm;top:{GY+r*CARD}mm">{(jfront if front_ else jback)(s,col)}</div>'
   for i in range(4):
     x=GX+i*CARD
