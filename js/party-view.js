@@ -212,14 +212,34 @@
     return { bind: function (s) { sc = s; p = s.pos(); size(); }, turn: function (n) { p = n; draw(); } };
   }
   function clock(ms) { var t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  /* имя и счёт: сколько пунктов из нужных. o = { name, pts, target, onback } */
+  function topline(o) {
+    return '<div class="pt-head">' + (o.onback ? '<button type="button" class="pt-back" aria-label="Назад">‹</button>' : '') + '<b class="nm">' + esc(o.name) + '</b><span class="cnt"><b>' + Math.min(o.pts, o.target) + '</b> из ' + o.target + ' пунктов</span></div>' + bar(o);
+  }
+  /* Раскрытие ответа: на весь экран, сколько пунктов получил игрок и за что. Монета потом улетает к счёту.
+     o = { res, why, to — куда лететь, onland } */
+  function pop(box, o) {
+    var n = o.res === 'gold' ? 2 : o.res === 'card' ? 1 : 0, el = document.createElement('div'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, gone = false;
+    el.className = 'pt-pop p' + n; el.setAttribute('role', 'status');
+    el.innerHTML = '<i class="bg" aria-hidden="true"></i><i class="ry2" aria-hidden="true"></i><div class="coin"><b>' + (n ? '+' + n : '0') + '</b></div><strong>' + (n === 2 ? '2 пункта!' : n ? '1 пункт!' : 'Нет пункта') + '</strong><span>' + esc(o.why) + '</span>';
+    box.appendChild(el); box.classList.add('popping');
+    if (navigator.vibrate) try { navigator.vibrate(n === 2 ? [60, 50, 60, 50, 160] : n ? [60, 50, 110] : 40); } catch (e) {}
+    function close() {
+      if (gone) return; gone = true; var c = el.querySelector('.coin'), t = n && !calm && o.to ? o.to() : null;
+      if (t) { var a = t.getBoundingClientRect(), b = c.getBoundingClientRect(), k = box.getBoundingClientRect().width / box.offsetWidth || 1; c.style.transform = 'translate(' + ((a.left + a.width / 2 - b.left - b.width / 2) / k).toFixed(1) + 'px,' + ((a.top + a.height / 2 - b.top - b.height / 2) / k).toFixed(1) + 'px) scale(.2)'; }
+      el.classList.add(t ? 'fly' : 'out');
+      setTimeout(function () { if (o.onland) o.onland(); el.remove(); if (!box.querySelector('.pt-pop')) box.classList.remove('popping'); }, t ? 480 : 300);
+    }
+    el.addEventListener('click', close); setTimeout(close, 2600);
+  }
   function bar(o) { return '<div class="pt-bar">' + cells(o.pts, o.target) + '</div>'; }
   /* Экран ответа — один прибор: окошко, шкала и колесо на общей панели.
-     o = { name, n, seen, hit, pts, target, range, cards, year, onanswer(y), onback }
+     o = { name, n, pts, target, range, cards, year, onanswer(y), onback }
      Кнопка «Ответить» включается только после поворота колеса: изменить ответ потом нельзя. */
   function dial(box, o) {
     if (!dial.ready) { dial.ready = true; ['pointerdown', 'touchend', 'click'].forEach(function (t) { document.addEventListener(t, unlock, { capture: true, passive: true }); }); }
-    var years = o.cards.map(function (c) { return c.y; }), touched = false, locked = false, sl = null, wh, sc, left = null, right = 'Угадано ' + (o.hit || 0) + ' из ' + (o.seen || 0);
-    box.innerHTML = '<div class="pt-head">' + (o.onback ? '<button type="button" class="pt-back" aria-label="Назад">‹</button>' : '') + '<b class="nm">' + esc(o.name) + '</b><span class="cnt">' + o.pts + ' из ' + o.target + ' карт</span></div>' + bar(o) +
+    var years = o.cards.map(function (c) { return c.y; }), touched = false, locked = false, sl = null, wh, sc, left = null, right = '';
+    box.innerHTML = topline(o) +
       '<div class="pt-face"><i class="sc a"></i><i class="sc b"></i><i class="sc c1"></i><i class="sc d"></i><div class="pt-glass"><div class="pt-lcd big"><div class="lt"><span class="l"></span><span class="r"></span></div><b class="y"></b><i class="tm" hidden></i></div><div class="pt-sc"></div></div><div class="pt-kn"></div></div>' +
       '<div class="pt-foot"><div class="pt-keys"><button type="button" class="pt-key y go" disabled>Поверни колесо</button></div></div>';
     function q(x) { return box.querySelector(x); }
@@ -270,9 +290,9 @@
   function wall(cards, hot) {
     return '<div class="pt-wall">' + cards.map(function (c) { return '<svg width="42" height="36" viewBox="-4 -4 42 36" role="img" aria-label="' + c.y + (c.g ? ', золотая' : '') + '">' + mini(c.y, color(c.c), c.g ? 'gold' : c.c === hot ? 'new' : '') + '</svg>'; }).join('') + '</div>';
   }
-  var RES = { gold: 'золотая', card: 'карта', miss: 'мимо', none: 'нет ответа' };
+  var RES = { gold: '+2', card: '+1', miss: '0', none: 'нет ответа' };
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
   /* первое касание страницы уже готовит звук */
   document.addEventListener('click', unlock, { once: true, passive: true });
-  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, board: board, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
+  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, board: board, head: topline, pop: pop, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();

@@ -3,9 +3,10 @@
 [class^="pt-"],[class*=" pt-"]{box-sizing:border-box;font-family:'PT Sans Narrow',sans-serif;-webkit-tap-highlight-color:transparent}
 .pt-h{margin:0;font-size:29px;line-height:1.15;color:#fff;font-weight:700}
 .c{text-align:center}
-.pt-head{display:flex;align-items:center;gap:10px;min-height:38px;color:#fff;font-size:24px;line-height:1.1;flex:none}
+.pt-head{display:flex;align-items:center;gap:10px;min-height:48px;color:#fff;font-size:25px;line-height:1.1;flex:none}
 .pt-head .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pt-head .cnt{font-size:20px;font-weight:700;color:#ffd34d;white-space:nowrap}
+.pt-head .cnt{font-size:20px;font-weight:700;color:#e9dcc0;white-space:nowrap}.pt-head .cnt b{display:inline-block;margin-right:3px;font-size:50px;line-height:.92;color:#ffd34d}
+.pt-top.up .cnt b{animation:ptUp .5s cubic-bezier(.2,1.7,.4,1)}@keyframes ptUp{from{transform:scale(1.7)}}
 .pt-back{width:44px;height:40px;margin:0 0 0 -4px;padding:0 0 4px;border:0;border-radius:8px;background:#141312;color:#ffd34d;font:700 30px/1 'PT Sans Narrow',sans-serif;cursor:pointer}
 .pt-scale{position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(#4a3410,#2b1d08);box-shadow:inset 0 3px 10px rgba(0,0,0,.8),0 1px 0 #3a3835;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .pt-scale:active{cursor:grabbing}.pt-scale.still{touch-action:auto;cursor:default}
@@ -145,13 +146,13 @@ button.pt-lamp{cursor:pointer}
 .deck.party .pt-lamps.many~.pt-link{padding:2px 10px}
 .deck.party.revealed .grille{opacity:1}
 /* ---------- экран ответа: один прибор ---------- */
-.pt-bar{flex:none;margin-top:-5px}.pt-bar .pt-cells i{height:9px}
+.pt-bar{flex:none;margin-top:-5px}.pt-bar .pt-cells i{height:14px;border-radius:3px}.pt-bar .pt-cells i.f{background:#ffd34d}
 .pt-face{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:15px 14px 20px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(160deg,#4b4741,#34312d 45%,#25231f);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px #12110f,0 0 0 1.5px #a67d33,0 8px 18px rgba(0,0,0,.55)}
 .pt-face>.sc{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efe9dc,#7d766a);box-shadow:0 1px 2px #000}
 .pt-face>.sc::after{content:"";position:absolute;left:1.5px;right:1.5px;top:4.7px;height:1.6px;background:#2a2622;transform:rotate(35deg)}
 .pt-face>.a{left:5px;top:5px}.pt-face>.b{right:5px;top:5px}.pt-face>.c1{left:6px;bottom:5px}.pt-face>.d{right:6px;bottom:5px}
-.pt-glass{flex:none;border-radius:9px;overflow:hidden;box-shadow:0 0 0 3px #0c0b0a,0 0 0 4.5px #6d6252}
-.pt-lcd{position:relative;padding:6px 12px 8px;background:linear-gradient(170deg,#bcc6a8,#a3b08e 60%,#98a684);box-shadow:inset 0 3px 6px rgba(0,0,0,.4);color:#1b2117}
+.pt-glass{flex:none;border-radius:9px;overflow:hidden;box-shadow:0 0 0 3px #0c0b0a,0 0 0 4.5px #6d6252,0 -4px 30px 5px rgba(255,186,58,.34)}
+.pt-lcd{position:relative;padding:6px 12px 8px;background:radial-gradient(ellipse 58% 105% at 50% 88%,#fff6c4,#ffe07a 34%,rgba(255,196,64,0) 78%),linear-gradient(#cf962c,#b87c1c);box-shadow:inset 0 3px 7px rgba(70,35,0,.55),inset 0 0 22px rgba(90,48,0,.45);color:#1d1405}
 .pt-lcd .lt{display:flex;justify-content:space-between;gap:8px;font-size:18px;font-weight:700;line-height:1.2;white-space:nowrap}
 .pt-lcd .y{display:block;margin-top:3px;font-family:'DSEG7',monospace;font-size:76px;font-weight:400;line-height:1.12;text-align:center}
 .pt-lcd .tm{position:absolute;left:0;right:0;bottom:0;height:5px;background:#1b2117;transform-origin:left;transition:transform .25s linear}.pt-lcd .tm[hidden]{display:none}
@@ -242,6 +243,28 @@ button.pt-lamp{cursor:pointer}
 .pt-dlg .ry-ch button{height:38px;font-size:16px;box-shadow:0 3px 0 #7d786e}
 .ry-dlg .pt-in{font-family:Caveat,cursive;font-weight:700;font-size:28px;color:#1f3f9e}
 @media (prefers-reduced-motion:reduce){.ry.tune .pt-lcd::after,.lcd.yr .b-yr{animation:none!important}}
+/* раскрытие: сколько пунктов получил и за что, на весь экран */
+.pt-pop{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 34px;box-sizing:border-box;overflow:hidden;color:#fff;font-family:'PT Sans Narrow',sans-serif;text-align:center;cursor:pointer}
+.pt-pop .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#46423c,#1d1b19 70%);animation:ptPopBg .25s ease-out both}
+.pt-pop.p1 .bg{background:radial-gradient(circle at 50% 42%,#5f9a2e,#1c3309 72%)}.pt-pop.p2 .bg{background:radial-gradient(circle at 50% 42%,#b57a14,#3a2405 72%)}
+.pt-pop .ry2{display:none}.pt-pop.p2 .ry2{display:block;position:absolute;left:50%;top:42%;width:1300px;height:1300px;margin:-650px;background:repeating-conic-gradient(rgba(255,214,90,.4) 0 7deg,rgba(255,214,90,0) 7deg 15deg);animation:ptRays 16s linear infinite,ptPopBg .25s ease-out both}
+.pt-pop .coin{position:relative;z-index:1;margin-bottom:8px}
+.pt-pop .coin b{display:flex;align-items:center;justify-content:center;width:190px;height:190px;border-radius:50%;font-size:118px;line-height:1;letter-spacing:-3px;color:#d8cfbd;background:radial-gradient(circle at 40% 30%,#6b665d,#45413b 62%,#2f2c28);box-shadow:0 0 0 7px #14110d,0 0 0 9px #7d766a;animation:ptCoin0 .5s ease-out both}
+.pt-pop.p1 .coin b{color:#173006;background:radial-gradient(circle at 40% 30%,#eaffcf,#a6e36e 60%,#6fb033);box-shadow:0 0 0 7px #14110d,0 0 0 9px #a67d33,0 0 60px rgba(166,227,110,.65);animation:ptCoin .55s cubic-bezier(.2,1.6,.4,1) both}
+.pt-pop.p2 .coin b{width:220px;height:220px;font-size:138px;color:#3a2300;background:radial-gradient(circle at 40% 30%,#fff6c8,#ffc02e 60%,#d98a10);box-shadow:0 0 0 7px #14110d,0 0 0 9px #a67d33,0 0 80px rgba(255,200,70,.8);animation:ptCoin .65s cubic-bezier(.2,1.7,.4,1) both}
+.pt-pop strong{position:relative;font-size:56px;line-height:1;text-shadow:0 3px 10px rgba(0,0,0,.6);animation:ptVic .4s ease-out .2s both}.pt-pop.p2 strong{font-size:68px;color:#ffe07a}.pt-pop.p0 strong{color:#d8cfbd}
+.pt-pop span{position:relative;font-size:26px;font-weight:700;line-height:1.25;text-shadow:0 2px 8px #000;animation:ptVic .4s ease-out .38s both}
+@keyframes ptPopBg{from{opacity:0}}@keyframes ptCoin{from{transform:scale(.15) rotate(-50deg);opacity:0}}@keyframes ptCoin0{0%{transform:scale(1.25);opacity:0}45%{transform:translateX(-12px)}65%{transform:translateX(9px)}82%{transform:translateX(-5px)}}
+.pt-pop.out{opacity:0;transition:opacity .28s}
+.pt-pop.fly .bg,.pt-pop.fly .ry2{animation:none;opacity:0;transition:opacity .38s}.pt-pop.fly strong,.pt-pop.fly span{animation:none;opacity:0;transition:opacity .15s}.pt-pop.fly .coin{transition:transform .46s cubic-bezier(.5,0,.7,1)}
+@media (prefers-reduced-motion:reduce){.pt-pop *,.pt-pop .coin b,.pt-top.up .cnt b{animation:none!important}}
+/* на телефоне игрока заливаем и поля по бокам */
+.g.popping,.g.popping .pt-pop{overflow:visible}.g.popping .pt-pop .bg{left:-240px;right:-240px;top:-60px;bottom:-60px}
+/* за что дают пункты: перед началом игры */
+.pt-how{flex:none;padding:11px 14px 12px;border-radius:9px;background:#141312}.pt-how h2{margin:0 0 7px;font-size:19px;line-height:1.2;color:#c3b596}
+.pt-how p{display:flex;align-items:center;gap:12px;margin:6px 0 0;font-size:19px;line-height:1.15;color:#fff}
+.pt-how p b{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px}
+.pt-how .c2{color:#3a2300;background:radial-gradient(circle at 40% 30%,#fff6c8,#ffc02e 60%,#d98a10)}.pt-how .c1{color:#173006;background:radial-gradient(circle at 40% 30%,#eaffcf,#a6e36e 60%,#6fb033)}.pt-how .c0{color:#d8cfbd;background:#45413b}
 /* праздник победителя */
 .pt-vic{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;background:radial-gradient(circle at 50% 44%,#b57a14,#3a2405 62%,#140d04);color:#fff;font-family:'PT Sans Narrow',sans-serif;text-align:center;transition:opacity .5s;cursor:pointer}
 .pt-vic.out{opacity:0;pointer-events:none}

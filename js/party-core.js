@@ -20,7 +20,8 @@
     var y = songs.map(function (s) { return s.year; }), a = Math.min.apply(null, y), b = Math.max.apply(null, y);
     return [a, b];
   }
-  function points(p) { return p.cards.reduce(function (s, c) { return s + (c.g ? 2 : 1); }, 0); }
+  /* пункты: точный год — 2, верное место — 1. Первая карта раздаётся всем и пунктов не даёт */
+  function points(p) { return Math.max(0, p.cards.reduce(function (s, c) { return s + (c.g ? 2 : 1); }, -1)); }
   function find(g, id) { for (var i = 0; i < g.players.length; i++) if (g.players[i].id === id) return g.players[i]; return null; }
   function cleanName(name) {
     return String(name == null ? '' : name).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX).trim();
@@ -37,9 +38,9 @@
     if (p) { p.on = true; if (name && cleanName(name)) p.name = uniqueName(g, name, id); return p; }
     if (g.players.length >= MAX_PLAYERS) return null;
     p = { id: id, name: uniqueName(g, name, id), cards: [], ans: null, res: null, on: true, seen: 0, hit: 0, log: [] };
-    if (g.phase === 'song' || g.phase === 'answer') {   /* пришёл позже: получает столько карт, сколько у отстающего */
-      var low = g.players.length ? Math.min.apply(null, g.players.map(points)) : 1;
-      deal(g, p, Math.max(1, Math.min(low, g.target - 1)));
+    if (g.phase === 'song' || g.phase === 'answer') {   /* пришёл позже: получает столько пунктов, сколько у отстающего */
+      var low = g.players.length ? Math.min.apply(null, g.players.map(points)) : 0;
+      deal(g, p, 1 + Math.max(0, Math.min(low, g.target - 1)));
     }
     g.players.push(p);
     return p;
@@ -130,12 +131,12 @@
       if (gold.length > 1) add('gold', 70 + gold.length * 8, 'Снайпер', 'Точно в год ' + times(gold.length)); else if (gold.length) add('gold', 72, 'В яблочко', gold[0].s + ': точно ' + gold[0].y);
       if (p.avg === low && avgs.indexOf(p) >= 0) add('avg', 84, 'Самый точный слух', 'Ошибка в среднем ' + yrs(p.avg));
       var run = 0, best = 0; (g.players.filter(function (x) { return x.id === p.id; })[0].log || []).forEach(function (x) { run = x[2] === 'gold' || x[2] === 'card' ? run + 1 : 0; best = Math.max(best, run); });
-      if (best >= 3) add('run', 52 + best * 6, 'Серия побед', best + ' ' + plural(best, 'карта', 'карты', 'карт') + ' подряд без промаха');
+      if (best >= 3) add('run', 52 + best * 6, 'Серия побед', best + ' ' + plural(best, 'песня', 'песни', 'песен') + ' подряд без промаха');
       var mean = Math.round(L.reduce(function (s, x) { return s + x.d; }, 0) / n), early = L.filter(function (x) { return x.d < 0; }).length, late = L.filter(function (x) { return x.d > 0; }).length;
       if (n >= 3 && mean <= -4 && early / n >= 0.65) add('past', 60 + Math.min(20, -mean), 'Душой в прошлом', 'Песни кажутся старше на ' + yrs(-mean));
       if (n >= 3 && mean >= 4 && late / n >= 0.65) add('future', 60 + Math.min(20, mean), 'Гость из будущего', 'Песни кажутся новее на ' + yrs(mean));
       var far = by2(function (a, b) { return b.e - a.e; }); if (far.r === 'miss' && far.e >= 12) add('far', 56 + Math.min(26, far.e / 2), 'Самый смелый ответ', far.s + ': ' + far.a + ' вместо ' + far.y);
-      var luck = hit.filter(function (x) { return x.e >= 10; }).sort(function (a, b) { return b.e - a.e; })[0]; if (luck) add('luck', 54 + Math.min(22, luck.e / 2), 'Везение', luck.s + ': ошибка ' + yrs(luck.e) + ', а карта есть');
+      var luck = hit.filter(function (x) { return x.e >= 10; }).sort(function (a, b) { return b.e - a.e; })[0]; if (luck) add('luck', 54 + Math.min(22, luck.e / 2), 'Везение', luck.s + ': ошибка ' + yrs(luck.e) + ', а пункт есть');
       var near = miss.slice().sort(function (a, b) { return a.e - b.e; })[0]; if (near && near.e <= 4) add('near', 62 - near.e, 'Чуть-чуть не хватило', near.s + ': мимо на ' + yrs(near.e));
       var D = {}; L.forEach(function (x) { var d = Math.floor(x.y / 10) * 10; (D[d] = D[d] || [0, 0])[0]++; if (x.r !== 'miss') D[d][1]++; });
       Object.keys(D).forEach(function (d) { if (D[d][0] >= 2 && D[d][0] === D[d][1]) add('dec' + d, 50 + D[d][0] * 9, 'Знаток ' + (d < 2000 ? String(d).slice(2) : d) + '-х', 'Песни ' + (d < 2000 ? String(d).slice(2) : d) + '-х: ' + D[d][0] + ' из ' + D[d][0]); });
@@ -146,7 +147,7 @@
       }
       hit.forEach(function (x) { if (x.y === oldest) add('old', 42, 'Хранитель старины', 'Самая старая карта игры: ' + x.y + ', ' + x.s); if (x.y === newest && newest > oldest) add('new', 41, 'На свежей волне', 'Самая новая карта игры: ' + x.y + ', ' + x.s); });
       var top = by2(function (a, b) { return a.e - b.e; }); if (top.e > 0 && top.e <= 5) add('base', 20 - top.e, 'Лучший ответ', top.s + ': ошибка всего ' + yrs(top.e));
-      add('base', 1, hit.length * 2 >= n ? 'Крепкий слух' : 'Ещё всё впереди', hit.length ? 'Карты: ' + hit.length + ' за игру' : 'В следующий раз точно повезёт');
+      add('base', 1, hit.length * 2 >= n ? 'Крепкий слух' : 'Ещё всё впереди', hit.length ? 'Угадано песен: ' + hit.length : 'В следующий раз точно повезёт');
       p.num = 'Угадано ' + hit.length + ' из ' + n + ', средняя ошибка ' + yrs(p.avg >= 10 ? Math.round(p.avg) : p.avg);
     });
     /* у каждого свой факт: сначала самые яркие */
@@ -184,11 +185,22 @@
     if (hi === null) return 'Позже твоей карты ' + lo;
     return 'Между твоими картами ' + lo + ' и ' + hi;
   }
+  /* за что дали пункты или почему их нет. years — годы карт игрока без новой */
+  function why(years, a, y, res) {
+    if (a == null) return 'Ответа не было, а песня ' + y + ' года';
+    if (res === 'gold') return 'Точно в год: ' + y;
+    var lo = null, hi = null;
+    years.forEach(function (c) { if (c <= y && (lo === null || c > lo)) lo = c; if (c >= y && (hi === null || c < hi)) hi = c; });
+    var in_ = (lo === null || a >= lo) && (hi === null || a <= hi), where = lo === hi ? 'рядом с\u00a0' + lo : lo === null ? 'раньше\u00a0' + hi : hi === null ? 'позже\u00a0' + lo : 'между\u00a0' + lo + '\u00a0и\u00a0' + hi;
+    if (res === 'card') return in_ ? 'Не точно, но место верное: ' + where : 'Ошибка всего на один год';
+    return 'Верное место было ' + where;
+  }
+  function pts(n) { return n + ' ' + plural(n, 'пункт', 'пункта', 'пунктов'); }
   function plural(n, one, few, many) {
     var a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   }
   return { TARGETS: TARGETS, TIMERS: TIMERS, facts: facts, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX, create: create, join: join, leave: leave, find: find, start: start, next: next, skip: skip,
     answer: answer, waiting: waiting, judge: judge, reveal: reveal, advance: advance, board: board, points: points, tape: tape,
-    viewFor: viewFor, place: place, plural: plural, cleanName: cleanName };
+    viewFor: viewFor, place: place, why: why, pts: pts, plural: plural, cleanName: cleanName };
 });

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/party.css?v=202701021245">
+<link rel="stylesheet" href="../css/party.css?v=202701021330">
 <style>
 html,body{margin:0;height:100%;background:#1a1410;overflow:hidden;overscroll-behavior:none}
 body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:flex;justify-content:center;align-items:flex-start}
@@ -20,8 +20,8 @@ body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-
 #app{flex:1;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 16px 18px;background:linear-gradient(#2b2a28,#1f1e1c)}
 .badge{align-self:center;flex:none;padding:7px 16px;border-radius:4px;background:linear-gradient(135deg,#e7c77e,#b38a3c 45%,#e2c27a 60%,#9c7430);color:#2a1d14;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.5)}
 .badge b{display:block;font-size:18px;letter-spacing:4px;line-height:1.2}.badge span{font-size:11px;letter-spacing:1px;font-style:italic}
-.cas{display:block;width:100%;max-width:300px;align-self:center;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.6);flex:0 1 auto;min-height:0;object-fit:contain}
-.sp{flex:1}
+.cas{display:block;width:100%;max-width:300px;align-self:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));flex:0 1 auto;min-height:0;object-fit:contain}
+.cas[hidden]{display:none}.sp{flex:1}
 .wait{display:flex;gap:9px;justify-content:center;flex:none}.wait i{width:12px;height:12px;border-radius:50%;background:#ffd34d;animation:w 1.2s ease-in-out infinite}.wait i:nth-child(2){animation-delay:.2s}.wait i:nth-child(3){animation-delay:.4s}
 @keyframes w{0%,70%,100%{opacity:.25}35%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.wait i{animation:none}}
@@ -29,10 +29,10 @@ body{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-
 </head>
 <body>
 <div id="stage"><div class="g"><i aria-hidden="true"></i><main id="app"></main><i aria-hidden="true"></i><div class="pt-net" id="net" role="status" hidden></div></div></div>
-<script src="../js/party-core.js?v=202701021245"></script>
-<script src="../js/party-net.js?v=202701021245"></script>
-<script src="../js/party-view.js?v=202701021245"></script>
-<script src="../js/party-cassette.js?v=202701021245"></script>
-<script src="../js/party-guest.js?v=202701021245"></script>
+<script src="../js/party-core.js?v=202701021330"></script>
+<script src="../js/party-net.js?v=202701021330"></script>
+<script src="../js/party-view.js?v=202701021330"></script>
+<script src="../js/party-cassette.js?v=202701021330"></script>
+<script src="../js/party-guest.js?v=202701021330"></script>
 </body>
 </html>

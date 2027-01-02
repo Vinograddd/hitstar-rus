@@ -219,7 +219,7 @@
     else { var fresh = paused; paused = false; if (!fresh || (scr === 'answer' && !s.prog && !(opt.snd === 'tv' && music.state.ended))) playSong(); else if (opt.snd === 'tv') music.play(); else toSound({ a: 'go' }); }
     tick();
   }
-  function quit() { dialog('quit', '<h2>Закончить игру?</h2><p>Собранные карты пропадут.</p><div class="ks">' + btn('end', 'Закончить') + btn('no', 'Играть дальше', 1) + '</div>'); }
+  function quit() { dialog('quit', '<h2>Закончить игру?</h2><p>Набранные пункты пропадут.</p><div class="ks">' + btn('end', 'Закончить') + btn('no', 'Играть дальше', 1) + '</div>'); }
   function change(el, d) {
     var k = el.dataset.set, l = k === 'target' ? C.TARGETS : k === 'timer' ? C.TIMERS : ['tv', 'phone'], i = l.indexOf(opt[k]); opt[k] = l[(i + d + l.length) % l.length]; keep(); P.g.target = opt.target; P.g.timer = opt.timer;
     if (k === 'snd') { if (opt.snd === 'phone') { awake(); if (!sound.on) soundDialog(); } else if (sound.on) { conn.send({ t: 'snd', d: { a: 'bye' } }); } }
@@ -271,7 +271,7 @@
     var g = P.g, ps = g.players;
     if (scr === 'lobby') {
       if (!P.room) { put('wait', top('') + '<div class="wait"><h1>Создаём игру…</h1><p>Сервер просыпается, это может занять до минуты</p></div>'); return; }
-      put('lobby' + P.room + g.deck, top('') + '<div class="row"><div class="L"><h1>Кто играет</h1><div class="who"></div><p class="none"></p><div class="bot">' + set('target', 'Карт для победы', '') + set('timer', 'Время на ответ', '') + set('snd', 'Музыка играет', '') + '<div class="ks">' + btn('begin', 'Начать игру', 1) + '</div></div></div><div class="R join"><h1>Наведите камеру</h1>' + qr(guestUrl()) + '<div class="code">или введите код<b>' + P.room + '</b></div></div></div>');
+      put('lobby' + P.room + g.deck, top('') + '<div class="row"><div class="L"><h1>Кто играет</h1><div class="who"></div><p class="none"></p><div class="bot">' + set('target', 'Пунктов для победы', '') + set('timer', 'Время на ответ', '') + set('snd', 'Музыка играет', '') + '<div class="ks">' + btn('begin', 'Начать игру', 1) + '</div></div></div><div class="R join"><h1>Наведите камеру</h1>' + qr(guestUrl()) + '<div class="code">или введите код<b>' + P.room + '</b></div></div></div>');
       if (opt.snd === 'tv') music.prepare();
       var w = $('.who'), n = ps.length, bt = $('[data-a=begin]'); w.className = 'who' + (n > 9 ? ' many' : ''); html(w, ps.map(function (p) { return '<div class="' + (p.on ? '' : 'off') + '"><i class="' + (p.on ? 'on' : '') + '"></i><em>' + esc(p.name) + '</em></div>'; }).join(''));
       text($('.none'), n ? '' : 'Ждём игроков: они входят со своих телефонов'); text(bt, n ? 'Начать игру' : 'Ждём игроков…');
@@ -298,7 +298,7 @@
       return '<div class="p ' + (done ? p.res || 'none' : '') + (p.on ? '' : ' off') + '">' + (done ? '' : '<i class="' + (p.ans != null ? 'on' : '') + '"></i>') + '<div class="n"><em>' + esc(p.name) + '</em>' + cells(Math.min(n, g.target), g.target, done ? w : 0) + '</div>' + (done ? '<s>' + (p.ans == null ? '—' : p.ans) + '</s>' : '') + '<span class="q">' + n + '</span></div>';
     }).join(''));
     var gold = done ? ps.filter(function (p) { return p.res === 'gold'; }) : [], ok = ps.filter(function (p) { return p.res === 'gold' || p.res === 'card'; }).length, h = $('.hd h1');
-    var t = scr === 'song' ? (g.cd ? 'Открываем ответ' : 'Какой это год?') : !done ? 'Это же…' : gold.length ? 'Точно в год: ' + (gold.length > 3 ? gold.length + ' ' + C.plural(gold.length, 'игрок', 'игрока', 'игроков') : gold.map(function (p) { return p.name; }).join(', ')) : ok ? 'Карту берут ' + ok + ' из ' + ps.length : 'Все мимо';
+    var t = scr === 'song' ? (g.cd ? 'Открываем ответ' : 'Какой это год?') : !done ? 'Это же…' : gold.length ? '+2 пункта, точно в год: ' + (gold.length > 3 ? gold.length + ' ' + C.plural(gold.length, 'игрок', 'игрока', 'игроков') : gold.map(function (p) { return p.name; }).join(', ')) : ok ? 'По пункту получают ' + ok + ' из ' + ps.length : 'Все мимо, пунктов нет';
     if (h.textContent !== t) { h.textContent = t; h.style.color = gold.length ? '#ffd34d' : ''; shrink(h, 78, 44); } $('.bay').classList.toggle('gold', !!gold.length);
     tick();
   }
