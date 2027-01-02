@@ -8,18 +8,19 @@ from cardsbazar import Afr,Abk,YF
 from cardsde import dfront,dback,DF,DCSS
 import cardsworld as CW
 import cardsgame as CG
+import cardsdisney as CD
 from cardsjoke import jfront,jback,JF,JCSS,paint,jobs9,bcss
 from PIL import Image
 L=lambda f:{s['card']:s for s in json.load(open(f'{ROOT}/data/{f}.json'))['songs']}
-D1,D2,D4,D5,D6,D7,D8,D9,D10,D11=L('songs'),L('songs-2'),L('songs-4'),L('songs-5'),L('songs-6'),L('songs-7'),L('songs-8'),L('songs-9'),L('songs-10'),L('songs-11')
+D1,D2,D4,D5,D6,D7,D8,D9,D10,D11,D12=L('songs'),L('songs-2'),L('songs-4'),L('songs-5'),L('songs-6'),L('songs-7'),L('songs-8'),L('songs-9'),L('songs-10'),L('songs-11'),L('songs-12')
 fnd=lambda D,a,t:next(s for s in D.values() if s['artist']==a and s['title']==t)
 s1=fnd(D1,'Песняры','Вологда');s1b=fnd(D1,'Кино','Группа крови');s1c=fnd(D1,'Леонид Утёсов','Марш весёлых ребят') if any(s['title']=='Марш весёлых ребят' for s in D1.values()) else D1[5]
-X={1:(face,poster,s1,s1b),2:(f3,lambda s,c:b3(s,c) if s.get('film') else b1(s,c),D2[5],D2[53]),4:(lambda s,c:front(2,s) if c else FF(s,True),lambda s,c:back(2,s) if c else A1(s),D4[27],D4[46]),5:(FR,BK,D5[29],D5[23]),6:(Gfr,Gbk,fnd(D6,'Комбинация','Бухгалтер'),fnd(D6,'Дима Билан','Невозможное возможно')),7:(Afr,Abk,fnd(D7,'Ялла','Учкудук'),fnd(D7,'Mr. Credo','Чудная долина')),8:(dfront,dback,fnd(D8,'Dschinghis Khan','Moskau'),fnd(D8,'Falco','Rock Me Amadeus')),9:(jfront,jback,fnd(D9,'Борис Сичкин','Я одессит, я из Одессы, здрасьте!'),fnd(D9,'Верка Сердючка','Dancing Lasha Tumbai')),10:(CW.wfront,CW.wback,fnd(D10,'Édith Piaf','La vie en rose'),fnd(D10,'Bee Gees',"Stayin' Alive")),11:(CG.gfront,CG.gback,D11[20],D11[1])}
+X={1:(face,poster,s1,s1b),2:(f3,lambda s,c:b3(s,c) if s.get('film') else b1(s,c),D2[5],D2[53]),4:(lambda s,c:front(2,s) if c else FF(s,True),lambda s,c:back(2,s) if c else A1(s),D4[27],D4[46]),5:(FR,BK,D5[29],D5[23]),6:(Gfr,Gbk,fnd(D6,'Комбинация','Бухгалтер'),fnd(D6,'Дима Билан','Невозможное возможно')),7:(Afr,Abk,fnd(D7,'Ялла','Учкудук'),fnd(D7,'Mr. Credo','Чудная долина')),8:(dfront,dback,fnd(D8,'Dschinghis Khan','Moskau'),fnd(D8,'Falco','Rock Me Amadeus')),9:(jfront,jback,fnd(D9,'Борис Сичкин','Я одессит, я из Одессы, здрасьте!'),fnd(D9,'Верка Сердючка','Dancing Lasha Tumbai')),10:(CW.wfront,CW.wback,fnd(D10,'Édith Piaf','La vie en rose'),fnd(D10,'Bee Gees',"Stayin' Alive")),11:(CG.gfront,CG.gback,D11[20],D11[1]),12:(CD.difront,CD.diback,fnd(D12,'Король Лев · Nathan Lane & Ernie Sabella','Hakuna Matata'),fnd(D12,'Холодное сердце · Idina Menzel','Let It Go'))}
 BKK=lambda n,s,c:(BK(s,c,1) if n==5 else X[n][1](s,c))
 CSSA=JF+DF+DCSS+YF+DG+FCSS+RD+CSS+JCSS+'.k{position:absolute;filter:drop-shadow(0 1.6mm 1.8mm rgba(0,0,0,.55))}'
 async def go():
   global CSSA
-  await paint(jobs9());CSSA+=bcss();await CW.paint(CW.jobs10());CSSA+=CW.wcss();await CG.paint();CSSA+=CG.PX+CG.gcss()
+  await paint(jobs9());CSSA+=bcss();await CW.paint(CW.jobs10());CSSA+=CW.wcss();await CG.paint();CSSA+=CG.PX+CG.gcss();await CD.paint();CSSA+=CD.YEF+CD.dicss()
   srv=subprocess.Popen(['python3','-m','http.server','8831'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(1)
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome')

@@ -274,7 +274,7 @@
   function render() {
     if (scr === 'decks') {
       var s = P ? null : saved();
-      if (put('decks' + decks.length + !!s, '<div class="hello"><div class="bd"><b>HITSTAR RUS</b><span>by Igor Ales</span></div><p>Угадайте, в каком году вышла песня. Музыка здесь, ответы на телефонах</p></div><h1 class="pick">Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=2" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
+      if (put('decks' + decks.length + !!s, '<div class="hello"><div class="bd"><b>HITSTAR RUS</b><span>by Igor Ales</span></div><p>Угадайте, в каком году вышла песня. Музыка здесь, ответы на телефонах</p></div><h1 class="pick">Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid' + (decks.length > 10 ? ' g6' : '') + '">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=4" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
       return;
     }
     var g = P.g, ps = g.players;

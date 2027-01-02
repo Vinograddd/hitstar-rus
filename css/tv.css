@@ -23,6 +23,7 @@ h1{margin:0;font-size:78px;line-height:92px;font-weight:700;color:#fff;white-spa
 .dk{width:328px;padding:16px 12px 18px;border-radius:18px;font-size:42px;line-height:46px;text-align:center;white-space:nowrap;color:#d8cfbd}
 .dk img{display:block;width:304px;height:191px;margin-bottom:14px;border-radius:12px}
 .dk small{display:block;font-size:27px;line-height:32px;font-weight:400;color:#a2967d}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr));grid-gap:10px;grid-auto-rows:minmax(0,330px);align-content:center}.g6 .dk{width:278px;padding:14px 8px 16px;font-size:36px;line-height:42px}.g6 .dk img{width:262px;height:165px}.g6 .dk small{font-size:25px}
 .dk.fo{background:#141312;color:#fff;font-weight:700;transform:scale(1.05)}
 .fo{box-shadow:0 0 0 8px #ffd34d,0 0 50px rgba(255,200,60,.4)}
 .cont{position:absolute;right:96px;top:238px;height:84px;padding:0 40px;border-radius:14px;font-size:42px;font-weight:700;color:#3a2300;background:linear-gradient(#ffe07a,#ffc331 55%,#eda51c)}

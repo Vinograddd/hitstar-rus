@@ -19,7 +19,7 @@
   document.addEventListener('focusout', function () { typing = false; setTimeout(function () { window.scrollTo(0, 0); fit(); }, 60); });
 
   var BADGE = '<div class="badge"><b>HITSTAR RUS</b><span>by Igor Ales</span></div>', DOTS = '<div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>';
-  function cover() { return '<img class="cas" src="../assets/covers/' + esc((view && view.look) || 'classic') + '.webp?v=3" alt="" width="300" height="188">'; }
+  function cover() { return '<img class="cas" src="../assets/covers/' + esc((view && view.look) || 'classic') + '.webp?v=4" alt="" width="300" height="188">'; }
   /* за что дают пункты: показываем до начала игры */
   var HOW = '<section class="pt-how"><h2>За что дают пункты</h2><p><b class="c2">2</b>Точный год</p><p><b class="c1">1</b>Год неточный, но место между твоими картами верное</p><p><b class="c0">0</b>Промах</p></section>';
   function $(s) { return app.querySelector(s); }
