@@ -12,6 +12,10 @@
    "title": "Улетели навсегда",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f086ea5aed93f6757336a86788a980d3"
+    },
+    {
      "type": "youtube",
      "id": "EToH6Z72Drw"
     },
@@ -29,6 +33,10 @@
    "artist": "Филипп Киркоров",
    "title": "Зайка моя",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "e85d138b48657fccc67d52fe16a863f6"
+    },
     {
      "type": "youtube",
      "id": "1x94cgK7R94"
@@ -56,17 +64,16 @@
    "title": "Стюардесса по имени Жанна",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4900baa5949cf66b0475cc431aa6a27c"
+    },
+    {
      "type": "youtube",
      "id": "IFSEdxJyrPk"
     },
     {
      "type": "rutube",
      "id": "be4d1449c2fce9e9a77e4d46c7d89db9",
-     "last": true
-    },
-    {
-     "type": "rutube",
-     "id": "4900baa5949cf66b0475cc431aa6a27c",
      "last": true
     }
    ]
@@ -78,6 +85,10 @@
    "artist": "Леонид Агутин",
    "title": "Хоп хэй, лала лэй",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "247890f5221cd883de1e888d90083d7b"
+    },
     {
      "type": "youtube",
      "id": "JPdVZU3r4uI"
@@ -97,13 +108,12 @@
    "title": "Эскадрон",
    "sources": [
     {
-     "type": "youtube",
-     "id": "NEvyjqzgZ5E"
+     "type": "rutube",
+     "id": "d3df63738f0e0be21b3bcb2482a51ec5"
     },
     {
-     "type": "rutube",
-     "id": "d3df63738f0e0be21b3bcb2482a51ec5",
-     "last": true
+     "type": "youtube",
+     "id": "NEvyjqzgZ5E"
     }
    ]
   },
@@ -115,17 +125,16 @@
    "title": "Крошка моя",
    "sources": [
     {
+     "type": "rutube",
+     "id": "0afa253b8ef9a6192b6aeb34e613d593"
+    },
+    {
      "type": "youtube",
      "id": "ZGGpCRcMovs"
     },
     {
      "type": "rutube",
      "id": "ca4c9bb5983d518ec9e72b337b1fadaf",
-     "last": true
-    },
-    {
-     "type": "rutube",
-     "id": "0afa253b8ef9a6192b6aeb34e613d593",
      "last": true
     }
    ]
@@ -138,13 +147,12 @@
    "title": "Любовь спасёт мир",
    "sources": [
     {
-     "type": "youtube",
-     "id": "bL4UB0JczPk"
+     "type": "rutube",
+     "id": "222e67ec6aeff1026c1465284ded52d5"
     },
     {
-     "type": "rutube",
-     "id": "222e67ec6aeff1026c1465284ded52d5",
-     "last": true
+     "type": "youtube",
+     "id": "bL4UB0JczPk"
     }
    ]
   },
@@ -178,6 +186,10 @@
    "title": "Мадонна",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4660e03d609c16dd27bf0bd07b108dfb"
+    },
+    {
      "type": "youtube",
      "id": "V1RW0Xn34AU"
     },
@@ -200,6 +212,10 @@
    "title": "На вечеринке",
    "sources": [
     {
+     "type": "rutube",
+     "id": "04d3de598d6a8da864095e90c7065eba"
+    },
+    {
      "type": "youtube",
      "id": "GY1LsIvN9zQ"
     },
@@ -218,6 +234,10 @@
    "title": "Ясный мой свет",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c78d88def13c21b3b3f43459022da3f0"
+    },
+    {
      "type": "youtube",
      "id": "UKfQTQvmQ2s"
     },
@@ -235,6 +255,10 @@
    "artist": "Quest Pistols",
    "title": "Я устал",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b7d0bc290e2e04a6285159e2fdc6c552"
+    },
     {
      "type": "youtube",
      "id": "I0Ybj4M6mxY"
@@ -263,6 +287,10 @@
    "title": "Мальчик хочет в Тамбов",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3716e1793c4e4b9468ffd36f8f51f142"
+    },
+    {
      "type": "youtube",
      "id": "i853cmySVq0"
     },
@@ -281,6 +309,10 @@
    "title": "Люби меня, люби",
    "sources": [
     {
+     "type": "rutube",
+     "id": "13a105de11b64ec841ee2951913cf9c8"
+    },
+    {
      "type": "youtube",
      "id": "YfdUdoE8QdQ"
     },
@@ -297,6 +329,10 @@
    "artist": "Натали",
    "title": "Ветер с моря дул",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "cdae208546f289fcc520d6580505ca9e"
+    },
     {
      "type": "youtube",
      "id": "GqWwl0shrVA"
@@ -321,6 +357,10 @@
    "title": "Седая ночь",
    "sources": [
     {
+     "type": "rutube",
+     "id": "62667826567d43d62b2b888c8a155351"
+    },
+    {
      "type": "youtube",
      "id": "1WsZdC0vTkY"
     }
@@ -333,6 +373,10 @@
    "artist": "Татьяна Овсиенко",
    "title": "Школьная пора",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "adec77366aa8f08bbb444325ce8f05a1"
+    },
     {
      "type": "youtube",
      "id": "D37QJR1825I"
@@ -351,6 +395,10 @@
    "title": "Две звезды",
    "sources": [
     {
+     "type": "rutube",
+     "id": "d495ac8f8f2bbf26f0270f0a0e97e0a1"
+    },
+    {
      "type": "youtube",
      "id": "vzNJNlFfCOM"
     },
@@ -368,6 +416,10 @@
    "title": "Голубые глазки",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4c3ae2af8cfae9858cdeee052ea71b49"
+    },
+    {
      "type": "youtube",
      "id": "Qw8N0Ejf0J4"
     },
@@ -384,6 +436,10 @@
    "artist": "Катя Лель",
    "title": "Мой мармеладный",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "80aa6c1e110731bf8379f4ddc18d42ae"
+    },
     {
      "type": "youtube",
      "id": "_-Nf59hG1N4"
@@ -408,6 +464,10 @@
    "title": "Всё будет хорошо",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9f221656558f7a65cd987c56f9811574"
+    },
+    {
      "type": "youtube",
      "id": "hKI-tnSeDzs"
     },
@@ -431,6 +491,10 @@
    "title": "Я сошла с ума",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f3578f366e1e0877583697e9f811b719"
+    },
+    {
      "type": "youtube",
      "id": "ytRDC2Xiipk"
     },
@@ -453,6 +517,10 @@
    "title": "Ева",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f708350fc0513fc1a5ffe3f8da54b336"
+    },
+    {
      "type": "youtube",
      "id": "zftzkE76htg"
     },
@@ -469,6 +537,10 @@
    "artist": "Данко",
    "title": "Московская ночь",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4b26342e0f180bea91ec5b25ca46b9fc"
+    },
     {
      "type": "youtube",
      "id": "cgiyfTG63N8"
@@ -487,6 +559,10 @@
    "artist": "Кай Метов",
    "title": "Position № 2",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7eb68b2d577d23cf6b1d7ed522a8a2ef"
+    },
     {
      "type": "youtube",
      "id": "RpR_BMj-OZA"
@@ -510,6 +586,10 @@
    "title": "Музыка нас связала",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5dbb3e2ab343a7cb920c77577b5a10cd"
+    },
+    {
      "type": "youtube",
      "id": "YAnZolxW_4U"
     },
@@ -526,6 +606,10 @@
    "artist": "Андрей Губин",
    "title": "Мальчик-бродяга",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7f5c77e6fad2cf24a440dfffc341c0aa"
+    },
     {
      "type": "youtube",
      "id": "iTYjr4tLtcA"
@@ -544,13 +628,12 @@
    "title": "Сэра",
    "sources": [
     {
-     "type": "youtube",
-     "id": "VNtmO1fy03M"
+     "type": "rutube",
+     "id": "8d157bc8944025918921e4f9970712cf"
     },
     {
-     "type": "rutube",
-     "id": "8d157bc8944025918921e4f9970712cf",
-     "last": true
+     "type": "youtube",
+     "id": "VNtmO1fy03M"
     },
     {
      "type": "rutube",
@@ -566,6 +649,10 @@
    "artist": "Дискотека Авария",
    "title": "Небо",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9f647554b826d6ccfa6687604b9a671e"
+    },
     {
      "type": "youtube",
      "id": "NmrVQXz-4SQ"
@@ -583,6 +670,10 @@
    "artist": "Игорь Николаев",
    "title": "Выпьем за любовь",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "3bb47465ce701131259095079637d05a"
+    },
     {
      "type": "youtube",
      "id": "ekk00XFpVIY"
@@ -602,6 +693,10 @@
    "title": "Звезда моя далёкая",
    "sources": [
     {
+     "type": "rutube",
+     "id": "bcdc1be6af2f475cf0bf7ef2bd4d4816"
+    },
+    {
      "type": "youtube",
      "id": "31f8_8zVzEY"
     }
@@ -614,6 +709,10 @@
    "artist": "Михаил Муромов",
    "title": "Яблоки на снегу",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ee4d696666b287cb152d4a56749a4257"
+    },
     {
      "type": "youtube",
      "id": "d8-NRCzYULc"
@@ -642,6 +741,10 @@
    "title": "Притяженья больше нет",
    "sources": [
     {
+     "type": "rutube",
+     "id": "43655c3eb867fffcb5968c69c184bc34"
+    },
+    {
      "type": "youtube",
      "id": "6iiynAsUjT0"
     },
@@ -659,6 +762,10 @@
    "artist": "Фристайл",
    "title": "Ах, какая женщина",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "2b94a069478bbdc9b32cab79d81f25a4"
+    },
     {
      "type": "youtube",
      "id": "KSViOTIzS4I"
@@ -694,6 +801,10 @@
    "title": "Жёлтые тюльпаны",
    "sources": [
     {
+     "type": "rutube",
+     "id": "224267f3fe2fc5db6b21e0f2e8509c54"
+    },
+    {
      "type": "youtube",
      "id": "ebsgzBVh_dA"
     },
@@ -717,6 +828,10 @@
    "title": "Девочка моя синеглазая",
    "sources": [
     {
+     "type": "rutube",
+     "id": "104d76b47138f34db2f9c54f7a2cbc73"
+    },
+    {
      "type": "youtube",
      "id": "ZMYQ_yrodww"
     },
@@ -733,6 +848,10 @@
    "artist": "Дима Билан",
    "title": "Невозможное возможно",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "038d2a9c31c673a71411ee0475850001"
+    },
     {
      "type": "youtube",
      "id": "kPy-PMlGZhM"
@@ -752,6 +871,10 @@
    "title": "Ля-ля-фа",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7e3ec39cbcc31b2fc977eada29a21013"
+    },
+    {
      "type": "youtube",
      "id": "BnqpAKe_18Y"
     },
@@ -769,6 +892,10 @@
    "title": "Белая ночь",
    "sources": [
     {
+     "type": "rutube",
+     "id": "aeda514e90fffcf3d0b742a0caf4111d"
+    },
+    {
      "type": "youtube",
      "id": "gUJy5DsDILE"
     },
@@ -785,6 +912,10 @@
    "artist": "Краски",
    "title": "Старший брат",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "8bae1d59861fbfd53a44c7bcc01b2962"
+    },
     {
      "type": "youtube",
      "id": "JXENjT_ONOI"
@@ -809,6 +940,10 @@
    "title": "Влюблённый самолёт",
    "sources": [
     {
+     "type": "rutube",
+     "id": "697db62989f701a4cdbd999623d8b71c"
+    },
+    {
      "type": "youtube",
      "id": "EYgbNls_7x8"
     },
@@ -827,6 +962,10 @@
    "title": "Угонщица",
    "sources": [
     {
+     "type": "rutube",
+     "id": "dda61418178f0e0a415176530cdec492"
+    },
+    {
      "type": "youtube",
      "id": "ACn3qHPP7lA"
     }
@@ -839,6 +978,10 @@
    "artist": "Комбинация",
    "title": "Бухгалтер",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "8600ca2215d3c4b0ba93bdf56b3b6c8e"
+    },
     {
      "type": "youtube",
      "id": "DM5JLyJAGQE"
@@ -858,13 +1001,12 @@
    "title": "Зимний сон",
    "sources": [
     {
-     "type": "youtube",
-     "id": "BpYOJ_B1syA"
+     "type": "rutube",
+     "id": "c50d8f397245b9840b3e2a49673ca23b"
     },
     {
-     "type": "rutube",
-     "id": "c50d8f397245b9840b3e2a49673ca23b",
-     "last": true
+     "type": "youtube",
+     "id": "BpYOJ_B1syA"
     },
     {
      "type": "rutube",
@@ -880,6 +1022,10 @@
    "artist": "Марина Хлебникова",
    "title": "Чашка кофею",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9d7ff5107c9d26919e4ded09ce65e0f1"
+    },
     {
      "type": "youtube",
      "id": "BWXWAUxZeO0"
@@ -904,6 +1050,10 @@
    "title": "Мальчик мой",
    "sources": [
     {
+     "type": "rutube",
+     "id": "8de7174f93c1cc9e1f0e964fadbaef70"
+    },
+    {
      "type": "youtube",
      "id": "7bOXKb7686Q"
     },
@@ -920,6 +1070,10 @@
    "artist": "Айдамир Мугу",
    "title": "Чёрные глаза",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ce3be46505b6490433b144fb4820f2d3"
+    },
     {
      "type": "youtube",
      "id": "RXsLgAeKHqU"
@@ -938,6 +1092,10 @@
    "artist": "Иванушки International",
    "title": "Тополиный пух",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7b3c9b9a2b066d0764283dcdaed93796"
+    },
     {
      "type": "youtube",
      "id": "_SuuCHs2xcw"
@@ -962,17 +1120,16 @@
    "title": "Ты меня не ищи",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c10ddb310c3b300884008ca817050226"
+    },
+    {
      "type": "youtube",
      "id": "EbbU7m-6Q4M"
     },
     {
      "type": "youtube",
      "id": "doyaZWfbhIg"
-    },
-    {
-     "type": "rutube",
-     "id": "c10ddb310c3b300884008ca817050226",
-     "last": true
     }
    ]
   },
@@ -983,6 +1140,10 @@
    "artist": "Профессор Лебединский",
    "title": "Я убью тебя, лодочник",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "00dbf2ccc32dc5fcf96ab0c0fcd73966"
+    },
     {
      "type": "youtube",
      "id": "KjNuTNjpegA"
@@ -1007,6 +1168,10 @@
    "title": "Чумачечая весна",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1876e78e0af5bb4611b98646dc87466b"
+    },
+    {
      "type": "youtube",
      "id": "_T-hoD8upMo"
     },
@@ -1029,6 +1194,10 @@
    "artist": "Блестящие",
    "title": "Там, только там",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "81f0f7cef90855ed7ee794aace8e2301"
+    },
     {
      "type": "youtube",
      "id": "5EhFIGuxw_w"
@@ -1088,6 +1257,10 @@
    "title": "Розовый фламинго",
    "sources": [
     {
+     "type": "rutube",
+     "id": "009a08d4720c13ec46d5cea0ec67fd74"
+    },
+    {
      "type": "youtube",
      "id": "h0mYp3SyVqw"
     },
@@ -1111,17 +1284,16 @@
    "title": "Ксюша",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e4c25f036ecfbe7f498b4406bc340454"
+    },
+    {
      "type": "youtube",
      "id": "VfoOrtu8MHs"
     },
     {
      "type": "youtube",
      "id": "i3BKno94r1E"
-    },
-    {
-     "type": "rutube",
-     "id": "e4c25f036ecfbe7f498b4406bc340454",
-     "last": true
     }
    ]
   },
@@ -1132,6 +1304,10 @@
    "artist": "Пропаганда",
    "title": "Мелом",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "27068bf5c1f56ba4f94a4e2063a26f66"
+    },
     {
      "type": "youtube",
      "id": "le242eriFaI"
@@ -1156,6 +1332,10 @@
    "title": "Неделимы",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9e6b2232967a10b7f3a782d23936866f"
+    },
+    {
      "type": "youtube",
      "id": "JkF9AZTPU14"
     },
@@ -1173,6 +1353,10 @@
    "title": "Зима-холода",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1c433e7a18bb270d2bd0ba2fff3857b3"
+    },
+    {
      "type": "youtube",
      "id": "EELMwarq_aQ"
     },
@@ -1189,6 +1373,10 @@
    "artist": "Ласковый май",
    "title": "Розовый вечер",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4fdb4db47c1d56bbe6301b92c0ce0139"
+    },
     {
      "type": "youtube",
      "id": "GQ1NUam7iQ8"
@@ -1224,6 +1412,10 @@
    "title": "Чё те надо",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7ebfce2c5ee957524f0a75399dbe133d"
+    },
+    {
      "type": "youtube",
      "id": "yc0rnOGZKdY"
     },
@@ -1240,6 +1432,10 @@
    "artist": "Hi-Fi",
    "title": "Седьмой лепесток",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "49574a67172f57bdcc0c424cb401c033"
+    },
     {
      "type": "youtube",
      "id": "2pFB9opvxzY"
@@ -1258,6 +1454,10 @@
    "title": "Ты бросил меня",
    "sources": [
     {
+     "type": "rutube",
+     "id": "499c0bf8fdc991462ed9535953b5da45"
+    },
+    {
      "type": "youtube",
      "id": "fLZmw22S920"
     },
@@ -1274,6 +1474,10 @@
    "artist": "Диана Гурцкая",
    "title": "Ты здесь",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "154fcdd344af2190bb279e4ee22cce1f"
+    },
     {
      "type": "youtube",
      "id": "mm9zeq2j_Rc"
@@ -1292,6 +1496,10 @@
    "title": "Малиновка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3c9fcc95aaf7b622d1e427059f7a9022"
+    },
+    {
      "type": "youtube",
      "id": "Dc1sTzsNIVE"
     },
@@ -1308,6 +1516,10 @@
    "artist": "Вячеслав Добрынин",
    "title": "Синий туман",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4e757fc1e4492f714997626ed0a5e69c"
+    },
     {
      "type": "youtube",
      "id": "PaDTFcWe2kY"
@@ -1326,6 +1538,10 @@
    "title": "Странные танцы",
    "sources": [
     {
+     "type": "rutube",
+     "id": "fcae049eead37991c3250fea316d847b"
+    },
+    {
      "type": "youtube",
      "id": "COi_OXUQxA4"
     },
@@ -1342,6 +1558,10 @@
    "artist": "Юрий Шатунов",
    "title": "Детство",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "85bcea726dd687398d66cab62cc8d494"
+    },
     {
      "type": "youtube",
      "id": "4vQ33L3LN7g"
@@ -1360,6 +1580,10 @@
    "title": "Мама Люба",
    "sources": [
     {
+     "type": "rutube",
+     "id": "a1a9456871030e038b0d9b903eef680c"
+    },
+    {
      "type": "youtube",
      "id": "uWHtwc2XV1g"
     },
@@ -1376,6 +1600,10 @@
    "artist": "Кар-Мэн",
    "title": "Чио-чио-сан",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b48813bbd6d3c9fdcbc2f7d524ad8926"
+    },
     {
      "type": "youtube",
      "id": "2Aa_sRAcSaM"
@@ -1394,6 +1622,10 @@
    "title": "Колечко",
    "sources": [
     {
+     "type": "rutube",
+     "id": "15b0b082822d418b7499e08260c504ca"
+    },
+    {
      "type": "youtube",
      "id": "H2woi3BhgNg"
     },
@@ -1410,6 +1642,10 @@
    "artist": "Краски",
    "title": "Он не знает ничего",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f19e3b4fd2ef4a6a86bceea333a22c35"
+    },
     {
      "type": "youtube",
      "id": "B8m86hfPles"
@@ -1428,6 +1664,10 @@
    "title": "Упала шляпа",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1bb2fda47f18ed6da40a73370b40b080"
+    },
+    {
      "type": "youtube",
      "id": "F1elCDWdDtE"
     },
@@ -1445,6 +1685,10 @@
    "title": "Морячка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "590ab809dd114152170933d00f395e66"
+    },
+    {
      "type": "youtube",
      "id": "Sj1dfcfmaJw"
     },
@@ -1461,6 +1705,10 @@
    "artist": "Данко",
    "title": "Малыш",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ffa480b84fe51f308eda961da3b22a63"
+    },
     {
      "type": "youtube",
      "id": "OpSeuAK6H2E"
@@ -1496,6 +1744,10 @@
    "title": "Ночное такси",
    "sources": [
     {
+     "type": "rutube",
+     "id": "48678e4999ef6582c9ae2cf18aadaf53"
+    },
+    {
      "type": "youtube",
      "id": "uZqVV73fLjk"
     },
@@ -1512,6 +1764,10 @@
    "artist": "Корни",
    "title": "Вика",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "6453961d669fc56333c67a7447117290"
+    },
     {
      "type": "youtube",
      "id": "xlLkM_YYtP0"
@@ -1530,6 +1786,10 @@
    "title": "Букет",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5e6c14661249da2262948bbf252d1cc8"
+    },
+    {
      "type": "youtube",
      "id": "QqFg3Jszyd0"
     },
@@ -1546,6 +1806,10 @@
    "artist": "Дима Билан",
    "title": "На берегу неба",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "99f2b8ad2217709cc94d1db05e85736a"
+    },
     {
      "type": "youtube",
      "id": "lN87LcfHt4Y"
@@ -1564,6 +1828,10 @@
    "title": "В клубе",
    "sources": [
     {
+     "type": "rutube",
+     "id": "a66da6f414d8f08203c5066a9c9b0026"
+    },
+    {
      "type": "youtube",
      "id": "ygtyz3laz30"
     },
@@ -1580,6 +1848,10 @@
    "artist": "Комбинация",
    "title": "Два кусочека колбаски",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f3e1464d1cdbabd2237b6b46fe0587a4"
+    },
     {
      "type": "youtube",
      "id": "7UCXbCTKuxc"
@@ -1598,6 +1870,10 @@
    "title": "Комарово",
    "sources": [
     {
+     "type": "rutube",
+     "id": "adba8372b384f68b7e5200c854116696"
+    },
+    {
      "type": "youtube",
      "id": "Pm2E1Ty25pk"
     },
@@ -1614,6 +1890,10 @@
    "artist": "Децл",
    "title": "Вечеринка",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "2a82c2a8b68b09812b74493e81d8a943"
+    },
     {
      "type": "youtube",
      "id": "1i0vWf6UJm8"
@@ -1632,6 +1912,10 @@
    "title": "Я люблю тебя до слёз",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9389db27aca4dc03cb51bc5efadb8354"
+    },
+    {
      "type": "youtube",
      "id": "HAIMc1ambRk"
     },
@@ -1648,6 +1932,10 @@
    "artist": "Натали",
    "title": "О Боже, какой мужчина",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "85af5d57fae12259008535d4e0680acb"
+    },
     {
      "type": "youtube",
      "id": "cdLHmpvr8fM"
@@ -1683,6 +1971,10 @@
    "title": "Около тебя",
    "sources": [
     {
+     "type": "rutube",
+     "id": "67181f11a0e6c6f3c98534669402da82"
+    },
+    {
      "type": "youtube",
      "id": "b9LkVfnwphQ"
     },
@@ -1699,6 +1991,10 @@
    "artist": "МакSим",
    "title": "Трудный возраст",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "6567990e0154357165b3e3429b50d071"
+    },
     {
      "type": "youtube",
      "id": "WKXd89NCNrk"
@@ -1717,6 +2013,10 @@
    "title": "Королева",
    "sources": [
     {
+     "type": "rutube",
+     "id": "caa7df48bb2f44b0d024c47d0277aafc"
+    },
+    {
      "type": "youtube",
      "id": "xW6O4q6jGHg"
     },
@@ -1733,6 +2033,10 @@
    "artist": "София Ротару и Яак Йоала",
    "title": "Лаванда",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c31cc1e72404a962e64428146c66ffb7"
+    },
     {
      "type": "youtube",
      "id": "JpstOJYEs1k"
@@ -1751,6 +2055,10 @@
    "title": "Режиссёр",
    "sources": [
     {
+     "type": "rutube",
+     "id": "dd12f190a1b88d9833e629e2244eafbb"
+    },
+    {
      "type": "youtube",
      "id": "8uAXCX1QvXY"
     },
@@ -1768,6 +2076,10 @@
    "title": "Больно мне, больно",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5f196f8c310e2d789208c2d43097c146"
+    },
+    {
      "type": "youtube",
      "id": "mCF_VG7cNSc"
     },
@@ -1784,6 +2096,10 @@
    "artist": "Серёга",
    "title": "Чёрный бумер",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "452d91fb4ca22eb6cfd605c4e5472961"
+    },
     {
      "type": "youtube",
      "id": "8AENvmgw-AQ"
@@ -1819,6 +2135,10 @@
    "title": "Любимая моя",
    "sources": [
     {
+     "type": "rutube",
+     "id": "073dec7f4ffd14352d5c6015bf5907bb"
+    },
+    {
      "type": "youtube",
      "id": "5kaPSRfziC0"
     },
@@ -1835,6 +2155,10 @@
    "artist": "София Ротару",
    "title": "Луна, луна",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "81967e12fd0bb032762ad4d1c7588dcd"
+    },
     {
      "type": "youtube",
      "id": "0cd6sNy-ICc"
@@ -1853,6 +2177,10 @@
    "title": "Пошлю его на…",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e38f97d48a6720225701255288916d19"
+    },
+    {
      "type": "youtube",
      "id": "0Vb2IND5TaA"
     },
@@ -1869,6 +2197,10 @@
    "artist": "Комбинация",
    "title": "American Boy",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9016c28627e906671eb4f0d15f7d9d08"
+    },
     {
      "type": "youtube",
      "id": "_-8aEtLTrhs"
@@ -1887,6 +2219,10 @@
    "title": "Самая самая",
    "sources": [
     {
+     "type": "rutube",
+     "id": "378ace8ffb2dcc0dda5c6dd6bfbb0658"
+    },
+    {
      "type": "youtube",
      "id": "fpqdI59uo2I"
     },
@@ -1903,6 +2239,10 @@
    "artist": "Юлия Савичева",
    "title": "Привет",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "3588270d83bd3c6e4bafdef40bb16101"
+    },
     {
      "type": "youtube",
      "id": "NlgLITPoGv0"
@@ -1938,6 +2278,10 @@
    "title": "Дальнобойщик",
    "sources": [
     {
+     "type": "rutube",
+     "id": "b247179a3ed6020728e5848cbde8c8a4"
+    },
+    {
      "type": "youtube",
      "id": "cWqfWKRpJBo"
     },
@@ -1954,6 +2298,10 @@
    "artist": "Наташа Королёва",
    "title": "Маленькая страна",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "bffe7eb30eefd8c05e08d4209656ae1e"
+    },
     {
      "type": "youtube",
      "id": "_IgkdUXNrGY"
@@ -1972,6 +2320,10 @@
    "title": "Имя 505",
    "sources": [
     {
+     "type": "rutube",
+     "id": "938afdd09b5d2f43c01f5cce0c0426f6"
+    },
+    {
      "type": "youtube",
      "id": "rmlaYWfCZuw"
     },
@@ -1988,6 +2340,10 @@
    "artist": "Нюша",
    "title": "Выбирать чудо",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ee0e1776f76f68c888325c3f235a8857"
+    },
     {
      "type": "youtube",
      "id": "qLHkL7b-Zzg"
@@ -2006,6 +2362,10 @@
    "title": "Дельфин и русалка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e7bf51570268942681dbd9fb5addec6e"
+    },
+    {
      "type": "youtube",
      "id": "QXQhFkU5smQ"
     },
@@ -2022,6 +2382,10 @@
    "artist": "ВИА Гра",
    "title": "Биология",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "24be125392c9b21b6f3f27b7e98a3aac"
+    },
     {
      "type": "youtube",
      "id": "ODeBIUseyLk"
@@ -2040,6 +2404,10 @@
    "title": "Далеко-далёко",
    "sources": [
     {
+     "type": "rutube",
+     "id": "0c6c98068d9f26721206ea2b8e2e5563"
+    },
+    {
      "type": "youtube",
      "id": "fftFWZZ9PnI"
     },
@@ -2056,6 +2424,10 @@
    "artist": "Ирина Дубцова",
    "title": "О нём",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "0a7d74141250d46ee21d07812effe61b"
+    },
     {
      "type": "youtube",
      "id": "LOj6gq1jTH0"
@@ -2074,6 +2446,10 @@
    "title": "Алёшка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e48d50645982d840ea4789e2d0bdb446"
+    },
+    {
      "type": "youtube",
      "id": "-ohc812LSy0"
     },
@@ -2090,6 +2466,10 @@
    "artist": "Маша Распутина",
    "title": "Отпустите меня в Гималаи",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b3bb80017011a6be599147f5afe44c95"
+    },
     {
      "type": "youtube",
      "id": "NS-YhGbQFrg"
@@ -2108,6 +2488,10 @@
    "title": "Студент",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4c20fda3536ae7f890e51d16862fdffc"
+    },
+    {
      "type": "youtube",
      "id": "P4Q35o2bCug"
     },
@@ -2124,6 +2508,10 @@
    "artist": "Лайма Вайкуле и Валерий Леонтьев",
    "title": "Вернисаж",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "df3150c1283784a399c76f8f3ab9ef4f"
+    },
     {
      "type": "youtube",
      "id": "LgEXbXXqmds"
@@ -2142,6 +2530,10 @@
    "title": "Улетели листья",
    "sources": [
     {
+     "type": "rutube",
+     "id": "ae58c61f2e3b453d78f547f148391751"
+    },
+    {
      "type": "youtube",
      "id": "RUaMuUzjaAo"
     },
@@ -2158,6 +2550,10 @@
    "artist": "Электроклуб",
    "title": "Кони в яблоках",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7fe76d4cedf06896c96efe70568cc002"
+    },
     {
      "type": "youtube",
      "id": "yYIlkoWGF9Y"
@@ -2176,6 +2572,10 @@
    "title": "Ручки",
    "sources": [
     {
+     "type": "rutube",
+     "id": "ce4caa1e0e1af3342387e4f453336de8"
+    },
+    {
      "type": "youtube",
      "id": "uK4yiDbXphQ"
     },
@@ -2192,6 +2592,10 @@
    "artist": "Quest Pistols",
    "title": "Белая стрекоза любви",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ec4e1dbdc13266d6246f4252d1e0d421"
+    },
     {
      "type": "youtube",
      "id": "WTvrOil7Mo4"
@@ -2210,6 +2614,10 @@
    "title": "Электричка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3c158bd96a01fbaece820eb923a0b98c"
+    },
+    {
      "type": "youtube",
      "id": "iEnyzoIanoA"
     },
@@ -2226,6 +2634,10 @@
    "artist": "Филипп Киркоров",
    "title": "Огонь и вода",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "918d02919d7c6aab4ea328833cc209ea"
+    },
     {
      "type": "youtube",
      "id": "_efJS3ntjtk"
@@ -2244,6 +2656,10 @@
    "title": "Художник, что рисует дождь",
    "sources": [
     {
+     "type": "rutube",
+     "id": "636d43035b8d25bfbe7c486369a683be"
+    },
+    {
      "type": "youtube",
      "id": "x6Vo2cAt288"
     },
@@ -2260,6 +2676,10 @@
    "artist": "Премьер-министр",
    "title": "Девочка с севера",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "5031279862de8047f917883c9aeabe17"
+    },
     {
      "type": "youtube",
      "id": "UBDA6jyXhk8"
@@ -2278,6 +2698,10 @@
    "title": "Босоногий мальчик",
    "sources": [
     {
+     "type": "rutube",
+     "id": "82ef56b1ca39852723db6a8dbdcc5aa4"
+    },
+    {
      "type": "youtube",
      "id": "-rELv-andEk"
     },
@@ -2294,6 +2718,10 @@
    "artist": "Стас Пьеха и Григорий Лепс",
    "title": "Она не твоя",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "37cb145a3ec7d563657d99e11e7ce6f4"
+    },
     {
      "type": "youtube",
      "id": "O-5DOjAoq3k"
@@ -2312,6 +2740,10 @@
    "title": "Жить нужно в кайф",
    "sources": [
     {
+     "type": "rutube",
+     "id": "bb335520b00ef50ec7e35be8976fa6f0"
+    },
+    {
      "type": "youtube",
      "id": "2DW6QHnXKN8"
     },
@@ -2328,6 +2760,10 @@
    "artist": "Валерий Леонтьев",
    "title": "Маргарита",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "34fa09b02ebd4fa820569e1f3a0d757b"
+    },
     {
      "type": "youtube",
      "id": "14Vi-JnR484"
@@ -2346,6 +2782,10 @@
    "title": "Чао, бамбина",
    "sources": [
     {
+     "type": "rutube",
+     "id": "297b1b6def17cebedc66b13118913d5b"
+    },
+    {
      "type": "youtube",
      "id": "sIjjG0vxK3Q"
     },
@@ -2362,6 +2802,10 @@
    "artist": "Дюна",
    "title": "Страна Лимония",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ad538ec29593afcf3916f2598482c67f"
+    },
     {
      "type": "youtube",
      "id": "kHY0VyriiDY"
@@ -2380,6 +2824,10 @@
    "title": "Девушки как звёзды",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f0c58272964b512f7e9b33b24d748a40"
+    },
+    {
      "type": "youtube",
      "id": "dkIREU964J8"
     },
@@ -2396,6 +2844,10 @@
    "artist": "Братья Грим",
    "title": "Ресницы",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c3716a540ab4402a370298f86c3ee07c"
+    },
     {
      "type": "youtube",
      "id": "Nz6zQ8u5YKc"
@@ -2414,6 +2866,10 @@
    "title": "Младший лейтенант",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4d80d2fcefd5cccb1d386a137e018d5e"
+    },
+    {
      "type": "youtube",
      "id": "-E9SMO2V5Bk"
     },
@@ -2430,6 +2886,10 @@
    "artist": "Нэнси",
    "title": "Дым сигарет с ментолом",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b46a36e46b73abe47abd6375f0e2be26"
+    },
     {
      "type": "youtube",
      "id": "5qsjsrgbTzM"
@@ -2448,6 +2908,10 @@
    "title": "Зеленоглазое такси",
    "sources": [
     {
+     "type": "rutube",
+     "id": "2cbc7b9bfa5d3365e742d50784d43207"
+    },
+    {
      "type": "youtube",
      "id": "ZC9MHOFWaYQ"
     },
@@ -2464,6 +2928,10 @@
    "artist": "Ирина Аллегрова",
    "title": "Императрица",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "0ec3a31324eefda8b544987386a2c717"
+    },
     {
      "type": "youtube",
      "id": "RRgXjq334sc"
@@ -2499,6 +2967,10 @@
    "title": "Джулия",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7caf7de2a6ccd6ec8e7367f65a0c4bfb"
+    },
+    {
      "type": "youtube",
      "id": "U83mbvS6BNw"
     },
@@ -2515,6 +2987,10 @@
    "artist": "Валерий Леонтьев",
    "title": "Дельтаплан",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "1956e822094cbe4960207e8f58cb344b"
+    },
     {
      "type": "youtube",
      "id": "FGKYO4BHHUI"
@@ -2533,6 +3009,10 @@
    "title": "Зима в сердце",
    "sources": [
     {
+     "type": "rutube",
+     "id": "b4a2a5653ae215c9c9518275b5eb7f94"
+    },
+    {
      "type": "youtube",
      "id": "dAYg7hInanc"
     },
@@ -2549,6 +3029,10 @@
    "artist": "Дискотека Авария",
    "title": "Новогодняя",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7030df7a5262fece821df4c55caa5999"
+    },
     {
      "type": "youtube",
      "id": "Ff45c0lYj04"
@@ -2567,6 +3051,10 @@
    "title": "Айсберг",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3433da97a4133d50da3a3736b6f055e2"
+    },
+    {
      "type": "youtube",
      "id": "FNfS1VBeKTg"
     },
@@ -2583,6 +3071,10 @@
    "artist": "Кристина Орбакайте и Авраам Руссо",
    "title": "Просто любить тебя",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c3a4a9b5f002752ebe87c38e8d706a25"
+    },
     {
      "type": "youtube",
      "id": "pb8OnzOeXtg"
