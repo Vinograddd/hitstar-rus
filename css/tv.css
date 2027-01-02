@@ -53,6 +53,11 @@ h1{margin:0;font-size:78px;line-height:92px;font-weight:700;color:#fff;white-spa
 /* песня и ответ */
 .hd{display:flex;align-items:center;height:92px;margin-bottom:28px}.hd h1{flex:1;min-width:0}
 .tm{padding:14px 22px;border-radius:10px;font-family:DSEG7;font-size:60px;line-height:60px;color:#1c2413;background:linear-gradient(#c9e59a,#a5c874);box-shadow:inset 0 4px 12px rgba(0,0,0,.45),0 0 0 5px #0f0e0c}.tm.hurry{background:linear-gradient(#ffc1a0,#f08a63)}
+/* стрелка уровня слева от таймера */
+.vu{position:relative;flex:none;width:260px;height:88px;margin-left:30px;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse 60% 110% at 50% 100%,#fff6c4,#ffe07a 36%,rgba(255,196,64,0) 82%),linear-gradient(#cf962c,#b87c1c);box-shadow:0 0 0 5px #0f0e0c,0 0 30px 5px rgba(255,186,58,.28)}
+.vu svg{position:absolute;left:0;top:0;width:260px;height:88px;font:700 18px 'PT Sans Narrow',sans-serif;text-anchor:middle}.vu .v{font-size:22px;fill:#2a1a04}
+.vu .nd{position:absolute;left:128px;top:36px;width:4px;height:106px;background:#1a1002;transform-origin:50% 100%;transform:rotate(-47deg);box-shadow:2px 2px 2px rgba(80,40,0,.35)}
+.lite .vu{box-shadow:0 0 0 5px #0f0e0c}.lite .vu .nd{box-shadow:none}.tm{margin-left:30px}
 .bay{position:absolute;left:0;right:0;top:120px;bottom:148px;border-radius:22px;overflow:hidden;background:#0b0a09}
 .src{position:absolute;left:260px;top:360px;width:640px;height:360px;pointer-events:none}.src iframe{width:100%;height:100%;border:0}
 .bay .bg,.bay .rays{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#2f2a25,#0b0a09 78%);box-shadow:inset 0 8px 30px #000}

@@ -15,7 +15,7 @@
       var el = new DOMParser().parseFromString(a[0], 'text/html').getElementById('cassette');
       var css = old(a[1]).replace(/url\((["']?)\.\.\//g, 'url($1' + root), fonts = css.match(/@font-face\s*\{[^}]*\}/g) || [];
       var st = document.createElement('style'); st.textContent = fonts.join('\n'); document.head.appendChild(st);   /* шрифты из теневого дерева браузер не читает */
-      parts = { html: el.outerHTML, css: css + '\n:host{display:block;width:286px;height:180px;perspective:900px}.deck{display:block;width:286px;height:180px;background:none;overflow:visible}.cassette{left:0;right:0;top:0}.flip{transition:transform 1s cubic-bezier(.45,.05,.25,1)}.deck.now .flip{transition:none}@keyframes hsSpin{to{transform:rotate(1turn)}}#reelL,#reelR{animation:hsSpin 2.6s linear infinite paused}.deck.run #reelL,.deck.run #reelR{animation-play-state:running}.deck.lite #reelL,.deck.lite #reelR{animation-timing-function:steps(26)}' };
+      parts = { html: el.outerHTML, css: css + '\n:host{display:block;width:286px;height:180px;perspective:900px}.deck{display:block;width:286px;height:180px;background:none;overflow:visible}.cassette{left:0;right:0;top:0}.flip{transition:transform 1s cubic-bezier(.45,.05,.25,1)}.deck.now .flip{transition:none}@keyframes hsSpin{to{transform:rotate(1turn)}}#reelL,#reelR{animation:hsSpin 2.6s linear infinite paused}.deck.run #reelL,.deck.run #reelR{animation-play-state:running}.deck.lite #reelL,.deck.lite #reelR{animation-timing-function:steps(26)}.deck.own #reelL,.deck.own #reelR{animation:none}' };
       return parts;
     }, function (e) { wait = null; throw e; }));
   }
@@ -30,14 +30,17 @@
     d.querySelector('#ansYear').textContent = s.y; d.querySelector('#ansArtist').textContent = s.a;
     d.querySelector('#ansTitle').textContent = s.p ? s.t : '«' + s.t + '»';
     d.querySelector('#ansWho').classList.toggle('long', (s.a + s.t).length > 34);
+    var reels = window.HSMotion ? HSMotion.reels(d) : null;   /* раскладывает мотки плёнки на катушки */
     return {
       el: host,
+      /* движение кадр за кадром вместо простого вращения: так крутится кассета на экране песни */
+      drive: function (dt, on, pos, lite) { if (!reels) return 0; d.classList.add('own'); return reels.step(dt, on, pos, lite); },
       /* ждём картинки обеих сторон, но не дольше ms */
       ready: function (ms) {
         var u = [].map.call(d.querySelectorAll('.label'), function (l) { return (getComputedStyle(l).backgroundImage.match(/url\("(https?:[^"]+)"\)/) || [])[1]; }).filter(Boolean);
         return Promise.race([new Promise(function (r) { setTimeout(r, ms); }), Promise.all(u.map(function (x) { return new Promise(function (r) { var i = new Image(); i.onload = i.onerror = r; i.src = x; }); }))]);
       },
-      run: function (on, lite) { d.classList.toggle('run', !!on); d.classList.toggle('lite', !!lite); },
+      run: function (on, lite) { d.classList.toggle('run', !!on); d.classList.toggle('lit', !!on); d.classList.toggle('lite', !!lite); },
       open: function (now) { d.classList.toggle('now', !!now); d.classList.add('revealed'); }
     };
   }
