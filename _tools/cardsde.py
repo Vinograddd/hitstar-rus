@@ -204,6 +204,9 @@ def fz(t,*a): return next(v for k,v in a if len(t)<=k)
 from PIL import ImageFont
 _OF=ImageFont.truetype(subprocess.check_output(['fc-match','-f','%{file}','Oswald']).decode(),200);_OF.set_variation_by_axes([600])
 def pw(t): return _OF.getlength(t)/200
+_OB=ImageFont.truetype(subprocess.check_output(['fc-match','-f','%{file}','Oswald']).decode(),200);_OB.set_variation_by_axes([700])
+def nm(A,z,w): # короткое имя — всегда в одну строку
+  return min(z,(w-14-1.5*len(A))/(_OB.getlength(A.upper())/200)) if len(A)<=17 else z
 def split2(t):
   w=t.split(' ');return min(((' '.join(w[:i]),' '.join(w[i:])) for i in range(1,len(w))),key=lambda q:max(pw(q[0]),pw(q[1]))) if len(w)>1 else (t,)
 MINT=[9e9]
@@ -246,7 +249,7 @@ def dback(s,col):
   o+='</g>' if not col else ''
   if col: o+=yt(f'class="yf" fill="url(#yr{k})"')+'</g>'
   else: o=o[:-len('</g>')]+yt('class="yf"')+'</g>'
-  h=T(26,24,w-8,92,A,f'font-weight:700;text-transform:uppercase;font-size:{fz(A,(10,66),(14,62),(17,57 if R>530 else 51),(21,47 if R>600 else 43),(27,42),(99,38))}px;line-height:1.04;letter-spacing:1.5px;color:{"#fffaf0" if col else KK};{f"text-shadow:3px 4px 0 {SH[k]}" if col else ""}')
+  h=T(26,24,w-8,92,A,f'font-weight:700;text-transform:uppercase;font-size:{nm(A,fz(A,(10,66),(14,62),(17,57 if R>530 else 51),(21,47 if R>600 else 43),(27,42),(99,38)),w-8):.1f}px;line-height:1.04;letter-spacing:1.5px;color:{"#fffaf0" if col else KK};{f"text-shadow:3px 4px 0 {SH[k]}" if col else ""}')
   h+=T(250,611,380,30,f'<b style="font:600 21px/30px Oswald;margin-right:12px">№ {s["card"]}</b>{GR[k]}',f'font-family:scr;font-size:{23 if k!=3 else 20}px;line-height:30px;white-space:nowrap;justify-content:flex-end;color:{"#fffaf0" if col else KK}')
   return f'<div class="c" style="background:{"#fffaf0" if col else "#fff"}"><div class="p"><svg viewBox="0 0 660 660">{o}</svg>{h}</div></div>'
 def dfront(s,col):

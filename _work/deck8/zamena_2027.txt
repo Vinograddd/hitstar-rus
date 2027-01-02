@@ -1,0 +1,43 @@
+# Замена песен с YouTube: год|исполнитель|название|rutube id (ждёт согласия)
+1930|Marlene Dietrich|Ich bin die fesche Lola|4597848d00d92c3134d8a8e9cd8e6dac
+1942|Zarah Leander|Davon geht die Welt nicht unter|47ddea7491d0c0a9d7ac221bbce027f1
+1954|Caterina Valente|Ganz Paris träumt von der Liebe|690fb863f397bd069fa106610baccd89
+1956|Freddy Quinn|Heimweh|1817c38bc716f7cbcc5d58e5e8a57ddb
+1958|Peter Kraus|Sugar Baby|17f826c4b1beebc7a4717eba69de65b9
+1960|Trude Herr|Ich will keine Schokolade|2aa3caf807920785ff601f19f4843130
+1964|Siw Malmkvist|Liebeskummer lohnt sich nicht|139864c1c2c9c88a90cfafc722bd8727
+1965|Roy Black|Ganz in Weiß|162daba0e58e2e6de82ffb17ee0abc55
+1973|Mireille Mathieu|La Paloma ade|31d30b70fd17bb34ea0474225786e024
+1976|Peter Alexander|Die kleine Kneipe|e8b58c8660b02d04cd5ac2aa8dcc832d
+1977|Kraftwerk|Trans Europa Express|e83bd589598ededf5f9347711761502f
+1977|Howard Carpendale|Ti amo|fa40441cdba0c24f0be97706fa4d8642
+1979|Dschinghis Khan|Hadschi Halef Omar|7693aa744e5aa57a765e2d5ec65b6bfc
+1980|Roland Kaiser|Santa Maria|129c1e7ae13fb0fc0d9191cc7d8d6e16
+1980|Joachim Witt|Goldener Reiter|7ddfc10f476384939ab0a86cc92d662f
+1982|Karat|Der blaue Planet|96045bea6c374b45a5d6a1ddc71715ee
+1982|Andy Borg|Adios Amor|1065faa89c19f468755d3f5526ef93a7
+1983|DÖF|Codo|00cb0c65b6ebeab38aa1991055a53c51
+1983|Nena|Leuchtturm|30ee4d66537056953c78a6866efaf791
+1984|Nena|Fragezeichen|6e7654b9f7187b0c3b086e2ce87dd4fe
+1984|Hubert Kah|Engel 07|1dcb015eaac76fc2fb4feea80067e7b8
+1984|Peter Schilling|Terra Titanic|b5bf9a87213fac199a6aa71d79e1162f
+1985|Falco|Jeanny|1df3934a99c80a0e01c1ff09dde5c3c4
+1986|Münchener Freiheit|Tausendmal du|8f62acc3c1085492d7aa9731145d9b7c
+1988|Die Ärzte|Westerland|050c9a9e8e222c0a2bd68ff520483522
+1991|Die Prinzen|Gabi und Klaus|36de95649747f96ef1e975988d505485
+1995|Pur|Abenteuerland|25c05f364ce635cd45bd1fd78b8b5be9
+1995|Das Modul|Kleine Maus|7fdb2839a8602c3861f0857bfa3d9d7b
+1996|Die Toten Hosen|Bonnie & Clyde|9037828745bd1c9e44074c95f8373d24
+1996|Tic Tac Toe|Verpiss dich|ba28ad249aea598b57b482702f488662
+2004|Silbermond|Durch die Nacht|fa60f47a3d9ac00ea605ddc024896292
+2005|Seeed|Ding|2a31ec228627208674a6c8cd711344c3
+2006|Oomph!|Gott ist ein Popstar|2f110a7d8d9328e3951b72d59fd51f77
+2007|Tokio Hotel|Spring nicht|0fc7d7ca19261db517c4ef704ece5d02
+2008|Polarkreis 18|Allein Allein|adb5591ec383130dc537703efa80bcd8
+2011|Tim Bendzko|Nur noch kurz die Welt retten|3a1c21685f72d072b204d6955e68a38c
+2012|Deichkind|Leider geil|1816bbfad3de9b635345f63681b17d2f
+2013|Adel Tawil|Lieder|cb4f9f4b64b647510cbc5afe9198612e
+2014|Mark Forster|Au revoir|57e24324da1b46b6768d5684ecc493d3
+2015|Sido feat. Andreas Bourani|Astronaut|fe6e7a5e827134b8543b13b862ae66a1
+2018|Capital Bra|Berlin lebt|c3c09365243460c33de240bf5592f710
+2023|Joost, Ski Aggu & Otto|Friesenjung|9bce31902453a39609a6c515e050f248

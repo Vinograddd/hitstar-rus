@@ -5,59 +5,25 @@
  "look": "post",
  "songs": [
   {
-   "code": "20716645",
+   "code": "24540232",
    "card": 1,
-   "year": 1928,
-   "artist": "Harald Paulsen",
-   "title": "Die Moritat von Mackie Messer",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "aWmgtjHQxcI"
-    },
-    {
-     "type": "youtube",
-     "id": "qwo8yjNncas"
-    }
-   ]
-  },
-  {
-   "code": "67970165",
-   "card": 2,
    "year": 1930,
    "artist": "Marlene Dietrich",
-   "title": "Ich bin von Kopf bis Fuß auf Liebe eingestellt",
+   "title": "Ich bin die fesche Lola",
    "sources": [
     {
-     "type": "youtube",
-     "id": "UheOzMxGDv4"
+     "type": "rutube",
+     "id": "4597848d00d92c3134d8a8e9cd8e6dac"
     },
     {
      "type": "youtube",
-     "id": "ahyLLX0tmD8"
-    }
-   ]
-  },
-  {
-   "code": "88378329",
-   "card": 3,
-   "year": 1930,
-   "artist": "Comedian Harmonists",
-   "title": "Veronika, der Lenz ist da",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "hEMvkPzqkAQ"
-    },
-    {
-     "type": "youtube",
-     "id": "GYGBTxc89-s"
+     "id": "Qh9LDOH2GHk"
     }
    ]
   },
   {
    "code": "76650982",
-   "card": 5,
+   "card": 2,
    "year": 1934,
    "artist": "Comedian Harmonists",
    "title": "Mein kleiner grüner Kaktus",
@@ -78,7 +44,7 @@
   },
   {
    "code": "61802471",
-   "card": 6,
+   "card": 3,
    "year": 1939,
    "artist": "Lale Andersen",
    "title": "Lili Marleen",
@@ -98,8 +64,25 @@
    ]
   },
   {
+   "code": "72284011",
+   "card": 4,
+   "year": 1942,
+   "artist": "Zarah Leander",
+   "title": "Davon geht die Welt nicht unter",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "47ddea7491d0c0a9d7ac221bbce027f1"
+    },
+    {
+     "type": "youtube",
+     "id": "AhGMPmK6l7k"
+    }
+   ]
+  },
+  {
    "code": "94540301",
-   "card": 7,
+   "card": 5,
    "year": 1943,
    "artist": "Rudi Schuricke",
    "title": "Capri-Fischer",
@@ -119,42 +102,76 @@
    ]
   },
   {
-   "code": "82668790",
-   "card": 9,
-   "year": 1950,
-   "artist": "Lys Assia",
-   "title": "O mein Papa",
+   "code": "20681131",
+   "card": 6,
+   "year": 1954,
+   "artist": "Caterina Valente",
+   "title": "Ganz Paris träumt von der Liebe",
    "sources": [
     {
-     "type": "youtube",
-     "id": "VYb6qKbstM4"
+     "type": "rutube",
+     "id": "690fb863f397bd069fa106610baccd89"
     },
     {
      "type": "youtube",
-     "id": "DVmab3IxC_4"
+     "id": "fNeIwFjM86E"
     }
    ]
   },
   {
-   "code": "33077977",
-   "card": 11,
-   "year": 1961,
-   "artist": "Nana Mouskouri",
-   "title": "Weiße Rosen aus Athen",
+   "code": "11820592",
+   "card": 7,
+   "year": 1956,
+   "artist": "Freddy Quinn",
+   "title": "Heimweh",
    "sources": [
     {
-     "type": "youtube",
-     "id": "-ZqNd6cSXRE"
+     "type": "rutube",
+     "id": "1817c38bc716f7cbcc5d58e5e8a57ddb"
     },
     {
      "type": "youtube",
-     "id": "ZpJiKL4N3V0"
+     "id": "KpXtbqUqJf4"
+    }
+   ]
+  },
+  {
+   "code": "97937993",
+   "card": 8,
+   "year": 1958,
+   "artist": "Peter Kraus",
+   "title": "Sugar Baby",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "17f826c4b1beebc7a4717eba69de65b9"
+    },
+    {
+     "type": "youtube",
+     "id": "JM-tMgb_Fik"
+    }
+   ]
+  },
+  {
+   "code": "53282744",
+   "card": 9,
+   "year": 1960,
+   "artist": "Trude Herr",
+   "title": "Ich will keine Schokolade",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "2aa3caf807920785ff601f19f4843130"
+    },
+    {
+     "type": "youtube",
+     "id": "2OqgIupSf5k"
     }
    ]
   },
   {
    "code": "62766672",
-   "card": 12,
+   "card": 10,
    "year": 1962,
    "artist": "Marlene Dietrich",
    "title": "Sag mir, wo die Blumen sind",
@@ -175,7 +192,7 @@
   },
   {
    "code": "60643208",
-   "card": 13,
+   "card": 11,
    "year": 1962,
    "artist": "Conny Froboess",
    "title": "Zwei kleine Italiener",
@@ -195,8 +212,25 @@
    ]
   },
   {
+   "code": "64503790",
+   "card": 12,
+   "year": 1964,
+   "artist": "Siw Malmkvist",
+   "title": "Liebeskummer lohnt sich nicht",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "139864c1c2c9c88a90cfafc722bd8727"
+    },
+    {
+     "type": "youtube",
+     "id": "EYLCecLfuyA"
+    }
+   ]
+  },
+  {
    "code": "95693766",
-   "card": 14,
+   "card": 13,
    "year": 1965,
    "artist": "Drafi Deutscher",
    "title": "Marmor, Stein und Eisen bricht",
@@ -212,25 +246,29 @@
    ]
   },
   {
-   "code": "68023372",
-   "card": 15,
-   "year": 1966,
-   "artist": "Udo Jürgens",
-   "title": "Merci, Chérie",
+   "code": "93983158",
+   "card": 14,
+   "year": 1965,
+   "artist": "Roy Black",
+   "title": "Ganz in Weiß",
    "sources": [
     {
-     "type": "youtube",
-     "id": "4UVc6wjFOWc"
+     "type": "rutube",
+     "id": "162daba0e58e2e6de82ffb17ee0abc55"
+    },
+    {
+     "type": "rutube",
+     "id": "efc7155791773c896b57d4b963b4a593"
     },
     {
      "type": "youtube",
-     "id": "_FEpvhiVys8"
+     "id": "j1Nmcdxz_EM"
     }
    ]
   },
   {
    "code": "46699627",
-   "card": 16,
+   "card": 15,
    "year": 1967,
    "artist": "Heintje",
    "title": "Mama",
@@ -251,7 +289,7 @@
   },
   {
    "code": "82453493",
-   "card": 18,
+   "card": 16,
    "year": 1971,
    "artist": "Mireille Mathieu",
    "title": "Akropolis adieu",
@@ -271,8 +309,25 @@
    ]
   },
   {
+   "code": "34628430",
+   "card": 17,
+   "year": 1973,
+   "artist": "Mireille Mathieu",
+   "title": "La Paloma ade",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "31d30b70fd17bb34ea0474225786e024"
+    },
+    {
+     "type": "youtube",
+     "id": "3VRE2DkggE0"
+    }
+   ]
+  },
+  {
    "code": "81001815",
-   "card": 21,
+   "card": 18,
    "year": 1974,
    "artist": "Udo Jürgens",
    "title": "Griechischer Wein",
@@ -293,7 +348,7 @@
   },
   {
    "code": "95588327",
-   "card": 22,
+   "card": 19,
    "year": 1974,
    "artist": "Vicky Leandros",
    "title": "Theo, wir fahr'n nach Lodz",
@@ -314,7 +369,7 @@
   },
   {
    "code": "59952338",
-   "card": 23,
+   "card": 20,
    "year": 1974,
    "artist": "Reinhard Mey",
    "title": "Über den Wolken",
@@ -331,7 +386,7 @@
   },
   {
    "code": "63346166",
-   "card": 24,
+   "card": 21,
    "year": 1974,
    "artist": "Nina Hagen & Automobil",
    "title": "Du hast den Farbfilm vergessen",
@@ -351,25 +406,8 @@
    ]
   },
   {
-   "code": "42431821",
-   "card": 25,
-   "year": 1974,
-   "artist": "Kraftwerk",
-   "title": "Autobahn",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "iukUMRlaBBE"
-    },
-    {
-     "type": "youtube",
-     "id": "yl0hL2cz_6s"
-    }
-   ]
-  },
-  {
    "code": "52075289",
-   "card": 26,
+   "card": 22,
    "year": 1975,
    "artist": "Marianne Rosenberg",
    "title": "Er gehört zu mir",
@@ -386,7 +424,7 @@
   },
   {
    "code": "45315544",
-   "card": 27,
+   "card": 23,
    "year": 1976,
    "artist": "Puhdys",
    "title": "Alt wie ein Baum",
@@ -406,25 +444,8 @@
    ]
   },
   {
-   "code": "40372500",
-   "card": 28,
-   "year": 1976,
-   "artist": "Udo Jürgens",
-   "title": "Aber bitte mit Sahne",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "LbO-GlDWDQQ"
-    },
-    {
-     "type": "youtube",
-     "id": "VxM-OPwuSUo"
-    }
-   ]
-  },
-  {
    "code": "24944933",
-   "card": 29,
+   "card": 24,
    "year": 1976,
    "artist": "Karel Gott",
    "title": "Die Biene Maja",
@@ -444,8 +465,25 @@
    ]
   },
   {
+   "code": "63520811",
+   "card": 25,
+   "year": 1976,
+   "artist": "Peter Alexander",
+   "title": "Die kleine Kneipe",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "e8b58c8660b02d04cd5ac2aa8dcc832d"
+    },
+    {
+     "type": "youtube",
+     "id": "2lrDpgLr0tk"
+    }
+   ]
+  },
+  {
    "code": "91669634",
-   "card": 30,
+   "card": 26,
    "year": 1977,
    "artist": "City",
    "title": "Am Fenster",
@@ -461,8 +499,46 @@
    ]
   },
   {
+   "code": "34167886",
+   "card": 27,
+   "year": 1977,
+   "artist": "Kraftwerk",
+   "title": "Trans Europa Express",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "e83bd589598ededf5f9347711761502f"
+    },
+    {
+     "type": "rutube",
+     "id": "304eb03224c5673d804c6916f3b280fd"
+    },
+    {
+     "type": "youtube",
+     "id": "zOfh7YdugzQ"
+    }
+   ]
+  },
+  {
+   "code": "56674234",
+   "card": 28,
+   "year": 1977,
+   "artist": "Howard Carpendale",
+   "title": "Ti amo",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "fa40441cdba0c24f0be97706fa4d8642"
+    },
+    {
+     "type": "youtube",
+     "id": "Yg4E4HZ4R6Y"
+    }
+   ]
+  },
+  {
    "code": "50805341",
-   "card": 31,
+   "card": 29,
    "year": 1978,
    "artist": "Karat",
    "title": "Über sieben Brücken musst du gehn",
@@ -479,7 +555,7 @@
   },
   {
    "code": "48267786",
-   "card": 32,
+   "card": 30,
    "year": 1978,
    "artist": "Kraftwerk",
    "title": "Das Model",
@@ -499,42 +575,8 @@
    ]
   },
   {
-   "code": "96519504",
-   "card": 33,
-   "year": 1978,
-   "artist": "Kraftwerk",
-   "title": "Die Roboter",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "SaoBbCC66I4"
-    },
-    {
-     "type": "youtube",
-     "id": "PDTivqs06yo"
-    }
-   ]
-  },
-  {
-   "code": "32137749",
-   "card": 34,
-   "year": 1979,
-   "artist": "Dschinghis Khan",
-   "title": "Dschinghis Khan",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ja0Iry1p6iI"
-    },
-    {
-     "type": "youtube",
-     "id": "t0KZjFzMbHU"
-    }
-   ]
-  },
-  {
    "code": "71536719",
-   "card": 35,
+   "card": 31,
    "year": 1979,
    "artist": "Dschinghis Khan",
    "title": "Moskau",
@@ -555,7 +597,7 @@
   },
   {
    "code": "41700854",
-   "card": 36,
+   "card": 32,
    "year": 1979,
    "artist": "Dschinghis Khan",
    "title": "Samurai",
@@ -575,8 +617,29 @@
    ]
   },
   {
+   "code": "89904765",
+   "card": 33,
+   "year": 1979,
+   "artist": "Dschinghis Khan",
+   "title": "Hadschi Halef Omar",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "7693aa744e5aa57a765e2d5ec65b6bfc"
+    },
+    {
+     "type": "rutube",
+     "id": "1a72110e40ea313cbe894259611cffbe"
+    },
+    {
+     "type": "youtube",
+     "id": "YyLtxKtYe50"
+    }
+   ]
+  },
+  {
    "code": "36778512",
-   "card": 37,
+   "card": 34,
    "year": 1980,
    "artist": "Dschinghis Khan",
    "title": "Rom",
@@ -596,42 +659,46 @@
    ]
   },
   {
-   "code": "91471126",
-   "card": 38,
+   "code": "34035219",
+   "card": 35,
    "year": 1980,
-   "artist": "Ideal",
-   "title": "Blaue Augen",
+   "artist": "Roland Kaiser",
+   "title": "Santa Maria",
    "sources": [
     {
-     "type": "youtube",
-     "id": "M8EAhXJuG14"
+     "type": "rutube",
+     "id": "129c1e7ae13fb0fc0d9191cc7d8d6e16"
     },
     {
      "type": "youtube",
-     "id": "3poiMJYVih4"
+     "id": "sjf1SRkniOw"
     }
    ]
   },
   {
-   "code": "15601677",
-   "card": 40,
+   "code": "47135555",
+   "card": 36,
    "year": 1980,
-   "artist": "Grauzone",
-   "title": "Eisbär",
+   "artist": "Joachim Witt",
+   "title": "Goldener Reiter",
    "sources": [
     {
-     "type": "youtube",
-     "id": "U1fuTK_Fp10"
+     "type": "rutube",
+     "id": "7ddfc10f476384939ab0a86cc92d662f"
+    },
+    {
+     "type": "rutube",
+     "id": "2390e522fe1a1114645507e6c3716bf3"
     },
     {
      "type": "youtube",
-     "id": "gQR8R29jXKA"
+     "id": "wLme-EQY-bQ"
     }
    ]
   },
   {
    "code": "84870945",
-   "card": 41,
+   "card": 37,
    "year": 1981,
    "artist": "Spider Murphy Gang",
    "title": "Skandal im Sperrbezirk",
@@ -648,7 +715,7 @@
   },
   {
    "code": "38044844",
-   "card": 42,
+   "card": 38,
    "year": 1981,
    "artist": "Falco",
    "title": "Der Kommissar",
@@ -668,25 +735,8 @@
    ]
   },
   {
-   "code": "79492039",
-   "card": 43,
-   "year": 1981,
-   "artist": "Dschinghis Khan",
-   "title": "Loreley",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "SnxeljFT-xc"
-    },
-    {
-     "type": "youtube",
-     "id": "AWibdNeb2p4"
-    }
-   ]
-  },
-  {
    "code": "75104990",
-   "card": 44,
+   "card": 39,
    "year": 1982,
    "artist": "Trio",
    "title": "Da Da Da",
@@ -706,25 +756,8 @@
    ]
   },
   {
-   "code": "11822552",
-   "card": 45,
-   "year": 1982,
-   "artist": "Nena",
-   "title": "Nur geträumt",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "HEGRwUuWn64"
-    },
-    {
-     "type": "youtube",
-     "id": "bQOAGPVdR_Q"
-    }
-   ]
-  },
-  {
    "code": "20369283",
-   "card": 46,
+   "card": 40,
    "year": 1982,
    "artist": "Nicole",
    "title": "Ein bisschen Frieden",
@@ -745,7 +778,7 @@
   },
   {
    "code": "69839224",
-   "card": 47,
+   "card": 41,
    "year": 1982,
    "artist": "Peter Schilling",
    "title": "Major Tom (völlig losgelöst)",
@@ -765,25 +798,8 @@
    ]
   },
   {
-   "code": "68619054",
-   "card": 48,
-   "year": 1982,
-   "artist": "Markus",
-   "title": "Ich will Spaß",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "1Ss0wzeoqHU"
-    },
-    {
-     "type": "youtube",
-     "id": "3cmdOLQgv04"
-    }
-   ]
-  },
-  {
    "code": "53363565",
-   "card": 49,
+   "card": 42,
    "year": 1982,
    "artist": "Hubert Kah",
    "title": "Sternenhimmel",
@@ -803,8 +819,42 @@
    ]
   },
   {
+   "code": "48770220",
+   "card": 43,
+   "year": 1982,
+   "artist": "Karat",
+   "title": "Der blaue Planet",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "96045bea6c374b45a5d6a1ddc71715ee"
+    },
+    {
+     "type": "youtube",
+     "id": "zCtJlVpGzbw"
+    }
+   ]
+  },
+  {
+   "code": "91824960",
+   "card": 44,
+   "year": 1982,
+   "artist": "Andy Borg",
+   "title": "Adios Amor",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "1065faa89c19f468755d3f5526ef93a7"
+    },
+    {
+     "type": "youtube",
+     "id": "FLjYjQUd4RU"
+    }
+   ]
+  },
+  {
    "code": "52265269",
-   "card": 51,
+   "card": 45,
    "year": 1983,
    "artist": "Nena",
    "title": "99 Luftballons",
@@ -825,7 +875,7 @@
   },
   {
    "code": "46625572",
-   "card": 52,
+   "card": 46,
    "year": 1983,
    "artist": "Udo Lindenberg",
    "title": "Sonderzug nach Pankow",
@@ -845,8 +895,46 @@
    ]
   },
   {
+   "code": "20283936",
+   "card": 47,
+   "year": 1983,
+   "artist": "DÖF",
+   "title": "Codo",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "00cb0c65b6ebeab38aa1991055a53c51"
+    },
+    {
+     "type": "youtube",
+     "id": "xwBMrYJODmM"
+    }
+   ]
+  },
+  {
+   "code": "95850638",
+   "card": 48,
+   "year": 1983,
+   "artist": "Nena",
+   "title": "Leuchtturm",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "30ee4d66537056953c78a6866efaf791"
+    },
+    {
+     "type": "rutube",
+     "id": "2afc6a5e8836b3e5d4db462b952cd813"
+    },
+    {
+     "type": "youtube",
+     "id": "sVz-ugOE_Tc"
+    }
+   ]
+  },
+  {
    "code": "79126090",
-   "card": 54,
+   "card": 49,
    "year": 1984,
    "artist": "Nena",
    "title": "Irgendwie, irgendwo, irgendwann",
@@ -867,7 +955,7 @@
   },
   {
    "code": "30192292",
-   "card": 55,
+   "card": 50,
    "year": 1984,
    "artist": "Herbert Grönemeyer",
    "title": "Männer",
@@ -887,8 +975,63 @@
    ]
   },
   {
+   "code": "98613258",
+   "card": 51,
+   "year": 1984,
+   "artist": "Nena",
+   "title": "Fragezeichen",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "6e7654b9f7187b0c3b086e2ce87dd4fe"
+    },
+    {
+     "type": "youtube",
+     "id": "cvUuyGgvBaI"
+    }
+   ]
+  },
+  {
+   "code": "55852755",
+   "card": 52,
+   "year": 1984,
+   "artist": "Hubert Kah",
+   "title": "Engel 07",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "1dcb015eaac76fc2fb4feea80067e7b8"
+    },
+    {
+     "type": "youtube",
+     "id": "bfXiObdgflk"
+    }
+   ]
+  },
+  {
+   "code": "50555580",
+   "card": 53,
+   "year": 1984,
+   "artist": "Peter Schilling",
+   "title": "Terra Titanic",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "b5bf9a87213fac199a6aa71d79e1162f"
+    },
+    {
+     "type": "rutube",
+     "id": "5236e6009e6c9c3cdd9fef952ee8a4ad"
+    },
+    {
+     "type": "youtube",
+     "id": "ifGwzD9zCww"
+    }
+   ]
+  },
+  {
    "code": "97338592",
-   "card": 56,
+   "card": 54,
    "year": 1985,
    "artist": "Falco",
    "title": "Rock Me Amadeus",
@@ -909,7 +1052,7 @@
   },
   {
    "code": "15019672",
-   "card": 57,
+   "card": 55,
    "year": 1985,
    "artist": "Falco",
    "title": "Vienna Calling",
@@ -930,7 +1073,7 @@
   },
   {
    "code": "39683941",
-   "card": 58,
+   "card": 56,
    "year": 1985,
    "artist": "Münchener Freiheit",
    "title": "Ohne dich (schlaf' ich heut' Nacht nicht ein)",
@@ -950,19 +1093,57 @@
    ]
   },
   {
-   "code": "57708925",
-   "card": 59,
-   "year": 1988,
-   "artist": "Die Toten Hosen",
-   "title": "Hier kommt Alex",
+   "code": "18977634",
+   "card": 57,
+   "year": 1985,
+   "artist": "Falco",
+   "title": "Jeanny",
    "sources": [
     {
-     "type": "youtube",
-     "id": "rhJB2tZUUjs"
+     "type": "rutube",
+     "id": "1df3934a99c80a0e01c1ff09dde5c3c4"
+    },
+    {
+     "type": "rutube",
+     "id": "1ac3444e199de29e76313349d06e6e42"
     },
     {
      "type": "youtube",
-     "id": "6z8o7qAIlIU"
+     "id": "Urw-iutHw5E"
+    }
+   ]
+  },
+  {
+   "code": "44185988",
+   "card": 58,
+   "year": 1986,
+   "artist": "Münchener Freiheit",
+   "title": "Tausendmal du",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "8f62acc3c1085492d7aa9731145d9b7c"
+    },
+    {
+     "type": "youtube",
+     "id": "y-7bICa-KWc"
+    }
+   ]
+  },
+  {
+   "code": "97757863",
+   "card": 59,
+   "year": 1988,
+   "artist": "Die Ärzte",
+   "title": "Westerland",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "050c9a9e8e222c0a2bd68ff520483522"
+    },
+    {
+     "type": "youtube",
+     "id": "G-NrSn3K6gM"
     }
    ]
   },
@@ -1009,42 +1190,25 @@
    ]
   },
   {
-   "code": "76347047",
+   "code": "44234229",
    "card": 62,
-   "year": 1992,
-   "artist": "Die Fantastischen Vier",
-   "title": "Die da!?!",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "VUosAGDM8Sg"
-    },
-    {
-     "type": "youtube",
-     "id": "yReKKcVEitU"
-    }
-   ]
-  },
-  {
-   "code": "38213788",
-   "card": 63,
-   "year": 1993,
+   "year": 1991,
    "artist": "Die Prinzen",
-   "title": "Alles nur geklaut",
+   "title": "Gabi und Klaus",
    "sources": [
     {
-     "type": "youtube",
-     "id": "LKKH3Nb8vss"
+     "type": "rutube",
+     "id": "36de95649747f96ef1e975988d505485"
     },
     {
      "type": "youtube",
-     "id": "gU4pkTCofkU"
+     "id": "9qKo2_ZH5Bk"
     }
    ]
   },
   {
    "code": "39317720",
-   "card": 64,
+   "card": 63,
    "year": 1993,
    "artist": "Die Ärzte",
    "title": "Schrei nach Liebe",
@@ -1064,25 +1228,8 @@
    ]
   },
   {
-   "code": "81290981",
-   "card": 65,
-   "year": 1993,
-   "artist": "Die Toten Hosen",
-   "title": "Alles aus Liebe",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "AxxhaqFBJj0"
-    },
-    {
-     "type": "youtube",
-     "id": "z752hzudXiY"
-    }
-   ]
-  },
-  {
    "code": "51101362",
-   "card": 66,
+   "card": 64,
    "year": 1993,
    "artist": "Lucilectric",
    "title": "Mädchen",
@@ -1103,7 +1250,7 @@
   },
   {
    "code": "47703189",
-   "card": 67,
+   "card": 65,
    "year": 1994,
    "artist": "Mo-Do",
    "title": "Eins, Zwei, Polizei",
@@ -1124,7 +1271,7 @@
   },
   {
    "code": "27095558",
-   "card": 68,
+   "card": 66,
    "year": 1995,
    "artist": "Rammstein",
    "title": "Du riechst so gut",
@@ -1145,7 +1292,7 @@
   },
   {
    "code": "18396159",
-   "card": 69,
+   "card": 67,
    "year": 1995,
    "artist": "Blümchen",
    "title": "Herz an Herz",
@@ -1165,25 +1312,46 @@
    ]
   },
   {
-   "code": "55077693",
-   "card": 70,
+   "code": "67081458",
+   "card": 68,
    "year": 1995,
-   "artist": "Das Modul",
-   "title": "Computerliebe",
+   "artist": "Pur",
+   "title": "Abenteuerland",
    "sources": [
     {
-     "type": "youtube",
-     "id": "4hX8L4R9Yk8"
+     "type": "rutube",
+     "id": "25c05f364ce635cd45bd1fd78b8b5be9"
     },
     {
      "type": "youtube",
-     "id": "GeQjOy6NY3w"
+     "id": "XC-HspEa2vs"
+    }
+   ]
+  },
+  {
+   "code": "77907539",
+   "card": 69,
+   "year": 1995,
+   "artist": "Das Modul",
+   "title": "Kleine Maus",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "7fdb2839a8602c3861f0857bfa3d9d7b"
+    },
+    {
+     "type": "rutube",
+     "id": "d6feca2d13773ec5948d64de8baf6108"
+    },
+    {
+     "type": "youtube",
+     "id": "7meWf9ya5qE"
     }
    ]
   },
   {
    "code": "24881678",
-   "card": 71,
+   "card": 70,
    "year": 1996,
    "artist": "Blümchen",
    "title": "Boomerang",
@@ -1203,25 +1371,46 @@
    ]
   },
   {
-   "code": "81984577",
-   "card": 72,
+   "code": "40667343",
+   "card": 71,
    "year": 1996,
    "artist": "Die Toten Hosen",
-   "title": "Zehn kleine Jägermeister",
+   "title": "Bonnie & Clyde",
    "sources": [
     {
-     "type": "youtube",
-     "id": "cTYT7M3e3k0"
+     "type": "rutube",
+     "id": "9037828745bd1c9e44074c95f8373d24"
     },
     {
      "type": "youtube",
-     "id": "tR4vamT51Nw"
+     "id": "JaR4RQAE2fc"
+    }
+   ]
+  },
+  {
+   "code": "31006419",
+   "card": 72,
+   "year": 1996,
+   "artist": "Tic Tac Toe",
+   "title": "Verpiss dich",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "ba28ad249aea598b57b482702f488662"
+    },
+    {
+     "type": "rutube",
+     "id": "768198bd57fe04491892d17ffe30992b"
+    },
+    {
+     "type": "youtube",
+     "id": "j_zVkbFegFg"
     }
    ]
   },
   {
    "code": "88917436",
-   "card": 74,
+   "card": 73,
    "year": 1997,
    "artist": "Rammstein",
    "title": "Engel",
@@ -1242,7 +1431,7 @@
   },
   {
    "code": "41755731",
-   "card": 75,
+   "card": 74,
    "year": 1997,
    "artist": "Rammstein",
    "title": "Du hast",
@@ -1263,7 +1452,7 @@
   },
   {
    "code": "15534200",
-   "card": 76,
+   "card": 75,
    "year": 1997,
    "artist": "Tic Tac Toe",
    "title": "Warum?",
@@ -1283,25 +1472,8 @@
    ]
   },
   {
-   "code": "11804918",
-   "card": 77,
-   "year": 1998,
-   "artist": "Die Ärzte",
-   "title": "Männer sind Schweine",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ZWH2RIVzgPg"
-    },
-    {
-     "type": "youtube",
-     "id": "404oPn6tudE"
-    }
-   ]
-  },
-  {
    "code": "84305162",
-   "card": 78,
+   "card": 76,
    "year": 1998,
    "artist": "Witt & Heppner",
    "title": "Die Flut",
@@ -1322,7 +1494,7 @@
   },
   {
    "code": "42678800",
-   "card": 79,
+   "card": 77,
    "year": 1998,
    "artist": "Falco",
    "title": "Out of the Dark",
@@ -1342,42 +1514,8 @@
    ]
   },
   {
-   "code": "71365199",
-   "card": 80,
-   "year": 1998,
-   "artist": "Oli.P",
-   "title": "Flugzeuge im Bauch",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "gTg3TIAmFUk"
-    },
-    {
-     "type": "youtube",
-     "id": "weYKgKBX-hM"
-    }
-   ]
-  },
-  {
-   "code": "19955065",
-   "card": 82,
-   "year": 1999,
-   "artist": "Anton feat. DJ Ötzi",
-   "title": "Anton aus Tirol",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "bdu1iUgM5c8"
-    },
-    {
-     "type": "youtube",
-     "id": "CGYdQaq9JfM"
-    }
-   ]
-  },
-  {
    "code": "94276883",
-   "card": 83,
+   "card": 78,
    "year": 1999,
    "artist": "Lacrimosa",
    "title": "Alleine zu zweit",
@@ -1398,7 +1536,7 @@
   },
   {
    "code": "16659909",
-   "card": 85,
+   "card": 79,
    "year": 2001,
    "artist": "Rammstein",
    "title": "Sonne",
@@ -1419,7 +1557,7 @@
   },
   {
    "code": "23663350",
-   "card": 86,
+   "card": 80,
    "year": 2001,
    "artist": "Rammstein",
    "title": "Mutter",
@@ -1440,7 +1578,7 @@
   },
   {
    "code": "28667117",
-   "card": 88,
+   "card": 81,
    "year": 2001,
    "artist": "Schnappi",
    "title": "Schnappi, das kleine Krokodil",
@@ -1460,25 +1598,8 @@
    ]
   },
   {
-   "code": "97311497",
-   "card": 89,
-   "year": 2002,
-   "artist": "Herbert Grönemeyer",
-   "title": "Mensch",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Iyuxc2vXq1g"
-    },
-    {
-     "type": "youtube",
-     "id": "T7hgeiidDnY"
-    }
-   ]
-  },
-  {
    "code": "32354283",
-   "card": 90,
+   "card": 82,
    "year": 2003,
    "artist": "Wolfsheim",
    "title": "Kein Zurück",
@@ -1499,7 +1620,7 @@
   },
   {
    "code": "61407533",
-   "card": 91,
+   "card": 83,
    "year": 2004,
    "artist": "Oomph!",
    "title": "Augen auf!",
@@ -1519,42 +1640,8 @@
    ]
   },
   {
-   "code": "51600297",
-   "card": 92,
-   "year": 2004,
-   "artist": "Juli",
-   "title": "Perfekte Welle",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "ad8ukI7Z-b8"
-    },
-    {
-     "type": "youtube",
-     "id": "H5vJXxvJ3F8"
-    }
-   ]
-  },
-  {
-   "code": "28088909",
-   "card": 93,
-   "year": 2004,
-   "artist": "Silbermond",
-   "title": "Symphonie",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "8bNHTgVhdYM"
-    },
-    {
-     "type": "youtube",
-     "id": "deDquONycuA"
-    }
-   ]
-  },
-  {
    "code": "47976990",
-   "card": 94,
+   "card": 84,
    "year": 2004,
    "artist": "Rammstein",
    "title": "Ohne dich",
@@ -1574,8 +1661,25 @@
    ]
   },
   {
+   "code": "55310987",
+   "card": 85,
+   "year": 2004,
+   "artist": "Silbermond",
+   "title": "Durch die Nacht",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "fa60f47a3d9ac00ea605ddc024896292"
+    },
+    {
+     "type": "youtube",
+     "id": "GhQkGRWYTt0"
+    }
+   ]
+  },
+  {
    "code": "53744480",
-   "card": 95,
+   "card": 86,
    "year": 2005,
    "artist": "Tokio Hotel",
    "title": "Durch den Monsun",
@@ -1596,7 +1700,7 @@
   },
   {
    "code": "43211285",
-   "card": 96,
+   "card": 87,
    "year": 2005,
    "artist": "Tokio Hotel",
    "title": "Schrei",
@@ -1617,7 +1721,7 @@
   },
   {
    "code": "14615603",
-   "card": 97,
+   "card": 88,
    "year": 2005,
    "artist": "Rammstein",
    "title": "Rosenrot",
@@ -1637,8 +1741,25 @@
    ]
   },
   {
+   "code": "56456191",
+   "card": 89,
+   "year": 2005,
+   "artist": "Seeed",
+   "title": "Ding",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "2a31ec228627208674a6c8cd711344c3"
+    },
+    {
+     "type": "youtube",
+     "id": "_yWU0lFghxU"
+    }
+   ]
+  },
+  {
    "code": "25054898",
-   "card": 99,
+   "card": 90,
    "year": 2006,
    "artist": "Silbermond",
    "title": "Das Beste",
@@ -1658,8 +1779,29 @@
    ]
   },
   {
+   "code": "39457980",
+   "card": 91,
+   "year": 2006,
+   "artist": "Oomph!",
+   "title": "Gott ist ein Popstar",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "2f110a7d8d9328e3951b72d59fd51f77"
+    },
+    {
+     "type": "rutube",
+     "id": "00bd5d58db321560951fd80b78412307"
+    },
+    {
+     "type": "youtube",
+     "id": "dwziWWOvIu0"
+    }
+   ]
+  },
+  {
    "code": "51804955",
-   "card": 100,
+   "card": 92,
    "year": 2007,
    "artist": "Tokio Hotel",
    "title": "Übers Ende der Welt",
@@ -1679,42 +1821,29 @@
    ]
   },
   {
-   "code": "19094745",
-   "card": 101,
+   "code": "63420921",
+   "card": 93,
    "year": 2007,
-   "artist": "Culcha Candela",
-   "title": "Hamma!",
+   "artist": "Tokio Hotel",
+   "title": "Spring nicht",
    "sources": [
     {
-     "type": "youtube",
-     "id": "orykWFd45iI"
+     "type": "rutube",
+     "id": "0fc7d7ca19261db517c4ef704ece5d02"
+    },
+    {
+     "type": "rutube",
+     "id": "53e27235b9e4ccdb3fe724ce2a5c59f0"
     },
     {
      "type": "youtube",
-     "id": "CX01x81SmWQ"
-    }
-   ]
-  },
-  {
-   "code": "96140222",
-   "card": 102,
-   "year": 2007,
-   "artist": "Die Ärzte",
-   "title": "Junge",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "SOOPS0ezZTg"
-    },
-    {
-     "type": "youtube",
-     "id": "iK-1oGphELM"
+     "id": "qC8u8XYd13M"
     }
    ]
   },
   {
    "code": "25531693",
-   "card": 103,
+   "card": 94,
    "year": 2008,
    "artist": "Peter Fox",
    "title": "Haus am See",
@@ -1735,7 +1864,7 @@
   },
   {
    "code": "23651481",
-   "card": 104,
+   "card": 95,
    "year": 2008,
    "artist": "Bushido feat. Karel Gott",
    "title": "Für immer jung",
@@ -1755,8 +1884,25 @@
    ]
   },
   {
+   "code": "70915641",
+   "card": 96,
+   "year": 2008,
+   "artist": "Polarkreis 18",
+   "title": "Allein Allein",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "adb5591ec383130dc537703efa80bcd8"
+    },
+    {
+     "type": "youtube",
+     "id": "8wrIHqg0Y9E"
+    }
+   ]
+  },
+  {
    "code": "28887497",
-   "card": 106,
+   "card": 97,
    "year": 2009,
    "artist": "Rammstein",
    "title": "Haifisch",
@@ -1777,7 +1923,7 @@
   },
   {
    "code": "89548984",
-   "card": 107,
+   "card": 98,
    "year": 2010,
    "artist": "Unheilig",
    "title": "Geboren um zu leben",
@@ -1797,25 +1943,29 @@
    ]
   },
   {
-   "code": "14623723",
-   "card": 108,
+   "code": "61191944",
+   "card": 99,
    "year": 2011,
-   "artist": "Cro",
-   "title": "Easy",
+   "artist": "Tim Bendzko",
+   "title": "Nur noch kurz die Welt retten",
    "sources": [
     {
-     "type": "youtube",
-     "id": "4wOoLLDXbDY"
+     "type": "rutube",
+     "id": "611cf7e980adcc477d0fca8412e78ef7"
+    },
+    {
+     "type": "rutube",
+     "id": "90363461565458a47b90b5b8a6c0d5bb"
     },
     {
      "type": "youtube",
-     "id": "hK-mYC8QQ3A"
+     "id": "4BAKb2p450Q"
     }
    ]
   },
   {
    "code": "22576601",
-   "card": 109,
+   "card": 100,
    "year": 2012,
    "artist": "Die Toten Hosen",
    "title": "Tage wie diese",
@@ -1831,25 +1981,25 @@
    ]
   },
   {
-   "code": "17133006",
-   "card": 110,
+   "code": "32013519",
+   "card": 101,
    "year": 2012,
-   "artist": "Marteria, Yasha & Miss Platnum",
-   "title": "Lila Wolken",
+   "artist": "Deichkind",
+   "title": "Leider geil",
    "sources": [
     {
-     "type": "youtube",
-     "id": "CrYYg_atdtk"
+     "type": "rutube",
+     "id": "1816bbfad3de9b635345f63681b17d2f"
     },
     {
      "type": "youtube",
-     "id": "KJeShjHycxA"
+     "id": "ZPJlyRv_IGI"
     }
    ]
   },
   {
    "code": "23076534",
-   "card": 111,
+   "card": 102,
    "year": 2013,
    "artist": "Helene Fischer",
    "title": "Atemlos durch die Nacht",
@@ -1869,8 +2019,25 @@
    ]
   },
   {
+   "code": "72834133",
+   "card": 103,
+   "year": 2013,
+   "artist": "Adel Tawil",
+   "title": "Lieder",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "cb4f9f4b64b647510cbc5afe9198612e"
+    },
+    {
+     "type": "youtube",
+     "id": "aPCP545vYGQ"
+    }
+   ]
+  },
+  {
    "code": "93218570",
-   "card": 112,
+   "card": 104,
    "year": 2014,
    "artist": "Andreas Bourani",
    "title": "Auf uns",
@@ -1886,8 +2053,25 @@
    ]
   },
   {
+   "code": "60180036",
+   "card": 105,
+   "year": 2014,
+   "artist": "Mark Forster",
+   "title": "Au revoir",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "57e24324da1b46b6768d5684ecc493d3"
+    },
+    {
+     "type": "youtube",
+     "id": "VTogdK-LHZg"
+    }
+   ]
+  },
+  {
    "code": "74894096",
-   "card": 113,
+   "card": 106,
    "year": 2015,
    "artist": "Namika",
    "title": "Lieblingsmensch",
@@ -1907,8 +2091,29 @@
    ]
   },
   {
+   "code": "52302692",
+   "card": 107,
+   "year": 2015,
+   "artist": "Sido feat. Andreas Bourani",
+   "title": "Astronaut",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "fe6e7a5e827134b8543b13b862ae66a1"
+    },
+    {
+     "type": "rutube",
+     "id": "9190a2700b31a3435f4955d5b1aae73f"
+    },
+    {
+     "type": "youtube",
+     "id": "xyno53dCO7Q"
+    }
+   ]
+  },
+  {
    "code": "32358647",
-   "card": 114,
+   "card": 108,
    "year": 2017,
    "artist": "Severija",
    "title": "Zu Asche, zu Staub",
@@ -1928,8 +2133,25 @@
    ]
   },
   {
+   "code": "92378598",
+   "card": 109,
+   "year": 2018,
+   "artist": "Capital Bra",
+   "title": "Berlin lebt",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "c3c09365243460c33de240bf5592f710"
+    },
+    {
+     "type": "youtube",
+     "id": "JjCP1iedkHc"
+    }
+   ]
+  },
+  {
    "code": "46410642",
-   "card": 115,
+   "card": 110,
    "year": 2019,
    "artist": "Rammstein",
    "title": "Deutschland",
@@ -1949,42 +2171,8 @@
    ]
   },
   {
-   "code": "74527957",
-   "card": 116,
-   "year": 2019,
-   "artist": "Capital Bra",
-   "title": "Cherry Lady",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "V9Y-BM-I_x0"
-    },
-    {
-     "type": "youtube",
-     "id": "yMO_VnwAlzw"
-    }
-   ]
-  },
-  {
-   "code": "54678943",
-   "card": 117,
-   "year": 2019,
-   "artist": "Apache 207",
-   "title": "Roller",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "SWVlWJzhDEQ"
-    },
-    {
-     "type": "youtube",
-     "id": "iExo9YTo4ac"
-    }
-   ]
-  },
-  {
    "code": "42764872",
-   "card": 118,
+   "card": 111,
    "year": 2022,
    "artist": "Rammstein",
    "title": "Zeit",
@@ -2004,25 +2192,8 @@
    ]
   },
   {
-   "code": "84210472",
-   "card": 119,
-   "year": 2022,
-   "artist": "Nina Chuba",
-   "title": "Wildberry Lillet",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "YScncKo0yRY"
-    },
-    {
-     "type": "youtube",
-     "id": "cp933ATmqxY"
-    }
-   ]
-  },
-  {
    "code": "97869530",
-   "card": 120,
+   "card": 112,
    "year": 2023,
    "artist": "Udo Lindenberg & Apache 207",
    "title": "Komet",
@@ -2038,6 +2209,23 @@
     {
      "type": "youtube",
      "id": "SdZ-lh9tJ6o"
+    }
+   ]
+  },
+  {
+   "code": "26693864",
+   "card": 113,
+   "year": 2023,
+   "artist": "Joost, Ski Aggu & Otto",
+   "title": "Friesenjung",
+   "sources": [
+    {
+     "type": "rutube",
+     "id": "9bce31902453a39609a6c515e050f248"
+    },
+    {
+     "type": "youtube",
+     "id": "LMzAssOr2zE"
     }
    ]
   }
