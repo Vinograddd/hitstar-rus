@@ -50,6 +50,10 @@
    "title": "Всё хорошо, прекрасная маркиза",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e51e6e637bc8cf90e69a62cdc114525a"
+    },
+    {
      "type": "youtube",
      "id": "fGDvcyFAwuE"
     },
@@ -66,6 +70,10 @@
    "artist": "Нина Дорда",
    "title": "Мой Вася",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "33749b98b3d884c7e13e359566572cfd"
+    },
     {
      "type": "youtube",
      "id": "6OcIeZFy02A"
@@ -315,6 +323,10 @@
    "title": "Говорят, мы бяки-буки",
    "sources": [
     {
+     "type": "rutube",
+     "id": "bb9ee824b558bd42fe51a251058ff805"
+    },
+    {
      "type": "youtube",
      "id": "BqxRPRE5z_c"
     },
@@ -496,6 +508,10 @@
    "title": "Канатчикова дача",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9257060a0101c16e6052509d15fdef02"
+    },
+    {
      "type": "youtube",
      "id": "bzZopyX_4zk"
     },
@@ -554,6 +570,10 @@
    "artist": "Андрей Миронов",
    "title": "А бабочка крылышками бяк-бяк-бяк",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ddab7618deb8176e9362cef52d961a8c"
+    },
     {
      "type": "youtube",
      "id": "OK1Mm7HLpqs"
@@ -672,6 +692,10 @@
    "artist": "Павел Смеян и Татьяна Воронина",
    "title": "Тридцать три коровы",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "fdc06f20ef62d52a980e2502c6f6035d"
+    },
     {
      "type": "youtube",
      "id": "VR3cXVgzrZM"
@@ -879,6 +903,10 @@
    "title": "Восток — дело тонкое, Петруха",
    "sources": [
     {
+     "type": "rutube",
+     "id": "35e168f514d941435c30c4cb2873c1b5"
+    },
+    {
      "type": "youtube",
      "id": "bucACxuCOvU"
     },
@@ -895,6 +923,10 @@
    "artist": "Ногу свело!",
    "title": "Хару Мамбуру",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "788bd890a3d84a0ec7e12f634fc3cb7c"
+    },
     {
      "type": "youtube",
      "id": "DRlF4FH6nyI"
@@ -1689,6 +1721,10 @@
    "artist": "Артур Пирожков",
    "title": "Зацепила",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9ba474c7cc6fd96d21e21169693b046b"
+    },
     {
      "type": "youtube",
      "id": "ewyxEWrIErM"

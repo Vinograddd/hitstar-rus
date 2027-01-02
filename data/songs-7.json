@@ -260,6 +260,10 @@
    "title": "Виват, король!",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9cfb7c1777b769563cd4365df18134fa"
+    },
+    {
      "type": "youtube",
      "id": "fFwnGwbjAvc"
     },
@@ -360,6 +364,10 @@
    "artist": "Ялла",
    "title": "Учкудук",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "2c14bc2b6be6035a633e02428d95cbbc"
+    },
     {
      "type": "youtube",
      "id": "WJLcPja_6V8"
@@ -482,6 +490,10 @@
    "artist": "Наргиз",
    "title": "Ты — моя нежность",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "5f4a938489eec78ce658e89411817373"
+    },
     {
      "type": "youtube",
      "id": "7v9jLT2s3TU"

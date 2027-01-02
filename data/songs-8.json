@@ -692,6 +692,10 @@
    "title": "Da Da Da",
    "sources": [
     {
+     "type": "rutube",
+     "id": "739c7af9da124986c50670c626dd4eb5"
+    },
+    {
      "type": "youtube",
      "id": "4_kZdimDGfM"
     },
@@ -848,6 +852,10 @@
    "title": "Irgendwie, irgendwo, irgendwann",
    "sources": [
     {
+     "type": "rutube",
+     "id": "0ba6640d5a83d5d6d7aa9813521cd8c4"
+    },
+    {
      "type": "youtube",
      "id": "HatI_CtFmUI"
     },
@@ -907,6 +915,10 @@
    "title": "Vienna Calling",
    "sources": [
     {
+     "type": "rutube",
+     "id": "bbd481820b2db261407b062c6871c1ab"
+    },
+    {
      "type": "youtube",
      "id": "sIRFVIRsRts"
     },
@@ -961,6 +973,10 @@
    "artist": "Matthias Reim",
    "title": "Verdammt, ich lieb' dich",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "242f63035e3e35072798014455655e65"
+    },
     {
      "type": "youtube",
      "id": "KUVQrbGXdIY"
@@ -1408,6 +1424,10 @@
    "artist": "Rammstein",
    "title": "Mutter",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7eb971f0af50620a933d3209641a5b58"
+    },
     {
      "type": "youtube",
      "id": "GMWqPz73Hnw"

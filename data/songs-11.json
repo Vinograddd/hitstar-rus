@@ -14,6 +14,10 @@
    "scene": "day",
    "sources": [
     {
+     "type": "rutube",
+     "id": "af4cbc1d6c3d14c85d76314d093e14a0"
+    },
+    {
      "type": "youtube",
      "id": "iy3qq7zc4EY"
     },
@@ -32,6 +36,10 @@
    "title_plain": true,
    "scene": "jungle",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "78a7f6ed3a47f3e65575d4f6988b68db"
+    },
     {
      "type": "youtube",
      "id": "BhS5fwUl40A"
@@ -78,6 +86,10 @@
    "title_plain": true,
    "scene": "domes",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f660986133e633af88476a80f442a827"
+    },
     {
      "type": "youtube",
      "id": "Bm-WZAK5ltY"
@@ -248,6 +260,10 @@
    "scene": "valley",
    "sources": [
     {
+     "type": "rutube",
+     "id": "6146d9daad523cf3a82db30006e01c89"
+    },
+    {
      "type": "youtube",
      "id": "B7wprAG9Z0M"
     },
@@ -309,6 +325,10 @@
    "scene": "ruins",
    "sources": [
     {
+     "type": "rutube",
+     "id": "86ad15ac6b840ce45b156ac544480024"
+    },
+    {
      "type": "youtube",
      "id": "1O_GWd0YLgo"
     },
@@ -331,6 +351,10 @@
    "title_plain": true,
    "scene": "jungle",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b911be2fb02be4207b6999ae90d6e8bb"
+    },
     {
      "type": "youtube",
      "id": "piH85UmGSoo"
@@ -462,6 +486,10 @@
    "scene": "war",
    "sources": [
     {
+     "type": "rutube",
+     "id": "cb694c919f780c80796b62a6c89550f4"
+    },
+    {
      "type": "youtube",
      "id": "HWJsY4FoSZ8"
     },
@@ -480,6 +508,10 @@
    "title_plain": true,
    "scene": "tunnel",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "e87d25fe3f401fbdbd0d7914c04b54dc"
+    },
     {
      "type": "youtube",
      "id": "B4_Yluf_lBA"
@@ -542,6 +574,10 @@
    "scene": "sea",
    "sources": [
     {
+     "type": "rutube",
+     "id": "be9c308dba3e400686f2d5327756e778"
+    },
+    {
      "type": "youtube",
      "id": "SoJiYseFNoQ"
     }
@@ -556,6 +592,10 @@
    "title_plain": true,
    "scene": "city",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "d99c42f023ddea00bfc1b27d12a47e5a"
+    },
     {
      "type": "youtube",
      "id": "Cv0y0On8ZGQ"
@@ -575,6 +615,10 @@
    "title_plain": true,
    "scene": "space",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "cbc705a61383360c6ca281de9d532fa4"
+    },
     {
      "type": "youtube",
      "id": "DOZLSho2o-M"
@@ -598,6 +642,10 @@
    "title_plain": true,
    "scene": "city",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "fa79a905a5f56dfdc927a151e2596d7d"
+    },
     {
      "type": "youtube",
      "id": "wCsrihEJlcU"
@@ -802,6 +850,10 @@
    "scene": "war",
    "sources": [
     {
+     "type": "rutube",
+     "id": "493cce0314b3c20b3eae66671099d174"
+    },
+    {
      "type": "youtube",
      "id": "M8tqzUVvUlY"
     },
@@ -843,6 +895,10 @@
    "title_plain": true,
    "scene": "valley",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "e589ad35df93940dad9ec361af9fdddd"
+    },
     {
      "type": "youtube",
      "id": "bXQLPZ8nHfI"
@@ -921,6 +977,10 @@
    "scene": "dungeon",
    "sources": [
     {
+     "type": "rutube",
+     "id": "99bd31d55c545d8e061a1b3822e0359b"
+    },
+    {
      "type": "youtube",
      "id": "-dsQL1TJgLM"
     },
@@ -962,6 +1022,10 @@
    "title_plain": true,
    "scene": "jungle",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9a1a574d0ab2915411c62eade4d888f1"
+    },
     {
      "type": "youtube",
      "id": "Y10PRnL7C_U"
@@ -1077,6 +1141,10 @@
    "title_plain": true,
    "scene": "day",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "abb83215a5178e79ab0371adca18dcb6"
+    },
     {
      "type": "youtube",
      "id": "w4SwtLHf4F4"
@@ -1255,6 +1323,10 @@
    "scene": "space",
    "sources": [
     {
+     "type": "rutube",
+     "id": "689e44139d888aa6a6026a3b7e1f4079"
+    },
+    {
      "type": "youtube",
      "id": "orGOC1B48WA"
     },
@@ -1296,6 +1368,10 @@
    "title_plain": true,
    "scene": "day",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "38d27d7b8be0b59feb8c20b107f19324"
+    },
     {
      "type": "youtube",
      "id": "EEYMlUVKmyE"

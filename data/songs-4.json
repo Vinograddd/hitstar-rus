@@ -1461,6 +1461,10 @@
    "title": "Girls Just Want to Have Fun",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3fc115a8f5efb8b88a704ae3f7acaa21"
+    },
+    {
      "type": "youtube",
      "id": "jRr5EasAq84"
     },
@@ -1771,6 +1775,10 @@
    "artist": "Double You",
    "title": "Please Don't Go",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "43e1fd7b54986600ccfbbbe9742c4ed1"
+    },
     {
      "type": "youtube",
      "id": "SQ8fTn7bh4g"
@@ -2099,6 +2107,10 @@
    "artist": "Trio",
    "title": "Da Da Da",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "739c7af9da124986c50670c626dd4eb5"
+    },
     {
      "type": "youtube",
      "id": "4_kZdimDGfM"

@@ -164,6 +164,10 @@
    "title": "Девочка-видение",
    "sources": [
     {
+     "type": "rutube",
+     "id": "2e8ca907d37a0d9b0c94af2a6a1abfda"
+    },
+    {
      "type": "youtube",
      "id": "HftMv4OC-rY"
     },
@@ -784,6 +788,10 @@
    "title": "Фаина",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1aa99d4322bb65dc101d620c64373c86"
+    },
+    {
      "type": "youtube",
      "id": "oQ2R05kChas"
     },
@@ -1395,6 +1403,10 @@
    "title": "Птица счастья",
    "sources": [
     {
+     "type": "rutube",
+     "id": "059ff64f4600a3606c9953168deb51c3"
+    },
+    {
      "type": "youtube",
      "id": "-Fy0HA2al-E"
     },
@@ -1727,6 +1739,10 @@
    "title": "Девушки бывают разные",
    "sources": [
     {
+     "type": "rutube",
+     "id": "33d5cf8a8c7288f9b90100434b61e986"
+    },
+    {
      "type": "youtube",
      "id": "pKr3Pr6GgOo"
     },
@@ -1954,6 +1970,10 @@
    "title": "Шарманка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "014b4015663fcf5c17064c6060101dcc"
+    },
+    {
      "type": "youtube",
      "id": "-aG3hsSIPiw"
     },
@@ -2118,6 +2138,10 @@
    "title": "Туманы",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c1714fde8858d21215fd025bb51a8d03"
+    },
+    {
      "type": "youtube",
      "id": "QCnqGF--GQ0"
     },
@@ -2260,6 +2284,10 @@
    "artist": "Филипп Киркоров",
    "title": "Единственная моя",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "e240cc5c3b0231956dc30aa8d9f59bf0"
+    },
     {
      "type": "youtube",
      "id": "EPr8571eWXI"
@@ -2950,6 +2978,10 @@
    "title": "Отшумели летние дожди",
    "sources": [
     {
+     "type": "rutube",
+     "id": "85e28049d8c180f90b49dd0665aef4fd"
+    },
+    {
      "type": "youtube",
      "id": "1Up6uRCcYzw"
     },
@@ -3092,6 +3124,10 @@
    "artist": "Михаил Шуфутинский",
    "title": "3-е сентября",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "e8c2517d61b2496fea39e235ee2a4bb6"
+    },
     {
      "type": "youtube",
      "id": "LlzOTNQrRlc"

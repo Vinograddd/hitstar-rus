@@ -240,6 +240,10 @@
    "title": "Over the Rainbow",
    "sources": [
     {
+     "type": "rutube",
+     "id": "07a46b9f8739875cc0cb73e109547fe6"
+    },
+    {
      "type": "youtube",
      "id": "YdvV-uKef_A"
     },
@@ -357,6 +361,10 @@
    "artist": "Édith Piaf",
    "title": "La vie en rose",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "793e42cf45bfdea1eb8041ecd5ca9219"
+    },
     {
      "type": "youtube",
      "id": "TGIj_YUB9Pg"

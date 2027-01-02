@@ -920,6 +920,10 @@
    "title": "телезаставка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4dbd584d3d9cdbb55099a1e1061b2085"
+    },
+    {
      "type": "youtube",
      "id": "U251PjyCMHM"
     }
@@ -1020,6 +1024,10 @@
    "title": "телезаставка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7902a14318a9a117ad0b2009835a134d"
+    },
+    {
      "type": "youtube",
      "id": "2ueYtowoAyg"
     }
@@ -1088,6 +1096,10 @@
    "title": "телезаставка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "77b9d001bb7a1ead6a9ab2c64553a026"
+    },
+    {
      "type": "youtube",
      "id": "yMcdZ4qqofs"
     }
@@ -1101,6 +1113,10 @@
    "artist": "Своя игра",
    "title": "телезаставка",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "68d9a3202dff22e26baf939359233e52"
+    },
     {
      "type": "youtube",
      "id": "R71k3s10rCA"
@@ -1147,6 +1163,10 @@
    "artist": "Ералаш",
    "title": "телезаставка",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "badb3ea2c8cd8aca485454652f7df091"
+    },
     {
      "type": "youtube",
      "id": "9Kw71GR1NPY"
@@ -1198,6 +1218,10 @@
    "title": "телезаставка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7d516241b777e1930ecb156e2741811d"
+    },
+    {
      "type": "youtube",
      "id": "JoS1L1Nxs8M"
     }
@@ -1211,6 +1235,10 @@
    "artist": "Время",
    "title": "телезаставка",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "1d27d6422aa340ba00182a2b99a80ff3"
+    },
     {
      "type": "youtube",
      "id": "v7-rUQ-Vu9w"

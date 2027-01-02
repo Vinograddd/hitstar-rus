@@ -115,6 +115,10 @@
    "title": "Весёлый ветер",
    "sources": [
     {
+     "type": "rutube",
+     "id": "8bbc0dec542f6de3151b7e5d76faeeb9"
+    },
+    {
      "type": "youtube",
      "id": "yb66JLfRTtI"
     }
