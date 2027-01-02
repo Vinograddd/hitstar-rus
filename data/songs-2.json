@@ -1,7 +1,8 @@
 {
- "deck": "Кинохиты",
+ "deck": "Кино и ТВ",
  "deck_no": 2,
- "label": "Кинохиты",
+ "label": "Кино и ТВ",
+ "look": "kino",
  "songs": [
   {
    "code": "96339691",
@@ -115,26 +116,6 @@
     {
      "type": "rutube",
      "id": "9dc971f85faa2318c83fb538562daeda"
-    }
-   ]
-  },
-  {
-   "code": "68442219",
-   "card": 6,
-   "year": 1934,
-   "artist": "Леонид Утёсов",
-   "title": "Сердце",
-   "film": "Весёлые ребята",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "2WJ3WwAZt6iyTx00eC1g5I",
-     "dur": 125
-    },
-    {
-     "type": "youtube",
-     "id": "Jl3dXwRDPUE"
     }
    ]
   },
@@ -278,30 +259,6 @@
    ]
   },
   {
-   "code": "30382671",
-   "card": 13,
-   "year": 2004,
-   "artist": "Uma2rman",
-   "title": "Ночной дозор",
-   "film": "Ночной дозор",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "4ELoMHZllGgaSPBbBTYv5q",
-     "dur": 228
-    },
-    {
-     "type": "youtube",
-     "id": "f4wf9BTViYo"
-    },
-    {
-     "type": "rutube",
-     "id": "26fd7432b374c2fca09d65cc1a21a364"
-    }
-   ]
-  },
-  {
    "code": "56782453",
    "card": 14,
    "year": 1971,
@@ -341,30 +298,6 @@
     {
      "type": "rutube",
      "id": "a00332ecac928ef2edfea51d779c720f"
-    }
-   ]
-  },
-  {
-   "code": "17779922",
-   "card": 16,
-   "year": 1938,
-   "artist": "Любовь Орлова",
-   "title": "Песня о Волге",
-   "film": "Волга-Волга",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "5ARZwV8XlKXnghpsjQBTah",
-     "dur": 132
-    },
-    {
-     "type": "youtube",
-     "id": "oh3gZnEkAs0"
-    },
-    {
-     "type": "rutube",
-     "id": "40cf1790fd88c8fe1f570f5f82f669f5"
     }
    ]
   },
@@ -456,69 +389,6 @@
     {
      "type": "rutube",
      "id": "abec24138546d1778d9082f26bea1831"
-    }
-   ]
-  },
-  {
-   "code": "72002560",
-   "card": 21,
-   "year": 1981,
-   "artist": "Александр Левенбук и Лев Шимелов",
-   "title": "А может быть, ворона",
-   "film": "Пластилиновая ворона",
-   "film_kind": "м/ф",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "BTWjS1qm9bM"
-    }
-   ]
-  },
-  {
-   "code": "14445749",
-   "card": 22,
-   "year": 2005,
-   "artist": "Юлия Савичева",
-   "title": "Высоко",
-   "film": "Не родись красивой",
-   "film_kind": "т/с",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "1yR1QBcKdad813IFqvqRfo",
-     "dur": 294
-    },
-    {
-     "type": "youtube",
-     "id": "MFcNnyvo9ko"
-    },
-    {
-     "type": "rutube",
-     "id": "c17d8bf51cd56f1d6912e3abfac271e7"
-    }
-   ]
-  },
-  {
-   "code": "65263826",
-   "card": 23,
-   "year": 2000,
-   "artist": "Би-2",
-   "title": "Полковнику никто не пишет",
-   "film": "Брат 2",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "7a2tITrS5LZtlefeZscRFf",
-     "dur": 292
-    },
-    {
-     "type": "youtube",
-     "id": "m80mKW7-sJw"
-    },
-    {
-     "type": "rutube",
-     "id": "1198946a59b4802a5c0cb47d99c121a3"
     }
    ]
   },
@@ -686,25 +556,6 @@
    ]
   },
   {
-   "code": "47319067",
-   "card": 31,
-   "year": 2008,
-   "artist": "Антон Шагин",
-   "title": "Я — то, что надо",
-   "film": "Стиляги",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "khXGYo4F9Bo"
-    },
-    {
-     "type": "rutube",
-     "id": "9f983469e3b5adcff2e05193f2bcac5c"
-    }
-   ]
-  },
-  {
    "code": "33391858",
    "card": 32,
    "year": 1977,
@@ -720,30 +571,6 @@
     {
      "type": "rutube",
      "id": "c3ec45abcf5e2aaa433e3f0b858e41ed"
-    }
-   ]
-  },
-  {
-   "code": "69093833",
-   "card": 33,
-   "year": 1941,
-   "artist": "Марина Ладынина и Владимир Зельдин",
-   "title": "Песня о Москве",
-   "film": "Свинарка и пастух",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "60XZvny24n6buCTVRuZGXv",
-     "dur": 342
-    },
-    {
-     "type": "youtube",
-     "id": "1Fn2JfoUVY0"
-    },
-    {
-     "type": "rutube",
-     "id": "77e5f9b58d94b332b02e2cb73929e883"
     }
    ]
   },
@@ -834,30 +661,6 @@
    ]
   },
   {
-   "code": "22514089",
-   "card": 38,
-   "year": 1962,
-   "artist": "Лариса Голубкина",
-   "title": "Колыбельная Светланы",
-   "film": "Гусарская баллада",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "6IQSb3oHf9GvrUIYPe0Uqw",
-     "dur": 124
-    },
-    {
-     "type": "youtube",
-     "id": "p7jqhKwt7kU"
-    },
-    {
-     "type": "rutube",
-     "id": "49d2682a196927011a2b2abb6069f30b"
-    }
-   ]
-  },
-  {
    "code": "93013132",
    "card": 39,
    "year": 1975,
@@ -897,50 +700,6 @@
     {
      "type": "rutube",
      "id": "ec0b484691acbe791ec349ae1b29fe40"
-    }
-   ]
-  },
-  {
-   "code": "15396212",
-   "card": 41,
-   "year": 1950,
-   "artist": "Марина Ладынина",
-   "title": "Каким ты был",
-   "film": "Кубанские казаки",
-   "film_kind": "к/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "4bFljuJOxAVIcwaY5YGlxT",
-     "dur": 229
-    },
-    {
-     "type": "youtube",
-     "id": "KCWoGy1fF30"
-    },
-    {
-     "type": "rutube",
-     "id": "01562f2d47cbc1e42bb9cda283ef4d40"
-    }
-   ]
-  },
-  {
-   "code": "95481286",
-   "card": 42,
-   "year": 1976,
-   "artist": "Михаил Боярский",
-   "title": "Песня Пирата",
-   "film": "Голубой щенок",
-   "film_kind": "м/ф",
-   "sources": [
-    {
-     "type": "spotify",
-     "id": "5B5QrDetImqGnO9a3C6nEJ",
-     "dur": 105
-    },
-    {
-     "type": "youtube",
-     "id": "GcJR_Aj9xgU"
     }
    ]
   },
@@ -1116,6 +875,344 @@
      "id": "032bd39ec5e1a4b4f0dceed28d920189"
     }
    ]
+  },
+  {
+   "code": "79638895",
+   "card": 51,
+   "year": 1996,
+   "artist": "Улица Сезам",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "WCAO6dzWhBU"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "61600604",
+   "card": 52,
+   "year": 1968,
+   "artist": "В мире животных",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "RTDq7NLn4vI"
+    },
+    {
+     "type": "rutube",
+     "id": "339f804c46dc41b73d9045bb54284443"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "23632591",
+   "card": 53,
+   "year": 1990,
+   "artist": "Поле чудес",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "U251PjyCMHM"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "58721698",
+   "card": 54,
+   "year": 1992,
+   "artist": "Сам себе режиссёр",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "CRT3MLfCVmw"
+    },
+    {
+     "type": "rutube",
+     "id": "a736f1ac9053f8258f70a891b8a57ae4"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "15521787",
+   "card": 55,
+   "year": 2001,
+   "artist": "Последний герой",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "G_t9ByGAn2Y"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "16015977",
+   "card": 56,
+   "year": 1995,
+   "artist": "Угадай мелодию",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "kYDzP12sIy8"
+    },
+    {
+     "type": "rutube",
+     "id": "c87bbdb5115a2b80ee54849c704ce08c"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "16838874",
+   "card": 57,
+   "year": 1960,
+   "artist": "Клуб кинопутешествий",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "ezZOygjTZDs"
+    },
+    {
+     "type": "rutube",
+     "id": "7070d2eebb94adc1d89b76ec28da28a0"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "68769392",
+   "card": 58,
+   "year": 1971,
+   "artist": "Песня года",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "T8BtIphy3Z8"
+    },
+    {
+     "type": "rutube",
+     "id": "beb22906fffb19f5178fd938b066376f"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "91958628",
+   "card": 59,
+   "year": 1974,
+   "artist": "Утренняя почта",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "2ueYtowoAyg"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "49385468",
+   "card": 60,
+   "year": 1976,
+   "artist": "В гостях у сказки",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "mMJlrLkVFG4"
+    },
+    {
+     "type": "rutube",
+     "id": "7167ed413000ca79710d3f7b0e0ae634"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "28635559",
+   "card": 61,
+   "year": 1996,
+   "artist": "Каламбур",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "DR2hmBeizcU"
+    },
+    {
+     "type": "rutube",
+     "id": "ee0ebffae72a4b8fb326e06b5c8f7e82"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "12285012",
+   "card": 62,
+   "year": 1964,
+   "artist": "Спокойной ночи, малыши!",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "IigQyL6qNwU"
+    },
+    {
+     "type": "rutube",
+     "id": "2c27fb80809ec55ff0cf6625f5e249da"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "57231411",
+   "card": 63,
+   "year": 1975,
+   "artist": "Что? Где? Когда?",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "yMcdZ4qqofs"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "67593540",
+   "card": 64,
+   "year": 1994,
+   "artist": "Своя игра",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "R71k3s10rCA"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "69736692",
+   "card": 65,
+   "year": 1993,
+   "artist": "Городок",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "Gnrs9UnjRRs"
+    },
+    {
+     "type": "rutube",
+     "id": "2f8a711f04ef2e309aeaa4ca69656c4f"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "33749921",
+   "card": 66,
+   "year": 1998,
+   "artist": "Жди меня",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "7u50Thvf5j8"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "62018363",
+   "card": 67,
+   "year": 1974,
+   "artist": "Ералаш",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "9Kw71GR1NPY"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "39042921",
+   "card": 68,
+   "year": 1987,
+   "artist": "Взгляд",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "qzmtToqQCaE"
+    },
+    {
+     "type": "rutube",
+     "id": "7dd2052a28f4a8698de1739aeb78bfa3"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "86589505",
+   "card": 69,
+   "year": 1992,
+   "artist": "Пока все дома",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "11tI2yy8A7c"
+    },
+    {
+     "type": "rutube",
+     "id": "950d14de76eb6786c1779950c71e18b0"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "18439148",
+   "card": 70,
+   "year": 1991,
+   "artist": "Маски-шоу",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "JoS1L1Nxs8M"
+    }
+   ],
+   "title_plain": true
+  },
+  {
+   "code": "91931924",
+   "card": 71,
+   "year": 1968,
+   "artist": "Время",
+   "title": "телезаставка",
+   "sources": [
+    {
+     "type": "youtube",
+     "id": "v7-rUQ-Vu9w"
+    }
+   ],
+   "title_plain": true
   }
  ]
 }

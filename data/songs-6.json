@@ -361,24 +361,6 @@
    ]
   },
   {
-   "code": "26846926",
-   "card": 19,
-   "year": 1989,
-   "artist": "Маша Распутина",
-   "title": "Играй, музыкант",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "_J5utYuhVGI"
-    },
-    {
-     "type": "rutube",
-     "id": "d97f9bd5c0685952f990ae384a5fe5c8",
-     "last": true
-    }
-   ]
-  },
-  {
    "code": "99470767",
    "card": 20,
    "year": 1996,
@@ -1218,23 +1200,6 @@
    ]
   },
   {
-   "code": "45705500",
-   "card": 63,
-   "year": 2007,
-   "artist": "Банд'Эрос",
-   "title": "Про красивую жизнь",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "jYEN0i3HZ5g"
-    },
-    {
-     "type": "youtube",
-     "id": "a2ENRguEy-g"
-    }
-   ]
-  },
-  {
    "code": "56396404",
    "card": 64,
    "year": 1981,
@@ -1507,23 +1472,6 @@
    ]
   },
   {
-   "code": "43071364",
-   "card": 80,
-   "year": 2006,
-   "artist": "Согдиана",
-   "title": "Сердце-магнит",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "7C7qeTRGa-A"
-    },
-    {
-     "type": "youtube",
-     "id": "zvFEq1q_15A"
-    }
-   ]
-  },
-  {
    "code": "51857936",
    "card": 81,
    "year": 2000,
@@ -1728,23 +1676,6 @@
    ]
   },
   {
-   "code": "25134920",
-   "card": 93,
-   "year": 1987,
-   "artist": "Мираж",
-   "title": "Звёзды нас ждут",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "-3RCdVkU0aI"
-    },
-    {
-     "type": "youtube",
-     "id": "amYsXsJ05Cs"
-    }
-   ]
-  },
-  {
    "code": "91574440",
    "card": 94,
    "year": 2011,
@@ -1915,23 +1846,6 @@
    ]
   },
   {
-   "code": "59456710",
-   "card": 104,
-   "year": 1995,
-   "artist": "Владимир Кузьмин",
-   "title": "Сибирские морозы",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "8D5yx4dQS9k"
-    },
-    {
-     "type": "youtube",
-     "id": "MnbqlLdQgcc"
-    }
-   ]
-  },
-  {
    "code": "15743057",
    "card": 105,
    "year": 2005,
@@ -2064,23 +1978,6 @@
     {
      "type": "youtube",
      "id": "ImiTuPd3k5k"
-    }
-   ]
-  },
-  {
-   "code": "79716709",
-   "card": 113,
-   "year": 1991,
-   "artist": "Владимир Пресняков",
-   "title": "Странник",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "B9qimTkdLg0"
-    },
-    {
-     "type": "youtube",
-     "id": "beMtnt8V7cY"
     }
    ]
   },
@@ -2442,23 +2339,6 @@
    ]
   },
   {
-   "code": "85273571",
-   "card": 135,
-   "year": 1997,
-   "artist": "Юлия Началова",
-   "title": "Герой не моего романа",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "957UqL1Tm6w"
-    },
-    {
-     "type": "youtube",
-     "id": "XeYRQ-0dFA8"
-    }
-   ]
-  },
-  {
    "code": "76340785",
    "card": 136,
    "year": 1999,
@@ -2472,23 +2352,6 @@
     {
      "type": "youtube",
      "id": "2GBShkM6XD8"
-    }
-   ]
-  },
-  {
-   "code": "41268978",
-   "card": 137,
-   "year": 1994,
-   "artist": "Влад Сташевский",
-   "title": "Любовь здесь больше не живёт",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "Sy7IXbsUhxI"
-    },
-    {
-     "type": "youtube",
-     "id": "KoMDION6hlE"
     }
    ]
   },
@@ -2523,23 +2386,6 @@
     {
      "type": "youtube",
      "id": "fkln7oyKMUc"
-    }
-   ]
-  },
-  {
-   "code": "68845310",
-   "card": 140,
-   "year": 2002,
-   "artist": "Блестящие",
-   "title": "А я всё летала",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "gnPG5_C_BiU"
-    },
-    {
-     "type": "youtube",
-     "id": "IelqEON75fs"
     }
    ]
   },
@@ -2663,23 +2509,6 @@
    ]
   },
   {
-   "code": "31607331",
-   "card": 148,
-   "year": 2001,
-   "artist": "Акула",
-   "title": "Кислотный DJ",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "5BJQu1H4Abg"
-    },
-    {
-     "type": "youtube",
-     "id": "5-n0C_qE2Q8"
-    }
-   ]
-  },
-  {
    "code": "93232807",
    "card": 149,
    "year": 1983,
@@ -2710,40 +2539,6 @@
     {
      "type": "youtube",
      "id": "CQUba7pdqYs"
-    }
-   ]
-  },
-  {
-   "code": "79477087",
-   "card": 151,
-   "year": 2003,
-   "artist": "Фабрика",
-   "title": "Про любовь",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "SYVDWRzk4aM"
-    },
-    {
-     "type": "youtube",
-     "id": "MougTjUzAYk"
-    }
-   ]
-  },
-  {
-   "code": "40007421",
-   "card": 152,
-   "year": 2001,
-   "artist": "Reflex",
-   "title": "Сойти с ума",
-   "sources": [
-    {
-     "type": "youtube",
-     "id": "akA9FexIq4U"
-    },
-    {
-     "type": "youtube",
-     "id": "FZAfywJCAL0"
     }
    ]
   },

@@ -241,7 +241,7 @@ button{-webkit-user-select:none;user-select:none}
 .deckkey .tx div:first-child{font-size:10px;letter-spacing:.2px}
 #played b{color:#e9dcc0;font-weight:700;letter-spacing:1.5px}
 
-/* «Кинохиты»: вишнёвая кассета с наклейкой-киноплёнкой (класс .kino у аппарата) */
+/* «Кино и ТВ»: вишнёвая кассета с наклейкой-киноплёнкой (класс .kino у аппарата) */
 .band .pf,.band .fx{display:none}
 .deck.kino .side{background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(#3a2226,#241417);box-shadow:0 6px 16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px #160b0d}
 .deck.kino .front .stripe{display:none}
@@ -416,7 +416,7 @@ button{-webkit-user-select:none;user-select:none}
 .who{top:69px;z-index:1}
 .back .label>div[style]{z-index:1}
 
-/* «Кинохиты»: кадр плёнки с перфорацией */
+/* «Кино и ТВ»: кадр плёнки с перфорацией */
 .deck.kino .back .stripe{display:none}
 .deck.kino .back .label::before{content:"";position:absolute;left:0;right:0;top:0;height:66px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 4px,#f3ecdc 4px 9px,rgba(0,0,0,0) 9px 13px) 0 3px/100% 6px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 4px,#f3ecdc 4px 9px,rgba(0,0,0,0) 9px 13px) 0 57px/100% 6px no-repeat,#1b1b1d}
 .deck.kino .year{top:10px;height:46px;background:none;color:#f3ecdc;font-family:'yRusso','PT Sans Narrow',sans-serif;font-size:42px;letter-spacing:4px}

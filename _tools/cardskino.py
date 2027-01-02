@@ -1,4 +1,4 @@
-# PDF колоды 2 «Кинохиты»: карты 66 мм, стиль «Хлопушка». Сначала чёрно-белые листы, потом цветные.
+# PDF колоды 2 «Кино и ТВ»: карты 66 мм. Лицо у всех — «Хлопушка», оборот песен из кино — «Хлопушка», телезаставок — «Старый телевизор» (cardstele.py). Сначала чёрно-белые листы, потом цветные.
 # Запуск: python3 _tools/cardskino.py  →  print/hitstar-rus-koloda-2.pdf   (шрифт Rubik Dirt, OFL, лежит в _tools/fonts)
 import sys,os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cardsrock import *
@@ -10,7 +10,7 @@ Tz=lambda T,k=1:fs(T,[(18,4.9),(24,4.4),(38,3.9),(99,3.3)])*k
 Fz=lambda F,k=1:fs(F,[(12,4.7),(17,4.2),(31,3.6),(99,3.3)])*k
 def nn(s,b,c,x=''): return f'<div class="nn" style="background:{b};color:{c};{x}">№ {s["card"]}</div>'
 def film(s,small='.72em'): return f'<span style="font-size:{small};font-weight:500;line-height:0;letter-spacing:.1mm">{s["film_kind"]}</span> «{s["film"]}»'
-def ttl(c,top,f='Oswald',z=6.6,x=''): return f'<div class="a" style="top:{top}mm;height:9.6mm;display:flex;align-items:center;justify-content:center;color:{c};font:700 {z}mm {f};letter-spacing:.9mm;{x}">КИНОХИТЫ</div>'
+def ttl(c,top,f='Oswald',z=6.6,x=''): return f'<div class="a" style="top:{top}mm;height:9.6mm;display:flex;align-items:center;justify-content:center;color:{c};font:700 {z}mm {f};letter-spacing:.9mm;{x}">КИНО И ТВ</div>'
 def clap(y,h,c1,c2,skew,bd,cid):
   o=f'<clipPath id="{cid}"><rect x="-3" y="{y}" width="72" height="{h}"/></clipPath><g clip-path="url(#{cid})"><rect x="-3" y="{y}" width="72" height="{h}" fill="{c1}"/>'
   for i in range(-1,8):
@@ -32,26 +32,27 @@ NNC='.nn{'+FCSS.split('.nn{')[1].split('}')[0]+'}'
 FIT2="""()=>{const m=[];document.querySelectorAll('.y2 span').forEach(e=>{const p=e.parentNode,k=e.closest('.c').getBoundingClientRect().width/66;let f=+p.dataset.f;e.style.fontSize=f+'mm';const w=e.getBoundingClientRect().width/k;if(w>+p.dataset.w)e.style.fontSize=f*p.dataset.w/w+'mm'});document.querySelectorAll('.tx').forEach(e=>{const k=e.closest('.c').getBoundingClientRect().width/66,s=e.firstElementChild;let f=parseFloat(e.style.fontSize);for(let i=0;i<30;i++){const a=s.getBoundingClientRect(),b=e.getBoundingClientRect();if(a.height<=b.height+.05*k&&a.width<=b.width-2*parseFloat(getComputedStyle(e).paddingLeft)+.5)break;f-=.08;e.style.fontSize=f+'mm'}m.push([+f.toFixed(2),s.textContent])});return m.sort((x,y)=>x[0]-y[0]).slice(0,8)}"""
 CHK2="""()=>{const o=[];document.querySelectorAll('.tx').forEach(e=>{const a=e.firstElementChild.getBoundingClientRect(),b=e.getBoundingClientRect(),k=e.closest('.c').getBoundingClientRect().width/66;if(a.height>b.height+.3*k||a.width>b.width)o.push(e.textContent)});return o}"""
 def sheet2(cards,front_,col,n,tot):
+  from cardstele import b1
   cells=bg=m=''
   for i,s in enumerate(cards):
     r,c=divmod(i,3); c=c if front_ else 2-c   # оборот зеркально: переворот по длинному краю
     pos=f'left:{GX+c*CARD}mm;top:{GY+r*CARD}mm'
-    if col: bg+=f'<div style="position:absolute;left:{GX+c*CARD-BL}mm;top:{GY+r*CARD-BL}mm;width:{CARD+2*BL}mm;height:{CARD+2*BL}mm;background:#1d2127"></div>'
-    cells+=f'<div style="position:absolute;{pos}">{f3(s,col) if front_ else b3(s,col)}</div>'
+    if col: bg+=f'<div style="position:absolute;left:{GX+c*CARD-BL}mm;top:{GY+r*CARD-BL}mm;width:{CARD+2*BL}mm;height:{CARD+2*BL}mm;background:{"#1d2127" if front_ or s.get("film") else "linear-gradient(#f2c14b 81.5%,#d9782e 81.5%)"}"></div>'
+    cells+=f'<div style="position:absolute;{pos}">{f3(s,col) if front_ else b3(s,col) if s.get("film") else b1(s,col)}</div>'
   for i in range(4):
     x=GX+i*CARD
     for t in (GY-BL-5,GY+4*CARD+BL+1): m+=f'<i style="left:{x-.1}mm;top:{t}mm;width:.2mm;height:4mm"></i>'
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Кинохиты · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Кино и ТВ · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main2():
   P=[S2[i:i+12] for i in range(0,len(S2),12)]
   html=''.join(sheet2(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
-  css=RD+CSS+NNC+'.tx[style*=nowrap] span{white-space:nowrap!important}@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c,.neon .bd{border-radius:0}'
+  css=FCSS+RD+CSS+'.tx[style*=nowrap] span{white-space:nowrap!important}@page{size:210mm 297mm;margin:0}section{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}section:last-child{page-break-after:auto}section>i{position:absolute;background:#555}.lb{position:absolute;left:20mm;top:5.5mm;font:400 2.6mm Oswald;color:#666;letter-spacing:.3mm}.neon .c,.neon .bd{border-radius:0}'
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Кинохиты</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Кино и ТВ</title><style>{css}</style><body>{html}</body></html>',timeout=120000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(1500);print('самые мелкие:',await pg.evaluate(FIT2));await pg.wait_for_timeout(500)
     print('не влезло:',sorted(set(await pg.evaluate(CHK2))))
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-2.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()

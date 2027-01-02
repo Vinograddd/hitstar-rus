@@ -6,7 +6,7 @@
   /* Номер сборки. При каждой публикации меняется вместе с version.json и ?v= в index.html.
      Приложение с рабочего стола iPhone часто показывает старую копию страницы из памяти,
      поэтому при запуске и при каждом возвращении в приложение сверяемся с сайтом. */
-  var BUILD = '202701020945';
+  var BUILD = '202701021005';
   function checkUpdate() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.v || d.v === BUILD) return;
@@ -1242,7 +1242,7 @@
   /* ---------- старт ---------- */
   render();
   /* все колоды: у каждой свой файл; песня помнит, из какой она колоды */
-  var DECK_FILES = ['data/songs.json', 'data/songs-2.json', 'data/songs-3.json','data/songs-4.json','data/songs-5.json','data/songs-6.json','data/songs-7.json','data/songs-8.json','data/songs-9.json','data/songs-10.json'];
+  var DECK_FILES = ['data/songs.json', 'data/songs-2.json','data/songs-4.json','data/songs-5.json','data/songs-6.json','data/songs-7.json','data/songs-8.json','data/songs-9.json','data/songs-10.json'];
   Promise.all(DECK_FILES.map(function (f, i) {
     return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function (e) { if (i === 0) throw e; return { songs: [] }; });
