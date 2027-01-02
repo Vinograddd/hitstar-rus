@@ -14,8 +14,14 @@ for i,rt in sorted(V.items(),key=lambda q:(int(L[q[0]][0]),q[0])):
   if len(both)>40: both=f+' · '+a.replace(' & ',', ').split(', ')[0]
   S.append(dict(code=c,card=len(S)+1,year=int(y),artist=both if len(both)<=42 else f,title=t,performer=a,film=f,film_kind={'фильм':'к/ф','сериал':'м/с','м/ф':'м/ф'}[k] if f not in('Клуб Микки Мауса','Ханна Монтана') else 'ТВ',scene=S_.get(f,'town'),sources=[{'type':'rutube','id':x} for x in rt]))
 assert len(S)==130 and all(ord(ch)<0x2000 or ch in '–—“”„…·' for s in S for ch in s['performer']+s['title'])
+# 02.01.2027: колода сокращена вдвое — только самые знаменитые. Коды прежние, поэтому напечатанные карты работают.
+KEEP="Who's Afraid of the Big Bad Wolf?|Heigh-Ho|Someday My Prince Will Come|When You Wish Upon a Star|Bibbidi-Bobbidi-Boo|Bella Notte|Mickey Mouse March|Cruella De Vil|Supercali|Chim Chim Cher-ee|The Bare Necessities|I Wan'na Be Like You|Ev'rybody Wants to Be a Cat|Gummi Bears Theme|DuckTales Theme|Under the Sea|Part of Your World|Kiss the Girl|Chip 'n Dale Rescue Rangers Theme|TaleSpin Theme|Darkwing Duck Theme|Be Our Guest|Beauty and the Beast|A Whole New World|Friend Like Me|This Is Halloween|I Put a Spell on You|Circle of Life|Hakuna Matata|I Just Can't Wait to Be King|Can You Feel the Love Tonight|Colors of the Wind|You've Got a Friend in Me|I Won't Say (I'm in Love)|Go the Distance|I'll Make a Man Out of You|Reflection|You'll Be in My Heart|Strangers Like Me|If I Didn't Have You|I'm Still Here|Hawaiian Roller Coaster Ride|He's a Pirate|Life Is a Highway|Breaking Free|We're All in This Together|The Best of Both Worlds|Le Festin|The Climb|I See the Light|Derezzed|Gravity Falls Theme|Let It Go|Do You Want to Build a Snowman?|Love Is an Open Door|Once Upon a Dream|How Far I'll Go|You're Welcome|Try Everything|Remember Me|Into the Unknown|Speechless|We Don't Talk About Bruno|Zoo".split('|')
+S=[s for s in S if any(s['title']==k or (k=='Supercali' and s['title'].startswith(k)) for k in KEEP)]
+miss=[k for k in KEEP if not any(s['title'].startswith(k) for s in S)];assert not miss,miss
+for n,s in enumerate(S,1): s['card']=n
+assert len(S)==65,len(S)
 json.dump({'deck':'Disney','deck_no':12,'label':'Disney','look':'castle','songs':S},open(R+'data/songs-12.json','w'),ensure_ascii=False,indent=1);open(R+'data/songs-12.json','a').write('\n')
 p=R+'data/decks.json';d=json.load(open(p));d['decks']=[x for x in d['decks'] if x['id']!='12']
-n=dict(id='12',name='Disney',info=f'130 карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-12.pdf',pages=44,ready=True,look='castle')
+n=dict(id='12',name='Disney',info=f'{len(S)} карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-12.pdf',pages=24,ready=True,look='castle')
 d['decks'].append(n);json.dump(d,open(p,'w'),ensure_ascii=False,indent=1);open(p,'a').write('\n')
 from collections import Counter;print(Counter(s['scene'] for s in S),max(len(s['artist']) for s in S),[s['film'] for s in S if s['artist']==s['film']])
