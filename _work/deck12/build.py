@@ -1,4 +1,4 @@
-# Колода 12 «Дисней»: список list.txt + записи rt.txt → data/songs-12.json. Год — выход фильма или сериала.
+# Колода 12 «Disney»: список list.txt + записи rt.txt → data/songs-12.json. Год — выход фильма или сериала.
 import json,glob,random,os
 R='/home/claude/hitstar-rus/';W=R+'_work/deck12/'
 L=[l.strip().split('|') for l in open(W+'list.txt')];V={int(l.split(':')[0]):l.split(':')[1].split() for l in open(W+'rt.txt')}
@@ -14,8 +14,8 @@ for i,rt in sorted(V.items(),key=lambda q:(int(L[q[0]][0]),q[0])):
   if len(both)>40: both=f+' · '+a.replace(' & ',', ').split(', ')[0]
   S.append(dict(code=c,card=len(S)+1,year=int(y),artist=both if len(both)<=42 else f,title=t,performer=a,film=f,film_kind={'фильм':'к/ф','сериал':'м/с','м/ф':'м/ф'}[k] if f not in('Клуб Микки Мауса','Ханна Монтана') else 'ТВ',scene=S_.get(f,'town'),sources=[{'type':'rutube','id':x} for x in rt]))
 assert len(S)==130 and all(ord(ch)<0x2000 or ch in '–—“”„…·' for s in S for ch in s['performer']+s['title'])
-json.dump({'deck':'Дисней','deck_no':12,'label':'Дисней','look':'castle','songs':S},open(R+'data/songs-12.json','w'),ensure_ascii=False,indent=1);open(R+'data/songs-12.json','a').write('\n')
+json.dump({'deck':'Disney','deck_no':12,'label':'Disney','look':'castle','songs':S},open(R+'data/songs-12.json','w'),ensure_ascii=False,indent=1);open(R+'data/songs-12.json','a').write('\n')
 p=R+'data/decks.json';d=json.load(open(p));d['decks']=[x for x in d['decks'] if x['id']!='12']
-n=dict(id='12',name='Дисней',info=f'130 карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-12.pdf',pages=44,ready=True,look='castle')
+n=dict(id='12',name='Disney',info=f'130 карт · {S[0]["year"]}–{S[-1]["year"]}',pdf='print/hitstar-rus-koloda-12.pdf',pages=44,ready=True,look='castle')
 d['decks'].append(n);json.dump(d,open(p,'w'),ensure_ascii=False,indent=1);open(p,'a').write('\n')
 from collections import Counter;print(Counter(s['scene'] for s in S),max(len(s['artist']) for s in S),[s['film'] for s in S if s['artist']==s['film']])

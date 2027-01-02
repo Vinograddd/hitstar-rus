@@ -1,4 +1,4 @@
-# PDF колоды 12 «Дисней»: карты 66 мм, сиреневая ночь и свой «музыкальный дворец» (купола, клавиши, граммофонные трубы,
+# PDF колоды 12 «Disney»: карты 66 мм, сиреневая ночь и свой «музыкальный дворец» (купола, клавиши, граммофонные трубы,
 # ворота-кассета). Персонажей и логотипов нет. За дворцом пейзаж фильма (6 видов). Картинки фона готовятся один раз, буквы и QR — векторные.
 # Сначала светлые чёрно-белые листы, потом цветные. Шрифт Yeseva One — свободный (OFL), лежит в _tools/fonts.
 # Запуск: python3 _tools/cardsdisney.py          →  print/hitstar-rus-koloda-12.pdf
@@ -170,7 +170,7 @@ def dtext(s,col):
 def diback(s,col=1): return card9('di'+(s['scene'] if col else 'wback'),dtext(s,col),'',PP[6] if col else '#fff')
 def difront(s,col=1):
   q=f'<div style="position:absolute;left:158px;top:270px;width:344px;height:344px">{qr(s["code"],37).replace("37mm","344px")}</div>'
-  return card9('difront' if col else 'diwfront',T('ДИСНЕЙ',330,84,78,'#fff3d6' if col else '#000',ex=st(PP[5] if col else '#fff',15)),q,PP[6] if col else '#fff')
+  return card9('difront' if col else 'diwfront',T('DISNEY',330,84,78,'#fff3d6' if col else '#000',ex=st(PP[5] if col else '#fff',15)),q,PP[6] if col else '#fff')
 def sheet12(cards,front_,col,n,tot):
   cells=bg=m=''
   for i,s in enumerate(cards):
@@ -183,13 +183,13 @@ def sheet12(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Дисней · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Disney · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main12():
   P=[S12[i:i+12] for i in range(0,len(S12),12)];await paint()
   h=''.join(sheet12(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Дисней</title><style>{YEF+CSS+JCSS+DP+dicss()}</style><body>{h}</body></html>',timeout=180000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Disney</title><style>{YEF+CSS+JCSS+DP+dicss()}</style><body>{h}</body></html>',timeout=180000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(2500);print('самое мелкое название, мм:',round(MZ[0]/10,1))
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-12.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()
 # ---------- этикетки кассеты: лицо 1016×448, оборот 1016×496 (в четыре раза крупнее); на обороте место под год и табличка под песню
@@ -198,7 +198,7 @@ def label12(back):
   if not back: o+=f'<g filter="url(#sh)"><rect x="0" y="352" width="1016" height="110" fill="{c}"/>{keys(0,336,1016,32,34)}</g>'
   for q in('translate(0 0)','translate(1016 0) scale(-1 1)'): o+=f'<g transform="{q}"><g filter="url(#sh)">{body(212,176,64,350,(d,ink,c,g,gs,fr,ink))}{dome(212,178,64,(d,ink,c,g,gs,fr,ink),1)}</g><g filter="url(#sh)">{body(128,196,92,H+12,PP)}{dome(128,200,92,PP)}</g><g filter="url(#sh)">{body(40,262,78,H+12,PP)}{horn(40,266,68,g,gs,ink)}<rect x="-6" y="256" width="92" height="16" rx="8" fill="{l}"/></g></g>'
   if back: return o+f'<rect x="14" y="240" width="988" height="246" rx="22" fill="#fffaf0" stroke="{g}" stroke-width="9"/>',H
-  return o+T('ДИСНЕЙ',508,120,104,'#fff3d6',ex=st(fr,18)),H
+  return o+T('DISNEY',508,120,104,'#fff3d6',ex=st(fr,18)),H
 async def cassette():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':1016,'height':496})

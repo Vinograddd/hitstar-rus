@@ -274,7 +274,7 @@
   function render() {
     if (scr === 'decks') {
       var s = P ? null : saved();
-      if (put('decks' + decks.length + !!s, '<div class="hello"><div class="bd"><b>HITSTAR RUS</b><span>by Igor Ales</span></div><p>Угадайте, в каком году вышла песня. Музыка здесь, ответы на телефонах</p></div><h1 class="pick">Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid' + (decks.length > 10 ? ' g6' : '') + '">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=4" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
+      if (put('decks' + decks.length + !!s, '<div class="hello"><div class="bd"><b>HITSTAR RUS</b><span>by Igor Ales</span></div><p>Угадайте, в каком году вышла песня. Музыка здесь, ответы на телефонах</p></div><h1 class="pick">Выберите колоду</h1>' + (s ? '<button type="button" class="cont" data-a="cont">Продолжить игру</button>' : '') + '<div class="grid' + (decks.length > 10 ? ' g6' : '') + '">' + decks.map(function (d) { return '<button type="button" class="dk" data-a="deck" data-id="' + d.id + '"' + (d.id === (opt.deck || decks[0].id) ? ' data-d' : '') + '><img src="../assets/covers/' + esc(d.look || 'classic') + '.webp?v=5" alt="">' + esc(d.name) + '<small>' + esc(d.info) + '</small></button>'; }).join('') + '</div>') && s) focus($('.cont'));
       return;
     }
     var g = P.g, ps = g.players;
@@ -324,10 +324,11 @@
   /* то, что меняется каждую секунду */
   function tick() {
     if (!P || (scr !== 'song' && scr !== 'answer') || !$('.bay')) return; var g = P.g, s = st(), now = Date.now(), tm = $('.tm'), b = $('.big'), n = g.cd ? Math.max(1, Math.ceil((g.cd - now) / 1000)) : null;
-    var ms = g.end ? g.end - now : rest; tm.hidden = scr !== 'song' || !g.timer || !!g.cd; if (!tm.hidden) { text(tm, V.clock(ms == null ? g.timer * 1000 : ms)); tm.classList.toggle('hurry', ms != null && ms < 6000); }
+    var ms = g.end ? g.end - now : rest; tm.hidden = scr !== 'song' || !!g.cd; if (!tm.hidden) { text(tm, V.clock(g.timer ? (ms == null ? g.timer * 1000 : ms) : Math.floor(played) * 1000)); tm.classList.toggle('hurry', ms != null && ms < 6000); }
     if (n == null) { if (b) b.remove(); } else { if (!b) { b = document.createElement('div'); b.className = 'big'; $('.bay').appendChild(b); } if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); } }
     $('.cs').classList.toggle('dim', n != null);
-    var on = !paused && s.playing && s.prog; if (tape) tape.run(on && scr === 'song', lite); moving = on && scr === 'song'; if (moving) roll(); if (on) measure();
+    var on = !paused && s.playing && s.prog; if (on && scr === 'song' && tickAt) played += Math.min(1, (now - tickAt) / 1000); tickAt = now; if (tape) tape.run(on && scr === 'song', lite); moving = on && scr === 'song'; if (moving) { roll(); if (mraf && Date.now() - frameAt > 400) { cancelAnimationFrame(mraf); rollStep(performance.now()); } } if (on) measure();
+    if (!tape && now - askAt > 3000) { askAt = now; HSCassette.load().then(function () { if (!tape && (scr === 'song' || scr === 'answer')) render(); }, function () {}); }   /* кассета не загрузилась — пробуем ещё */
     /* реклама: кнопка «Пауза» заполняется светом, как «Пуск» на телефоне. Точной длины рекламы плееры не говорят,
        поэтому вначале быстро, потом медленнее; песня пошла — кнопка заполнена, вспышка и снова «Пауза» */
     var pb = $('[data-a=pause]'), ad = scr === 'song' && !paused && !!s.ad && !s.prog && !(failed && dim.hidden);
@@ -339,13 +340,13 @@
   /* лучи: обычный SVG вместо conic-gradient, его знают и старые телевизоры */
   var RAYS = (function () { var d = ''; for (var i = 0; i < 24; i++) { var a = i * Math.PI / 12, b = a + 0.123; d += 'M534 304L' + (534 + 900 * Math.cos(a)).toFixed(0) + ' ' + (304 + 900 * Math.sin(a)).toFixed(0) + 'L' + (534 + 900 * Math.cos(b)).toFixed(0) + ' ' + (304 + 900 * Math.sin(b)).toFixed(0) + 'z'; } return '<svg viewBox="0 0 1068 608" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="' + d + '" fill="#ffd65a" fill-opacity=".42"/></svg>'; })();
   /* кассета и стрелка: пока песня играет, плёнка перематывается. Есть таймер — к его концу, нет — за полторы минуты */
-  var meter = null, moving = false, played = 0, mraf = 0, mlast = 0;
+  var meter = null, moving = false, played = 0, mraf = 0, mlast = 0, tickAt = 0, frameAt = 0, askAt = 0;   /* frameAt: если браузер приставки не даёт кадров, двигаем кассету по часам */
   function roll() { if (!mraf) { mlast = 0; mraf = requestAnimationFrame(rollStep); } }
   function rollStep(t) {
-    mraf = 0; if (!P || !tape || !meter || !$('.vu')) return;
+    mraf = 0; frameAt = Date.now(); if (!P || !tape || !meter || !$('.vu')) return;
     if (!mlast) mlast = t; var dt = (t - mlast) / 1000;
     if (lite && dt < 0.06) { mraf = requestAnimationFrame(rollStep); return; }   /* слабой приставке хватит 15 кадров */
-    mlast = t; dt = Math.min(dt, 0.1); if (moving) played += dt;
+    mlast = t; dt = Math.min(dt, 0.1);
     var g = P.g, left = g.end ? g.end - Date.now() : rest, pos = g.timer && left != null ? 1 - left / g.timer / 1000 : g.timer && g.cd ? 1 : played / 90;
     var v = tape.drive(dt, moving, Math.max(0, Math.min(1, pos)), lite), w = meter.step(dt, moving, t / 1000);
     if (moving || v || (w && scr === 'song')) mraf = requestAnimationFrame(rollStep);
@@ -353,6 +354,17 @@
   /* слабая приставка: если кадров меньше 28 в секунду, убираем плавность и тени */
   var lite = false, measured = false;
   function measure() { if (measured) return; measured = true; var n = 0, t0 = 0; setTimeout(function () { requestAnimationFrame(function f(t) { if (!t0) t0 = t; n++; if (t - t0 < 2000) requestAnimationFrame(f); else if (document.visibilityState === 'visible' && n / (t - t0) * 1000 < 28) { lite = true; stage.classList.add('lite'); tick(); } }); }, 1500); }
+
+  /* браузер приставки держит страницу открытой неделями: на экране выбора колоды проверяем, не вышла ли новая версия */
+  function fresh() {
+    if (scr !== 'decks' || !window.fetch) return;
+    fetch(location.pathname + '?x=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      var v = (h.match(/party-tv\.js\?v=(\d+)/) || [])[1], k = 'hs-tv-v'; if (!v || '?v=' + v === VER || scr !== 'decks') return;
+      try { if (sessionStorage.getItem(k) === v) return; sessionStorage.setItem(k, v); } catch (e) { return; }
+      location.replace(location.pathname + '?v=' + v);
+    }).catch(function () {});
+  }
+  setInterval(fresh, 600000); window.addEventListener('pageshow', fresh); document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') fresh(); });
 
   /* ---------- старт ---------- */
   N.wake(); HSCassette.load().catch(function () {});

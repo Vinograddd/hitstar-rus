@@ -5,7 +5,7 @@
   'use strict';
   var MAX = 120, READY_MS = 15000, START_MS = 9000, YT_MS = 20000, AD_MS = 60000;
   window.HSMusic = function (box, on) {
-    var S = { playing: false, prog: false, ended: false, ad: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0;
+    var S = { playing: false, prog: false, ended: false, ad: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0, liveAt = 0;
     var warm = false, yt = null, ytWant = null, ytAsked = false, pending = null, rtId = null;
 
     function rank(x) { return x.last ? 9 : x.type === 'rutube' ? 0 : 1; }
@@ -16,7 +16,7 @@
     function rt(type, data) { try { frame.contentWindow.postMessage(JSON.stringify({ type: 'player:' + type, data: data || {} }), '*'); } catch (e) {} }
 
     function activate() {
-      var s = src(); t = start(); lastT = null; moves = 0; since = Date.now(); readyAt = 0; adAt = 0; poked = 0; pending = null;
+      var s = src(); t = start(); lastT = null; moves = 0; since = Date.now(); readyAt = 0; adAt = 0; poked = 0; pending = null; liveAt = 0;
       S.playing = S.prog = S.ended = S.ad = false; on.change();
       if (!s) { want = false; on.fail(); return; }
       if (kind !== s.type) { clear(); kind = s.type; }
@@ -69,6 +69,7 @@
       else if ((k === 'durationChange' || k === 'canPlay') && pending) { setTimeout(function () { if (!pending) return; pending = null; if (start()) rt('setCurrentTime', { time: start() }); go(); }, k === 'canPlay' ? 0 : 350); }
       else if (pending) return;                                   /* это ещё прошлая песня */
       else if (k === 'changeState') {
+        liveAt = d.state === 'playing' ? liveAt || Date.now() : 0;
         if (d.state === 'advert') { if (!adAt) adAt = Date.now(); }
         else if (d.state === 'playing') { set('playing', true); if (!want) halt(); }
         else if (d.state === 'completed') finish();
@@ -84,7 +85,9 @@
       if (kind === 'youtube' && yt && ready) try { t = yt.getCurrentTime() || 0; } catch (e) {}
       if (!want) return;
       if (lastT != null && t > lastT + 0.1) { if (++moves >= 2 && !S.prog) { S.playing = true; S.prog = true; S.ad = false; on.change(); } } lastT = t;
-      if (S.prog) { if (t - start() >= MAX) finish(); return; }
+      if (S.prog) { if (kind === 'rutube' && liveAt && t <= start() + 0.1) { if (Date.now() - liveAt >= MAX * 1000) finish(); return; } if (t - start() >= MAX) finish(); return; }
+      /* плеер говорит «играю», а время песни не сообщает (бывает на приставках): верим ему и считаем время сами */
+      if (kind === 'rutube' && liveAt && !pending && Date.now() - liveAt > 4000) { S.playing = true; S.prog = true; S.ad = false; on.change(); return; }
       /* ещё не звучит: напоминаем плееру, а через несколько секунд берём следующую запись */
       var now = Date.now();
       if (adAt && !S.ad && now - adAt > 2000) { S.ad = true; on.change(); }
