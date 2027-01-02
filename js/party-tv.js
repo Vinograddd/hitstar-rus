@@ -296,15 +296,15 @@
       return;
     }
     /* песня и ответ — один экран: меняются только надписи, кассета остаётся на месте */
-    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="sc" hidden></div><div class="load" hidden></div><div class="re"></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div></div></div>')) {
+    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="sc" hidden></div><div class="load" hidden></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div><div class="re"></div></div></div>')) {
       tape = null; sc = null; played = 0; meter = HSMotion.vu($('.vu'));
     }
     $('.vu').hidden = scr !== 'song';
-    html($('.re'), P.room ? qr(guestUrl()) + '<span>Войти в игру</span><b>' + P.room + '</b>' : '');   /* вход на экране всю игру: кто закрыл страницу, вернётся */
+    html($('.re'), P.room ? '<div><span>Войти в игру</span><b>' + P.room + '</b></div>' + qr(guestUrl()) : '');   /* вход на экране всю игру: кто закрыл страницу, вернётся */
     if (!tape) { var sg = by[g.cur]; tape = HSCassette.make({ look: g.look, y: sg.year, a: sg.artist, t: sg.title, p: sg.title_plain }); if (tape) { $('.cs').appendChild(tape.el); if (scr === 'answer') tape.open(true); } else HSCassette.load().then(function () { if (scr === 'song' || scr === 'answer') render(); }, function () {}); }
     var done = scr === 'answer' && flipped, ks = $('.ks'), kk = scr + (g.winners.length ? 'w' : '');
     if (ks._k !== kk) { ks._k = kk; ks.innerHTML = btn('pause', '<i class="adf"></i><span>Пауза</span>') + (scr === 'song' ? btn('other', 'Другая песня') + btn('show', 'Показать ответ', 1) : btn('next', g.winners.length ? 'Кто победил?' : 'Следующая песня', 1)); if (dim.hidden) start(m); }
-    var ls = $('.ls'); ls.className = 'ls' + (ps.length > 7 ? ' many' : '');
+    var ls = $('.ls'); ls.className = 'ls' + (ps.length > 7 ? ' many' : '') + (ps.length > 9 ? ' xl' : '');
     if (scr === 'answer' && ph && !sc) { var sb = $('.sc'); sb.hidden = false; $('.bay').classList.add('low'); sc = HSShow.scale(sb, ps, by[g.cur].year, ph > 1); }
     if (sc && done) sc.light();
     /* список стоит по местам; после раскрытия строки переезжают на новые места */
