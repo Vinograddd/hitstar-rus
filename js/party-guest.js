@@ -34,7 +34,7 @@
     $('form').addEventListener('submit', function (e) { e.preventDefault(); if (i.value.length !== 4) { i.focus(); return; } room = i.value; i.blur(); try { history.replaceState(null, '', '?' + room); } catch (x) {} askName(); });
   }
   function askName() {
-    put('name', BADGE + cover() + '<h1 class="pt-h c" style="font-size:32px">Как тебя зовут?</h1><form style="display:contents"><label class="pt-lab" for="nm">Имя увидят все игроки</label><input class="pt-in" id="nm" autocomplete="given-name" autocapitalize="words" maxlength="' + C.NAME_MAX + '" value="' + esc(me.name || '') + '"><div class="sp"></div><div class="pt-keys"><button class="pt-key y">Войти в игру</button></div></form>');
+    put('name', BADGE + cover() + '<h1 class="pt-h c" style="font-size:32px">Как тебя зовут?</h1><form style="display:contents"><label class="pt-lab" for="nm">Уже в игре? Напиши то же имя, пункты сохранятся</label><input class="pt-in" id="nm" autocomplete="given-name" autocapitalize="words" maxlength="' + C.NAME_MAX + '" value="' + esc(me.name || '') + '"><div class="sp"></div><div class="pt-keys"><button class="pt-key y">Войти в игру</button></div></form>');
     $('form').addEventListener('submit', function (e) {
       e.preventDefault(); var n = C.cleanName($('#nm').value); if (!n) { $('#nm').focus(); return; }
       $('#nm').blur(); me.name = n; me.room = room; save(); join(); awake();

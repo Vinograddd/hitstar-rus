@@ -39,6 +39,13 @@ const v = C.viewFor(g, 'p0', by); A.ok(v.song === null && !v.me.cards.some((c) =
     { const F = C.facts(g, by), t = g.players.map((p) => F[p.id]); A.ok(t.every((f) => f && f.t && f.v && f.v.length < 110 && !/NaN|undefined|null/.test(f.t + f.v)), JSON.stringify(t)); const own = t.map((f) => f.t).filter((x) => !/^Крепкий|впереди|слушатель|Лучший/.test(x)); A.equal(new Set(own).size, own.length, 'факты не должны повторяться'); (globalThis.T = globalThis.T || {}); t.forEach((f) => { T[f.t] = f.v; }); }
   }
 }
+{ /* закрыл страницу и вошёл с другого браузера под тем же именем: пункты на месте; имя игрока на связи занять нельзя */
+  const songs = JSON.parse(fs.readFileSync(path.join(dir, 'songs-4.json'))).songs, by = {}; songs.forEach((s) => { by[s.code] = s; });
+  const g = C.create({ deck: 'x', target: 5, songs, used: [] }); C.join(g, 'a', 'Маша'); C.join(g, 'b', 'Олег'); C.start(g, songs, rnd);
+  C.answer(g, 'a', by[g.cur].year, g.r); C.reveal(g, by); A.equal(C.points(C.find(g, 'a')), 2);
+  C.join(g, 'c', 'маша'); A.equal(g.players.length, 3); A.notEqual(C.find(g, 'c').name.toLowerCase(), 'маша');
+  C.find(g, 'a').on = false; const p = C.join(g, 'new', ' МАША '); A.equal(g.players.length, 3); A.equal(p.name, 'Маша'); A.equal(C.points(p), 2); A.equal(C.find(g, 'a'), null); A.ok(p.on);
+}
 console.log('Правила: всё верно, сыграно партий: ' + games);
 
 if (process.argv[2] === 'facts') /* пункты: первая карта не считается, точный год — 2, верное место — 1; причина совпадает с решением */

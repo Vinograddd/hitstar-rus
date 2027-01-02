@@ -290,16 +290,17 @@
     if (scr === 'final') return;
     if (scr === 'win') {
       var win = ps.filter(function (p) { return g.winners.indexOf(p.id) >= 0; }), cards = win.length === 1 ? C.tape(win[0], by) : [], N = ps.length, F = C.facts(g, by), cols = N <= 3 ? N : N === 4 ? 2 : N <= 6 ? 3 : 4, rows = Math.ceil(N / cols);
-      if (put('win' + g.r, top('Сыграно песен: ' + g.n) + '<div class="row win r' + rows + (cols === 4 && rows < 3 ? ' c4' : '') + (cards.length > 14 ? ' lot' : '') + '"><h1>Победа: ' + esc(win.map(function (p) { return p.name; }).join(' и ')) + '!</h1>' + (cards.length && rows < 3 ? V.wall(cards) : '') +
+      if (put('win' + g.r + P.room, top('Сыграно песен: ' + g.n + (P.room ? ' · код ' + P.room : '')) + '<div class="row win r' + rows + (cols === 4 && rows < 3 ? ' c4' : '') + (cards.length > 14 ? ' lot' : '') + '"><h1>Победа: ' + esc(win.map(function (p) { return p.name; }).join(' и ')) + '!</h1>' + (cards.length && rows < 3 ? V.wall(cards) : '') +
         '<div class="fx" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + C.board(g).map(function (p, i) { var n = C.points(p), f = F[p.id]; return '<div class="fc' + (g.winners.indexOf(p.id) >= 0 ? ' w' : '') + '"><div class="nm"><i>' + (i + 1) + '</i><em>' + esc(p.name) + '</em><span>' + n + '</span></div><b>' + esc(f.t) + '</b><p>' + esc(f.v) + '</p>' + (f.n ? '<small>' + esc(f.n) + '</small>' : '') + '</div>'; }).join('') + '</div>' +
         '<div class="bot"><div class="ks">' + btn('newdeck', 'Другая колода') + btn('again', 'Ещё раз', 1) + '</div></div></div>')) shrink($('.win h1'), rows > 2 ? 96 : 124, 60);
       return;
     }
     /* песня и ответ — один экран: меняются только надписи, кассета остаётся на месте */
-    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="sc" hidden></div><div class="load" hidden></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div></div></div>')) {
+    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="sc" hidden></div><div class="load" hidden></div><div class="re"></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div></div></div>')) {
       tape = null; sc = null; played = 0; meter = HSMotion.vu($('.vu'));
     }
     $('.vu').hidden = scr !== 'song';
+    html($('.re'), P.room ? qr(guestUrl()) + '<span>Войти в игру</span><b>' + P.room + '</b>' : '');   /* вход на экране всю игру: кто закрыл страницу, вернётся */
     if (!tape) { var sg = by[g.cur]; tape = HSCassette.make({ look: g.look, y: sg.year, a: sg.artist, t: sg.title, p: sg.title_plain }); if (tape) { $('.cs').appendChild(tape.el); if (scr === 'answer') tape.open(true); } else HSCassette.load().then(function () { if (scr === 'song' || scr === 'answer') render(); }, function () {}); }
     var done = scr === 'answer' && flipped, ks = $('.ks'), kk = scr + (g.winners.length ? 'w' : '');
     if (ks._k !== kk) { ks._k = kk; ks.innerHTML = btn('pause', '<i class="adf"></i><span>Пауза</span>') + (scr === 'song' ? btn('other', 'Другая песня') + btn('show', 'Показать ответ', 1) : btn('next', g.winners.length ? 'Кто победил?' : 'Следующая песня', 1)); if (dim.hidden) start(m); }

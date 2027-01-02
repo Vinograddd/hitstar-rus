@@ -36,6 +36,9 @@
   function join(g, id, name) {
     var p = find(g, id);
     if (p) { p.on = true; if (name && cleanName(name)) p.name = uniqueName(g, name, id); return p; }
+    /* вернулся с другого браузера: то же имя, а прежний игрок не на связи — это он, пункты остаются */
+    var back = cleanName(name).toLowerCase(); p = back && g.phase !== 'lobby' ? g.players.filter(function (x) { return !x.on && x.name.toLowerCase() === back; })[0] : null;
+    if (p) { g.winners = g.winners.map(function (w) { return w === p.id ? id : w; }); p.id = id; p.on = true; return p; }
     if (g.players.length >= MAX_PLAYERS) return null;
     p = { id: id, name: uniqueName(g, name, id), cards: [], ans: null, res: null, on: true, seen: 0, hit: 0, log: [] };
     if (g.phase === 'song' || g.phase === 'answer') {   /* пришёл позже: получает столько пунктов, сколько у отстающего */
