@@ -63,6 +63,8 @@
     return next(g);
   }
   /* следующая песня; если песни кончились — игра закончена */
+  /* для игры на экранах берём песни с записью RUTUBE: там нет рекламы. Песни только с YouTube остаются бумажным картам */
+  function quiet(songs) { var q = songs.filter(function (s) { return (s.sources || []).some(function (x) { return x.type === 'rutube'; }); }); return q.length >= 30 ? q : songs; }
   function next(g) {
     if (!g.queue.length) { finish(g); return null; }
     g.cur = g.queue.pop(); g.used.push(g.cur); g.n++; g.r = (g.r || 0) + 1; g.end = g.cd = null; g.phase = 'song';
@@ -203,7 +205,7 @@
     var a = n % 10, b = n % 100;
     return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
   }
-  return { TARGETS: TARGETS, TIMERS: TIMERS, facts: facts, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX, create: create, join: join, leave: leave, find: find, start: start, next: next, skip: skip,
+  return { TARGETS: TARGETS, TIMERS: TIMERS, facts: facts, MAX_PLAYERS: MAX_PLAYERS, NAME_MAX: NAME_MAX, create: create, join: join, quiet: quiet, leave: leave, find: find, start: start, next: next, skip: skip,
     answer: answer, waiting: waiting, judge: judge, reveal: reveal, advance: advance, board: board, points: points, tape: tape,
     viewFor: viewFor, place: place, why: why, pts: pts, plural: plural, cleanName: cleanName };
 });

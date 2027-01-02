@@ -163,7 +163,7 @@
 
   /* ---------- музыка: телевизор или телефон ---------- */
   var box = document.createElement('div'); box.className = 'src'; stage.insertBefore(box, m);   /* под экраном и всегда на одном месте: переставленный плеер загружался бы заново */
-  var music = window.HSMusic(box, { change: function () { tick(); }, fail: function () { if (opt.snd === 'tv') trouble(); }, end: function () { paused = true; tick(); } });
+  var music = window.HSMusic(box, { change: function () { tick(); }, fail: function () { if (opt.snd === 'tv') trouble(); }, end: function () { paused = true; if (P && P.g.queue.length) music.cue(by[P.g.queue[P.g.queue.length - 1]]); tick(); } });
   function st() { return opt.snd === 'tv' ? music.state : sound.on && sound.st ? sound.st : { playing: false, prog: false }; }
   function toSound(d) { if (conn) conn.send({ t: 'snd', d: d }); }
   function playSong() {
@@ -202,7 +202,7 @@
   }
 
   /* ---------- ход игры ---------- */
-  function begin() { var g = P.g; g.players = g.players.filter(function (p) { return p.on; }); if (!g.players.length) return; g.target = opt.target; g.timer = opt.timer; shut(); C.start(g, songs()); step(); }
+  function begin() { var g = P.g; g.players = g.players.filter(function (p) { return p.on; }); if (!g.players.length) return; g.target = opt.target; g.timer = opt.timer; shut(); C.start(g, C.quiet(songs())); step(); }
   function step() {
     var g = P.g; flipped = false; ph = 0; rest = null; tape = null; shown = '';
     if (g.phase === 'win') { music.stop(); toSound({ a: 'stop' }); scr = 'win'; if (g.players.length > 1) { finale(); return; } changed(); return; }

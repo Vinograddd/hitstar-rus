@@ -5,7 +5,7 @@
   'use strict';
   var MAX = 120, READY_MS = 15000, START_MS = 9000, YT_MS = 20000, AD_MS = 60000;
   window.HSMusic = function (box, on) {
-    var S = { playing: false, prog: false, ended: false, ad: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0, liveAt = 0;
+    var S = { playing: false, prog: false, ended: false, ad: false }, song = null, list = [], idx = 0, want = false, kind = null, frame = null, ready = false, t = 0, lastT = null, moves = 0, since = 0, readyAt = 0, adAt = 0, poked = 0, heard = 0, liveAt = 0, cued = null;   /* cued — следующая песня уже стоит в плеере и ждёт */
     var warm = false, yt = null, ytWant = null, ytAsked = false, pending = null, rtId = null;
 
     function rank(x) { return x.last ? 9 : x.type === 'rutube' ? 0 : 1; }
@@ -16,13 +16,14 @@
     function rt(type, data) { try { frame.contentWindow.postMessage(JSON.stringify({ type: 'player:' + type, data: data || {} }), '*'); } catch (e) {} }
 
     function activate() {
-      var s = src(); t = start(); lastT = null; moves = 0; since = Date.now(); readyAt = 0; adAt = 0; poked = 0; pending = null; liveAt = 0;
+      var s = src(), c = cued, wait = pending; cued = null; t = start(); lastT = null; moves = 0; since = Date.now(); readyAt = 0; adAt = 0; poked = 0; pending = null; liveAt = 0;
       S.playing = S.prog = S.ended = S.ad = false; on.change();
       if (!s) { want = false; on.fail(); return; }
       if (kind !== s.type) { clear(); kind = s.type; }
       if (kind === 'rutube') {
         if (frame && !ready && warm) { warm = false; rtId = s.id; pending = s.id; return; }   /* плеер ещё открывается: сменим песню, как только он ответит */
         warm = false;
+        if (frame && ready && c === s.id && wait) { pending = wait; return; }   /* следующая ещё открывается: заиграет сама */
         if (frame && ready) { if (rtId === s.id) { rt('setCurrentTime', { time: start() }); go(); } else { rtId = s.id; pending = s.id; rt('changeVideo', { id: s.id }); } return; }
         openRt(s);
       } else openYt(s);
@@ -57,6 +58,12 @@
       if (kind === 'rutube') { rt('unMute'); rt('setVolume', { volume: 1 }); rt('play'); }
       else if (yt && ready) try { yt.unMute(); yt.setVolume(100); yt.playVideo(); } catch (e) {}
     }
+    /* песня кончилась, плеер свободен: заранее ставим следующую, без звука и не запуская. Второй плеер не открываем */
+    function cue(s) {
+      if (!s || !S.ended || want || cued || pending || kind !== 'rutube' || !frame || !ready) return;
+      var x = (s.sources || []).filter(function (x) { return x.type === 'rutube' && !x.last; })[0]; if (!x || x.id === rtId) return;
+      cued = rtId = pending = x.id; rt('changeVideo', { id: x.id });
+    }
     function halt() { if (kind === 'rutube') rt('pause'); else if (yt && ready) try { yt.pauseVideo(); } catch (e) {} }
     function next() { idx++; activate(); }
     function finish() { if (!S.prog || S.ended) return; want = false; S.playing = false; S.ended = true; halt(); on.end(); on.change(); }
@@ -71,7 +78,7 @@
       else if (k === 'changeState') {
         liveAt = d.state === 'playing' ? liveAt || Date.now() : 0;
         if (d.state === 'advert') { if (!adAt) adAt = Date.now(); }
-        else if (d.state === 'playing') { set('playing', true); if (!want) halt(); }
+        else if (d.state === 'playing') { if (!cued) set('playing', true); if (!want) halt(); }
         else if (d.state === 'completed') finish();
         else if (/^(pause|paused|stopped)$/.test(d.state)) set('playing', false);
       }
@@ -97,10 +104,10 @@
     }, 250);
 
     return {
-      state: S, prepare: prepare,
+      state: S, prepare: prepare, cue: cue,
       load: function (s) { song = s; want = true; list = (s.sources || []).filter(function (x) { return x.type === 'rutube' || x.type === 'youtube'; }).map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); idx = 0; activate(); },
       pause: function () { want = false; halt(); set('playing', false); },
-      play: function () { if (!song) return; want = true; if (!src()) { idx = 0; activate(); return; } if (S.ended) { S.ended = false; if (kind === 'rutube') rt('setCurrentTime', { time: start() }); else try { yt.seekTo(start(), true); } catch (e) {} lastT = null; } if (!S.prog) readyAt = readyAt && Date.now(); S.playing = true; poke(); on.change(); },
+      play: function () { if (!song) return; want = true; if (!src()) { idx = 0; activate(); return; } if (S.ended && cued) { activate(); return; } if (S.ended) { S.ended = false; if (kind === 'rutube') rt('setCurrentTime', { time: start() }); else try { yt.seekTo(start(), true); } catch (e) {} lastT = null; } if (!S.prog) readyAt = readyAt && Date.now(); S.playing = true; poke(); on.change(); },
       stop: function () { want = false; song = null; halt(); clear(); kind = null; S.playing = S.prog = S.ended = false; },
       alt: function () { if (!song || list.length < 2) return false; want = true; idx = (idx + 1) % list.length; activate(); return true; },
       hasAlt: function () { return list.length > 1; }

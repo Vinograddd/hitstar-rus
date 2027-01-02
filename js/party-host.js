@@ -170,7 +170,7 @@
   /* ---------- ход игры ---------- */
   function begin() {
     var g = P.g; g.players = g.players.filter(function (p) { return p.on; }); if (!g.players.length) return;
-    shut(); C.start(g, songs()); playNow();
+    shut(); C.start(g, C.quiet(songs())); playNow();
   }
   function playNow() {
     var g = P.g; failed = false; closeDial(); shut(); count(null);

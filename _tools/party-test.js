@@ -39,6 +39,10 @@ const v = C.viewFor(g, 'p0', by); A.ok(v.song === null && !v.me.cards.some((c) =
     { const F = C.facts(g, by), t = g.players.map((p) => F[p.id]); A.ok(t.every((f) => f && f.t && f.v && f.v.length < 110 && !/NaN|undefined|null/.test(f.t + f.v)), JSON.stringify(t)); const own = t.map((f) => f.t).filter((x) => !/^Крепкий|впереди|слушатель|Лучший/.test(x)); A.equal(new Set(own).size, own.length, 'факты не должны повторяться'); (globalThis.T = globalThis.T || {}); t.forEach((f) => { T[f.t] = f.v; }); }
   }
 }
+{ /* на экранах — только песни с RUTUBE; колода без них остаётся целой */
+  for (const f of fs.readdirSync(dir).filter((x) => /^songs/.test(x))) { const all = JSON.parse(fs.readFileSync(path.join(dir, f))).songs, q = C.quiet(all); A.ok(q.length >= 30 && q.every((s) => s.sources.some((x) => x.type === 'rutube'))); }
+  const few = [{ code: '1', sources: [{ type: 'youtube' }] }]; A.equal(C.quiet(few), few);
+}
 { /* закрыл страницу и вошёл с другого браузера под тем же именем: пункты на месте; имя игрока на связи занять нельзя */
   const songs = JSON.parse(fs.readFileSync(path.join(dir, 'songs-4.json'))).songs, by = {}; songs.forEach((s) => { by[s.code] = s; });
   const g = C.create({ deck: 'x', target: 5, songs, used: [] }); C.join(g, 'a', 'Маша'); C.join(g, 'b', 'Олег'); C.start(g, songs, rnd);
