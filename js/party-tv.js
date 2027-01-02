@@ -7,7 +7,7 @@
   var C = window.HSParty, V = window.HSView, N = window.HSNet, esc = V.esc, VER = (document.currentScript.src.match(/\?v=\d+/) || [''])[0];
   var stage = document.getElementById('stage'), m = document.getElementById('m'), dim = document.getElementById('dim'), bar = document.getElementById('net');
   var STORE = 'hs-tv', OPT = 'hs-tv-opt', KEEP_MS = 6 * 3600 * 1000, CD = 3000;
-  var opt = { target: 10, timer: 0, snd: 'tv', deck: null }, decks = [], songsBy = {}, by = {}, P = null, scr = 'decks', shown = '', conn = null, lost = null, sendT = null, paused = false, rest = null, tape = null, flipped = false, sound = { on: false, st: null, hi: false }, soundT = null, failed = false, loadAt = 0;
+  var opt = { target: 10, timer: 0, snd: 'tv', deck: null }, decks = [], songsBy = {}, by = {}, P = null, scr = 'decks', shown = '', conn = null, lost = null, sendT = null, paused = false, rest = null, tape = null, flipped = false, ph = 0, show = null, sc = null, sound = { on: false, st: null, hi: false }, soundT = null, failed = false, loadAt = 0;
   try { var o = JSON.parse(localStorage.getItem(OPT)) || {}; Object.keys(opt).forEach(function (k) { if (o[k] != null) opt[k] = o[k]; }); } catch (e) {}
   if (C.TARGETS.indexOf(opt.target) < 0) opt.target = 10; if (C.TIMERS.indexOf(opt.timer) < 0) opt.timer = 0;
   function keep() { try { localStorage.setItem(OPT, JSON.stringify(opt)); } catch (e) {} }
@@ -91,7 +91,7 @@
   function back() {
     if (!dim.hidden) { var no = $('[data-a=no]', dim); if (no) press(no); return true; }
     if (scr === 'lobby') { acts.decks(); return true; }
-    if (scr === 'song' || scr === 'answer' || scr === 'win') { quit(); return true; }
+    if (scr === 'song' || scr === 'answer' || scr === 'win' || scr === 'final') { quit(); return true; }
     return false;
   }
 
@@ -129,7 +129,7 @@
     songsFor(s.g.deck).then(function (l) {
       useSongs(l); var g = s.g;
       if ((g.cur && !by[g.cur]) || g.players.some(function (p) { return p.cards.some(function (c) { return !by[c.c]; }); })) { drop(); render(); return; }   /* колоду с тех пор изменили */
-      P = s; g.cd = null; opt.target = g.target; opt.timer = g.timer; scr = g.phase; flipped = scr === 'answer'; paused = false; rest = null;
+      P = s; g.cd = null; opt.target = g.target; opt.timer = g.timer; scr = g.phase; flipped = scr === 'answer'; ph = flipped ? 4 : 0; paused = false; rest = null;
       connect(); awake(); hold(); render(); if (scr === 'song') { if (g.end) { rest = Math.max(1000, g.end - s.t); g.end = null; } playSong(); } else if (scr === 'answer') paused = true, render();
     }).catch(function () { note('Колода не загрузилась. Проверьте интернет.', 4000); });
   }
@@ -204,14 +204,22 @@
   /* ---------- ход игры ---------- */
   function begin() { var g = P.g; g.players = g.players.filter(function (p) { return p.on; }); if (!g.players.length) return; g.target = opt.target; g.timer = opt.timer; shut(); C.start(g, songs()); step(); }
   function step() {
-    var g = P.g; flipped = false; rest = null; tape = null; shown = '';
-    if (g.phase === 'win') { music.stop(); toSound({ a: 'stop' }); scr = 'win'; changed(); return; }
+    var g = P.g; flipped = false; ph = 0; rest = null; tape = null; shown = '';
+    if (g.phase === 'win') { music.stop(); toSound({ a: 'stop' }); scr = 'win'; if (g.players.length > 1) { finale(); return; } changed(); return; }
     scr = 'song'; changed(); sfx('insert'); playSong();
   }
   function reveal() {
     if (P.g.phase !== 'song') return; if (dlgKind === 'wait' || dlgKind === 'fail' || dlgKind === 'other') shut();
     C.reveal(P.g, by); scr = 'answer'; flipped = false; sfx('stop'); changed(); if (tape) tape.open();
-    var r = P.g.r; setTimeout(function () { if (P && P.g.r === r && scr === 'answer') { flipped = true; render(); } }, 1050);
+        /* 1 — имена падают на шкалу, 2 — загорается верный год и пункты, 3 — счёт растёт, 4 — места меняются */
+    var r = P.g.r, go = function (n, ms, f) { setTimeout(function () { if (P && P.g.r === r && scr === 'answer' && ph < n) { ph = n; if (n >= 2) flipped = true; render(); if (f) f(); } }, ms); };
+    go(1, 1500, function () { var t = sc ? sc.time : 0; go(2, t); go(3, t + 1300); go(4, t + 2100); });
+  }
+  function finale() {
+    var g = P.g, L = C.board(g), G = []; L.forEach(function (p) { var n = C.points(p), w = g.winners.indexOf(p.id) >= 0, l = G[G.length - 1]; if (l && (w || l[1] === n) && l[2] === w) l[0].push(p.name); else G.push([[p.name], n, w]); });
+    scr = 'final'; shown = 'final';   /* телефоны узнают итог вместе с первым местом, чтобы не испортить момент */
+    m.innerHTML = '<div class="fin"><div class="sh"></div><button type="button" class="sk" data-a="sum" data-d="1">Итоги</button></div>'; if (dim.hidden) start(m);
+    show = HSShow.podium($('.sh'), G.slice(0, 3), { lite: lite, end: function () { acts.sum(); }, snd: function (k, d) { if (k === 'win') { V.fanfare(ac); changed(); } else HSShow.sound(ac, k, d); } });
   }
   function pause() {
     var g = P.g, s = st(), run = !paused && (s.playing || s.prog);
@@ -239,6 +247,7 @@
       dialog('wait', '<h2>Показать ответ?</h2><p>Ещё думают: ' + esc(w.map(function (p) { return p.name; }).join(', ')) + '</p><div class="ks">' + btn('no', 'Подождать') + btn('open', 'Показать', 1) + '</div>');
     },
     open: function () { shut(); reveal(); }, next: function () { C.advance(P.g); step(); },
+    sum: function () { if (show) show.stop(); show = null; if (!P || scr !== 'final') return; scr = 'win'; changed(); },
     again: begin, newdeck: function () { scr = 'decks'; music.stop(); toSound({ a: 'stop' }); render(); },
     end: function () { shut(); if (conn) { conn.send({ t: 'close' }); var c = conn; conn = null; setTimeout(function () { c.stop(); }, 150); } music.stop(); drop(); P = null; tape = null; sound = { on: false, st: null }; if (opt.snd === 'phone') { opt.snd = 'tv'; keep(); } scr = 'decks'; shown = ''; render(); },
     tvsound: function () { opt.snd = 'tv'; keep(); shut(); render(); if (scr === 'song') playSong(); }
@@ -271,13 +280,14 @@
     var g = P.g, ps = g.players;
     if (scr === 'lobby') {
       if (!P.room) { put('wait', top('') + '<div class="wait"><h1>Создаём игру…</h1><p>Сервер просыпается, это может занять до минуты</p></div>'); return; }
-      put('lobby' + P.room + g.deck, top('') + '<div class="row"><div class="L"><h1>Кто играет</h1><div class="who"></div><p class="none"></p><div class="bot">' + set('target', 'Пунктов для победы', '') + set('timer', 'Время на ответ', '') + set('snd', 'Музыка играет', '') + '<div class="ks">' + btn('begin', 'Начать игру', 1) + '</div></div></div><div class="R join"><h1>Наведите камеру</h1>' + qr(guestUrl()) + '<div class="code">или введите код<b>' + P.room + '</b></div></div></div>');
+      put('lobby' + P.room + g.deck, top('') + '<div class="row lob"><div class="L"><h1>Кто играет</h1><div class="who"></div><p class="none"></p><div class="bot">' + set('target', 'Пунктов для победы', '') + set('timer', 'Время на ответ', '') + set('snd', 'Музыка играет', '') + '<div class="ks">' + btn('begin', 'Начать игру', 1) + '</div></div></div><div class="R join"><h1>Наведите камеру</h1>' + qr(guestUrl()) + '<div class="code">или введите код<b>' + P.room + '</b></div></div><div class="how"><span>За что дают пункты</span><p><b class="c2">2</b>точный год</p><p><b class="c1">1</b>верное место между своими картами</p><p><b class="c0">0</b>промах</p></div></div>');
       if (opt.snd === 'tv') music.prepare();
       var w = $('.who'), n = ps.length, bt = $('[data-a=begin]'); w.className = 'who' + (n > 9 ? ' many' : ''); html(w, ps.map(function (p) { return '<div class="' + (p.on ? '' : 'off') + '"><i class="' + (p.on ? 'on' : '') + '"></i><em>' + esc(p.name) + '</em></div>'; }).join(''));
       text($('.none'), n ? '' : 'Ждём игроков: они входят со своих телефонов'); text(bt, n ? 'Начать игру' : 'Ждём игроков…');
       text($('[data-set=target] b'), String(opt.target)); text($('[data-set=timer] b'), opt.timer ? opt.timer + ' с' : 'любое'); text($('[data-set=snd] b'), opt.snd === 'tv' ? 'телевизор' : sound.on ? 'телефон ✓' : 'телефон');
       return;
     }
+    if (scr === 'final') return;
     if (scr === 'win') {
       var win = ps.filter(function (p) { return g.winners.indexOf(p.id) >= 0; }), cards = win.length === 1 ? C.tape(win[0], by) : [], N = ps.length, F = C.facts(g, by), cols = N <= 3 ? N : N === 4 ? 2 : N <= 6 ? 3 : 4, rows = Math.ceil(N / cols);
       if (put('win' + g.r, top('Сыграно песен: ' + g.n) + '<div class="row win r' + rows + (cols === 4 && rows < 3 ? ' c4' : '') + (cards.length > 14 ? ' lot' : '') + '"><h1>Победа: ' + esc(win.map(function (p) { return p.name; }).join(' и ')) + '!</h1>' + (cards.length && rows < 3 ? V.wall(cards) : '') +
@@ -286,20 +296,27 @@
       return;
     }
     /* песня и ответ — один экран: меняются только надписи, кассета остаётся на месте */
-    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="load" hidden></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div></div></div>')) {
-      tape = null; played = 0; meter = HSMotion.vu($('.vu'));
+    if (put('play' + g.r, top('Песня ' + g.n) + '<div class="row play"><div class="L"><div class="hd"><h1></h1><div class="vu" aria-hidden="true"></div><span class="tm" hidden></span></div><div class="bay"><div class="bg"></div><div class="rays">' + RAYS + '</div><div class="cs"></div><div class="sc" hidden></div><div class="load" hidden></div></div><div class="ks"></div></div><div class="R"><div class="ls"></div></div></div>')) {
+      tape = null; sc = null; played = 0; meter = HSMotion.vu($('.vu'));
     }
     $('.vu').hidden = scr !== 'song';
     if (!tape) { var sg = by[g.cur]; tape = HSCassette.make({ look: g.look, y: sg.year, a: sg.artist, t: sg.title, p: sg.title_plain }); if (tape) { $('.cs').appendChild(tape.el); if (scr === 'answer') tape.open(true); } else HSCassette.load().then(function () { if (scr === 'song' || scr === 'answer') render(); }, function () {}); }
     var done = scr === 'answer' && flipped, ks = $('.ks'), kk = scr + (g.winners.length ? 'w' : '');
     if (ks._k !== kk) { ks._k = kk; ks.innerHTML = btn('pause', '<i class="adf"></i><span>Пауза</span>') + (scr === 'song' ? btn('other', 'Другая песня') + btn('show', 'Показать ответ', 1) : btn('next', g.winners.length ? 'Кто победил?' : 'Следующая песня', 1)); if (dim.hidden) start(m); }
     var ls = $('.ls'); ls.className = 'ls' + (ps.length > 7 ? ' many' : '');
-    html(ls, ps.map(function (p) {
-      var n = C.points(p), w = p.res === 'gold' ? 2 : p.res === 'card' ? 1 : 0; if (scr === 'answer' && !done) n -= w;
-      return '<div class="p ' + (done ? p.res || 'none' : '') + (p.on ? '' : ' off') + '">' + (done ? '' : '<i class="' + (p.ans != null ? 'on' : '') + '"></i>') + '<div class="n"><em>' + esc(p.name) + '</em>' + cells(Math.min(n, g.target), g.target, done ? w : 0) + '</div>' + (done ? '<s>' + (p.ans == null ? '—' : p.ans) + '</s>' : '') + '<span class="q">' + n + '</span></div>';
+    if (scr === 'answer' && ph && !sc) { var sb = $('.sc'); sb.hidden = false; $('.bay').classList.add('low'); sc = HSShow.scale(sb, ps, by[g.cur].year, ph > 1); }
+    if (sc && done) sc.light();
+    /* список стоит по местам; после раскрытия строки переезжают на новые места */
+    var won = function (p) { return p.res === 'gold' ? 2 : p.res === 'card' ? 1 : 0; }, late = scr === 'answer' && ph < 4, was = {}, lk = scr + ph;
+    ps = ps.map(function (p, i) { return [p, i, C.points(p) - (late ? won(p) : 0)]; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    if (scr === 'answer' && ph === 4 && ls._k === 'answer3') all('.p', ls).forEach(function (e) { was[e.getAttribute('data-p')] = e.offsetTop; }); var same = ls._k === lk; ls._k = lk;
+    html(ls, ps.map(function (p, i) {
+      var n = C.points(p), w = won(p); if (scr === 'answer' && ph < 3) n -= w;
+      return '<div data-p="' + esc(p.id) + '" class="p ' + (done ? p.res || 'none' : scr === 'answer' && ph ? 'ask' : '') + (ph === 3 && w ? ' up' : '') + (p.on ? '' : ' off') + '">' + (scr === 'answer' && ph ? '' : '<i class="' + (p.ans != null ? 'on' : '') + '"></i>') + '<div class="n"><em>' + esc(p.name) + '</em>' + cells(Math.min(n, g.target), g.target, ph > 2 ? w : 0) + '</div>' + (ph === 2 && w ? '<div class="co c' + w + '" style="animation-delay:' + (i * 0.07).toFixed(2) + 's">+' + w + '</div>' : '') + (scr === 'answer' && ph ? '<s>' + (p.ans == null ? '—' : p.ans) + '</s>' : '') + '<span class="q">' + n + '</span></div>';
     }).join(''));
+    if (!same) all('.p', ls).forEach(function (e) { var o = was[e.getAttribute('data-p')]; if (o == null || o === e.offsetTop) return; e.style.transform = 'translateY(' + (o - e.offsetTop) + 'px)'; void e.offsetWidth; e.classList.add('mv'); e.style.transform = ''; });
     var gold = done ? ps.filter(function (p) { return p.res === 'gold'; }) : [], ok = ps.filter(function (p) { return p.res === 'gold' || p.res === 'card'; }).length, h = $('.hd h1');
-    var t = scr === 'song' ? (g.cd ? 'Открываем ответ' : 'Какой это год?') : !done ? 'Это же…' : gold.length ? '+2 пункта, точно в год: ' + (gold.length > 3 ? gold.length + ' ' + C.plural(gold.length, 'игрок', 'игрока', 'игроков') : gold.map(function (p) { return p.name; }).join(', ')) : ok ? 'По пункту получают ' + ok + ' из ' + ps.length : 'Все мимо, пунктов нет';
+    var t = scr === 'song' ? (g.cd ? 'Открываем ответ' : 'Какой это год?') : !done ? (ph ? 'Кто был ближе?' : 'Это же…') : gold.length ? '+2 пункта, точно в год: ' + (gold.length > 3 ? gold.length + ' ' + C.plural(gold.length, 'игрок', 'игрока', 'игроков') : gold.map(function (p) { return p.name; }).join(', ')) : ok ? 'По пункту получают ' + ok + ' из ' + ps.length : 'Все мимо, пунктов нет';
     if (h.textContent !== t) { h.textContent = t; h.style.color = gold.length ? '#ffd34d' : ''; shrink(h, 78, 44); } $('.bay').classList.toggle('gold', !!gold.length);
     tick();
   }

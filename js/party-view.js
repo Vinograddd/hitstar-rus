@@ -46,7 +46,8 @@
     } catch (e) {}
   }
   /* победа: фанфара (свои ноты, собрана из осцилляторов), кубок с лучами и конфетти. Видит и слышит только победитель */
-  function fanfare() {
+  function fanfare(ctx) { play(ctx && ctx.destination ? ctx : ac); }
+  function play(ac) {
     if (navigator.vibrate) try { navigator.vibrate([80, 60, 80, 60, 80, 60, 500]); } catch (e) {}
     if (!ac) return; if (ac.state !== 'running') { ac.resume(); }
     try {
@@ -294,5 +295,5 @@
   function middle(range) { return Math.round((range[0] + range[1]) / 2); }
   /* первое касание страницы уже готовит звук */
   document.addEventListener('click', unlock, { once: true, passive: true });
-  window.HSView = { victory: victory, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, board: board, head: topline, pop: pop, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
+  window.HSView = { victory: victory, fanfare: fanfare, wheel: wheel, unlock: unlock, esc: esc, color: color, scale: scale, dial: dial, cells: cells, row: row, wall: wall, board: board, head: topline, pop: pop, bar: bar, clock: clock, chime: chime, RES: RES, middle: middle, stacks: stacks };
 })();
