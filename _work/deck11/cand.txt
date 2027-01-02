@@ -1,0 +1,94 @@
+1985|Super Mario Bros.|Ground Theme
+1986|The Legend of Zelda|Overworld Theme
+1986|Castlevania|Vampire Killer
+1987|Contra|Jungle Theme
+1987|Double Dragon|Main Theme
+1988|Mega Man 2|Dr. Wily's Castle
+1989|DuckTales|The Moon
+1989|Tetris|Korobeiniki (Game Boy)
+1990|Chip 'n Dale Rescue Rangers|Zone A
+1990|The Secret of Monkey Island|Main Theme
+1991|Street Fighter II|Guile's Theme
+1991|Sonic the Hedgehog|Green Hill Zone
+1991|Battletoads|Title Theme
+1992|Dune II|Main Theme
+1993|Doom|At Doom's Gate
+1994|Mortal Kombat|Techno Syndrome
+1994|Donkey Kong Country|Aquatic Ambience
+1995|Worms|Wormsong
+1995|Warcraft II|Human 1
+1995|Command & Conquer|Act on Instinct
+1996|Pokémon Red & Blue|Title Theme
+1996|Tomb Raider|Main Theme
+1996|Super Mario 64|Dire, Dire Docks
+1996|Quake|Quake Theme
+1996|Crash Bandicoot|Main Theme
+1996|Red Alert|Hell March
+1997|Братья Пилоты|Главная тема
+1997|Final Fantasy VII|One-Winged Angel
+1998|StarCraft|Terran 1
+1998|Петька и Василий Иванович спасают галактику|Главная тема
+1998|Half-Life|Hazardous Environments
+1998|Zelda: Ocarina of Time|Lost Woods
+1999|Silent Hill|Silent Hill Theme
+1999|Heroes of Might and Magic III|Main Menu Theme
+1999|Age of Empires II|Main Theme
+1999|Unreal Tournament|Foregone Destruction
+2000|The Sims|Building Mode
+2000|Diablo II|Rogue Encampment
+2000|Корсары|Главная тема
+2000|Deus Ex|Main Title
+2001|Halo|Halo Theme
+2001|Max Payne|Main Theme
+2001|Metal Gear Solid 2|Main Theme
+2002|Mafia|Main Theme
+2002|Warcraft III|Human Theme
+2002|Morrowind|Nerevar Rising
+2002|GTA: Vice City|Vice City Theme
+2002|Космические рейнджеры|Главная тема
+2002|Battlefield 1942|Main Theme
+2002|Hitman 2|Main Title
+2003|Lineage II|Shepard's Flute
+2003|Prince of Persia: The Sands of Time|Time Only Knows
+2003|Как достать соседа|Главная тема
+2004|GTA: San Andreas|San Andreas Theme
+2004|Need for Speed: Underground 2|Riders on the Storm
+2004|Half-Life 2|Triage at Dawn
+2004|World of Warcraft|Legends of Azeroth
+2006|Oblivion|Reign of the Septims
+2006|Wii Sports|Main Theme
+2006|Gothic 3|Main Theme
+2007|S.T.A.L.K.E.R.|Dirge for the Planet
+2007|Ведьмак|Dusk of a Northern Kingdom
+2007|Portal|Still Alive
+2007|Mass Effect|Uncharted Worlds
+2007|Uncharted|Nate's Theme
+2007|Team Fortress 2|Main Theme
+2008|GTA IV|Soviet Connection
+2008|Mirror's Edge|Still Alive
+2009|Angry Birds|Main Theme
+2009|Plants vs. Zombies|Zombies on Your Lawn
+2009|Assassin's Creed II|Ezio's Family
+2010|Metro 2033|Main Theme
+2010|World of Tanks|Main Theme
+2010|Red Dead Redemption|Far Away
+2010|Mafia II|Main Theme
+2011|Minecraft|Sweden
+2011|Skyrim|Dragonborn
+2012|Hotline Miami|Hydrogen
+2013|GTA V|Welcome to Los Santos
+2013|The Last of Us|The Last of Us
+2014|Five Nights at Freddy's|The Living Tombstone
+2015|The Witcher 3|Silver for Monsters
+2015|Undertale|Megalovania
+2016|Overwatch|Overwatch Theme
+2017|Cuphead|Floral Fury
+2017|PUBG|Main Theme
+2018|Among Us|Main Theme
+2018|Red Dead Redemption 2|Unshaken
+2020|Cyberpunk 2077|I Really Want to Stay at Your House
+2020|Genshin Impact|Main Theme
+2022|Elden Ring|Main Theme
+2023|Baldur's Gate 3|Down by the River
+2023|Atomic Heart|Комарово (DVRST Remix)
+2025|Clair Obscur: Expedition 33|Lumière

@@ -82,6 +82,15 @@
    "pages": 32,
    "ready": true,
    "look": "joke"
+  },
+  {
+   "id": "11",
+   "name": "Игротека",
+   "info": "60 карт · 1985–2023",
+   "pdf": "print/hitstar-rus-koloda-11.pdf",
+   "pages": 20,
+   "ready": true,
+   "look": "pixel"
   }
  ]
 }

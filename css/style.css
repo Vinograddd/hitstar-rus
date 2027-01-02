@@ -537,6 +537,25 @@ button{-webkit-user-select:none;user-select:none}
 .deck.world .who,.deck.world .who.long{left:13px;right:auto;width:180px;top:61px;height:52px;gap:2px;justify-content:center;color:#fbf3df}
 .deck.world .who .ar{color:#f1cf7c;font-size:13.5px;letter-spacing:.8px;line-height:1}.deck.world .who .ti{text-wrap:balance;font-family:'yPlay',serif;font-size:16.5px;line-height:1;font-weight:900;font-feature-settings:'lnum'}
 .deck.world .who.long .ar{font-size:12px;letter-spacing:.3px}.deck.world .who.long .ti{font-size:15px;line-height:1}
+/* «Игротека»: серая кассета-геймпад. Этикетки — картинки (python3 _tools/cardsgame.py cassette); на обороте пиксельная сцена десятилетия (data-dec) */
+@font-face{font-family:'yPress';src:url(../assets/fonts/y-press.woff2) format('woff2')}
+@font-face{font-family:'yHand';font-weight:100 900;src:url(../assets/fonts/y-hand-cyr.woff2) format('woff2');unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:'yHand';font-weight:100 900;src:url(../assets/fonts/y-hand-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}
+.deck.pixel .front .stripe,.deck.pixel .front .label>div[style],.deck.pixel .front .band,.deck.pixel .back .stripe,.deck.pixel .back .label>div[style]{display:none}
+.deck.pixel .side{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.28) 42%,rgba(255,255,255,0) 55%),linear-gradient(#d6d5de,#a9a8b5 50%,#80808e);box-shadow:inset 0 0 0 1.5px #efeef4,inset 0 0 0 3px rgba(0,0,0,.18)}
+.deck.pixel .trap{background:linear-gradient(#747482,#5d5d6a)}
+.deck.pixel .screw{background:linear-gradient(45deg,rgba(0,0,0,0) 42%,#55545e 42% 58%,rgba(0,0,0,0) 58%),radial-gradient(circle at 35% 35%,#fff,#a9a8b3)}
+.deck.pixel .front .label{background:#fbf4e2 url(../assets/cassette/pixel-front.webp) center/100% 100% no-repeat;clip-path:none;border-radius:4px}
+.deck.pixel .back .label{background:#fbf4e2 url(../assets/cassette/pixel-b9.webp) center/100% 100% no-repeat;border-radius:4px}
+.deck.pixel[data-dec="6"] .back .label{background-image:url(../assets/cassette/pixel-b6.webp)}
+.deck.pixel[data-dec="7"] .back .label{background-image:url(../assets/cassette/pixel-b7.webp)}
+.deck.pixel[data-dec="8"] .back .label{background-image:url(../assets/cassette/pixel-b8.webp)}
+.deck.pixel[data-dec="10"] .back .label{background-image:url(../assets/cassette/pixel-b10.webp)}
+.deck.pixel .year{top:5px;height:50px;background:none;color:#fff;font-family:'yPress',monospace;font-weight:400;font-size:43px;letter-spacing:0;text-shadow:3px 3px 0 #0b0b1c,0 3px 0 #0b0b1c,3px 0 0 #0b0b1c}
+.deck.pixel .who,.deck.pixel .who.long{top:62px;left:8px;right:8px;height:60px;justify-content:center;gap:0;color:#17161e;font-family:'yHand','PT Sans Narrow',sans-serif}
+.deck.pixel .who .ar{font-size:31px;line-height:.82;font-weight:700;letter-spacing:0;text-transform:none;text-wrap:balance}
+.deck.pixel .who .ti{font-size:20px;line-height:.95;font-weight:700;color:#b02a33}
+.deck.pixel .who.long .ar{font-size:25px}.deck.pixel .who.long .ti{font-size:18px}
 /* десять колод: строки меню плотнее, чтобы помещались на низком экране */
 .pdfmenu .pm-item{padding-top:1px;padding-bottom:1px}.pdfmenu .pm-item .th{width:58px;height:36px}
 
