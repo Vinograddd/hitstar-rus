@@ -12,6 +12,10 @@
    "title": "Медина",
    "sources": [
     {
+     "type": "rutube",
+     "id": "262838155ca0c56c9b33261afd339c9c"
+    },
+    {
      "type": "youtube",
      "id": "9v7Ppb1nTsI"
     },
@@ -28,6 +32,10 @@
    "artist": "Сосо Павлиашвили",
    "title": "Ждёт тебя грузин",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "db43557900b17c1716394f9fc15ec124"
+    },
     {
      "type": "youtube",
      "id": "-zabraUdIWE"
@@ -46,6 +54,10 @@
    "title": "Восточные сказки",
    "sources": [
     {
+     "type": "rutube",
+     "id": "16229af69c30773be00c341de5cd5b43"
+    },
+    {
      "type": "youtube",
      "id": "so_9FV69hIY"
     },
@@ -63,6 +75,10 @@
    "title": "Голубые купола Самарканда",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5686f9ab32d235f81257634d997e9c24"
+    },
+    {
      "type": "youtube",
      "id": "gT4B89gJQi0"
     }
@@ -75,6 +91,10 @@
    "artist": "HammAli и Navai",
    "title": "Пустите меня на танцпол",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "50d444e8f688c13541fd65856887eff5"
+    },
     {
      "type": "youtube",
      "id": "gnvSSa4uCto"
@@ -93,6 +113,10 @@
    "title": "Скрипка-лиса",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1fe3822a353f8180cf15119e7848abeb"
+    },
+    {
      "type": "youtube",
      "id": "2_h-BKlPNc4"
     },
@@ -109,6 +133,10 @@
    "artist": "Mr. Credo",
    "title": "HSH-Bola",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "aac7f36a7d5b8d6cddc1ad67c0822fa2"
+    },
     {
      "type": "youtube",
      "id": "r9cibJYXT2s"
@@ -127,6 +155,10 @@
    "title": "Если б я был султан",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f69d1e465597ec6a14dff892dd670ba8"
+    },
+    {
      "type": "youtube",
      "id": "n0F5ubBTOYY"
     },
@@ -143,6 +175,10 @@
    "artist": "Валерий Ободзинский",
    "title": "Восточная песня",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "921875f137f8661e6de4b9b4a4eaefd1"
+    },
     {
      "type": "youtube",
      "id": "14hzorNQD4s"
@@ -161,6 +197,10 @@
    "title": "Бродяга",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f9d93cfa05bd2ce391cb92c4ae04e99b"
+    },
+    {
      "type": "youtube",
      "id": "pQSJvf87IUM"
     },
@@ -178,6 +218,10 @@
    "title": "Любовь настала",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9a62b389ac7da2d341e7a2d2a3354661"
+    },
+    {
      "type": "youtube",
      "id": "2BgIy3-8mCM"
     },
@@ -194,6 +238,10 @@
    "artist": "Natan и Тимати",
    "title": "Дерзкая",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "caa20738c782adc568d55accd8b04d83"
+    },
     {
      "type": "youtube",
      "id": "9l6NxH4ofg4"
@@ -229,6 +277,10 @@
    "title": "Борода",
    "sources": [
     {
+     "type": "rutube",
+     "id": "ba3b949684c39c08d7f1090bdbffbb21"
+    },
+    {
      "type": "youtube",
      "id": "7mvqAEe58oM"
     },
@@ -245,6 +297,10 @@
    "artist": "Муслим Магомаев",
    "title": "Чёртово колесо",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "197b2306369fb46fcc9c5babd38c25b3"
+    },
     {
      "type": "youtube",
      "id": "C7OqHvkLGxA"
@@ -263,6 +319,10 @@
    "title": "Самба белого мотылька",
    "sources": [
     {
+     "type": "rutube",
+     "id": "cf3e35fd176b3a611b8ed246f314d79f"
+    },
+    {
      "type": "youtube",
      "id": "QfeJWo5dVs0"
     },
@@ -279,6 +339,10 @@
    "artist": "Хабиб",
    "title": "Ягода малинка",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "2fb41362dd47e59ffa38fba18b9982d6"
+    },
     {
      "type": "youtube",
      "id": "wWgmsN850JY"
@@ -314,6 +378,10 @@
    "title": "Твоя улыбка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "913e1534e99f7699f97be9e740c18e62"
+    },
+    {
      "type": "youtube",
      "id": "iPomT3ql9Ao"
     },
@@ -330,6 +398,10 @@
    "artist": "Муслим Магомаев",
    "title": "Свадьба",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7d154abc2bff8d1bfb74c6006e35f68e"
+    },
     {
      "type": "youtube",
      "id": "M8pwmH4csUA"
@@ -348,6 +420,10 @@
    "title": "Нелюбимая",
    "sources": [
     {
+     "type": "rutube",
+     "id": "a622e2fa1165eec0d89c8c16ab0f04b4"
+    },
+    {
      "type": "youtube",
      "id": "faIrhV66qso"
     },
@@ -365,6 +441,10 @@
    "title": "I Got Love",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c71013c8a98bd5bc18c6b2e4322ee346"
+    },
+    {
      "type": "youtube",
      "id": "YkY4X_OaF6o"
     },
@@ -381,6 +461,10 @@
    "artist": "Самоцветы",
    "title": "Али-Баба",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "675cd7bd62b897215c8f9f0d5c6815bc"
+    },
     {
      "type": "youtube",
      "id": "yCV0UBfwpoA"
@@ -416,6 +500,10 @@
    "title": "Зелёные глаза",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e1fa3d59e6712734ac4e41dcafe3c133"
+    },
+    {
      "type": "youtube",
      "id": "5Y5I3L3gMog"
     },
@@ -432,6 +520,10 @@
    "artist": "Jony",
    "title": "Комета",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "74f143a2c571655a86e1b8ad00f69234"
+    },
     {
      "type": "youtube",
      "id": "0VIMEJR5l00"
@@ -450,6 +542,10 @@
    "title": "Помолимся за родителей",
    "sources": [
     {
+     "type": "rutube",
+     "id": "85f80c5c2a67b20b966db437a6114615"
+    },
+    {
      "type": "youtube",
      "id": "niFjey70ies"
     },
@@ -467,6 +563,10 @@
    "title": "Долгие дни",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9f1f66e328999cdb6caad575aff34223"
+    },
+    {
      "type": "youtube",
      "id": "whYsDO1t4aY"
     }
@@ -479,6 +579,10 @@
    "artist": "Мурат Насыров",
    "title": "Я — это ты",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "581e73f6b1bfba775d05af10486c2177"
+    },
     {
      "type": "youtube",
      "id": "7jLnjf-bKUA"
@@ -497,6 +601,10 @@
    "title": "Мама Азия",
    "sources": [
     {
+     "type": "rutube",
+     "id": "dd508e8f22bc6209934d86bdef91ca8d"
+    },
+    {
      "type": "youtube",
      "id": "pmOTZkawNKo"
     },
@@ -513,6 +621,10 @@
    "artist": "Вахтанг Кикабидзе",
    "title": "Мои года",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "91977aeee4f5c73fe08ab274895a2707"
+    },
     {
      "type": "youtube",
      "id": "5cI-Yy-U1w0"
@@ -531,6 +643,10 @@
    "title": "Чудная долина",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c0a61cbfd8a4ab108e6cb9622497cd4a"
+    },
+    {
      "type": "youtube",
      "id": "ZGe2yo4M5NY"
     },
@@ -547,6 +663,10 @@
    "artist": "Кар-Мэн",
    "title": "Бомбей-буги",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f96bd3ef6706fcc60ec781e64c81a61b"
+    },
     {
      "type": "youtube",
      "id": "yaiV5_Hvowo"
@@ -565,6 +685,10 @@
    "title": "На дискотеку",
    "sources": [
     {
+     "type": "rutube",
+     "id": "db263b6c2d83d850f130f1ba8d1dfad4"
+    },
+    {
      "type": "youtube",
      "id": "malKzJqcVF0"
     },
@@ -581,6 +705,10 @@
    "artist": "Кар-Мэн",
    "title": "В Багдаде всё спокойно",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "93467e50871f2a8d3d44874c934439ac"
+    },
     {
      "type": "youtube",
      "id": "YCobTpKyylU"
@@ -599,6 +727,10 @@
    "title": "Обручальная",
    "sources": [
     {
+     "type": "rutube",
+     "id": "314c85a2debc18bb2991fddc668b4a8e"
+    },
+    {
      "type": "youtube",
      "id": "ZTxojQ4NzAY"
     },
@@ -615,6 +747,10 @@
    "artist": "Филипп Киркоров",
    "title": "Ой, мама, шика дам",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "1817bd4f40420ee1b328cbdce209960f"
+    },
     {
      "type": "youtube",
      "id": "CEVSek1Y9bU"
@@ -633,6 +769,10 @@
    "title": "Горький вкус",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4de57366ed3e1b652ed2a584af17cafe"
+    },
+    {
      "type": "youtube",
      "id": "Wa29AenQ0Pg"
     },
@@ -649,6 +789,10 @@
    "artist": "Рашид Бейбутов",
    "title": "Я встретил девушку",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7fe4d4f0f091337ea9e303f327347be8"
+    },
     {
      "type": "youtube",
      "id": "0dzskSKwidw"
@@ -667,6 +811,10 @@
    "title": "Не тревожь мне душу, скрипка",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5b581f3f918ef791d4af0ec54a0b1b92"
+    },
+    {
      "type": "youtube",
      "id": "Re6rDTnwd3Y"
     },
@@ -683,6 +831,10 @@
    "artist": "Jah Khalib",
    "title": "Лейла",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "91ab1d5c05267b8aa2b098b2f95dd065"
+    },
     {
      "type": "youtube",
      "id": "8UzQTeWaBPw"
@@ -701,6 +853,10 @@
    "title": "Уличные фонари",
    "sources": [
     {
+     "type": "rutube",
+     "id": "04d744587a551c15d494e135604975d7"
+    },
+    {
      "type": "youtube",
      "id": "jlQIpsr6-ZU"
     },
@@ -717,6 +873,10 @@
    "artist": "Mr. Credo",
    "title": "Медляк",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7f3966013256ddb01637ee68ba58c6da"
+    },
     {
      "type": "youtube",
      "id": "WcmxlSupYdo"

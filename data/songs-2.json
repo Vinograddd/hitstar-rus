@@ -761,6 +761,10 @@
    "film_kind": "м/ф",
    "sources": [
     {
+     "type": "rutube",
+     "id": "d04d8ba2c49ac6f3ec0ecc6bfb07aa50"
+    },
+    {
      "type": "youtube",
      "id": "x_piwY-YpGg"
     }

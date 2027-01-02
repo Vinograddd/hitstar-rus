@@ -1774,6 +1774,10 @@
    "title": "Мой рок-н-ролл",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f93f92698654759b2d136fae4671f0ac"
+    },
+    {
      "type": "spotify",
      "id": "3lsmJlnYOjSvMJrsXMDJWE",
      "last": true,
@@ -1797,6 +1801,10 @@
    "artist": "Григорий Лепс",
    "title": "Рюмка водки на столе",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "548076b2ee85df7a91176cccf5cf9c07"
+    },
     {
      "type": "youtube",
      "id": "ggq_Zw-IRDQ"

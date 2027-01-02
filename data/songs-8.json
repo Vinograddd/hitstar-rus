@@ -63,6 +63,10 @@
    "title": "Mein kleiner grüner Kaktus",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7c289680a880d8b92258619b3c97d0d6"
+    },
+    {
      "type": "youtube",
      "id": "fQSWqzypbKA"
     },
@@ -80,6 +84,10 @@
    "title": "Lili Marleen",
    "sources": [
     {
+     "type": "rutube",
+     "id": "39f70b206fdd79d831c71e135a2e5f02"
+    },
+    {
      "type": "youtube",
      "id": "YjXC4N1HXf0"
     },
@@ -96,6 +104,10 @@
    "artist": "Rudi Schuricke",
    "title": "Capri-Fischer",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "98bb2d85cef63b5d559774fad83d5e3f"
+    },
     {
      "type": "youtube",
      "id": "lk2CeufcqBk"
@@ -148,6 +160,10 @@
    "title": "Sag mir, wo die Blumen sind",
    "sources": [
     {
+     "type": "rutube",
+     "id": "aa8289ac75cb59ad2e901040f8d93012"
+    },
+    {
      "type": "youtube",
      "id": "iC-6QjUqF-E"
     },
@@ -164,6 +180,10 @@
    "artist": "Conny Froboess",
    "title": "Zwei kleine Italiener",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "33b124b933d929c0a69c081bae5c56fe"
+    },
     {
      "type": "youtube",
      "id": "ZUVVHZsatL8"
@@ -216,6 +236,10 @@
    "title": "Mama",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5d92ca6a6b5e2d02766cfa4fe4b9de7f"
+    },
+    {
      "type": "youtube",
      "id": "P2r6HPHVgAk"
     },
@@ -232,6 +256,10 @@
    "artist": "Mireille Mathieu",
    "title": "Akropolis adieu",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "fc96a3cbe1e1c0876ccb4195ff6a78e8"
+    },
     {
      "type": "youtube",
      "id": "Kuo_x9hD2y0"
@@ -250,6 +278,10 @@
    "title": "Griechischer Wein",
    "sources": [
     {
+     "type": "rutube",
+     "id": "f563f2ea637a4dd27bb65ce6c77ef7e6"
+    },
+    {
      "type": "youtube",
      "id": "eKveb4BjK_c"
     },
@@ -266,6 +298,10 @@
    "artist": "Vicky Leandros",
    "title": "Theo, wir fahr'n nach Lodz",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ff5890f6cd209b503ef488ff6ffce42d"
+    },
     {
      "type": "youtube",
      "id": "FP0ePn968x8"
@@ -300,6 +336,10 @@
    "artist": "Nina Hagen & Automobil",
    "title": "Du hast den Farbfilm vergessen",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4cb43375e9b12dc4bb031dadbadd6839"
+    },
     {
      "type": "youtube",
      "id": "R5LtP_8qKfg"
@@ -352,6 +392,10 @@
    "title": "Alt wie ein Baum",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4cbb0fce1f5573cdedee5adf9cf0854a"
+    },
+    {
      "type": "youtube",
      "id": "s9DZo45rl2w"
     },
@@ -385,6 +429,10 @@
    "artist": "Karel Gott",
    "title": "Die Biene Maja",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "3e7d84f40eaa95d2bab59e86608d1a53"
+    },
     {
      "type": "youtube",
      "id": "96tOPyuhuJs"
@@ -437,6 +485,10 @@
    "title": "Das Model",
    "sources": [
     {
+     "type": "rutube",
+     "id": "01232c4a471b8444746516dc67e7ba48"
+    },
+    {
      "type": "youtube",
      "id": "91HBs6Wn5kk"
     },
@@ -488,6 +540,10 @@
    "title": "Moskau",
    "sources": [
     {
+     "type": "rutube",
+     "id": "051d9a114c7ef1854a9b7d8505c785e5"
+    },
+    {
      "type": "youtube",
      "id": "cZOmO1DFW50"
     },
@@ -505,6 +561,10 @@
    "title": "Samurai",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e478da75a4b2bd9a353a0e32998bca4a"
+    },
+    {
      "type": "youtube",
      "id": "_G2uC8NIAPQ"
     },
@@ -521,6 +581,10 @@
    "artist": "Dschinghis Khan",
    "title": "Rom",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "7b51401540524f65e31f2d030f87b96c"
+    },
     {
      "type": "youtube",
      "id": "p7A-lfi9qio"
@@ -590,6 +654,10 @@
    "title": "Der Kommissar",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e8206ee2ece5140949852148dead07bc"
+    },
+    {
      "type": "youtube",
      "id": "kAiJrk3RA5s"
     },
@@ -658,6 +726,10 @@
    "title": "Ein bisschen Frieden",
    "sources": [
     {
+     "type": "rutube",
+     "id": "cf09126b826c5791253b2e542dd95a2f"
+    },
+    {
      "type": "youtube",
      "id": "W9S3YMmIFdw"
     },
@@ -674,6 +746,10 @@
    "artist": "Peter Schilling",
    "title": "Major Tom (völlig losgelöst)",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "741b2932c6af3f793d05f42be6cf12be"
+    },
     {
      "type": "youtube",
      "id": "vr_UK0tSb8M"
@@ -709,6 +785,10 @@
    "title": "Sternenhimmel",
    "sources": [
     {
+     "type": "rutube",
+     "id": "1c625277f1b24831c68475c75fb7fafd"
+    },
+    {
      "type": "youtube",
      "id": "LQ7YZQgW8sw"
     },
@@ -726,6 +806,10 @@
    "title": "99 Luftballons",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e85412ddf0397d507b11e1352bcfee3c"
+    },
+    {
      "type": "youtube",
      "id": "TMSlTQmDLx4"
     },
@@ -742,6 +826,10 @@
    "artist": "Udo Lindenberg",
    "title": "Sonderzug nach Pankow",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "d81b40b0fcb9ba742e065e99bf389459"
+    },
     {
      "type": "youtube",
      "id": "1oKKwuIZzr8"
@@ -777,6 +865,10 @@
    "title": "Männer",
    "sources": [
     {
+     "type": "rutube",
+     "id": "2d15ef02c3f7d67482f4e827269a6e77"
+    },
+    {
      "type": "youtube",
      "id": "QvUxi7X6lBg"
     },
@@ -793,6 +885,10 @@
    "artist": "Falco",
    "title": "Rock Me Amadeus",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "06e79ae2a2b0822353f5d02c6eb32f3f"
+    },
     {
      "type": "youtube",
      "id": "wwJ3gvYW0JI"
@@ -827,6 +923,10 @@
    "artist": "Münchener Freiheit",
    "title": "Ohne dich (schlaf' ich heut' Nacht nicht ein)",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c70b178cc394a2b5da5354320b4bb610"
+    },
     {
      "type": "youtube",
      "id": "P3yV3nNyDK0"
@@ -879,6 +979,10 @@
    "title": "Das Boot",
    "sources": [
     {
+     "type": "rutube",
+     "id": "8dce1a18b8511009cd36e5ba841c99a1"
+    },
+    {
      "type": "youtube",
      "id": "YVxXbTk-zsQ"
     },
@@ -930,6 +1034,10 @@
    "title": "Schrei nach Liebe",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3d19bc4926e3266f48cddabb325d2ad5"
+    },
+    {
      "type": "youtube",
      "id": "5Cqcy0U7Frk"
     },
@@ -964,6 +1072,10 @@
    "title": "Mädchen",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e9f36efa204e2b99a49f04a83bcd5d5e"
+    },
+    {
      "type": "youtube",
      "id": "3seOou4qFyU"
     },
@@ -980,6 +1092,10 @@
    "artist": "Mo-Do",
    "title": "Eins, Zwei, Polizei",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4dc269f7a97bd20580efe13947861e38"
+    },
     {
      "type": "youtube",
      "id": "kFjJFaHwS7U"
@@ -998,6 +1114,10 @@
    "title": "Du riechst so gut",
    "sources": [
     {
+     "type": "rutube",
+     "id": "23b855f319dfc847c2b40bfc5f1ff385"
+    },
+    {
      "type": "youtube",
      "id": "iqfIfsYaQy8"
     },
@@ -1014,6 +1134,10 @@
    "artist": "Blümchen",
    "title": "Herz an Herz",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "88ee62ca594aacdc3db82d80a5341729"
+    },
     {
      "type": "youtube",
      "id": "2JCelVI6U68"
@@ -1049,6 +1173,10 @@
    "title": "Boomerang",
    "sources": [
     {
+     "type": "rutube",
+     "id": "2e178145410b3f90c64910a40e18c261"
+    },
+    {
      "type": "youtube",
      "id": "R5QJVUMARLc"
     },
@@ -1083,6 +1211,10 @@
    "title": "Engel",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7305f527779bee78e3a733a65b7e6fba"
+    },
+    {
      "type": "youtube",
      "id": "hNwMfgHcz5k"
     },
@@ -1100,6 +1232,10 @@
    "title": "Du hast",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c2f174f1fb41af4af951393e7a3521e4"
+    },
+    {
      "type": "youtube",
      "id": "KRRoQkkwuJE"
     },
@@ -1116,6 +1252,10 @@
    "artist": "Tic Tac Toe",
    "title": "Warum?",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "eb0eb5d37a9a811c11431823dd41fdc8"
+    },
     {
      "type": "youtube",
      "id": "37e0pouHWO8"
@@ -1151,6 +1291,10 @@
    "title": "Die Flut",
    "sources": [
     {
+     "type": "rutube",
+     "id": "23a12852ef039ceeb17d9c9f17889dbb"
+    },
+    {
      "type": "youtube",
      "id": "jVnmusVr_NI"
     },
@@ -1167,6 +1311,10 @@
    "artist": "Falco",
    "title": "Out of the Dark",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "19b4836cb4444fc395ea4f5534fd142d"
+    },
     {
      "type": "youtube",
      "id": "_4zH7ma8Yl0"
@@ -1219,6 +1367,10 @@
    "title": "Alleine zu zweit",
    "sources": [
     {
+     "type": "rutube",
+     "id": "99ee431ad12b520eb97237ecce9be87d"
+    },
+    {
      "type": "youtube",
      "id": "D_Jh6upswd0"
     },
@@ -1235,6 +1387,10 @@
    "artist": "Rammstein",
    "title": "Sonne",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "adb403a63f100a9f70831aaa5d85ad33"
+    },
     {
      "type": "youtube",
      "id": "v7GMG1aLyPw"
@@ -1270,6 +1426,10 @@
    "title": "Schnappi, das kleine Krokodil",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3e7a7f09ed7368bbcd3635cce8ee20d4"
+    },
+    {
      "type": "youtube",
      "id": "Oe3FG4EOgyU"
     },
@@ -1304,6 +1464,10 @@
    "title": "Kein Zurück",
    "sources": [
     {
+     "type": "rutube",
+     "id": "0df81e239399900d750592f51709bd60"
+    },
+    {
      "type": "youtube",
      "id": "rEyw5vhB_TM"
     },
@@ -1320,6 +1484,10 @@
    "artist": "Oomph!",
    "title": "Augen auf!",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "a6a8b9a6e78559e4b9438a418d66ea91"
+    },
     {
      "type": "youtube",
      "id": "4aDB49usTMg"
@@ -1372,6 +1540,10 @@
    "title": "Ohne dich",
    "sources": [
     {
+     "type": "rutube",
+     "id": "dd91b82e15526cfc5c14e609c4c12d9e"
+    },
+    {
      "type": "youtube",
      "id": "C5LWBtMz2B8"
     },
@@ -1388,6 +1560,10 @@
    "artist": "Tokio Hotel",
    "title": "Durch den Monsun",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "875aa7b30f8e58fb9ffc473b5f471edb"
+    },
     {
      "type": "youtube",
      "id": "cnZvPQ6Swgs"
@@ -1406,6 +1582,10 @@
    "title": "Schrei",
    "sources": [
     {
+     "type": "rutube",
+     "id": "76417ca676f9f97ce2440e1ec0bab0d3"
+    },
+    {
      "type": "youtube",
      "id": "suRNNOeDIEA"
     },
@@ -1422,6 +1602,10 @@
    "artist": "Rammstein",
    "title": "Rosenrot",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "784b0bd9b2c3429418114ea887a70192"
+    },
     {
      "type": "youtube",
      "id": "zOC_7jVvBT8"
@@ -1440,6 +1624,10 @@
    "title": "Das Beste",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e1e76ab1b3741898571e66b0fcf41230"
+    },
+    {
      "type": "youtube",
      "id": "0fB_Lxu6UhQ"
     },
@@ -1456,6 +1644,10 @@
    "artist": "Tokio Hotel",
    "title": "Übers Ende der Welt",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "32156b48e6a4e75266f60cac1cc472c9"
+    },
     {
      "type": "youtube",
      "id": "CQqvkMKB1PY"
@@ -1508,6 +1700,10 @@
    "title": "Haus am See",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7a4c2a5d1e9f59b62fe372c9f961d8de"
+    },
+    {
      "type": "youtube",
      "id": "Vgwkxa-uGcE"
     },
@@ -1524,6 +1720,10 @@
    "artist": "Bushido feat. Karel Gott",
    "title": "Für immer jung",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "37aab86c915f9a626aac0908ffcb8dc3"
+    },
     {
      "type": "youtube",
      "id": "kxRRRkXNRcY"
@@ -1542,6 +1742,10 @@
    "title": "Haifisch",
    "sources": [
     {
+     "type": "rutube",
+     "id": "47c60f6a30ab1b6d265a76fc3420c369"
+    },
+    {
      "type": "youtube",
      "id": "BYjTC0Ale7s"
     },
@@ -1558,6 +1762,10 @@
    "artist": "Unheilig",
    "title": "Geboren um zu leben",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "613af9bf00ea3f80e94f6dba0a58a618"
+    },
     {
      "type": "youtube",
      "id": "1YOovPkiMrk"
@@ -1627,6 +1835,10 @@
    "title": "Atemlos durch die Nacht",
    "sources": [
     {
+     "type": "rutube",
+     "id": "272ebe3c7ae8173ab201030c865455c7"
+    },
+    {
      "type": "youtube",
      "id": "2czABFw6RnE"
     },
@@ -1661,6 +1873,10 @@
    "title": "Lieblingsmensch",
    "sources": [
     {
+     "type": "rutube",
+     "id": "7c1fd94706bd8268a7c561e22f852528"
+    },
+    {
      "type": "youtube",
      "id": "3ryohiCVq3M"
     },
@@ -1678,6 +1894,10 @@
    "title": "Zu Asche, zu Staub",
    "sources": [
     {
+     "type": "rutube",
+     "id": "cd5c2a4caebbadda9df8327b073fe224"
+    },
+    {
      "type": "youtube",
      "id": "uekZpkYf7-E"
     },
@@ -1694,6 +1914,10 @@
    "artist": "Rammstein",
    "title": "Deutschland",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "820f001239258f66018ee48e7d3187cd"
+    },
     {
      "type": "youtube",
      "id": "YefJB7vMQv4"
@@ -1746,6 +1970,10 @@
    "title": "Zeit",
    "sources": [
     {
+     "type": "rutube",
+     "id": "61e19f419127b8a7e767d80233941c5b"
+    },
+    {
      "type": "youtube",
      "id": "RwkJenjTSZg"
     },
@@ -1779,6 +2007,10 @@
    "artist": "Udo Lindenberg & Apache 207",
    "title": "Komet",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "70cdc67f4dc22ff35ca53809d1c72351"
+    },
     {
      "type": "youtube",
      "id": "k45f0VC9cPw"

@@ -52,6 +52,10 @@
    "scene": "space",
    "sources": [
     {
+     "type": "rutube",
+     "id": "77c88744b35e7aaecc67277b0c2fa53e"
+    },
+    {
      "type": "youtube",
      "id": "AnkIVCeNpFI"
     },
@@ -136,6 +140,10 @@
    "scene": "arena",
    "sources": [
     {
+     "type": "rutube",
+     "id": "98816023f44c8f7e59ef305fd4756b36"
+    },
+    {
      "type": "youtube",
      "id": "pihQ9jXBpQs"
     },
@@ -158,6 +166,10 @@
    "title_plain": true,
    "scene": "space",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "76055cd1693cb1ba97414a76e7691551"
+    },
     {
      "type": "youtube",
      "id": "LpiqyrJTixU"
@@ -182,6 +194,10 @@
    "scene": "arena",
    "sources": [
     {
+     "type": "rutube",
+     "id": "23c5dc4c9ce45a5067cef54937d92bfa"
+    },
+    {
      "type": "youtube",
      "id": "Sr1bLLvsbh0"
     },
@@ -204,6 +220,10 @@
    "title_plain": true,
    "scene": "dungeon",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "00721275873c8a7a4a4c95ff6a57ced5"
+    },
     {
      "type": "youtube",
      "id": "DnPkRkCwgNw"
@@ -246,6 +266,10 @@
    "title_plain": true,
    "scene": "war",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f2502ae22d606c854336a40fa2f229ed"
+    },
     {
      "type": "youtube",
      "id": "e3YzmjmAGoI"
@@ -327,6 +351,10 @@
    "scene": "dungeon",
    "sources": [
     {
+     "type": "rutube",
+     "id": "e76f089f55287bfb8b3f0d7f848f5687"
+    },
+    {
      "type": "youtube",
      "id": "18_hi9kugDs"
     },
@@ -380,6 +408,10 @@
    "scene": "space",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5d09c9c72c9fd349c069afda85c3e214"
+    },
+    {
      "type": "youtube",
      "id": "GuytViFsZUw"
     },
@@ -402,6 +434,10 @@
    "title_plain": true,
    "scene": "valley",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c22a9d33efe29c5779f00bd50a16a0ed"
+    },
     {
      "type": "youtube",
      "id": "kKg-dlrVH9k"
@@ -482,6 +518,10 @@
    "title_plain": true,
    "scene": "house",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "006fa5fb8a76e22a03c9b40258233d67"
+    },
     {
      "type": "youtube",
      "id": "Bs5QGN-zhwM"
@@ -578,6 +618,10 @@
    "scene": "valley",
    "sources": [
     {
+     "type": "rutube",
+     "id": "22ba5f24a784891355681b0acf4c2f23"
+    },
+    {
      "type": "youtube",
      "id": "C9xch8D--gc"
     },
@@ -600,6 +644,10 @@
    "title_plain": true,
    "scene": "city",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "578a906f8b5d57d61296e8ba219aa669"
+    },
     {
      "type": "youtube",
      "id": "ynNk-x2hzAc"
@@ -639,6 +687,10 @@
    "scene": "valley",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4ab739aa79095121c305693ce351306b"
+    },
+    {
      "type": "youtube",
      "id": "_ndjcgfUbYg"
     },
@@ -658,6 +710,10 @@
    "scene": "city",
    "sources": [
     {
+     "type": "rutube",
+     "id": "86508e33cc9623da45c3771f55cf4658"
+    },
+    {
      "type": "youtube",
      "id": "ghXl6fGjSNc"
     },
@@ -676,6 +732,10 @@
    "title_plain": true,
    "scene": "valley",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "21f3a4aad0b9ff0635daca4c8215ad89"
+    },
     {
      "type": "youtube",
      "id": "IvxeRz0BhlM"
@@ -714,6 +774,10 @@
    "title_plain": true,
    "scene": "race",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ce7f3d94f006de2923204a72abf44c69"
+    },
     {
      "type": "youtube",
      "id": "7qfbi3HACV8"
@@ -757,6 +821,10 @@
    "scene": "race",
    "sources": [
     {
+     "type": "rutube",
+     "id": "c1d009947b701f5cbfcb237b2078f165"
+    },
+    {
      "type": "youtube",
      "id": "xJWH-uNpaws"
     },
@@ -799,6 +867,10 @@
    "scene": "valley",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9e8746f8ceea97b4844ae2efef45e39a"
+    },
+    {
      "type": "youtube",
      "id": "llzTwjz-jZo"
     },
@@ -821,6 +893,10 @@
    "title_plain": true,
    "scene": "tunnel",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "0cef948309156b64d6cc35abf5f83ddb"
+    },
     {
      "type": "youtube",
      "id": "jaJqpvOmHW0"
@@ -864,6 +940,10 @@
    "scene": "city",
    "sources": [
     {
+     "type": "rutube",
+     "id": "3d85a7ab215effdc8e5c31251e163b97"
+    },
+    {
      "type": "youtube",
      "id": "93TW692tQb8"
     },
@@ -906,6 +986,10 @@
    "scene": "house",
    "sources": [
     {
+     "type": "rutube",
+     "id": "4d89c33b77ef8efb84498609d73f876d"
+    },
+    {
      "type": "youtube",
      "id": "HI7Vne_q6Lg"
     },
@@ -924,6 +1008,10 @@
    "title_plain": true,
    "scene": "ruins",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "55f3821b4d687740fa49f0ae246f0897"
+    },
     {
      "type": "youtube",
      "id": "K892qn3U524"
@@ -948,6 +1036,10 @@
    "scene": "tunnel",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9ef7e0799ec1c9a4337d99597cc0756c"
+    },
+    {
      "type": "youtube",
      "id": "ODvCZagy8Xc"
     },
@@ -966,6 +1058,10 @@
    "title_plain": true,
    "scene": "war",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "58b7eef2d7b02799ae09c695b5015de0"
+    },
     {
      "type": "youtube",
      "id": "8cJTGALfRCk"
@@ -1005,6 +1101,10 @@
    "scene": "valley",
    "sources": [
     {
+     "type": "rutube",
+     "id": "dbf7aae14809d10a47ebd5fae9905966"
+    },
+    {
      "type": "youtube",
      "id": "s_R8N70nqBE"
     },
@@ -1027,6 +1127,10 @@
    "title_plain": true,
    "scene": "race",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "c39c68a57c7e05ca674047b419a6915c"
+    },
     {
      "type": "youtube",
      "id": "KzKvPrIPVbE"
@@ -1051,6 +1155,10 @@
    "scene": "jungle",
    "sources": [
     {
+     "type": "rutube",
+     "id": "d47c82fa27903add69bbcd486ebdc761"
+    },
+    {
      "type": "youtube",
      "id": "Pt1pOY3_W64"
     },
@@ -1070,6 +1178,10 @@
    "scene": "house",
    "sources": [
     {
+     "type": "rutube",
+     "id": "264cc2117f7e873dc93411a233ed54d1"
+    },
+    {
      "type": "youtube",
      "id": "l18A5BOTlzE"
     },
@@ -1088,6 +1200,10 @@
    "title_plain": true,
    "scene": "dungeon",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "1576d448e478c1cde153c70f9501ba20"
+    },
     {
      "type": "youtube",
      "id": "0FCvzsVlXpQ"
@@ -1111,6 +1227,10 @@
    "title_plain": true,
    "scene": "valley",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "eb28f33e681c613827b85c3b6cdd0364"
+    },
     {
      "type": "youtube",
      "id": "jRG0gyVFP60"
@@ -1153,6 +1273,10 @@
    "title_plain": true,
    "scene": "city",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9616af72c296f22ac2831a282124a3a3"
+    },
     {
      "type": "youtube",
      "id": "KwpVIolEoDc"

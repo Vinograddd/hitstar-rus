@@ -1220,6 +1220,10 @@
    "title": "I Like Chopin",
    "sources": [
     {
+     "type": "rutube",
+     "id": "a01a29642fa88c2f0b7d36ad70e2635a"
+    },
+    {
      "type": "youtube",
      "id": "pURWvYInal0"
     },
@@ -1236,6 +1240,10 @@
    "artist": "Righeira",
    "title": "Vamos a la playa",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "177bef5d560fdb0cb370a519d4eacd33"
+    },
     {
      "type": "youtube",
      "id": "yhImEHqMUTo"
@@ -1327,6 +1335,10 @@
    "title": "Just Can't Get Enough",
    "sources": [
     {
+     "type": "rutube",
+     "id": "fd118711c07ca67c9d071bc9a5f2ed33"
+    },
+    {
      "type": "youtube",
      "id": "_6FBfAQ-NDE"
     },
@@ -1343,6 +1355,10 @@
    "artist": "Yello",
    "title": "The Race",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "bf8465ec4249297e23bdc24d5479a0e3"
+    },
     {
      "type": "youtube",
      "id": "oK6LeQLbCTw"
@@ -1361,6 +1377,10 @@
    "title": "Flames of Love",
    "sources": [
     {
+     "type": "rutube",
+     "id": "2d0dcff2ffd6a277304f61af473b7fb8"
+    },
+    {
      "type": "youtube",
      "id": "1Op8W7ob-4A"
     },
@@ -1377,6 +1397,10 @@
    "artist": "Scotch",
    "title": "Disco Band",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "3c6909fd3e8bb01bfff35d6dc73c3f67"
+    },
     {
      "type": "youtube",
      "id": "RyEOiZAUprE"
@@ -1395,6 +1419,10 @@
    "title": "Like a Prayer",
    "sources": [
     {
+     "type": "rutube",
+     "id": "85b141416c1703bd9731bf8b3794161c"
+    },
+    {
      "type": "youtube",
      "id": "zz_yJrQ5u5o"
     },
@@ -1411,6 +1439,10 @@
    "artist": "No Mercy",
    "title": "Where Do You Go",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "8278e571b204a4ac362128a96c9ba95d"
+    },
     {
      "type": "youtube",
      "id": "aWYFS2ib0CE"
@@ -1446,6 +1478,10 @@
    "title": "Eye of the Tiger",
    "sources": [
     {
+     "type": "rutube",
+     "id": "d429440077564b7bdebaebf6cf61a742"
+    },
+    {
      "type": "youtube",
      "id": "ktQ8FbzniLU"
     },
@@ -1462,6 +1498,10 @@
    "artist": "Bon Jovi",
    "title": "You Give Love a Bad Name",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "25f62231c4ff06db24c106130dee0ddd"
+    },
     {
      "type": "youtube",
      "id": "xNvNHZXp5zk"
@@ -1480,6 +1520,10 @@
    "title": "My Bed Is Too Big",
    "sources": [
     {
+     "type": "rutube",
+     "id": "80d70fe333c00c93bccf42f7cae32a4d"
+    },
+    {
      "type": "youtube",
      "id": "pDzZj3-7-r4"
     },
@@ -1496,6 +1540,10 @@
    "artist": "Eddy Huntington",
    "title": "U.S.S.R.",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "68cdbfd430462cb812ae17a48df066b9"
+    },
     {
      "type": "youtube",
      "id": "kDRlnbPZvoA"
@@ -1514,6 +1562,10 @@
    "title": "Don't Worry, Be Happy",
    "sources": [
     {
+     "type": "rutube",
+     "id": "ea34f6818fb481b71211aa74bd98bcd9"
+    },
+    {
      "type": "youtube",
      "id": "JKZ92za6Dbo"
     },
@@ -1530,6 +1582,10 @@
    "artist": "Status Quo",
    "title": "In the Army Now",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "32de18803e1e0485666734d0faa962e1"
+    },
     {
      "type": "youtube",
      "id": "cPkgbVFhMl0"
@@ -1548,6 +1604,10 @@
    "title": "The Winner Takes It All",
    "sources": [
     {
+     "type": "rutube",
+     "id": "fff0d7414528bcdbd0a3f03dd046e49c"
+    },
+    {
      "type": "youtube",
      "id": "92cwKCU8Z5c"
     },
@@ -1564,6 +1624,10 @@
    "artist": "Tina Turner",
    "title": "The Best",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "4dd3b4a54f599b8e527ed47f33e5beec"
+    },
     {
      "type": "youtube",
      "id": "gJPt38Bl_4I"
@@ -1582,6 +1646,10 @@
    "title": "Brother Louie",
    "sources": [
     {
+     "type": "rutube",
+     "id": "fbedcdc47d2447c71796fd0ecb9634f9"
+    },
+    {
      "type": "youtube",
      "id": "SSkDfGa9Bnw"
     },
@@ -1598,6 +1666,10 @@
    "artist": "P. Lion",
    "title": "Happy Children",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "838901bedd10c9a5fc435212027c3a4c"
+    },
     {
      "type": "youtube",
      "id": "KTKnws6lcJ4"
@@ -1616,6 +1688,10 @@
    "title": "Midnight Lady",
    "sources": [
     {
+     "type": "rutube",
+     "id": "ca46044768cfb50388650dd40d5aadcd"
+    },
+    {
      "type": "youtube",
      "id": "waJ5xR2kZyY"
     },
@@ -1632,6 +1708,10 @@
    "artist": "Milli Vanilli",
    "title": "Girl You Know It's True",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ce57d912bece54b9d8916f2440e3dd7f"
+    },
     {
      "type": "youtube",
      "id": "RdSmokR0Enk"
@@ -1650,6 +1730,10 @@
    "title": "The Road to Hell",
    "sources": [
     {
+     "type": "rutube",
+     "id": "d973d9b49106e7e40734efa7d6468536"
+    },
+    {
      "type": "youtube",
      "id": "3-vcUc2WS7s"
     },
@@ -1666,6 +1750,10 @@
    "artist": "Ryan Paris",
    "title": "Dolce Vita",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "23655b19dade2e3de4a16f4246198033"
+    },
     {
      "type": "youtube",
      "id": "XjyZEiYDEeM"
@@ -1701,6 +1789,10 @@
    "title": "Strangers by Night",
    "sources": [
     {
+     "type": "rutube",
+     "id": "0bf247c50e5f1f56edbccdcdd3006de4"
+    },
+    {
      "type": "youtube",
      "id": "cCCCayj6wu8"
     },
@@ -1717,6 +1809,10 @@
    "artist": "Bill Medley & Jennifer Warnes",
    "title": "(I've Had) The Time of My Life",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "a149bb6e3b5bdf9e6d73f2207fb6ed30"
+    },
     {
      "type": "youtube",
      "id": "nBJNyE7q-mA"
@@ -1735,6 +1831,10 @@
    "title": "Sarà perché ti amo",
    "sources": [
     {
+     "type": "rutube",
+     "id": "18985336d131d266615401d4d024eccb"
+    },
+    {
      "type": "youtube",
      "id": "lEufJ-sYLFo"
     },
@@ -1751,6 +1851,10 @@
    "artist": "Backstreet Boys",
    "title": "Everybody (Backstreet's Back)",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "be32bbee9a132d8ceea6da10d46c5694"
+    },
     {
      "type": "youtube",
      "id": "eV7qXmqYs9E"
@@ -1769,6 +1873,10 @@
    "title": "London Nights",
    "sources": [
     {
+     "type": "rutube",
+     "id": "17d4e70fe4c09537f558b2161eb0ca9a"
+    },
+    {
      "type": "youtube",
      "id": "wpyg2Ig7wRo"
     },
@@ -1786,6 +1894,10 @@
    "title": "Flashdance... What a Feeling",
    "sources": [
     {
+     "type": "rutube",
+     "id": "01bcda87e30ed041d52b17ed5204463e"
+    },
+    {
      "type": "youtube",
      "id": "A64KVUfo4ew"
     },
@@ -1802,6 +1914,10 @@
    "artist": "Alphaville",
    "title": "Big in Japan",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b015f1dab1f1cba7fe1a782f3c9c9d1f"
+    },
     {
      "type": "youtube",
      "id": "x1hqXFIvZzA"
@@ -1837,6 +1953,10 @@
    "title": "Joe le taxi",
    "sources": [
     {
+     "type": "rutube",
+     "id": "85090e4e2071af4b4dc0f1499e1f52ca"
+    },
+    {
      "type": "youtube",
      "id": "KZUOTqVj4k8"
     },
@@ -1853,6 +1973,10 @@
    "artist": "Baltimora",
    "title": "Tarzan Boy",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f6af58e4e0b6aa59324c855e4d1f74f5"
+    },
     {
      "type": "youtube",
      "id": "2-vdCfNr9Ks"
@@ -1871,6 +1995,10 @@
    "title": "Vacanze romane",
    "sources": [
     {
+     "type": "rutube",
+     "id": "5aa2ad0d47069af932e140da3afffe93"
+    },
+    {
      "type": "youtube",
      "id": "1yoTFGLqkFw"
     },
@@ -1887,6 +2015,10 @@
    "artist": "Queen",
    "title": "I Want to Break Free",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "78c18d60ebe5e343e8163124a876bca2"
+    },
     {
      "type": "youtube",
      "id": "xQQxllqJXLc"
@@ -1905,6 +2037,10 @@
    "title": "Fade to Grey",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9b19c0880970597b6bf474c9f9182521"
+    },
+    {
      "type": "youtube",
      "id": "6sSKbcwKHXw"
     },
@@ -1922,6 +2058,10 @@
    "title": "Cotton Eye Joe",
    "sources": [
     {
+     "type": "rutube",
+     "id": "cfe113d8a09f9332cdf1455175cffc9e"
+    },
+    {
      "type": "youtube",
      "id": "lHR4-3C6bMA"
     },
@@ -1938,6 +2078,10 @@
    "artist": "Sandra",
    "title": "In the Heat of the Night",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "9b3d20ebad19be409d958f856484f6e8"
+    },
     {
      "type": "youtube",
      "id": "FZ7bMmwJJ4c"
@@ -1973,6 +2117,10 @@
    "title": "Rock Me Amadeus",
    "sources": [
     {
+     "type": "rutube",
+     "id": "06e79ae2a2b0822353f5d02c6eb32f3f"
+    },
+    {
      "type": "youtube",
      "id": "y-H895vrIU8"
     },
@@ -1989,6 +2137,10 @@
    "artist": "Bonnie Tyler",
    "title": "Total Eclipse of the Heart",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "50efc11df2ab7e7dabc38206f540be4c"
+    },
     {
      "type": "youtube",
      "id": "kPUSXW-npIQ"
@@ -2007,6 +2159,10 @@
    "title": "...Baby One More Time",
    "sources": [
     {
+     "type": "rutube",
+     "id": "9100ce78a584fc44b4a1622206d31729"
+    },
+    {
      "type": "youtube",
      "id": "fEfvTTJNeAY"
     },
@@ -2023,6 +2179,10 @@
    "artist": "Bad Boys Blue",
    "title": "Pretty Young Girl",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "ef46c5d2beb09eaf7e3babb4ce7ba354"
+    },
     {
      "type": "youtube",
      "id": "y6ajIurRUPQ"
@@ -2041,6 +2201,10 @@
    "title": "Libertà",
    "sources": [
     {
+     "type": "rutube",
+     "id": "85e0fff39b5c13ee8c53b9d6748581df"
+    },
+    {
      "type": "youtube",
      "id": "s9keQh_dcnU"
     },
@@ -2057,6 +2221,10 @@
    "artist": "Wham!",
    "title": "Last Christmas",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "efa50a050d3d7e5ac81d3d44683ed19f"
+    },
     {
      "type": "youtube",
      "id": "ujYGqc_Z6RE"
@@ -2075,6 +2243,10 @@
    "title": "Bamboléo",
    "sources": [
     {
+     "type": "rutube",
+     "id": "8c519e52cc96aa9bc23e7c0b879d0d0e"
+    },
+    {
      "type": "youtube",
      "id": "nPnGmNxbbkY"
     },
@@ -2091,6 +2263,10 @@
    "artist": "Kim Wilde",
    "title": "Cambodia",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "b1a7b488ebc6259115efb1bc00196320"
+    },
     {
      "type": "youtube",
      "id": "VIN0q8vDQJc"
@@ -2126,6 +2302,10 @@
    "title": "Sweet Dreams (Are Made of This)",
    "sources": [
     {
+     "type": "rutube",
+     "id": "90e857054eeae0ff7eb06471627d2c96"
+    },
+    {
      "type": "youtube",
      "id": "mZxwGnOz7ZQ"
     },
@@ -2142,6 +2322,10 @@
    "artist": "Modern Talking",
    "title": "Atlantis Is Calling",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "aedb906607059645d8e15bc7ce0338ae"
+    },
     {
      "type": "youtube",
      "id": "iaWkN9n6vsU"
@@ -2160,6 +2344,10 @@
    "title": "Children",
    "sources": [
     {
+     "type": "rutube",
+     "id": "bef0b859daa7c1362fe3c5573afb6c30"
+    },
+    {
      "type": "youtube",
      "id": "K8GrDJg6xT4"
     },
@@ -2176,6 +2364,10 @@
    "artist": "Al Bano & Romina Power",
    "title": "Sharazan",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "006812c81124004e221945a96e14a364"
+    },
     {
      "type": "youtube",
      "id": "3HDBLHZLZtw"
@@ -2194,6 +2386,10 @@
    "title": "Careless Whisper",
    "sources": [
     {
+     "type": "rutube",
+     "id": "a701992e4ba2ef22e51edc3d41da0cd8"
+    },
+    {
      "type": "youtube",
      "id": "gTwn_LoH7ig"
     },
@@ -2210,6 +2406,10 @@
    "artist": "East 17",
    "title": "It's Alright",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "f8cd59f8eff22423c8f1097f4c672034"
+    },
     {
      "type": "youtube",
      "id": "tP_WRk-xV7I"
@@ -2228,6 +2428,10 @@
    "title": "Juliet",
    "sources": [
     {
+     "type": "rutube",
+     "id": "97e3c694325c36337e5598f512a30dca"
+    },
+    {
      "type": "youtube",
      "id": "_x-BRrVTV3s"
     },
@@ -2244,6 +2448,10 @@
    "artist": "Ace of Base",
    "title": "Happy Nation",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "834779e00ee04449f01d02fc518e4c38"
+    },
     {
      "type": "youtube",
      "id": "n1HDBeN0pJA"
@@ -2262,6 +2470,10 @@
    "title": "Still Loving You",
    "sources": [
     {
+     "type": "rutube",
+     "id": "43b6ca0c9424d96feadb9fdc1a53ae91"
+    },
+    {
      "type": "youtube",
      "id": "O5Kw41JAfG4"
     },
@@ -2279,6 +2491,10 @@
    "title": "Gangsta's Paradise",
    "sources": [
     {
+     "type": "rutube",
+     "id": "20157121a7b2c0492feaf1bf5230b427"
+    },
+    {
      "type": "youtube",
      "id": "Tw0_qHNRAEA"
     },
@@ -2295,6 +2511,10 @@
    "artist": "Bon Jovi",
    "title": "It's My Life",
    "sources": [
+    {
+     "type": "rutube",
+     "id": "a9b65421fc839c0274b98e199ffcfd3b"
+    },
     {
      "type": "youtube",
      "id": "BxQ2SnTdKWw"
