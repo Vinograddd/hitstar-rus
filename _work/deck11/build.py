@@ -15,5 +15,5 @@ for c,(y,g,t,ids) in enumerate(L,1):
   S.append(dict(code=k,card=c,year=int(y),artist=g,title=t,title_plain=True,scene=SC[g],sources=[{'type':'youtube','id':i} for i in ids.split()]))
   if not ids.strip(): print('нет записи:',g)
 assert len({s['code'] for s in S})==len(S)
-json.dump({'deck':'Игротека','deck_no':11,'label':'Игротека','look':'pixel','songs':S},open(O,'w'),ensure_ascii=False,indent=1)
+json.dump({'deck':'Games','deck_no':11,'label':'Games','look':'pixel','songs':S},open(O,'w'),ensure_ascii=False,indent=1)
 print(len(S),S[0]['year'],S[-1]['year'],'одна запись:',[s['artist'] for s in S if len(s['sources'])==1])

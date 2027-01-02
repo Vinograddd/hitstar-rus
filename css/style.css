@@ -537,7 +537,7 @@ button{-webkit-user-select:none;user-select:none}
 .deck.world .who,.deck.world .who.long{left:13px;right:auto;width:180px;top:61px;height:52px;gap:2px;justify-content:center;color:#fbf3df}
 .deck.world .who .ar{color:#f1cf7c;font-size:13.5px;letter-spacing:.8px;line-height:1}.deck.world .who .ti{text-wrap:balance;font-family:'yPlay',serif;font-size:16.5px;line-height:1;font-weight:900;font-feature-settings:'lnum'}
 .deck.world .who.long .ar{font-size:12px;letter-spacing:.3px}.deck.world .who.long .ti{font-size:15px;line-height:1}
-/* «Игротека»: серая кассета-геймпад. Этикетки — картинки (python3 _tools/cardsgame.py cassette); на обороте пиксельная сцена десятилетия (data-dec) */
+/* «Games»: серая кассета-геймпад. Этикетки — картинки (python3 _tools/cardsgame.py cassette); на обороте пиксельная сцена десятилетия (data-dec) */
 @font-face{font-family:'yPress';src:url(../assets/fonts/y-press.woff2) format('woff2')}
 @font-face{font-family:'yHand';font-weight:100 900;src:url(../assets/fonts/y-hand-cyr.woff2) format('woff2');unicode-range:U+0400-052F,U+2116}
 @font-face{font-family:'yHand';font-weight:100 900;src:url(../assets/fonts/y-hand-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013-201E}

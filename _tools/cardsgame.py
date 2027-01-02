@@ -1,4 +1,4 @@
-# PDF колоды 11 «Игротека»: карты 66 мм в виде экрана старой игры. Лицо — QR-код в пиксельной рамке на звёздном небе,
+# PDF колоды 11 «Games»: карты 66 мм в виде экрана старой игры. Лицо — QR-код в пиксельной рамке на звёздном небе,
 # оборот — год, пиксельная сцена (14 своих сцен, героев настоящих игр нет) и название в окошке.
 # Сначала светлые чёрно-белые листы, потом цветные. Сцены готовятся картинками один раз, буквы остаются векторными.
 # Шрифты Press Start 2P и Handjet — свободные (OFL), лежат в _tools/fonts.
@@ -281,8 +281,8 @@ def gback(s,col=1):
   return card9('pg'+k,T(n,637,45,24,'#000','ps','end','stroke="#fff" stroke-width="8" style="paint-order:stroke"')+T(y,330,222,146,'#000','ps','middle',st)+f'<g shape-rendering="crispEdges">{win(10,452,640,198,"#fff","#000")}</g>'+name2(s['artist'],s['title'],40,474,580,152,'#000','#000'),'','#fff')
 def gfront(s,col=1):
   q=f'<div style="position:absolute;left:174px;top:158px;width:312px;height:312px">{qr(s["code"],37).replace("37mm","312px")}</div>'
-  if col: return card9('pxfront',T('ИГРОТЕКА',335,97,74,K)+T('ИГРОТЕКА',330,92,74,'#ffd34d')+T('PRESS START',334,604,44,K)+T('PRESS START',330,600,44,'#fff'),q,K)
-  return card9('none',T('ИГРОТЕКА',330,92,74,'#000')+f'<g shape-rendering="crispEdges">{win(132,116,396,396,"#fff","#000")}</g>'+T('PRESS START',330,600,44,'#000'),q,'#fff')
+  if col: return card9('pxfront',T('GAMES',335,107,84,K)+T('GAMES',330,102,84,'#ffd34d')+T('PRESS START',334,604,44,K)+T('PRESS START',330,600,44,'#fff'),q,K)
+  return card9('none',T('GAMES',330,102,84,'#000')+f'<g shape-rendering="crispEdges">{win(132,116,396,396,"#fff","#000")}</g>'+T('PRESS START',330,600,44,'#000'),q,'#fff')
 def sheet11(cards,front_,col,n,tot):
   cells=bg=m=''
   for i,s in enumerate(cards):
@@ -295,13 +295,13 @@ def sheet11(cards,front_,col,n,tot):
   for i in range(5):
     y=GY+i*CARD
     for l in (.5,207): m+=f'<i style="top:{y-.1}mm;left:{l}mm;height:.2mm;width:2.5mm"></i>'
-  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Игротека · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
+  return f'<section class="{"neon" if col else "bw"}">{bg}{cells}{m}<div class="lb">HITSTAR RUS · Games · {"цветные" if col else "чёрно-белые"} · лист {n} из {tot} · {"Лицо" if front_ else "Оборот"}</div></section>'
 async def main11():
   P=[S11[i:i+12] for i in range(0,len(S11),12)];await paint()
   h=''.join(sheet11(c,f,col,i+1,len(P)) for col in (0,1) for i,c in enumerate(P) for f in (True,False))
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=await b.new_page(viewport={'width':900,'height':1200})
-    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Игротека</title><style>{PX+CSS+JCSS+DP+gcss()}</style><body>{h}</body></html>',timeout=180000)
+    await pg.set_content(f'<!doctype html><html lang="ru"><meta charset="utf-8"><title>Hitstar RUS — Games</title><style>{PX+CSS+JCSS+DP+gcss()}</style><body>{h}</body></html>',timeout=180000)
     await pg.evaluate('document.fonts.ready');await pg.wait_for_timeout(2500);print('самые мелкие, мм: игра',MZ[0]/10,'мелодия',MZ[1]/10)
     await pg.pdf(path=ROOT+'/print/hitstar-rus-koloda-11.pdf',width='210mm',height='297mm',print_background=True,prefer_css_page_size=True);await b.close()
 # ---------- этикетки кассеты-геймпада: лицо 254×112, оборот 254×124 (в четыре раза крупнее); на обороте сцена десятилетия
@@ -309,7 +309,7 @@ DEC={6:'day',7:'dungeon',8:'city',9:'valley',10:'space'}
 def label11(e=None):
   if e is None:
     H=448;o=R(0,0,1016,H,'#fbf4e2')+R(0,0,1016,140,'#b02a33')+R(0,140,1016,10,'#7e1820')+R(0,392,1016,19,'#e9c436')+R(0,411,1016,19,'#d8453f')+R(0,430,1016,18,'#2f63c6')
-    o+=T('ИГРОТЕКА',514,121,100,'#6d1119')+T('ИГРОТЕКА',508,115,100,'#ffd34d')
+    o+=T('GAMES',514,124,102,'#6d1119')+T('GAMES',508,118,102,'#ffd34d')
     d='M62 218h34v36h34v34h-34v36h-34v-36h-34v-34h34z'
     o+=f'<g shape-rendering="auto"><path d="{d}" transform="translate(6 8)" opacity=".22"/><path d="{d}" fill="#23222b"/><path d="M62 221h34M28 257h34M96 257h34" stroke="#6a6878" stroke-width="6"/><circle cx="79" cy="271" r="12" fill="#15141b"/>'
     for x,y in((916,322),(968,246)): o+=f'<circle cx="{x+5}" cy="{y+7}" r="30" opacity=".22"/><circle cx="{x}" cy="{y}" r="30" fill="#c9303a"/><path d="M{x-18} {y-8}a20 20 0 0 1 24 -11" stroke="#ff9a9a" stroke-width="8" fill="none" stroke-linecap="round"/>'
